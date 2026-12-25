@@ -32,19 +32,19 @@
 <div class="wp-block-column"><!-- wp:group {"className":"is-style-panel","layout":{"type":"default"}} -->
 <div class="wp-block-group is-style-panel"><!-- wp:list {"className":"is-style-timeline"} -->
 <ul class="wp-block-list is-style-timeline"><!-- wp:list-item -->
-<li><strong>Unloaded</strong>, ready to collect <em>Thu, 09:10</em></li>
+<li><?php echo wp_kses_post( __( '<strong>Unloaded</strong>, ready to collect <em>Thu, 09:10</em>', 'plastc' ) ); ?></li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
-<li><strong>Cooling</strong> below 200 °C <em>Wed, 22:40</em></li>
+<li><?php echo wp_kses_post( __( '<strong>Cooling</strong> below 200 °C <em>Wed, 22:40</em>', 'plastc' ) ); ?></li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
-<li><strong>Peak reached</strong> at 1,222 °C <em>Wed, 14:05</em></li>
+<li><?php echo wp_kses_post( __( '<strong>Peak reached</strong> at 1,222 °C <em>Wed, 14:05</em>', 'plastc' ) ); ?></li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
-<li><strong>Loaded</strong> by Hana <em>Tue, 17:30</em></li>
+<li><?php echo wp_kses_post( __( '<strong>Loaded</strong> by Hana <em>Tue, 17:30</em>', 'plastc' ) ); ?></li>
 <!-- /wp:list-item --></ul>
 <!-- /wp:list --></div>
 <!-- /wp:group --></div>
@@ -104,19 +104,19 @@
 <div class="wp-block-column"><!-- wp:group {"className":"is-style-panel","layout":{"type":"default"}} -->
 <div class="wp-block-group is-style-panel"><!-- wp:list {"className":"is-style-desc-list"} -->
 <ul class="wp-block-list is-style-desc-list"><!-- wp:list-item -->
-<li>Kiln <strong>Kiln 2, front loader</strong></li>
+<li><?php echo wp_kses_post( __( 'Kiln <strong>Kiln 2, front loader</strong>', 'plastc' ) ); ?></li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
-<li>Programme <strong>Cone 6, slow cool</strong></li>
+<li><?php echo wp_kses_post( __( 'Programme <strong>Cone 6, slow cool</strong>', 'plastc' ) ); ?></li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
-<li>Shelf <strong>B2, 40 × 40 cm</strong></li>
+<li><?php echo wp_kses_post( __( 'Shelf <strong>B2, 40 × 40 cm</strong>', 'plastc' ) ); ?></li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
-<li>Collect from <strong>Thursday, 09:00</strong></li>
+<li><?php echo wp_kses_post( __( 'Collect from <strong>Thursday, 09:00</strong>', 'plastc' ) ); ?></li>
 <!-- /wp:list-item --></ul>
 <!-- /wp:list --></div>
 <!-- /wp:group --></div>

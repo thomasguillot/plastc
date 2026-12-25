@@ -220,8 +220,8 @@ theme = {
             "core/post-featured-image": {"border": {"radius": "var(--wp--preset--border-radius--picture)"}},
             "core/post-title": {"elements": {"link": {"typography": {"textDecoration": "none", "fontWeight": "inherit"}}}},
             "core/quote": {
-                "border": {"left": {"color": c("seam"), "width": "1px", "style": "solid"}},
-                "spacing": {"padding": {"top": "2px", "bottom": "2px", "left": "22px"}},
+                # The seam itself is in style.css, on the side reading starts from.
+                "spacing": {"padding": {"top": "2px", "bottom": "2px"}},
                 "typography": {"fontSize": "1.06em"},
             },
             "core/site-title": {

@@ -1,17 +1,16 @@
 /*
 Theme Name: Plastc
-Theme URI: https://github.com/thomasguillot/plastc-tailwind
 Author: Thomas Guillot
-Author URI:
+Author URI: https://profiles.wordpress.org/thomasguillot/
 Description: The block theme of the Plastc library: molded-plastic neumorphism. A warm housing, parts you press that are raised, parts that hold input or output that are recessed, and planes separated by a moulded seam instead of a shadow. Light by default, with a Dark style. No front-end JavaScript from the theme.
-Requires at least: 6.9
+Requires at least: 7.0
 Tested up to: 7.2
 Requires PHP: 7.4
 Version: 0.1.0
 License: GNU General Public License v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: plastc
-Tags: one-column, grid-layout, custom-colors, custom-menu, editor-style, featured-images, full-site-editing, block-patterns, block-styles, style-variations, wide-blocks, translation-ready, blog
+Tags: one-column, grid-layout, custom-colors, custom-logo, custom-menu, editor-style, featured-images, full-site-editing, block-patterns, block-styles, style-variations, wide-blocks, threaded-comments, translation-ready, rtl-language-support, blog
 */
 
 /*
@@ -350,7 +349,8 @@ input[type="radio"] {
 .wp-block-search.wp-block-search__button-inside .wp-block-search__inside-wrapper {
 	align-items: center;
 	height: 42px;
-	padding: 0 4px 0 0;
+	padding-block: 0;
+	padding-inline: 0 4px;
 	border: 0;
 	border-radius: var(--wp--preset--border-radius--part);
 	background: var(--k-housing-down);
@@ -360,7 +360,8 @@ input[type="radio"] {
 
 .wp-block-search.wp-block-search__button-inside .wp-block-search__input {
 	height: 100%;
-	padding: 0 0 0 14px;
+	padding-block: 0;
+	padding-inline: 14px 0;
 	border-radius: 0;
 	background: transparent;
 	box-shadow: none;
@@ -506,7 +507,8 @@ input[type="radio"] {
 
 .wp-block-group:is(.is-style-alert, .is-style-alert-danger) {
 	position: relative;
-	padding: 14px 16px 14px 38px;
+	padding-block: 14px;
+	padding-inline: 38px 16px;
 	border: 1px solid var(--k-seam);
 	border-radius: 14px;
 	background: var(--k-housing);
@@ -528,7 +530,7 @@ input[type="radio"] {
 	--lamp: var(--k-ok);
 	content: "";
 	position: absolute;
-	left: 16px;
+	inset-inline-start: 16px;
 	top: 20px;
 	width: 8px;
 	height: 8px;
@@ -563,7 +565,14 @@ input[type="radio"] {
 }
 
 .wp-block-quote {
+	border-inline-start: 1px solid var(--k-seam);
+	padding-inline-start: 22px;
 	box-shadow: inset 1px 0 0 rgb(var(--k-hl) / calc(0.6 * var(--k-hl-a)));
+}
+
+/* The seam follows the reading direction. Its lit lip stays on the right of it: the light does not move. */
+[dir="rtl"] .wp-block-quote {
+	box-shadow: 1px 0 0 rgb(var(--k-hl) / calc(0.6 * var(--k-hl-a)));
 }
 
 .wp-block-quote > * + * {
@@ -598,16 +607,16 @@ input[type="radio"] {
 	}
 
 	.wp-block-columns.is-style-seams > .wp-block-column:first-child {
-		padding-left: 0;
+		padding-inline-start: 0;
 	}
 
 	.wp-block-columns.is-style-seams > .wp-block-column:last-child {
-		padding-right: 0;
+		padding-inline-end: 0;
 	}
 
 	.wp-block-columns.is-style-seams > .wp-block-column + .wp-block-column {
 		border-top: 0;
-		border-left: 1px solid var(--k-seam);
+		border-inline-start: 1px solid var(--k-seam);
 	}
 }
 
@@ -790,7 +799,8 @@ p.is-style-hint {
 
 .wp-block-list.is-style-timeline > li {
 	position: relative;
-	padding: 0 0 20px 28px;
+	padding-block: 0 20px;
+	padding-inline: 28px 0;
 	font-size: 14px;
 	line-height: 1.45;
 }
@@ -798,7 +808,7 @@ p.is-style-hint {
 .wp-block-list.is-style-timeline > li::before {
 	content: "";
 	position: absolute;
-	left: 3px;
+	inset-inline-start: 3px;
 	top: 5px;
 	width: 10px;
 	height: 10px;
@@ -815,7 +825,7 @@ p.is-style-hint {
 .wp-block-list.is-style-timeline > li::after {
 	content: "";
 	position: absolute;
-	left: 7.5px;
+	inset-inline-start: 7.5px;
 	top: 21px;
 	bottom: 3px;
 	width: 1px;
@@ -1507,7 +1517,7 @@ body.single .wp-block-post-content > .wp-block-separator {
 
 .wp-block-comment-template ol {
 	margin-top: 16px;
-	padding-left: 24px;
+	padding-inline-start: 24px;
 	list-style: none;
 }
 

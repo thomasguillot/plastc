@@ -18,27 +18,27 @@
 
 <!-- wp:list {"className":"is-style-logo-strip"} -->
 <ul class="wp-block-list is-style-logo-strip"><!-- wp:list-item -->
-<li>Northlight Clay</li>
+<li><?php esc_html_e( 'Northlight Clay', 'plastc' ); ?></li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
-<li>Studio Fenn</li>
+<li><?php esc_html_e( 'Studio Fenn', 'plastc' ); ?></li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
-<li>Halden &amp; Rye</li>
+<li><?php esc_html_e( 'Halden & Rye', 'plastc' ); ?></li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
-<li>Low Tide Pottery</li>
+<li><?php esc_html_e( 'Low Tide Pottery', 'plastc' ); ?></li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
-<li>Maru Works</li>
+<li><?php esc_html_e( 'Maru Works', 'plastc' ); ?></li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
-<li>Atelier Ostra</li>
+<li><?php esc_html_e( 'Atelier Ostra', 'plastc' ); ?></li>
 <!-- /wp:list-item --></ul>
 <!-- /wp:list --></div>
 <!-- /wp:group -->

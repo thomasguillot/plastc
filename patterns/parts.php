@@ -44,7 +44,7 @@
 <!-- /wp:buttons -->
 
 <!-- wp:paragraph {"className":"is-style-hint"} -->
-<p class="is-style-hint"><?php esc_html_e( 'Keys are raised too:', 'plastc' ); ?> <kbd>⌘</kbd> <kbd>K</kbd> <?php esc_html_e( 'opens the search.', 'plastc' ); ?></p>
+<p class="is-style-hint"><?php echo wp_kses_post( __( 'Keys are raised too: <kbd>⌘</kbd> <kbd>K</kbd> opens the search.', 'plastc' ) ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
@@ -200,7 +200,7 @@
 <!-- /wp:code -->
 
 <!-- wp:paragraph -->
-<p><?php esc_html_e( 'Inline code such as', 'plastc' ); ?> <code>is-style-lcd</code> <?php esc_html_e( 'sits in a small recess.', 'plastc' ); ?></p>
+<p><?php echo wp_kses_post( __( 'Inline code such as <code>is-style-lcd</code> sits in a small recess.', 'plastc' ) ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
@@ -229,15 +229,15 @@
 <!-- wp:column -->
 <div class="wp-block-column"><!-- wp:list {"className":"is-style-timeline"} -->
 <ul class="wp-block-list is-style-timeline"><!-- wp:list-item -->
-<li><strong>Unloaded</strong> <em>Thu, 09:10</em></li>
+<li><?php echo wp_kses_post( __( '<strong>Unloaded</strong> <em>Thu, 09:10</em>', 'plastc' ) ); ?></li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
-<li><strong>Cooling</strong> <em>Wed, 22:40</em></li>
+<li><?php echo wp_kses_post( __( '<strong>Cooling</strong> <em>Wed, 22:40</em>', 'plastc' ) ); ?></li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
-<li><strong>Loaded</strong> <em>Tue, 17:30</em></li>
+<li><?php echo wp_kses_post( __( '<strong>Loaded</strong> <em>Tue, 17:30</em>', 'plastc' ) ); ?></li>
 <!-- /wp:list-item --></ul>
 <!-- /wp:list --></div>
 <!-- /wp:column -->
@@ -245,15 +245,15 @@
 <!-- wp:column -->
 <div class="wp-block-column"><!-- wp:list {"className":"is-style-desc-list"} -->
 <ul class="wp-block-list is-style-desc-list"><!-- wp:list-item -->
-<li>Kiln <strong>Kiln 2</strong></li>
+<li><?php echo wp_kses_post( __( 'Kiln <strong>Kiln 2</strong>', 'plastc' ) ); ?></li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
-<li>Cone <strong>6</strong></li>
+<li><?php echo wp_kses_post( __( 'Cone <strong>6</strong>', 'plastc' ) ); ?></li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
-<li>Shelf <strong>B2</strong></li>
+<li><?php echo wp_kses_post( __( 'Shelf <strong>B2</strong>', 'plastc' ) ); ?></li>
 <!-- /wp:list-item --></ul>
 <!-- /wp:list --></div>
 <!-- /wp:column --></div>

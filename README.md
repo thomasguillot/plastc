@@ -4,7 +4,7 @@ The WordPress block theme of the [Plastc](https://github.com/thomasguillot/plast
 
 ## Install
 
-Copy or symlink this folder into `wp-content/themes/plastc` and activate **Plastc**. Needs WordPress 6.9 or later.
+Copy or symlink this folder into `wp-content/themes/plastc` and activate **Plastc**. Needs WordPress 7.0 or later.
 
 ## Generated files
 

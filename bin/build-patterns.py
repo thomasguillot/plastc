@@ -15,6 +15,11 @@ def T(s):
     return "<?php esc_html_e( '%s', 'plastc' ); ?>" % s.replace("\\", "\\\\").replace("'", "\\'")
 
 
+def R(s):
+    """A translatable string that holds inline HTML (strong, em)."""
+    return "<?php echo wp_kses_post( __( '%s', 'plastc' ) ); ?>" % s.replace("\\", "\\\\").replace("'", "\\'")
+
+
 def A(s):
     return "<?php esc_attr_e( '%s', 'plastc' ); ?>" % s.replace("'", "\\'")
 
@@ -154,7 +159,7 @@ def buttons(items, c="", center=False, margin=None):
 
 def ul(items, c="", raw=False):
     a = {"className": c} if c else {}
-    lis = "\n\n".join("<!-- wp:list-item -->\n<li>%s</li>\n<!-- /wp:list-item -->" % (i if raw else T(i)) for i in items)
+    lis = "\n\n".join("<!-- wp:list-item -->\n<li>%s</li>\n<!-- /wp:list-item -->" % (R(i) if raw else T(i)) for i in items)
     return "%s\n<ul class=\"%s\">%s</ul>\n<!-- /wp:list -->" % (com("list", a), cls("wp-block-list", c), lis)
 
 
@@ -241,7 +246,7 @@ write("hero-readout", "Hero with a readout panel", "A display headline, a lead a
 
 write("logo-strip", "Logo strip", "A row of names between two seams, under an engraved line.", group([
     p("Studios that fire with us", "is-style-engraved", center=True),
-    ul(["Northlight Clay", "Studio Fenn", "Halden &amp; Rye", "Low Tide Pottery", "Maru Works", "Atelier Ostra"], "is-style-logo-strip", raw=True),
+    ul(["Northlight Clay", "Studio Fenn", "Halden & Rye", "Low Tide Pottery", "Maru Works", "Atelier Ostra"], "is-style-logo-strip"),
 ], c="plastc-seam-block", align="wide", pad={"top": "32px", "bottom": "32px"}, gap="24px"), "logos, clients")
 
 # ------------------------------------------------------------- feature rows
@@ -373,7 +378,7 @@ write("parts", "Parts", "Every block style of the theme on one page: the pressab
     h(2, "Parts", "is-style-display", "headline", margin={"bottom": "var:preset|spacing|60"}),
     part("Buttons: default, signal, go, quiet, danger", [
         buttons([button("Default"), button("Signal", "is-style-signal"), button("Go", "is-style-go"), button("Quiet", "is-style-quiet"), button("Danger", "is-style-danger")]),
-        p("%s <kbd>⌘</kbd> <kbd>K</kbd> %s" % (T("Keys are raised too:"), T("opens the search.")), "is-style-hint", raw=True),
+        p(R("Keys are raised too: <kbd>⌘</kbd> <kbd>K</kbd> opens the search."), "is-style-hint", raw=True),
     ]),
     part("Labels: badges, tag, engraved, hint", [
         group([p("Draft", "is-style-badge"), p("Fired", "is-style-badge-ok"), p("Cooling", "is-style-badge-warn"), p("Stopped", "is-style-badge-danger"), p("New", "is-style-badge-signal"), p("Stoneware", "is-style-tag"), p("Cone 6", "is-style-tag")], layout=FLEX, gap="16px"),
@@ -402,7 +407,7 @@ write("parts", "Parts", "Every block style of the theme on one page: the pressab
             column([search("Search, button inside", "Type a word", "button-inside")]),
         ], gap="24px"),
         code("wp theme activate plastc"),
-        p("%s <code>is-style-lcd</code> %s" % (T("Inline code such as"), T("sits in a small recess.")), raw=True),
+        p(R("Inline code such as <code>is-style-lcd</code> sits in a small recess."), raw=True),
     ]),
     part("Lists: check list, timeline, description list, logo strip", [
         columns([

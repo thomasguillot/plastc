@@ -1,5 +1,6 @@
 === Plastc ===
-Requires at least: 6.9
+Contributors: thomasguillot
+Requires at least: 7.0
 Tested up to: 7.2
 Requires PHP: 7.4
 Stable tag: 0.1.0
@@ -32,18 +33,12 @@ In a Timeline list, put the time of an entry in italics to set it on its own lin
 
 Parts of the library that need JavaScript or have no block to sit on are left out: menus, dialogs, drawers, tabs, comboboxes, the calendar, toasts, the segmented control as a filter, and the light and dark switch. Use the Dark style in the Site Editor instead of the switch.
 
-== Credits ==
-
-Plastc library, (C) Thomas Guillot, MIT License. https://github.com/thomasguillot/plastc-tailwind
-
-The file structure follows Ipsum, the WordPress 7.2 default theme, (C) 2026 WordPress.org and contributors, GPLv2 or later.
-
-Geist and Geist Mono fonts, Copyright 2024 The Geist Project Authors (https://github.com/vercel/geist-font), SIL Open Font License 1.1. The licence is in assets/fonts/geist/OFL.txt and assets/fonts/geist-mono/OFL.txt.
-
 == Changelog ==
 
 = 0.1.0 =
-* First working version.
+* First version.
+* Light and Dark styles, block styles named after the parts of the Plastc library, six templates, eleven patterns.
+* Right-to-left support through logical CSS properties. The light stays at the top left in both directions.
 
 == Copyright ==
 
@@ -59,3 +54,22 @@ This program is distributed in the hope that it will be useful,
 but WITHOUT ANY WARRANTY; without even the implied warranty of
 MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
 GNU General Public License for more details.
+
+This theme bundles the following third-party resources:
+
+Plastc library (plastc.css): colour tokens, shadow recipes and component measurements, rewritten in theme.json and style.css
+Copyright (c) Thomas Guillot
+License: MIT License
+Source: https://github.com/thomasguillot/plastc-tailwind
+
+Geist and Geist Mono fonts
+Copyright 2024 The Geist Project Authors (https://github.com/vercel/geist-font)
+License: SIL Open Font License, Version 1.1 (see assets/fonts/geist/OFL.txt and assets/fonts/geist-mono/OFL.txt)
+Source: https://www.npmjs.com/package/@fontsource-variable/geist and https://www.npmjs.com/package/@fontsource-variable/geist-mono (version 5.3.1)
+
+The file structure follows Ipsum, the WordPress 7.2 default theme
+Copyright 2026 WordPress.org and contributors
+License: GNU General Public License v2 or later
+Source: https://wordpress.org/themes/ipsum/
+
+The picture in screenshot.png is a capture of the theme's own patterns and holds no third-party image.

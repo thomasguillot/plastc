@@ -675,18 +675,10 @@
 				}
 			},
 			"core/quote": {
-				"border": {
-					"left": {
-						"color": "var(--wp--preset--color--seam)",
-						"width": "1px",
-						"style": "solid"
-					}
-				},
 				"spacing": {
 					"padding": {
 						"top": "2px",
-						"bottom": "2px",
-						"left": "22px"
+						"bottom": "2px"
 					}
 				},
 				"typography": {
