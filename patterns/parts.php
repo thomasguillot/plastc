@@ -316,7 +316,7 @@
 <!-- /wp:table -->
 
 <!-- wp:table {"className":"is-style-compare"} -->
-<figure class="wp-block-table is-style-compare"><table class="has-fixed-layout"><thead><tr><th></th><th><?php esc_html_e( 'Half shelf', 'plastc' ); ?></th><th><?php esc_html_e( 'Shelf', 'plastc' ); ?></th><th><?php esc_html_e( 'Whole kiln', 'plastc' ); ?></th></tr></thead><tbody><tr><td><?php esc_html_e( 'Tallest piece', 'plastc' ); ?></td><td><?php esc_html_e( '15 cm', 'plastc' ); ?></td><td><?php esc_html_e( '25 cm', 'plastc' ); ?></td><td><?php esc_html_e( '60 cm', 'plastc' ); ?></td></tr><tr><td><?php esc_html_e( 'Photo before firing', 'plastc' ); ?></td><td><?php esc_html_e( '–', 'plastc' ); ?></td><td><?php esc_html_e( 'Yes', 'plastc' ); ?></td><td><?php esc_html_e( 'Yes', 'plastc' ); ?></td></tr></tbody></table></figure>
+<figure class="wp-block-table is-style-compare"><table class="has-fixed-layout"><thead><tr><th><?php esc_html_e( 'Feature', 'plastc' ); ?></th><th><?php esc_html_e( 'Half shelf', 'plastc' ); ?></th><th><?php esc_html_e( 'Shelf', 'plastc' ); ?></th><th><?php esc_html_e( 'Whole kiln', 'plastc' ); ?></th></tr></thead><tbody><tr><td><?php esc_html_e( 'Tallest piece', 'plastc' ); ?></td><td><?php esc_html_e( '15 cm', 'plastc' ); ?></td><td><?php esc_html_e( '25 cm', 'plastc' ); ?></td><td><?php esc_html_e( '60 cm', 'plastc' ); ?></td></tr><tr><td><?php esc_html_e( 'Photo before firing', 'plastc' ); ?></td><td><?php esc_html_e( 'No', 'plastc' ); ?></td><td><?php esc_html_e( 'Yes', 'plastc' ); ?></td><td><?php esc_html_e( 'Yes', 'plastc' ); ?></td></tr></tbody></table></figure>
 <!-- /wp:table --></div>
 <!-- /wp:group -->
 

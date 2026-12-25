@@ -1,6 +1,6 @@
 # Plastc
 
-The WordPress block theme of the [Plastc](https://github.com/thomasguillot/plastc-tailwind) library: a warm housing, raised parts you press, recessed parts that hold input, and planes separated by a moulded seam. Light by default, with a Dark style. No front-end JavaScript and no build step: the folder is the theme.
+The WordPress block theme of the [Plastc](https://github.com/thomasguillot/plastc-tailwind) library: a warm housing, raised parts you press, recessed parts that hold input, and planes separated by a moulded seam. Light by default, with a Dark style. No front-end JavaScript of its own and no build step: the folder is the theme.
 
 ## Install
 
@@ -21,6 +21,8 @@ python3 bin/build-patterns.py
 They need Python 3 and nothing else. Everything else (`style.css`, `functions.php`, templates, parts, and the `header`, `footer` and `hidden-*` patterns) is written by hand.
 
 The token values come from `plastc.css` in the Plastc library. When the library changes, update the values at the top of `bin/build-theme-json.py` and the matching recipes in `style.css`.
+
+`accessibility.txt` says what was tested for accessibility, with which tools, and what still needs a person with a screen reader. Update it when a template, a pattern or a colour changes.
 
 `bin/` and this file are for development; `.distignore` lists what to leave out of a release zip.
 

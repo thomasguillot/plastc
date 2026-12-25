@@ -18,9 +18,9 @@
 
 <!-- wp:site-title {"level":0} /-->
 
-<!-- wp:navigation {"overlayMenu":"never","layout":{"type":"flex","justifyContent":"left"},"style":{"spacing":{"blockGap":"4px"}},"ariaLabel":"<?php echo esc_attr_x( 'Primary', 'Accessible name of the main site navigation', 'plastc' ); ?>"} /--></div>
+<!-- wp:navigation {"overlay":"navigation-overlay","icon":"menu","layout":{"type":"flex","justifyContent":"left"},"style":{"spacing":{"blockGap":"4px"}},"ariaLabel":"<?php echo esc_attr_x( 'Primary', 'Accessible name of the main site navigation', 'plastc' ); ?>"} /--></div>
 <!-- /wp:group -->
 
-<!-- wp:search {"label":"<?php esc_attr_e( 'Search', 'plastc' ); ?>","showLabel":false,"placeholder":"<?php esc_attr_e( 'Search', 'plastc' ); ?>","buttonText":"<?php esc_attr_e( 'Search', 'plastc' ); ?>","buttonPosition":"no-button"} /--></div>
+<!-- wp:search {"label":"<?php esc_attr_e( 'Site search', 'plastc' ); ?>","showLabel":false,"placeholder":"<?php esc_attr_e( 'Search', 'plastc' ); ?>","buttonText":"<?php esc_attr_e( 'Search', 'plastc' ); ?>","buttonPosition":"no-button"} /--></div>
 <!-- /wp:group --></div>
 <!-- /wp:group -->

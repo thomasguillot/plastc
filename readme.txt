@@ -31,7 +31,7 @@ In a Timeline list, put the time of an entry in italics to set it on its own lin
 
 == Not included ==
 
-Parts of the library that need JavaScript or have no block to sit on are left out: menus, dialogs, drawers, tabs, comboboxes, the calendar, toasts, the segmented control as a filter, and the light and dark switch. Use the Dark style in the Site Editor instead of the switch.
+Parts of the library that need JavaScript or have no block to sit on are left out: menus, dialogs, tabs, comboboxes, the calendar, toasts, the segmented control as a filter, and the light and dark switch. Use the Dark style in the Site Editor instead of the switch. The one sheet is the small-screen menu, which WordPress's Navigation block opens and closes.
 
 == Changelog ==
 
@@ -39,6 +39,10 @@ Parts of the library that need JavaScript or have no block to sit on are left ou
 * First version.
 * Light and Dark styles, block styles named after the parts of the Plastc library, six templates, eleven patterns.
 * Right-to-left support through logical CSS properties. The light stays at the top left in both directions.
+* A small-screen menu: a round key in the header opens the Navigation Overlay template part, a sheet in the float depth with the menu and the search field.
+* Focus rings for links, buttons, fields and selects are set in theme.json, where the Styles panel can edit them.
+* Edges for forced-colours mode, where shadows are not drawn.
+* Accessibility pass: see accessibility.txt for what was tested and what was not.
 
 == Copyright ==
 

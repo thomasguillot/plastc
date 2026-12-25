@@ -23,7 +23,7 @@ K = {
         "lamp-warn": "#d98a14", "lamp-danger": "#d33a2c",
         "lcd": "#bcc4ab", "lcd-ink": "#1b2416", "lcd-dim": "#2e3727",
         "focus": "#1f1d1a",
-        "sh": "48 38 24", "hl": "255 253 248", "sh-a": 1, "hl-a": 1, "scheme": "light",
+        "sh": "48 38 24", "hl": "255 253 248", "sh-a": 1, "hl-a": 1, "scheme": "light", "scrim": "rgb(48 38 24 / 0.28)",
     },
     "dark": {
         "housing": "#2b2a27", "housing-up": "#343330", "housing-down": "#21201c", "well": "#171613",
@@ -35,7 +35,7 @@ K = {
         "lamp-warn": "#e9a23a", "lamp-danger": "#ef5a4a",
         "lcd": "#1f281a", "lcd-ink": "#c8e2a4", "lcd-dim": "#b3ca97",
         "focus": "#f0ede6",
-        "sh": "0 0 0", "hl": "255 248 235", "sh-a": 2.6, "hl-a": 0.16, "scheme": "dark",
+        "sh": "0 0 0", "hl": "255 248 235", "sh-a": 2.6, "hl-a": 0.16, "scheme": "dark", "scrim": "rgb(0 0 0 / 0.5)",
     },
 }
 
@@ -82,9 +82,14 @@ def shadows(k):
     ]
 
 
+def focus(offset):
+    """The focus ring: a 2px line in the focus colour, set off from the part."""
+    return {"outline": {"color": c("focus"), "style": "solid", "width": "2px", "offset": offset}}
+
+
 def custom(k):
     # Read by style.css to build every shadow recipe; see the top of that file.
-    return {"k": {"sh": k["sh"], "hl": k["hl"], "shA": str(k["sh-a"]), "hlA": str(k["hl-a"])}, "colorScheme": k["scheme"]}
+    return {"k": {"sh": k["sh"], "hl": k["hl"], "shA": str(k["sh-a"]), "hlA": str(k["hl-a"]), "scrim": k["scrim"]}, "colorScheme": k["scheme"]}
 
 
 def c(slug):
@@ -186,7 +191,7 @@ theme = {
         },
         "typography": {"fontFamily": "var(--wp--preset--font-family--sans)", "fontSize": fs("body"), "lineHeight": "1.5"},
         "elements": {
-            "link": {"color": {"text": c("ink")}, "typography": {"fontWeight": "500", "textDecoration": "underline"}},
+            "link": {"color": {"text": c("ink")}, "typography": {"fontWeight": "500", "textDecoration": "underline"}, ":focus-visible": focus("3px")},
             "heading": {"color": {"text": c("ink")}, "typography": {"fontWeight": "700", "letterSpacing": "-0.015em", "lineHeight": "1.25"}},
             "h1": {"typography": {"fontSize": fs("headline"), "letterSpacing": "-0.04em", "lineHeight": "1"}},
             "h2": {"typography": {"fontSize": fs("subhead"), "lineHeight": "1.2"}},
@@ -201,12 +206,13 @@ theme = {
                 "shadow": "var(--wp--preset--shadow--raised)",
                 "spacing": {"padding": {"top": "10px", "bottom": "10px", "left": "19px", "right": "19px"}},
                 "typography": {"fontFamily": "inherit", "fontSize": fs("control"), "fontWeight": "700", "lineHeight": "20px", "textDecoration": "none"},
+                ":focus-visible": focus("3px"),
             },
             "caption": {"color": {"text": c("ink-2")}, "typography": {"fontSize": fs("control"), "lineHeight": "1.5"}},
             "cite": {"color": {"text": c("ink-2")}, "typography": {"fontSize": fs("control"), "fontStyle": "normal", "fontWeight": "600"}},
             "label": {"typography": {"fontSize": fs("label"), "fontWeight": "700"}},
-            "textInput": dict(FIELD, **{"::placeholder": {"color": {"text": c("ink-3")}}}),
-            "select": FIELD,
+            "textInput": dict(FIELD, **{"::placeholder": {"color": {"text": c("ink-3")}}, ":focus-visible": focus("2px")}),
+            "select": dict(FIELD, **{":focus-visible": focus("2px")}),
         },
         "blocks": {
             "core/code": {
@@ -235,6 +241,7 @@ theme = {
     "templateParts": [
         {"area": "header", "name": "header", "title": "Header"},
         {"area": "footer", "name": "footer", "title": "Footer"},
+        {"area": "navigation-overlay", "name": "navigation-overlay", "title": "Navigation Overlay"},
     ],
 }
 

@@ -176,3 +176,56 @@ if ( ! function_exists( 'plastc_register_pattern_categories' ) ) :
 	}
 endif;
 add_action( 'init', 'plastc_register_pattern_categories' );
+
+if ( ! function_exists( 'plastc_name_search_landmark' ) ) :
+	/**
+	 * Names each search form after its own label.
+	 *
+	 * A page often has more than one search form: the one in the header and
+	 * another in the content. Each is a landmark, and landmarks of one kind
+	 * need names to be told apart by people who move between them.
+	 *
+	 * @since Plastc 0.1.0
+	 *
+	 * @param string $block_content Markup of the Search block.
+	 * @param array  $block         The parsed block.
+	 * @return string Markup with the form named.
+	 */
+	function plastc_name_search_landmark( $block_content, $block ) {
+		$label = isset( $block['attrs']['label'] ) ? wp_strip_all_tags( $block['attrs']['label'] ) : '';
+		if ( '' === $label ) {
+			$label = __( 'Search', 'plastc' );
+		}
+
+		$tags = new WP_HTML_Tag_Processor( $block_content );
+		if ( $tags->next_tag( 'form' ) && null === $tags->get_attribute( 'aria-label' ) ) {
+			$tags->set_attribute( 'aria-label', $label );
+		}
+
+		return $tags->get_updated_html();
+	}
+endif;
+add_filter( 'render_block_core/search', 'plastc_name_search_landmark', 10, 2 );
+
+if ( ! function_exists( 'plastc_make_table_scrollable_by_keyboard' ) ) :
+	/**
+	 * Lets the keyboard reach a table that scrolls sideways.
+	 *
+	 * On a narrow screen a wide table scrolls inside its figure. Without a
+	 * tab stop there, some browsers give keyboard users no way to scroll it.
+	 *
+	 * @since Plastc 0.1.0
+	 *
+	 * @param string $block_content Markup of the Table block.
+	 * @return string Markup with the figure focusable.
+	 */
+	function plastc_make_table_scrollable_by_keyboard( $block_content ) {
+		$tags = new WP_HTML_Tag_Processor( $block_content );
+		if ( $tags->next_tag( 'figure' ) && null === $tags->get_attribute( 'tabindex' ) ) {
+			$tags->set_attribute( 'tabindex', '0' );
+		}
+
+		return $tags->get_updated_html();
+	}
+endif;
+add_filter( 'render_block_core/table', 'plastc_make_table_scrollable_by_keyboard' );

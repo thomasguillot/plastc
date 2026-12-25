@@ -219,7 +219,7 @@ write("hero-readout", "Hero with a readout panel", "A display headline, a lead a
     columns([
         column([
             p("Kiln 2 is back in service", "is-style-badge-ok"),
-            h(1, "Fire your work without owning a kiln.", "is-style-display", "display", margin={"top": "20px"}),
+            h(2, "Fire your work without owning a kiln.", "is-style-display", "display", margin={"top": "20px"}),
             p("Book a shelf, drop your pieces off, and follow the firing from wherever you are. We load, fire and unload.", color="ink-2", size="lead", margin={"top": "24px"}),
             buttons([button("Book a shelf", "is-style-signal"), button("See the schedule")], c="plastc-buttons-xl", margin={"top": "32px"}),
             p("No membership. You pay for the shelf you use.", "is-style-hint", margin={"top": "16px"}),
@@ -293,11 +293,11 @@ write("plans", "Plans", "Three plans as panels. The recommended one has an ink p
 
 # ------------------------------------------------------------------ compare
 
-Y, N = "Yes", "–"
+Y, N = "Yes", "No"
 write("compare", "Compare table", "A display heading over a table that sets the choices side by side.", section([
     h(2, "Compare the shelves", "is-style-display", "headline"),
     p("What each booking includes, side by side.", color="ink-2", size="lead", margin={"top": "16px"}),
-    group([table(["", "Half shelf", "Shelf", "Whole kiln"], [
+    group([table(["Feature", "Half shelf", "Shelf", "Whole kiln"], [
         ["Footprint", "20 × 40 cm", "40 × 40 cm", "Six shelves"],
         ["Tallest piece", "15 cm", "25 cm", "60 cm"],
         ["Loading and unloading", Y, Y, Y],
@@ -426,7 +426,7 @@ write("parts", "Parts", "Every block style of the theme on one page: the pressab
     part("Tables: default, stripes, compare", [
         table(["Shelf", "Maker", "State", "Collect"], [["A1", "Ines Marlowe", "Glaze fired", "Thursday"], ["A2", "Studio Fenn", "Cooling", "Friday"], ["B1", "Tobias Reed", "Cooling", "Friday"]]),
         table(["Shelf", "Maker", "State", "Collect"], [["A1", "Ines Marlowe", "Glaze fired", "Thursday"], ["A2", "Studio Fenn", "Cooling", "Friday"], ["B1", "Tobias Reed", "Cooling", "Friday"]], "is-style-stripes"),
-        table(["", "Half shelf", "Shelf", "Whole kiln"], [["Tallest piece", "15 cm", "25 cm", "60 cm"], ["Photo before firing", N, Y, Y]], "is-style-compare"),
+        table(["Feature", "Half shelf", "Shelf", "Whole kiln"], [["Tallest piece", "15 cm", "25 cm", "60 cm"], ["Photo before firing", N, Y, Y]], "is-style-compare"),
     ]),
     part("Details, as an accordion", [
         group([details("Does it need a script?", "No. It is the native details element, so it opens with a click, a tap or the keyboard."), details("Does the arrow turn?", "Yes, and it stays still for readers who ask for less motion.")], gap="0"),

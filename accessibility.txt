@@ -1,0 +1,76 @@
+=== Accessibility Statement ===
+
+Plastc is built to be usable by as many people as possible, including people who use a keyboard, a screen reader, zoom or other assistive technology. It aims for WCAG 2.2 Level AA and for the WordPress accessibility-ready theme guidelines. It does not carry the accessibility-ready tag.
+
+== Quick Information ==
+
+Accessibility audit completed: No
+
+== Testing Tools and Methodology ==
+
+The checks below were run by the theme's author with automated tools and a scripted keyboard, on a local WordPress 7.2 install with the default "Hello world!" post, its one comment, five pages, a showcase of every pattern and block style of the theme, and no navigation menu assigned (so the Navigation block showed its page list). It is self-testing. It is not an audit by an accessibility specialist, no screen reader was used, and nobody with a disability tested the theme. The WordPress accessibility theme unit test content was not used.
+
+Tools: axe-core 4.14.1 (rule tags wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22aa and best-practice) driven by Playwright 1.63.0 in headless Chromium 159; Playwright's keyboard, reduced-motion and forced-colours emulation; contrast ratios computed from the rendered pixels with the WCAG 2 formula.
+
+What was tested:
+
+* axe-core on every template (blog list, single post with a comment and the comment form, page, category archive, search with results, search with none, 404), on the showcase of every pattern and block style, and on the open small-screen menu: in the Light and Dark styles, at 1440 and 390 CSS pixels wide, left to right, plus a right-to-left spot check at 390.
+* Contrast of every piece of text against the pixels behind it, in both styles, at rest; of links, buttons and fields while hovered, focused and pressed; of every focus indicator against the surface it is drawn on; and of the edge of every text field.
+* Tabbing forwards through every template and the showcase at 1440 and 390 wide, and backwards through the showcase, the single post and the blog list: that the skip link comes first and lands on the main region, that every stop has a visible focus indicator and is not covered by anything, and that focus is never trapped.
+* The small-screen menu with the keyboard at 390 and 320 wide, right to left, and with reduced motion: opening with Enter and with Space, where focus goes, the tab order inside, Escape, the close button, and where focus returns.
+* Heading levels, landmarks and their names, accessible names of controls, alternative text, link text, and header cells of tables, in every template and the showcase.
+* Reflow at 640 and 320 CSS pixels wide (200% and 400% zoom of a 1280 pixel window): horizontal scrolling and content leaving the viewport. Text spacing (WCAG 1.4.12) at 390 and 320 wide: clipped or overflowing text.
+* Target sizes (WCAG 2.5.8) with axe-core's rule.
+* Reduced motion: which transitions and animations remain.
+* Forced colours: that every control and panel keeps an edge and that focus stays visible, by emulation in Chromium, not on Windows.
+
+Results:
+
+* axe-core: one rule fails, "list", on the Navigation block when no menu is assigned. WordPress then prints a page list inside the menu's list, which is WordPress's markup, not the theme's; a site with a menu assigned does not have it. No other rule fails in any of the 74 runs. axe-core could not decide the contrast of text that sits on a gradient (buttons, LCDs); those are covered by the pixel measurements.
+* Text contrast: every pair is 4.5:1 or more in both styles. The lowest are placeholder text in a field in the Light style (4.91:1), white on the Go button (5.26:1) and white on the Signal button (5.29:1).
+* Focus indicators: 10:1 or more against every surface in both styles.
+* Keyboard: the skip link is the first stop and lands on the main region in every template. Every stop has a visible indicator and none is covered. No trap, other than the open menu, which holds focus until it is closed, as a modal dialog should.
+* Small-screen menu: Enter and Space open it; it is announced as a modal dialog named "Menu"; focus moves to the first link inside; Tab cycles through the site title, the close button, the menu links, the search field and its button; Escape and the close button close it and return focus to the key that opened it.
+* One h1 per view and no skipped heading level in the templates and patterns. Header, main, footer, navigation and search landmarks are present, and repeated ones have distinct names.
+* No horizontal scrolling at 640 or 320 wide, except inside a table that is wider than the screen, which scrolls on its own and can be reached and scrolled with the keyboard. No clipped text with the text spacing overrides.
+* axe-core reports no target smaller than 24 by 24 CSS pixels that is not excused by its spacing.
+* With reduced motion, presses change light but do not move, and the menu fades in without sliding. Without it, a press moves a part by one pixel.
+* In forced colours every control, panel, well, LCD and field has an edge, focus is drawn as an outline, and the status lamps keep their colour.
+
+== Known Limitations ==
+
+* No screen reader testing. Announcements, reading order and the wording of names were not checked by ear.
+* Tested in Chromium only. Forced colours was emulated, not tested on Windows High Contrast.
+* Submenus, inline or inside the small-screen menu, were not tested: the test site had none.
+* The edge of a text field is below 3:1 against the housing: between 2.0:1 and 2.6:1 in the Light style and about 1.4:1 in the Dark style. A field is also marked by its recess, its darker fill, its label and its placeholder, but a visitor who cannot see low contrast may not see where it begins. The colours are those of the Plastc library and were left as they are.
+* Two lamps are below 3:1 against the housing: the warn lamp in the Light style (1.94:1) and the signal lamp in the Dark style (2.42:1). Each sits beside a word that says the same thing.
+* Seams between planes are low-contrast by design and carry no information of their own.
+* The comment form's "Leave a Reply" heading is an h3 printed by WordPress.
+* The checkbox of the comment form is the browser's own 13 pixel control.
+* Content written in the editor can break any of the above: heading levels, link text, alternative text and colours chosen per block are the author's.
+
+== Screen Reader Text Class ==
+
+`.screen-reader-text`
+
+WordPress provides the styles for this class to block themes. Enter `screen-reader-text`, without the leading period, in a block's Advanced > Additional CSS class(es) field to hide the block visually while keeping it available to screen readers.
+
+== Accessibility Features ==
+
+* A skip link to the main content.
+* A focus ring, two pixels wide and set off from the part, in the ink colour of the style: 10:1 or more against every surface.
+* Links in text are underlined.
+* Named landmarks for the two navigation regions and for every search form.
+* Text contrast of 4.5:1 or more in both styles.
+* Status is never a colour alone: every lamp sits beside a word, and the compare table says Yes and No.
+* Presses and the menu's slide only run when the visitor has not asked for reduced motion.
+* Real edges in forced-colours mode, where the shadows that normally draw them are not painted.
+* A table that is wider than the screen scrolls inside its own box, which the keyboard can reach.
+
+== Accessibility Help Contact ==
+
+For help with accessibility in this theme, contact the author through the theme's support forum on WordPress.org.
+
+== Where to Report Issues ==
+
+Please report accessibility issues in the theme's support forum on WordPress.org, or in the theme's repository.

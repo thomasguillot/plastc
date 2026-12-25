@@ -18,8 +18,8 @@
 <p class="is-style-badge-ok"><?php esc_html_e( 'Kiln 2 is back in service', 'plastc' ); ?></p>
 <!-- /wp:paragraph -->
 
-<!-- wp:heading {"level":1,"className":"is-style-display","style":{"spacing":{"margin":{"top":"20px"}}},"fontSize":"display"} -->
-<h1 class="wp-block-heading is-style-display has-display-font-size" style="margin-top:20px"><?php esc_html_e( 'Fire your work without owning a kiln.', 'plastc' ); ?></h1>
+<!-- wp:heading {"className":"is-style-display","style":{"spacing":{"margin":{"top":"20px"}}},"fontSize":"display"} -->
+<h2 class="wp-block-heading is-style-display has-display-font-size" style="margin-top:20px"><?php esc_html_e( 'Fire your work without owning a kiln.', 'plastc' ); ?></h2>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"style":{"spacing":{"margin":{"top":"24px"}}},"textColor":"ink-2","fontSize":"lead"} -->

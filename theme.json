@@ -185,7 +185,8 @@
 				"sh": "48 38 24",
 				"hl": "255 253 248",
 				"shA": "1",
-				"hlA": "1"
+				"hlA": "1",
+				"scrim": "rgb(48 38 24 / 0.28)"
 			},
 			"colorScheme": "light"
 		},
@@ -469,6 +470,14 @@
 				"typography": {
 					"fontWeight": "500",
 					"textDecoration": "underline"
+				},
+				":focus-visible": {
+					"outline": {
+						"color": "var(--wp--preset--color--focus)",
+						"style": "solid",
+						"width": "2px",
+						"offset": "3px"
+					}
 				}
 			},
 			"heading": {
@@ -546,6 +555,14 @@
 					"fontWeight": "700",
 					"lineHeight": "20px",
 					"textDecoration": "none"
+				},
+				":focus-visible": {
+					"outline": {
+						"color": "var(--wp--preset--color--focus)",
+						"style": "solid",
+						"width": "2px",
+						"offset": "3px"
+					}
 				}
 			},
 			"caption": {
@@ -601,6 +618,14 @@
 					"color": {
 						"text": "var(--wp--preset--color--ink-3)"
 					}
+				},
+				":focus-visible": {
+					"outline": {
+						"color": "var(--wp--preset--color--focus)",
+						"style": "solid",
+						"width": "2px",
+						"offset": "2px"
+					}
 				}
 			},
 			"select": {
@@ -626,6 +651,14 @@
 					"fontFamily": "inherit",
 					"fontSize": "var(--wp--preset--font-size--field)",
 					"lineHeight": "20px"
+				},
+				":focus-visible": {
+					"outline": {
+						"color": "var(--wp--preset--color--focus)",
+						"style": "solid",
+						"width": "2px",
+						"offset": "2px"
+					}
 				}
 			}
 		},
@@ -725,6 +758,11 @@
 			"area": "footer",
 			"name": "footer",
 			"title": "Footer"
+		},
+		{
+			"area": "navigation-overlay",
+			"name": "navigation-overlay",
+			"title": "Navigation Overlay"
 		}
 	]
 }
