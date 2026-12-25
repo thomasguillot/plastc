@@ -7,12 +7,12 @@
  * Description: Two alerts: something to know, and something that went wrong.
  *
  * @package Plastc
- * @since Plastc 0.1.0
+ * @since Plastc 1.0.0
  */
 
 ?>
 <!-- wp:group {"align":"wide","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"}}},"layout":{"type":"default"}} -->
-<div class="wp-block-group alignwide" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)"><!-- wp:group {"style":{"spacing":{"blockGap":"12px"}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignwide" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)"><!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|40"}},"layout":{"type":"constrained"}} -->
 <div class="wp-block-group"><!-- wp:group {"className":"is-style-alert","layout":{"type":"default"}} -->
 <div class="wp-block-group is-style-alert"><!-- wp:paragraph -->
 <p><strong><?php esc_html_e( 'The studio is closed on the first Monday of each month', 'plastc' ); ?></strong></p>

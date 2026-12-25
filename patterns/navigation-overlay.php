@@ -7,7 +7,7 @@
  * Description: The small-screen menu as a floating panel: the site title and a close key, the menu as rows parted by seams, and a recessed search field.
  *
  * @package Plastc
- * @since Plastc 0.1.0
+ * @since Plastc 1.0.0
  */
 
 ?>

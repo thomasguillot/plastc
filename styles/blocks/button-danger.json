@@ -1,0 +1,14 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "Danger",
+	"slug": "danger",
+	"blockTypes": [
+		"core/button"
+	],
+	"styles": {
+		"color": {
+			"text": "var(--wp--preset--color--danger)"
+		}
+	}
+}

@@ -6,12 +6,12 @@
  * Description: The posts of the current query as post cards, three to a row, with a pager. On the first page of the blog the newest post leads at full width.
  *
  * @package Plastc
- * @since Plastc 0.1.0
+ * @since Plastc 1.0.0
  */
 
 ?>
 <!-- wp:query {"query":{"perPage":10,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","author":"","search":"","exclude":[],"sticky":"","inherit":true},"align":"wide","layout":{"type":"default"}} -->
-<div class="wp-block-query alignwide"><!-- wp:post-template {"className":"plastc-posts","style":{"spacing":{"blockGap":"20px"}},"layout":{"type":"grid","columnCount":3,"minimumColumnWidth":"17rem"}} -->
+<div class="wp-block-query alignwide"><!-- wp:post-template {"className":"plastc-posts","style":{"spacing":{"blockGap":"var:preset|spacing|40"}},"layout":{"type":"grid","columnCount":3,"minimumColumnWidth":"17rem"}} -->
 <!-- wp:group {"className":"plastc-post-card","layout":{"type":"default"}} -->
 <div class="wp-block-group plastc-post-card"><!-- wp:post-featured-image {"aspectRatio":"16/9"} /-->
 

@@ -7,17 +7,17 @@
  * Description: A display heading over a table that sets the choices side by side.
  *
  * @package Plastc
- * @since Plastc 0.1.0
+ * @since Plastc 1.0.0
  */
 
 ?>
-<!-- wp:group {"align":"wide","style":{"spacing":{"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"}}},"layout":{"type":"default"}} -->
-<div class="wp-block-group alignwide" style="padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--70)"><!-- wp:heading {"className":"is-style-display","fontSize":"headline"} -->
+<!-- wp:group {"align":"wide","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"}}},"layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)"><!-- wp:heading {"className":"is-style-display","fontSize":"headline"} -->
 <h2 class="wp-block-heading is-style-display has-headline-font-size"><?php esc_html_e( 'Compare the shelves', 'plastc' ); ?></h2>
 <!-- /wp:heading -->
 
-<!-- wp:paragraph {"style":{"spacing":{"margin":{"top":"16px"}}},"textColor":"ink-2","fontSize":"lead"} -->
-<p class="has-ink-2-color has-text-color has-lead-font-size" style="margin-top:16px"><?php esc_html_e( 'What each booking includes, side by side.', 'plastc' ); ?></p>
+<!-- wp:paragraph {"textColor":"ink-2","fontSize":"lead"} -->
+<p class="has-ink-2-color has-text-color has-lead-font-size"><?php esc_html_e( 'What each booking includes, side by side.', 'plastc' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:group {"style":{"spacing":{"margin":{"top":"var:preset|spacing|60"}}},"layout":{"type":"default"}} -->

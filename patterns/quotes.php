@@ -7,7 +7,7 @@
  * Description: Three short quotes in a row, parted by seams.
  *
  * @package Plastc
- * @since Plastc 0.1.0
+ * @since Plastc 1.0.0
  */
 
 ?>

@@ -7,17 +7,17 @@
  * Description: Every block style of the theme on one page: the pressable parts, the labels, the planes, the fields, the lists, the quotes and the tables.
  *
  * @package Plastc
- * @since Plastc 0.1.0
+ * @since Plastc 1.0.0
  */
 
 ?>
-<!-- wp:group {"align":"wide","style":{"spacing":{"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"},"blockGap":"0"}},"layout":{"type":"default"}} -->
-<div class="wp-block-group alignwide" style="padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--70)"><!-- wp:heading {"className":"is-style-display","style":{"spacing":{"margin":{"bottom":"var:preset|spacing|60"}}},"fontSize":"headline"} -->
+<!-- wp:group {"align":"wide","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"},"blockGap":"0"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)"><!-- wp:heading {"className":"is-style-display","style":{"spacing":{"margin":{"bottom":"var:preset|spacing|60"}}},"fontSize":"headline"} -->
 <h2 class="wp-block-heading is-style-display has-headline-font-size" style="margin-bottom:var(--wp--preset--spacing--60)"><?php esc_html_e( 'Parts', 'plastc' ); ?></h2>
 <!-- /wp:heading -->
 
-<!-- wp:group {"className":"plastc-seam-top","style":{"spacing":{"padding":{"top":"28px","bottom":"40px"},"blockGap":"20px"}},"layout":{"type":"default"}} -->
-<div class="wp-block-group plastc-seam-top" style="padding-top:28px;padding-bottom:40px"><!-- wp:paragraph {"className":"is-style-engraved"} -->
+<!-- wp:group {"className":"plastc-seam-top","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"},"blockGap":"var:preset|spacing|40"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group plastc-seam-top" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)"><!-- wp:paragraph {"className":"is-style-engraved"} -->
 <p class="is-style-engraved"><?php esc_html_e( 'Buttons: default, signal, go, quiet, danger', 'plastc' ); ?></p>
 <!-- /wp:paragraph -->
 
@@ -48,12 +48,12 @@
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
-<!-- wp:group {"className":"plastc-seam-top","style":{"spacing":{"padding":{"top":"28px","bottom":"40px"},"blockGap":"20px"}},"layout":{"type":"default"}} -->
-<div class="wp-block-group plastc-seam-top" style="padding-top:28px;padding-bottom:40px"><!-- wp:paragraph {"className":"is-style-engraved"} -->
+<!-- wp:group {"className":"plastc-seam-top","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"},"blockGap":"var:preset|spacing|40"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group plastc-seam-top" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)"><!-- wp:paragraph {"className":"is-style-engraved"} -->
 <p class="is-style-engraved"><?php esc_html_e( 'Labels: badges, tag, engraved, hint', 'plastc' ); ?></p>
 <!-- /wp:paragraph -->
 
-<!-- wp:group {"style":{"spacing":{"blockGap":"16px"}},"layout":{"type":"flex","flexWrap":"wrap"}} -->
+<!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|30"}},"layout":{"type":"flex","flexWrap":"wrap"}} -->
 <div class="wp-block-group"><!-- wp:paragraph {"className":"is-style-badge"} -->
 <p class="is-style-badge"><?php esc_html_e( 'Draft', 'plastc' ); ?></p>
 <!-- /wp:paragraph -->
@@ -92,8 +92,8 @@
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
-<!-- wp:group {"className":"plastc-seam-top","style":{"spacing":{"padding":{"top":"28px","bottom":"40px"},"blockGap":"20px"}},"layout":{"type":"default"}} -->
-<div class="wp-block-group plastc-seam-top" style="padding-top:28px;padding-bottom:40px"><!-- wp:paragraph {"className":"is-style-engraved"} -->
+<!-- wp:group {"className":"plastc-seam-top","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"},"blockGap":"var:preset|spacing|40"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group plastc-seam-top" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)"><!-- wp:paragraph {"className":"is-style-engraved"} -->
 <p class="is-style-engraved"><?php esc_html_e( 'Headings: display, engraved', 'plastc' ); ?></p>
 <!-- /wp:paragraph -->
 
@@ -106,12 +106,12 @@
 <!-- /wp:heading --></div>
 <!-- /wp:group -->
 
-<!-- wp:group {"className":"plastc-seam-top","style":{"spacing":{"padding":{"top":"28px","bottom":"40px"},"blockGap":"20px"}},"layout":{"type":"default"}} -->
-<div class="wp-block-group plastc-seam-top" style="padding-top:28px;padding-bottom:40px"><!-- wp:paragraph {"className":"is-style-engraved"} -->
+<!-- wp:group {"className":"plastc-seam-top","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"},"blockGap":"var:preset|spacing|40"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group plastc-seam-top" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)"><!-- wp:paragraph {"className":"is-style-engraved"} -->
 <p class="is-style-engraved"><?php esc_html_e( 'Planes: panel, featured panel, well, LCD', 'plastc' ); ?></p>
 <!-- /wp:paragraph -->
 
-<!-- wp:columns {"style":{"spacing":{"blockGap":{"top":"16px","left":"16px"}}}} -->
+<!-- wp:columns {"style":{"spacing":{"blockGap":{"top":"var:preset|spacing|40","left":"var:preset|spacing|40"}}}} -->
 <div class="wp-block-columns"><!-- wp:column {"className":"is-style-panel"} -->
 <div class="wp-block-column is-style-panel"><!-- wp:paragraph -->
 <p><strong><?php esc_html_e( 'Panel', 'plastc' ); ?></strong></p>
@@ -153,7 +153,7 @@
 <!-- /wp:column --></div>
 <!-- /wp:columns -->
 
-<!-- wp:columns {"style":{"spacing":{"blockGap":{"top":"16px","left":"16px"}}}} -->
+<!-- wp:columns {"style":{"spacing":{"blockGap":{"top":"var:preset|spacing|40","left":"var:preset|spacing|40"}}}} -->
 <div class="wp-block-columns"><!-- wp:column -->
 <div class="wp-block-column"><!-- wp:group {"className":"is-style-alert","layout":{"type":"default"}} -->
 <div class="wp-block-group is-style-alert"><!-- wp:paragraph -->
@@ -180,12 +180,12 @@
 <!-- /wp:columns --></div>
 <!-- /wp:group -->
 
-<!-- wp:group {"className":"plastc-seam-top","style":{"spacing":{"padding":{"top":"28px","bottom":"40px"},"blockGap":"20px"}},"layout":{"type":"default"}} -->
-<div class="wp-block-group plastc-seam-top" style="padding-top:28px;padding-bottom:40px"><!-- wp:paragraph {"className":"is-style-engraved"} -->
+<!-- wp:group {"className":"plastc-seam-top","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"},"blockGap":"var:preset|spacing|40"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group plastc-seam-top" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)"><!-- wp:paragraph {"className":"is-style-engraved"} -->
 <p class="is-style-engraved"><?php esc_html_e( 'Fields: recessed', 'plastc' ); ?></p>
 <!-- /wp:paragraph -->
 
-<!-- wp:columns {"style":{"spacing":{"blockGap":{"top":"24px","left":"24px"}}}} -->
+<!-- wp:columns {"style":{"spacing":{"blockGap":{"top":"var:preset|spacing|40","left":"var:preset|spacing|40"}}}} -->
 <div class="wp-block-columns"><!-- wp:column -->
 <div class="wp-block-column"><!-- wp:search {"label":"<?php esc_attr_e( 'Search, button outside', 'plastc' ); ?>","placeholder":"<?php esc_attr_e( 'Type a word', 'plastc' ); ?>","buttonText":"<?php esc_attr_e( 'Search', 'plastc' ); ?>"} /--></div>
 <!-- /wp:column -->
@@ -204,8 +204,8 @@
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
-<!-- wp:group {"className":"plastc-seam-top","style":{"spacing":{"padding":{"top":"28px","bottom":"40px"},"blockGap":"20px"}},"layout":{"type":"default"}} -->
-<div class="wp-block-group plastc-seam-top" style="padding-top:28px;padding-bottom:40px"><!-- wp:paragraph {"className":"is-style-engraved"} -->
+<!-- wp:group {"className":"plastc-seam-top","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"},"blockGap":"var:preset|spacing|40"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group plastc-seam-top" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)"><!-- wp:paragraph {"className":"is-style-engraved"} -->
 <p class="is-style-engraved"><?php esc_html_e( 'Lists: check list, timeline, description list, logo strip', 'plastc' ); ?></p>
 <!-- /wp:paragraph -->
 
@@ -278,8 +278,8 @@
 <!-- /wp:list --></div>
 <!-- /wp:group -->
 
-<!-- wp:group {"className":"plastc-seam-top","style":{"spacing":{"padding":{"top":"28px","bottom":"40px"},"blockGap":"20px"}},"layout":{"type":"default"}} -->
-<div class="wp-block-group plastc-seam-top" style="padding-top:28px;padding-bottom:40px"><!-- wp:paragraph {"className":"is-style-engraved"} -->
+<!-- wp:group {"className":"plastc-seam-top","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"},"blockGap":"var:preset|spacing|40"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group plastc-seam-top" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)"><!-- wp:paragraph {"className":"is-style-engraved"} -->
 <p class="is-style-engraved"><?php esc_html_e( 'Quotes: default, testimonial', 'plastc' ); ?></p>
 <!-- /wp:paragraph -->
 
@@ -302,8 +302,8 @@
 <!-- /wp:columns --></div>
 <!-- /wp:group -->
 
-<!-- wp:group {"className":"plastc-seam-top","style":{"spacing":{"padding":{"top":"28px","bottom":"40px"},"blockGap":"20px"}},"layout":{"type":"default"}} -->
-<div class="wp-block-group plastc-seam-top" style="padding-top:28px;padding-bottom:40px"><!-- wp:paragraph {"className":"is-style-engraved"} -->
+<!-- wp:group {"className":"plastc-seam-top","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"},"blockGap":"var:preset|spacing|40"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group plastc-seam-top" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)"><!-- wp:paragraph {"className":"is-style-engraved"} -->
 <p class="is-style-engraved"><?php esc_html_e( 'Tables: default, stripes, compare', 'plastc' ); ?></p>
 <!-- /wp:paragraph -->
 
@@ -320,8 +320,8 @@
 <!-- /wp:table --></div>
 <!-- /wp:group -->
 
-<!-- wp:group {"className":"plastc-seam-top","style":{"spacing":{"padding":{"top":"28px","bottom":"40px"},"blockGap":"20px"}},"layout":{"type":"default"}} -->
-<div class="wp-block-group plastc-seam-top" style="padding-top:28px;padding-bottom:40px"><!-- wp:paragraph {"className":"is-style-engraved"} -->
+<!-- wp:group {"className":"plastc-seam-top","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"},"blockGap":"var:preset|spacing|40"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group plastc-seam-top" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)"><!-- wp:paragraph {"className":"is-style-engraved"} -->
 <p class="is-style-engraved"><?php esc_html_e( 'Details, as an accordion', 'plastc' ); ?></p>
 <!-- /wp:paragraph -->
 
@@ -340,8 +340,8 @@
 <!-- /wp:group --></div>
 <!-- /wp:group -->
 
-<!-- wp:group {"className":"plastc-seam-top","style":{"spacing":{"padding":{"top":"28px","bottom":"40px"},"blockGap":"20px"}},"layout":{"type":"default"}} -->
-<div class="wp-block-group plastc-seam-top" style="padding-top:28px;padding-bottom:40px"><!-- wp:paragraph {"className":"is-style-engraved"} -->
+<!-- wp:group {"className":"plastc-seam-top","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"},"blockGap":"var:preset|spacing|40"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group plastc-seam-top" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)"><!-- wp:paragraph {"className":"is-style-engraved"} -->
 <p class="is-style-engraved"><?php esc_html_e( 'Separator, as a seam', 'plastc' ); ?></p>
 <!-- /wp:paragraph -->
 

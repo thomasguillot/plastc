@@ -4,26 +4,26 @@
  * Slug: plastc/hidden-single
  * Template Types: single
  * Inserter: no
- * Description: An article: breadcrumbs, a display title, the excerpt as lead and a byline above a seam, the content as prose, tags, then more posts as post cards and the comments.
+ * Description: An article: breadcrumbs, a display title, the excerpt as lead and a byline above a seam, the content as prose, tags, links to the posts either side, then more posts as post cards and the comments.
  *
  * @package Plastc
- * @since Plastc 0.1.0
+ * @since Plastc 1.0.0
  */
 
 ?>
 <!-- wp:template-part {"slug":"header","tagName":"header"} /-->
 
-<!-- wp:group {"tagName":"main","style":{"spacing":{"margin":{"top":"0"},"padding":{"top":"var:preset|spacing|70"}}},"layout":{"type":"constrained"}} -->
-<main class="wp-block-group" style="margin-top:0;padding-top:var(--wp--preset--spacing--70)">
+<!-- wp:group {"tagName":"main","style":{"spacing":{"margin":{"top":"0"},"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"}}},"layout":{"type":"constrained"}} -->
+<main class="wp-block-group" style="margin-top:0;padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)">
 <!-- wp:group {"style":{"spacing":{"blockGap":"0"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group"><!-- wp:breadcrumbs {"prefersTaxonomy":true,"showCurrentItem":false} /-->
 
-<!-- wp:post-title {"level":1,"className":"is-style-display","style":{"spacing":{"margin":{"top":"24px"}}},"fontSize":"headline"} /-->
+<!-- wp:post-title {"level":1,"className":"is-style-display","style":{"spacing":{"margin":{"top":"var:preset|spacing|40"}}},"fontSize":"headline"} /-->
 
-<!-- wp:post-excerpt {"excerptLength":40,"showMoreOnNewLine":false,"style":{"spacing":{"margin":{"top":"20px"}}},"textColor":"ink-2","fontSize":"lead"} /-->
+<!-- wp:post-excerpt {"excerptLength":40,"showMoreOnNewLine":false,"style":{"spacing":{"margin":{"top":"var:preset|spacing|40"}}},"textColor":"ink-2","fontSize":"lead"} /-->
 
-<!-- wp:group {"className":"plastc-byline plastc-seam-bottom","style":{"spacing":{"margin":{"top":"28px"},"padding":{"bottom":"28px"}}},"layout":{"type":"flex","flexWrap":"nowrap"}} -->
-<div class="wp-block-group plastc-byline plastc-seam-bottom" style="margin-top:28px;padding-bottom:28px"><!-- wp:avatar {"size":36} /-->
+<!-- wp:group {"className":"plastc-byline plastc-seam-bottom","style":{"spacing":{"margin":{"top":"var:preset|spacing|50"},"padding":{"bottom":"var:preset|spacing|50"}}},"layout":{"type":"flex","flexWrap":"nowrap"}} -->
+<div class="wp-block-group plastc-byline plastc-seam-bottom" style="margin-top:var(--wp--preset--spacing--50);padding-bottom:var(--wp--preset--spacing--50)"><!-- wp:avatar {"size":36} /-->
 
 <!-- wp:group {"style":{"spacing":{"blockGap":"0"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group"><!-- wp:post-author-name /-->
@@ -45,10 +45,16 @@
 
 <!-- wp:post-terms {"term":"post_tag","className":"is-style-tags","style":{"spacing":{"margin":{"top":"var:preset|spacing|60"}}}} /-->
 
-<!-- wp:group {"align":"wide","className":"plastc-seam-top","style":{"spacing":{"margin":{"top":"var:preset|spacing|70"},"padding":{"top":"var:preset|spacing|60"}}},"layout":{"type":"default"}} -->
-<div class="wp-block-group alignwide plastc-seam-top" style="margin-top:var(--wp--preset--spacing--70);padding-top:var(--wp--preset--spacing--60)"><!-- wp:group {"layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between"}} -->
+<!-- wp:group {"tagName":"nav","className":"plastc-post-nav","style":{"spacing":{"margin":{"top":"var:preset|spacing|60"}}},"layout":{"type":"default"},"ariaLabel":"<?php esc_attr_e( 'Adjacent posts', 'plastc' ); ?>"} -->
+<nav class="wp-block-group plastc-post-nav" style="margin-top:var(--wp--preset--spacing--60)" aria-label="<?php esc_attr_e( 'Adjacent posts', 'plastc' ); ?>"><!-- wp:post-navigation-link {"type":"previous","label":"<?php esc_attr_e( 'Previous post', 'plastc' ); ?>","showTitle":true,"linkLabel":true} /-->
+
+<!-- wp:post-navigation-link {"label":"<?php esc_attr_e( 'Next post', 'plastc' ); ?>","showTitle":true,"linkLabel":true} /--></nav>
+<!-- /wp:group -->
+
+<!-- wp:group {"align":"wide","className":"plastc-seam-top","style":{"spacing":{"margin":{"top":"var:preset|spacing|60"},"padding":{"top":"var:preset|spacing|60"}}},"layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide plastc-seam-top" style="margin-top:var(--wp--preset--spacing--60);padding-top:var(--wp--preset--spacing--60)"><!-- wp:group {"layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between"}} -->
 <div class="wp-block-group"><!-- wp:heading -->
-<h2 class="wp-block-heading"><?php esc_html_e( 'More from the blog', 'plastc' ); ?></h2>
+<h2 class="wp-block-heading"><?php esc_html_e( 'More posts', 'plastc' ); ?></h2>
 <!-- /wp:heading -->
 
 <!-- wp:buttons -->
@@ -58,8 +64,8 @@
 <!-- /wp:buttons --></div>
 <!-- /wp:group -->
 
-<!-- wp:query {"query":{"perPage":3,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","author":"","search":"","exclude":[],"sticky":"exclude","inherit":false},"layout":{"type":"default"}} -->
-<div class="wp-block-query"><!-- wp:post-template {"style":{"spacing":{"blockGap":"20px"}},"layout":{"type":"grid","columnCount":3,"minimumColumnWidth":"17rem"}} -->
+<!-- wp:query {"query":{"perPage":3,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","author":"","search":"","exclude":[],"sticky":"exclude","inherit":false,"excludeCurrent":true},"layout":{"type":"default"}} -->
+<div class="wp-block-query"><!-- wp:post-template {"style":{"spacing":{"blockGap":"var:preset|spacing|40"}},"layout":{"type":"grid","columnCount":3,"minimumColumnWidth":"17rem"}} -->
 <!-- wp:group {"className":"plastc-post-card","layout":{"type":"default"}} -->
 <div class="wp-block-group plastc-post-card"><!-- wp:post-featured-image {"aspectRatio":"16/9"} /-->
 
@@ -102,7 +108,7 @@
 
 <!-- wp:comment-content /-->
 
-<!-- wp:group {"style":{"spacing":{"blockGap":"16px"}},"layout":{"type":"flex","flexWrap":"wrap"}} -->
+<!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|40"}},"layout":{"type":"flex","flexWrap":"wrap"}} -->
 <div class="wp-block-group"><!-- wp:comment-reply-link /-->
 
 <!-- wp:comment-edit-link /--></div>

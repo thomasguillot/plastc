@@ -202,12 +202,12 @@ def lcd_cell(label, value, size=None):
     return [p(label, "is-style-engraved"), p(value, size=size)]
 
 
-def section(inner, pad="var:preset|spacing|70", c="", gap=None):
+def section(inner, pad="var:preset|spacing|60", c="", gap=None):
     return group(inner, c=c, align="wide", pad={"top": pad, "bottom": pad}, gap=gap)
 
 
 def write(slug, title, desc, body, keywords=""):
-    head = "<?php\n/**\n * Title: %s\n * Slug: plastc/%s\n * Categories: plastc\n%s * Description: %s\n *\n * @package Plastc\n * @since Plastc 0.1.0\n */\n\n?>\n" % (
+    head = "<?php\n/**\n * Title: %s\n * Slug: plastc/%s\n * Categories: plastc\n%s * Description: %s\n *\n * @package Plastc\n * @since Plastc 1.0.0\n */\n\n?>\n" % (
         title, slug, " * Keywords: %s\n" % keywords if keywords else "", desc)
     with open(os.path.join(out, slug + ".php"), "w") as f:
         f.write(head + body + "\n")
@@ -219,10 +219,10 @@ write("hero-readout", "Hero with a readout panel", "A display headline, a lead a
     columns([
         column([
             p("Kiln 2 is back in service", "is-style-badge-ok"),
-            h(2, "Fire your work without owning a kiln.", "is-style-display", "display", margin={"top": "20px"}),
-            p("Book a shelf, drop your pieces off, and follow the firing from wherever you are. We load, fire and unload.", color="ink-2", size="lead", margin={"top": "24px"}),
-            buttons([button("Book a shelf", "is-style-signal"), button("See the schedule")], c="plastc-buttons-xl", margin={"top": "32px"}),
-            p("No membership. You pay for the shelf you use.", "is-style-hint", margin={"top": "16px"}),
+            h(2, "Fire your work without owning a kiln.", "is-style-display", "display"),
+            p("Book a shelf, drop your pieces off, and follow the firing from wherever you are. We load, fire and unload.", color="ink-2", size="lead"),
+            buttons([button("Book a shelf", "is-style-signal"), button("See the schedule")], c="plastc-buttons-xl", margin={"top": "var:preset|spacing|60"}),
+            p("No membership. You pay for the shelf you use.", "is-style-hint"),
         ], width="54%", valign="center"),
         column([
             group([
@@ -230,14 +230,14 @@ write("hero-readout", "Hero with a readout panel", "A display headline, a lead a
                     column(lcd_cell("Kiln 2", "Cone 6")),
                     column(lcd_cell("Now", "1,184 °C")),
                     column(lcd_cell("Opens", "Thu 09:00")),
-                ], stack=False, gap="16px")], "is-style-lcd"),
+                ], stack=False, gap="var:preset|spacing|30")], "is-style-lcd"),
                 table(["Shelf", "Maker", "State"], [
                     ["A1", "Ines Marlowe", "Glaze fired"],
                     ["A2", "Studio Fenn", "Cooling"],
                     ["B1", "Tobias Reed", "Cooling"],
                     ["B2", "Free", "Open to book"],
                 ]),
-            ], "is-style-panel", gap="16px", pad={"top": "16px", "right": "16px", "bottom": "8px", "left": "16px"}),
+            ], "is-style-panel", gap="var:preset|spacing|40", pad={"top": "16px", "right": "16px", "bottom": "8px", "left": "16px"}),
         ], valign="center"),
     ], valign="center", gap="var:preset|spacing|60"),
 ]), "hero, intro, readout")
@@ -247,13 +247,13 @@ write("hero-readout", "Hero with a readout panel", "A display headline, a lead a
 write("logo-strip", "Logo strip", "A row of names between two seams, under an engraved line.", group([
     p("Studios that fire with us", "is-style-engraved", center=True),
     ul(["Northlight Clay", "Studio Fenn", "Halden & Rye", "Low Tide Pottery", "Maru Works", "Atelier Ostra"], "is-style-logo-strip"),
-], c="plastc-seam-block", align="wide", pad={"top": "32px", "bottom": "32px"}, gap="24px"), "logos, clients")
+], c="plastc-seam-block", align="wide", pad={"top": "var:preset|spacing|60", "bottom": "var:preset|spacing|60"}, gap="var:preset|spacing|40"), "logos, clients")
 
 # ------------------------------------------------------------- feature rows
 
 def row(title, text, box):
     return group([columns([
-        column([h(3, title, size="subhead"), p(text, color="ink-2", size="lead", margin={"top": "16px"})]),
+        column([h(3, title, size="subhead"), p(text, color="ink-2", size="lead")]),
         column([group([box], "is-style-panel")]),
     ], gap="var:preset|spacing|60")], c="plastc-seam-top", pad={"top": "var:preset|spacing|60", "bottom": "var:preset|spacing|60"})
 
@@ -274,7 +274,7 @@ def plan(name, who, price, unit, items, cta, featured=False):
     if featured:
         head.append(p("Most booked", "is-style-badge-ok"))
     return column([
-        group([group(head, layout=BETWEEN), p(who, "is-style-hint")], gap="4px"),
+        group([group(head, layout=BETWEEN), p(who, "is-style-hint")], gap="var:preset|spacing|10"),
         p('%s <span class="plastc-price-unit">%s</span>' % (T(price), T(unit)), "plastc-price", size="price", raw=True),
         ul(items, "is-style-check-list"),
         buttons([button(cta, "is-style-signal" if featured else "", full=True)]),
@@ -282,13 +282,13 @@ def plan(name, who, price, unit, items, cta, featured=False):
 
 write("plans", "Plans", "Three plans as panels. The recommended one has an ink parting line, a lamp and the signal button.", section([
     h(2, "Pay for the shelf you use", "is-style-display", "headline"),
-    p("Every shelf is loaded, fired and unloaded for you. Take one, or keep a kiln to yourself for the day.", color="ink-2", size="lead", margin={"top": "20px"}),
+    p("Every shelf is loaded, fired and unloaded for you. Take one, or keep a kiln to yourself for the day.", color="ink-2", size="lead"),
     columns([
         plan("Half shelf", "For a few test pieces.", "$11", "/ firing", ["20 × 40 cm, up to 15 cm tall", "Bisque or glaze", "Collect within a week"], "Book a half shelf"),
         plan("Shelf", "For a regular batch.", "$18", "/ firing", ["40 × 40 cm, up to 25 cm tall", "Bisque or glaze", "A photo before the door closes", "Collect within two weeks"], "Book a shelf", True),
         plan("Whole kiln", "For a studio or a class.", "$140", "/ firing", ["Six shelves, any layout", "Your own programme", "Loading with you in the room", "Same-week slots"], "Book the kiln"),
-    ], gap="20px", margin={"top": "var:preset|spacing|60"}),
-    p("Prices include the firing and the electricity. Glazes are not supplied.", "is-style-hint", margin={"top": "20px"}),
+    ], gap="var:preset|spacing|40", margin={"top": "var:preset|spacing|60"}),
+    p("Prices include the firing and the electricity. Glazes are not supplied.", "is-style-hint"),
 ]), "pricing, plans, price")
 
 # ------------------------------------------------------------------ compare
@@ -296,7 +296,7 @@ write("plans", "Plans", "Three plans as panels. The recommended one has an ink p
 Y, N = "Yes", "No"
 write("compare", "Compare table", "A display heading over a table that sets the choices side by side.", section([
     h(2, "Compare the shelves", "is-style-display", "headline"),
-    p("What each booking includes, side by side.", color="ink-2", size="lead", margin={"top": "16px"}),
+    p("What each booking includes, side by side.", color="ink-2", size="lead"),
     group([table(["Feature", "Half shelf", "Shelf", "Whole kiln"], [
         ["Footprint", "20 × 40 cm", "40 × 40 cm", "Six shelves"],
         ["Tallest piece", "15 cm", "25 cm", "60 cm"],
@@ -311,7 +311,7 @@ write("compare", "Compare table", "A display heading over a table that sets the 
 
 write("questions", "Questions", "A heading and a lead on the left, questions that open in place on the right.", section([
     columns([
-        column([h(2, "Questions", "is-style-display", "headline"), p("About clay, glazes and collecting your work. Anything else, ask at the counter.", color="ink-2", size="lead", margin={"top": "16px"})], width="40%"),
+        column([h(2, "Questions", "is-style-display", "headline"), p("About clay, glazes and collecting your work. Anything else, ask at the counter.", color="ink-2", size="lead")], width="40%"),
         column([group([
             details("Which clays can you fire?", "Stoneware and porcelain to cone 6, and earthenware to cone 04. Tell us the clay body when you book, so pieces that need different firings do not share a kiln."),
             details("Can I bring my own glazes?", "Yes, if they are made for the cone you book. Wipe the feet clean; anything glazed underneath stays on the bench."),
@@ -342,22 +342,22 @@ write("stats", "Readout panel", "A panel of key figures as LCD readouts, with th
             column(lcd_cell("Shelves", "196", "readout"), "is-style-lcd"),
             column(lcd_cell("Peak", "1,240 °C", "readout"), "is-style-lcd"),
             column(lcd_cell("Losses", "0.8 %", "readout"), "is-style-lcd"),
-        ], gap="12px"),
+        ], gap="var:preset|spacing|30"),
         table(["Kiln", "Programme", "Firings", "Next free"], [
             ["Kiln 1", "Bisque, cone 04", "14", "Monday"],
             ["Kiln 2", "Glaze, cone 6", "17", "Thursday"],
             ["Kiln 3", "Glaze, cone 10", "7", "In two weeks"],
         ], foot=["All kilns", "", "38", ""]),
-    ], "is-style-panel", gap="20px"),
+    ], "is-style-panel", gap="var:preset|spacing|40"),
 ]), "stats, readout, dashboard")
 
 # --------------------------------------------------------------- call panel
 
 write("call-panel", "Call to action panel", "A panel with a heading and a line on the left, and the two buttons on the right.", section([
     group([columns([
-        column([h(2, "Start with one shelf.", size="subhead"), p("Bring a batch on Tuesday, collect it on Thursday.", color="ink-2", size="lead", margin={"top": "12px"})], valign="center", width="60%"),
+        column([h(2, "Start with one shelf.", size="subhead"), p("Bring a batch on Tuesday, collect it on Thursday.", color="ink-2", size="lead")], valign="center", width="60%"),
         column([buttons([button("Book a shelf", "is-style-signal"), button("Visit the studio")], c="plastc-buttons-end")], valign="center"),
-    ], valign="center", gap="24px")], "is-style-panel", pad={"top": "var:preset|spacing|60", "right": "var:preset|spacing|60", "bottom": "var:preset|spacing|60", "left": "var:preset|spacing|60"}),
+    ], valign="center", gap="var:preset|spacing|40")], "is-style-panel"),
 ]), "cta, call to action")
 
 # ------------------------------------------------------------------- notice
@@ -366,13 +366,13 @@ write("notice", "Notices", "Two alerts: something to know, and something that we
     group([
         group([p("<strong>%s</strong>" % T("The studio is closed on the first Monday of each month"), raw=True), p("Shelves booked for that day are fired on the Tuesday.")], "is-style-alert"),
         group([p("<strong>%s</strong>" % T("Kiln 3 stopped during its last firing"), raw=True), p("The pieces are safe. We will fire them again this week, at no charge.")], "is-style-alert-danger"),
-    ], gap="12px", layout={"type": "constrained"}),
+    ], gap="var:preset|spacing|40", layout={"type": "constrained"}),
 ], pad="var:preset|spacing|60"), "alert, notice, banner")
 
 # -------------------------------------------------------------------- parts
 
 def part(title, inner):
-    return group([p(title, "is-style-engraved")] + inner, c="plastc-seam-top", pad={"top": "28px", "bottom": "40px"}, gap="20px")
+    return group([p(title, "is-style-engraved")] + inner, c="plastc-seam-top", pad={"top": "var:preset|spacing|60", "bottom": "var:preset|spacing|60"}, gap="var:preset|spacing|40")
 
 write("parts", "Parts", "Every block style of the theme on one page: the pressable parts, the labels, the planes, the fields, the lists, the quotes and the tables.", section([
     h(2, "Parts", "is-style-display", "headline", margin={"bottom": "var:preset|spacing|60"}),
@@ -381,7 +381,7 @@ write("parts", "Parts", "Every block style of the theme on one page: the pressab
         p(R("Keys are raised too: <kbd>⌘</kbd> <kbd>K</kbd> opens the search."), "is-style-hint", raw=True),
     ]),
     part("Labels: badges, tag, engraved, hint", [
-        group([p("Draft", "is-style-badge"), p("Fired", "is-style-badge-ok"), p("Cooling", "is-style-badge-warn"), p("Stopped", "is-style-badge-danger"), p("New", "is-style-badge-signal"), p("Stoneware", "is-style-tag"), p("Cone 6", "is-style-tag")], layout=FLEX, gap="16px"),
+        group([p("Draft", "is-style-badge"), p("Fired", "is-style-badge-ok"), p("Cooling", "is-style-badge-warn"), p("Stopped", "is-style-badge-danger"), p("New", "is-style-badge-signal"), p("Stoneware", "is-style-tag"), p("Cone 6", "is-style-tag")], layout=FLEX, gap="var:preset|spacing|30"),
         p("Engraved label", "is-style-engraved"),
         p("A hint sits under a field or a figure and explains it.", "is-style-hint"),
     ]),
@@ -395,17 +395,17 @@ write("parts", "Parts", "Every block style of the theme on one page: the pressab
             column([p("<strong>%s</strong>" % T("Panel, featured"), raw=True), p("The same plane with an ink parting line, for the one to pick.", color="ink-2", size="control")], "is-style-panel-featured"),
             column([p("<strong>%s</strong>" % T("Well"), raw=True), p("A recessed tray that holds other parts.", color="ink-2", size="control")], "is-style-well"),
             column(lcd_cell("LCD", "1,184 °C", "readout"), "is-style-lcd"),
-        ], gap="16px"),
+        ], gap="var:preset|spacing|40"),
         columns([
             column([group([p("<strong>%s</strong>" % T("Alert"), raw=True), p("A plane with a lamp, for something worth noticing.")], "is-style-alert")]),
             column([group([p("<strong>%s</strong>" % T("Alert, danger"), raw=True), p("The lamp turns red when something went wrong.")], "is-style-alert-danger")]),
-        ], gap="16px"),
+        ], gap="var:preset|spacing|40"),
     ]),
     part("Fields: recessed", [
         columns([
             column([search("Search, button outside", "Type a word")]),
             column([search("Search, button inside", "Type a word", "button-inside")]),
-        ], gap="24px"),
+        ], gap="var:preset|spacing|40"),
         code("wp theme activate plastc"),
         p(R("Inline code such as <code>is-style-lcd</code> sits in a small recess."), raw=True),
     ]),

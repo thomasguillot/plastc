@@ -3,7 +3,7 @@ Contributors: thomasguillot
 Requires at least: 7.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.1.0
+Stable tag: 1.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -15,7 +15,7 @@ Plastc is the block theme of the Plastc library (thomasguillot/plastc-tailwind).
 
 The grammar is short. The page is a warm housing. Parts you press are raised and go down under the pointer. Parts that hold input or output are recessed. Planes are separated by a moulded seam, never by a drop shadow. Readouts are small LCDs.
 
-The theme is light by default and ships a Dark style. It has no build step and adds no front-end JavaScript. Presses use CSS only and respect the reduced-motion preference.
+The theme is light by default and ships a Dark style. It has no build step. Presses use CSS only and respect the reduced-motion preference.
 
 == Block styles ==
 
@@ -35,7 +35,7 @@ Parts of the library that need JavaScript or have no block to sit on are left ou
 
 == Changelog ==
 
-= 0.1.0 =
+= 1.0.0 =
 * First version.
 * Light and Dark styles, block styles named after the parts of the Plastc library, six templates, eleven patterns.
 * Right-to-left support through logical CSS properties. The light stays at the top left in both directions.

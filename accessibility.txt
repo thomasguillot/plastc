@@ -14,7 +14,7 @@ Tools: axe-core 4.14.1 (rule tags wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22aa a
 
 What was tested:
 
-* axe-core on every template (blog list, single post with a comment and the comment form, page, category archive, search with results, search with none, 404), on the showcase of every pattern and block style, and on the open small-screen menu: in the Light and Dark styles, at 1440 and 390 CSS pixels wide, left to right, plus a right-to-left spot check at 390.
+* axe-core on these views (blog list, single post with a comment and the comment form, page, category archive, search with results, search with none, 404), on the showcase of every pattern and block style, and on the open small-screen menu: in the Light and Dark styles, at 1440 and 390 CSS pixels wide, left to right, plus a right-to-left spot check at 390.
 * Contrast of every piece of text against the pixels behind it, in both styles, at rest; of links, buttons and fields while hovered, focused and pressed; of every focus indicator against the surface it is drawn on; and of the edge of every text field.
 * Tabbing forwards through every template and the showcase at 1440 and 390 wide, and backwards through the showcase, the single post and the blog list: that the skip link comes first and lands on the main region, that every stop has a visible focus indicator and is not covered by anything, and that focus is never trapped.
 * The small-screen menu with the keyboard at 390 and 320 wide, right to left, and with reduced motion: opening with Enter and with Space, where focus goes, the tab order inside, Escape, the close button, and where focus returns.
@@ -31,7 +31,7 @@ Results:
 * Focus indicators: 10:1 or more against every surface in both styles.
 * Keyboard: the skip link is the first stop and lands on the main region in every template. Every stop has a visible indicator and none is covered. No trap, other than the open menu, which holds focus until it is closed, as a modal dialog should.
 * Small-screen menu: Enter and Space open it; it is announced as a modal dialog named "Menu"; focus moves to the first link inside; Tab cycles through the site title, the close button, the menu links, the search field and its button; Escape and the close button close it and return focus to the key that opened it.
-* One h1 per view and no skipped heading level in the templates and patterns. Header, main, footer, navigation and search landmarks are present, and repeated ones have distinct names.
+* One h1 per view and no skipped heading level in the templates and patterns. The front page template prints no title, so the h1 of a static front page comes from its content. Header, main, footer, navigation and search landmarks are present, and repeated ones have distinct names.
 * No horizontal scrolling at 640 or 320 wide, except inside a table that is wider than the screen, which scrolls on its own and can be reached and scrolled with the keyboard. No clipped text with the text spacing overrides.
 * axe-core reports no target smaller than 24 by 24 CSS pixels that is not excused by its spacing.
 * With reduced motion, presses change light but do not move, and the menu fades in without sliding. Without it, a press moves a part by one pixel.
@@ -39,6 +39,7 @@ Results:
 
 == Known Limitations ==
 
+* The front page template and the previous and next post links were added after the runs above. They were checked with axe-core at both widths in both styles, not with the full set of checks.
 * No screen reader testing. Announcements, reading order and the wording of names were not checked by ear.
 * Tested in Chromium only. Forced colours was emulated, not tested on Windows High Contrast.
 * Submenus, inline or inside the small-screen menu, were not tested: the test site had none.

@@ -3,14 +3,14 @@
  * Plastc functions and definitions.
  *
  * @package Plastc
- * @since Plastc 0.1.0
+ * @since Plastc 1.0.0
  */
 
 if ( ! function_exists( 'plastc_setup' ) ) :
 	/**
 	 * Loads the theme stylesheet in the editors too.
 	 *
-	 * @since Plastc 0.1.0
+	 * @since Plastc 1.0.0
 	 *
 	 * @return void
 	 */
@@ -24,7 +24,7 @@ if ( ! function_exists( 'plastc_enqueue_styles' ) ) :
 	/**
 	 * Enqueues the theme stylesheet.
 	 *
-	 * @since Plastc 0.1.0
+	 * @since Plastc 1.0.0
 	 *
 	 * @return void
 	 */
@@ -49,19 +49,14 @@ if ( ! function_exists( 'plastc_register_block_styles' ) ) :
 	 * Registers the block styles, named after the parts of the Plastc library they bring.
 	 *
 	 * Their CSS is in style.css, which is loaded on the front end and in the editors.
+	 * The button styles are not here: they are theme.json partials in styles/blocks/.
 	 *
-	 * @since Plastc 0.1.0
+	 * @since Plastc 1.0.0
 	 *
 	 * @return void
 	 */
 	function plastc_register_block_styles() {
 		$styles = array(
-			'core/button'      => array(
-				'signal' => __( 'Signal', 'plastc' ),
-				'go'     => __( 'Go', 'plastc' ),
-				'quiet'  => __( 'Quiet', 'plastc' ),
-				'danger' => __( 'Danger', 'plastc' ),
-			),
 			'core/group'       => array(
 				'panel'          => __( 'Panel', 'plastc' ),
 				'panel-featured' => __( 'Panel, featured', 'plastc' ),
@@ -135,7 +130,7 @@ if ( ! function_exists( 'plastc_block_type_metadata' ) ) :
 	/**
 	 * Drops the core Outline button style: in Plastc a button is a raised part or a quiet one.
 	 *
-	 * @since Plastc 0.1.0
+	 * @since Plastc 1.0.0
 	 *
 	 * @param array $metadata Metadata of a block type being registered.
 	 * @return array Metadata, without the Outline style for buttons.
@@ -161,7 +156,7 @@ if ( ! function_exists( 'plastc_register_pattern_categories' ) ) :
 	/**
 	 * Registers the pattern category the theme's patterns share.
 	 *
-	 * @since Plastc 0.1.0
+	 * @since Plastc 1.0.0
 	 *
 	 * @return void
 	 */
@@ -185,7 +180,7 @@ if ( ! function_exists( 'plastc_name_search_landmark' ) ) :
 	 * another in the content. Each is a landmark, and landmarks of one kind
 	 * need names to be told apart by people who move between them.
 	 *
-	 * @since Plastc 0.1.0
+	 * @since Plastc 1.0.0
 	 *
 	 * @param string $block_content Markup of the Search block.
 	 * @param array  $block         The parsed block.
@@ -214,7 +209,7 @@ if ( ! function_exists( 'plastc_make_table_scrollable_by_keyboard' ) ) :
 	 * On a narrow screen a wide table scrolls inside its figure. Without a
 	 * tab stop there, some browsers give keyboard users no way to scroll it.
 	 *
-	 * @since Plastc 0.1.0
+	 * @since Plastc 1.0.0
 	 *
 	 * @param string $block_content Markup of the Table block.
 	 * @return string Markup with the figure focusable.
@@ -229,3 +224,60 @@ if ( ! function_exists( 'plastc_make_table_scrollable_by_keyboard' ) ) :
 	}
 endif;
 add_filter( 'render_block_core/table', 'plastc_make_table_scrollable_by_keyboard' );
+
+if ( ! function_exists( 'plastc_front_page_template_hierarchy' ) ) :
+	/**
+	 * Keeps the front page template to a static front page.
+	 *
+	 * WordPress also picks it when the front page lists the latest posts,
+	 * which belong to the blog templates.
+	 *
+	 * @since Plastc 1.0.0
+	 *
+	 * @param string[] $templates Template file names, by priority.
+	 * @return string[] Template file names.
+	 */
+	function plastc_front_page_template_hierarchy( $templates ) {
+		return 'page' === get_option( 'show_on_front' ) ? $templates : array();
+	}
+endif;
+add_filter( 'frontpage_template_hierarchy', 'plastc_front_page_template_hierarchy' );
+
+if ( ! function_exists( 'plastc_register_block_bindings' ) ) :
+	/**
+	 * Registers the source that gives the blog heading the name of the posts page.
+	 *
+	 * No core block or binding prints that title, and a bound value stays
+	 * current after the template is saved in the Site Editor.
+	 *
+	 * @since Plastc 1.0.0
+	 *
+	 * @return void
+	 */
+	function plastc_register_block_bindings() {
+		register_block_bindings_source(
+			'plastc/posts-page-title',
+			array(
+				'label'              => __( 'Posts page title', 'plastc' ),
+				'get_value_callback' => 'plastc_get_posts_page_title',
+			)
+		);
+	}
+endif;
+add_action( 'init', 'plastc_register_block_bindings' );
+
+if ( ! function_exists( 'plastc_get_posts_page_title' ) ) :
+	/**
+	 * Returns the title of the page assigned as the posts page.
+	 *
+	 * @since Plastc 1.0.0
+	 *
+	 * @return string|null The title, or null to keep the block's own text.
+	 */
+	function plastc_get_posts_page_title() {
+		$posts_page = 'page' === get_option( 'show_on_front' ) ? (int) get_option( 'page_for_posts' ) : 0;
+		$title      = $posts_page ? get_the_title( $posts_page ) : '';
+
+		return '' === $title ? null : wp_kses_post( $title );
+	}
+endif;

@@ -7,19 +7,19 @@
  * Description: A heading and a lead on the left, questions that open in place on the right.
  *
  * @package Plastc
- * @since Plastc 0.1.0
+ * @since Plastc 1.0.0
  */
 
 ?>
-<!-- wp:group {"align":"wide","style":{"spacing":{"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"}}},"layout":{"type":"default"}} -->
-<div class="wp-block-group alignwide" style="padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--70)"><!-- wp:columns {"style":{"spacing":{"blockGap":{"top":"var:preset|spacing|60","left":"var:preset|spacing|60"}}}} -->
+<!-- wp:group {"align":"wide","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"}}},"layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)"><!-- wp:columns {"style":{"spacing":{"blockGap":{"top":"var:preset|spacing|60","left":"var:preset|spacing|60"}}}} -->
 <div class="wp-block-columns"><!-- wp:column {"width":"40%"} -->
 <div class="wp-block-column" style="flex-basis:40%"><!-- wp:heading {"className":"is-style-display","fontSize":"headline"} -->
 <h2 class="wp-block-heading is-style-display has-headline-font-size"><?php esc_html_e( 'Questions', 'plastc' ); ?></h2>
 <!-- /wp:heading -->
 
-<!-- wp:paragraph {"style":{"spacing":{"margin":{"top":"16px"}}},"textColor":"ink-2","fontSize":"lead"} -->
-<p class="has-ink-2-color has-text-color has-lead-font-size" style="margin-top:16px"><?php esc_html_e( 'About clay, glazes and collecting your work. Anything else, ask at the counter.', 'plastc' ); ?></p>
+<!-- wp:paragraph {"textColor":"ink-2","fontSize":"lead"} -->
+<p class="has-ink-2-color has-text-color has-lead-font-size"><?php esc_html_e( 'About clay, glazes and collecting your work. Anything else, ask at the counter.', 'plastc' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 

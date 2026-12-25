@@ -7,12 +7,12 @@
  * Description: A row of names between two seams, under an engraved line.
  *
  * @package Plastc
- * @since Plastc 0.1.0
+ * @since Plastc 1.0.0
  */
 
 ?>
-<!-- wp:group {"align":"wide","className":"plastc-seam-block","style":{"spacing":{"padding":{"top":"32px","bottom":"32px"},"blockGap":"24px"}},"layout":{"type":"default"}} -->
-<div class="wp-block-group alignwide plastc-seam-block" style="padding-top:32px;padding-bottom:32px"><!-- wp:paragraph {"className":"is-style-engraved","style":{"typography":{"textAlign":"center"}}} -->
+<!-- wp:group {"align":"wide","className":"plastc-seam-block","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"},"blockGap":"var:preset|spacing|40"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide plastc-seam-block" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)"><!-- wp:paragraph {"className":"is-style-engraved","style":{"typography":{"textAlign":"center"}}} -->
 <p class="has-text-align-center is-style-engraved"><?php esc_html_e( 'Studios that fire with us', 'plastc' ); ?></p>
 <!-- /wp:paragraph -->
 

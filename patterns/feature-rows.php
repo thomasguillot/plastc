@@ -7,12 +7,12 @@
  * Description: A display heading, then rows parted by seams: a claim on the left, a panel that shows it on the right.
  *
  * @package Plastc
- * @since Plastc 0.1.0
+ * @since Plastc 1.0.0
  */
 
 ?>
-<!-- wp:group {"align":"wide","style":{"spacing":{"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"},"blockGap":"0"}},"layout":{"type":"default"}} -->
-<div class="wp-block-group alignwide" style="padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--70)"><!-- wp:heading {"className":"is-style-display","style":{"spacing":{"margin":{"bottom":"var:preset|spacing|60"}}},"fontSize":"headline"} -->
+<!-- wp:group {"align":"wide","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"},"blockGap":"0"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)"><!-- wp:heading {"className":"is-style-display","style":{"spacing":{"margin":{"bottom":"var:preset|spacing|60"}}},"fontSize":"headline"} -->
 <h2 class="wp-block-heading is-style-display has-headline-font-size" style="margin-bottom:var(--wp--preset--spacing--60)"><?php esc_html_e( 'Three things, done properly.', 'plastc' ); ?></h2>
 <!-- /wp:heading -->
 
@@ -23,8 +23,8 @@
 <h3 class="wp-block-heading has-subhead-font-size"><?php esc_html_e( 'Every firing leaves a log', 'plastc' ); ?></h3>
 <!-- /wp:heading -->
 
-<!-- wp:paragraph {"style":{"spacing":{"margin":{"top":"16px"}}},"textColor":"ink-2","fontSize":"lead"} -->
-<p class="has-ink-2-color has-text-color has-lead-font-size" style="margin-top:16px"><?php esc_html_e( 'Each stage is written down as it happens, so you know when your work went in and when it is cool enough to collect.', 'plastc' ); ?></p>
+<!-- wp:paragraph {"textColor":"ink-2","fontSize":"lead"} -->
+<p class="has-ink-2-color has-text-color has-lead-font-size"><?php esc_html_e( 'Each stage is written down as it happens, so you know when your work went in and when it is cool enough to collect.', 'plastc' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 
@@ -59,8 +59,8 @@
 <h3 class="wp-block-heading has-subhead-font-size"><?php esc_html_e( 'A shelf comes with the work around it', 'plastc' ); ?></h3>
 <!-- /wp:heading -->
 
-<!-- wp:paragraph {"style":{"spacing":{"margin":{"top":"16px"}}},"textColor":"ink-2","fontSize":"lead"} -->
-<p class="has-ink-2-color has-text-color has-lead-font-size" style="margin-top:16px"><?php esc_html_e( 'The price of a shelf covers what a firing needs. Nothing is added at the counter.', 'plastc' ); ?></p>
+<!-- wp:paragraph {"textColor":"ink-2","fontSize":"lead"} -->
+<p class="has-ink-2-color has-text-color has-lead-font-size"><?php esc_html_e( 'The price of a shelf covers what a firing needs. Nothing is added at the counter.', 'plastc' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 
@@ -95,8 +95,8 @@
 <h3 class="wp-block-heading has-subhead-font-size"><?php esc_html_e( 'You know what you booked', 'plastc' ); ?></h3>
 <!-- /wp:heading -->
 
-<!-- wp:paragraph {"style":{"spacing":{"margin":{"top":"16px"}}},"textColor":"ink-2","fontSize":"lead"} -->
-<p class="has-ink-2-color has-text-color has-lead-font-size" style="margin-top:16px"><?php esc_html_e( 'The booking says what will happen to your pieces, in the words you would use yourself.', 'plastc' ); ?></p>
+<!-- wp:paragraph {"textColor":"ink-2","fontSize":"lead"} -->
+<p class="has-ink-2-color has-text-color has-lead-font-size"><?php esc_html_e( 'The booking says what will happen to your pieces, in the words you would use yourself.', 'plastc' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 

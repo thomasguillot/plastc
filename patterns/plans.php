@@ -7,22 +7,22 @@
  * Description: Three plans as panels. The recommended one has an ink parting line, a lamp and the signal button.
  *
  * @package Plastc
- * @since Plastc 0.1.0
+ * @since Plastc 1.0.0
  */
 
 ?>
-<!-- wp:group {"align":"wide","style":{"spacing":{"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"}}},"layout":{"type":"default"}} -->
-<div class="wp-block-group alignwide" style="padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--70)"><!-- wp:heading {"className":"is-style-display","fontSize":"headline"} -->
+<!-- wp:group {"align":"wide","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"}}},"layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)"><!-- wp:heading {"className":"is-style-display","fontSize":"headline"} -->
 <h2 class="wp-block-heading is-style-display has-headline-font-size"><?php esc_html_e( 'Pay for the shelf you use', 'plastc' ); ?></h2>
 <!-- /wp:heading -->
 
-<!-- wp:paragraph {"style":{"spacing":{"margin":{"top":"20px"}}},"textColor":"ink-2","fontSize":"lead"} -->
-<p class="has-ink-2-color has-text-color has-lead-font-size" style="margin-top:20px"><?php esc_html_e( 'Every shelf is loaded, fired and unloaded for you. Take one, or keep a kiln to yourself for the day.', 'plastc' ); ?></p>
+<!-- wp:paragraph {"textColor":"ink-2","fontSize":"lead"} -->
+<p class="has-ink-2-color has-text-color has-lead-font-size"><?php esc_html_e( 'Every shelf is loaded, fired and unloaded for you. Take one, or keep a kiln to yourself for the day.', 'plastc' ); ?></p>
 <!-- /wp:paragraph -->
 
-<!-- wp:columns {"style":{"spacing":{"margin":{"top":"var:preset|spacing|60"},"blockGap":{"top":"20px","left":"20px"}}}} -->
+<!-- wp:columns {"style":{"spacing":{"margin":{"top":"var:preset|spacing|60"},"blockGap":{"top":"var:preset|spacing|40","left":"var:preset|spacing|40"}}}} -->
 <div class="wp-block-columns" style="margin-top:var(--wp--preset--spacing--60)"><!-- wp:column {"className":"is-style-panel"} -->
-<div class="wp-block-column is-style-panel"><!-- wp:group {"style":{"spacing":{"blockGap":"4px"}},"layout":{"type":"default"}} -->
+<div class="wp-block-column is-style-panel"><!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|10"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group"><!-- wp:group {"layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between"}} -->
 <div class="wp-block-group"><!-- wp:heading {"level":3,"fontSize":"lead"} -->
 <h3 class="wp-block-heading has-lead-font-size"><?php esc_html_e( 'Half shelf', 'plastc' ); ?></h3>
@@ -60,7 +60,7 @@
 <!-- /wp:column -->
 
 <!-- wp:column {"className":"is-style-panel-featured"} -->
-<div class="wp-block-column is-style-panel-featured"><!-- wp:group {"style":{"spacing":{"blockGap":"4px"}},"layout":{"type":"default"}} -->
+<div class="wp-block-column is-style-panel-featured"><!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|10"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group"><!-- wp:group {"layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between"}} -->
 <div class="wp-block-group"><!-- wp:heading {"level":3,"fontSize":"lead"} -->
 <h3 class="wp-block-heading has-lead-font-size"><?php esc_html_e( 'Shelf', 'plastc' ); ?></h3>
@@ -106,7 +106,7 @@
 <!-- /wp:column -->
 
 <!-- wp:column {"className":"is-style-panel"} -->
-<div class="wp-block-column is-style-panel"><!-- wp:group {"style":{"spacing":{"blockGap":"4px"}},"layout":{"type":"default"}} -->
+<div class="wp-block-column is-style-panel"><!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|10"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group"><!-- wp:group {"layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between"}} -->
 <div class="wp-block-group"><!-- wp:heading {"level":3,"fontSize":"lead"} -->
 <h3 class="wp-block-heading has-lead-font-size"><?php esc_html_e( 'Whole kiln', 'plastc' ); ?></h3>
@@ -148,7 +148,7 @@
 <!-- /wp:column --></div>
 <!-- /wp:columns -->
 
-<!-- wp:paragraph {"className":"is-style-hint","style":{"spacing":{"margin":{"top":"20px"}}}} -->
-<p class="is-style-hint" style="margin-top:20px"><?php esc_html_e( 'Prices include the firing and the electricity. Glazes are not supplied.', 'plastc' ); ?></p>
+<!-- wp:paragraph {"className":"is-style-hint"} -->
+<p class="is-style-hint"><?php esc_html_e( 'Prices include the firing and the electricity. Glazes are not supplied.', 'plastc' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->

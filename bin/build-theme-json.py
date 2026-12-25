@@ -2,9 +2,12 @@
 
 Token source: plastc.css v1.0.0 (thomasguillot/plastc-tailwind): the --k-*
 tokens under :root/[data-theme="light"] and [data-theme="dark"], --radius-part
-and --radius-panel, and the shadow recipes at depth 1. The recipes are also
-resolved here to literal values, for the shadow presets shown in the editor;
-style.css builds the same recipes from the --k-sh / --k-hl tokens.
+and --radius-panel, and the shadow recipes at depth 1. The shadows are defined
+only here: the presets as literal values, for the editor to show, and the
+hover, color-button and invalid shadows as custom values built from the
+--wp--custom--k tokens. style.css reads both.
+
+Also writes the Button block style variations to styles/blocks/.
 Run from the theme folder: python3 bin/build-theme-json.py
 (or pass another output folder as the first argument).
 """
@@ -56,30 +59,61 @@ def palette(k):
     return [{"color": k[slug], "name": name, "slug": slug} for slug, name in PALETTE]
 
 
+def recipes(sh, hl, edge):
+    """Every shadow, built from the light (hl) and dark (sh) sides of a part."""
+    raised_cast = ["0 1px 1px", "0 2px 4px -1px", "2px 7px 16px -4px"]
+
+    def cast(layers, alphas):
+        return [f"{layer} {sh(x)}" for layer, x in zip(layers, alphas)]
+
+    recess = [f"inset 0 1px 2px {sh(0.14)}", f"inset 1px 3px 7px -2px {sh(0.16)}", f"0 1px 0 {hl(0.8)}"]
+    return {
+        "raised": [f"inset 0 1px 0 {hl(0.85)}", f"inset 0 -1px 0 {sh(0.07)}",
+                   *cast(raised_cast, [0.16, 0.12, 0.2]), f"-3px -3px 8px {hl(0.55)}"],
+        "pressed": [f"inset 0 2px 6px {sh(0.38)}", f"inset 0 1px 1px {sh(0.26)}", f"0 1px 0 {hl(0.7)}"],
+        "recessed": [f"inset 0 0 0 1px {edge}", *recess],
+        "seam": [f"inset 0 1px 0 {hl(0.6)}", f"0 1px 0 {hl(0.55)}"],
+        "float": [f"inset 0 1px 0 {hl(0.8)}", f"0 0 0 1px {sh(0.08)}", f"0 2px 4px {sh(0.08)}",
+                  f"0 12px 28px -6px {sh(0.22)}", f"0 32px 64px -24px {sh(0.28)}"],
+        "raisedHover": [f"inset 0 1px 0 {hl(1)}", f"inset 0 -1px 0 {sh(0.07)}", f"0 1px 1px {sh(0.18)}",
+                        f"0 2px 5px -1px {sh(0.14)}", f"2px 8px 18px -4px {sh(0.24)}", f"-3px -3px 8px {hl(0.7)}"],
+        "colorRaised": ["inset 0 1px 0 rgb(255 255 255 / 0.24)", "inset 0 -1px 0 rgb(0 0 0 / 0.12)",
+                        *cast(raised_cast, [0.2, 0.16, 0.24]), f"-3px -3px 8px {hl(0.5)}"],
+        "colorRaisedHover": ["inset 0 1px 0 rgb(255 255 255 / 0.34)", "inset 0 -1px 0 rgb(0 0 0 / 0.12)",
+                             f"0 1px 1px {sh(0.22)}", f"0 2px 5px -1px {sh(0.18)}",
+                             f"2px 8px 18px -4px {sh(0.28)}", f"-3px -3px 8px {hl(0.6)}"],
+        "colorPressed": ["inset 0 2px 4px rgb(0 0 0 / 0.3)", f"0 1px 0 {hl(0.7)}"],
+        "recessedHover": [f"inset 0 0 0 1px {c('ink-off')}", *recess],
+        "recessedInvalid": [f"inset 0 0 0 2px {c('danger')}", *recess],
+    }
+
+
+PRESET_SHADOWS = [("raised", "Raised"), ("pressed", "Pressed"), ("recessed", "Recessed"), ("seam", "Seam"), ("float", "Float")]
+
+
 def shadows(k):
     def a(x):
         return ("%.3f" % min(1.0, x)).rstrip("0").rstrip(".")
 
-    def sh(x):
-        return f"rgb({k['sh']} / {a(x * k['sh-a'])})"
+    values = recipes(
+        lambda x: f"rgb({k['sh']} / {a(x * k['sh-a'])})",
+        lambda x: f"rgb({k['hl']} / {a(x * k['hl-a'])})",
+        k["edge"])
+    return [{"name": name, "slug": slug, "shadow": ", ".join(values[slug])} for slug, name in PRESET_SHADOWS]
 
-    def hl(x):
-        return f"rgb({k['hl']} / {a(x * k['hl-a'])})"
 
-    return [
-        {"name": "Raised", "slug": "raised", "shadow": ", ".join([
-            f"inset 0 1px 0 {hl(0.85)}", f"inset 0 -1px 0 {sh(0.07)}", f"0 1px 1px {sh(0.16)}",
-            f"0 2px 4px -1px {sh(0.12)}", f"2px 7px 16px -4px {sh(0.2)}", f"-3px -3px 8px {hl(0.55)}"])},
-        {"name": "Pressed", "slug": "pressed", "shadow": ", ".join([
-            f"inset 0 2px 6px {sh(0.38)}", f"inset 0 1px 1px {sh(0.26)}", f"0 1px 0 {hl(0.7)}"])},
-        {"name": "Recessed", "slug": "recessed", "shadow": ", ".join([
-            f"inset 0 0 0 1px {k['edge']}", f"inset 0 1px 2px {sh(0.14)}",
-            f"inset 1px 3px 7px -2px {sh(0.16)}", f"0 1px 0 {hl(0.8)}"])},
-        {"name": "Seam", "slug": "seam", "shadow": f"inset 0 1px 0 {hl(0.6)}, 0 1px 0 {hl(0.55)}"},
-        {"name": "Float", "slug": "float", "shadow": ", ".join([
-            f"inset 0 1px 0 {hl(0.8)}", f"0 0 0 1px {sh(0.08)}", f"0 2px 4px {sh(0.08)}",
-            f"0 12px 28px -6px {sh(0.22)}", f"0 32px 64px -24px {sh(0.28)}"])},
-    ]
+def custom_shadows():
+    """The shadows that are not presets. They follow the k tokens, so Dark needs no copy.
+
+    A style saved in the Site Editor keeps its own list of shadow presets, so a
+    preset added later would be missing from it. Custom values are not.
+    """
+    def side(name):
+        return lambda x: f"rgb(var(--wp--custom--k--{name}) / calc({x} * var(--wp--custom--k--{name}-a)))"
+
+    values = recipes(side("sh"), side("hl"), c("edge"))
+    presets = dict(PRESET_SHADOWS)
+    return {slug: ", ".join(layers) for slug, layers in values.items() if slug not in presets}
 
 
 def focus(offset):
@@ -94,6 +128,14 @@ def custom(k):
 
 def c(slug):
     return f"var(--wp--preset--color--{slug})"
+
+
+def shadow(slug):
+    return f"var(--wp--preset--shadow--{slug})"
+
+
+def cs(slug):
+    return f"var(--wp--custom--shadow--{slug})"
 
 
 def fs(slug):
@@ -117,10 +159,31 @@ light = K["light"]
 FIELD = {
     "border": {"radius": "var(--wp--preset--border-radius--part)", "width": "0px", "style": "none"},
     "color": {"background": c("housing-down"), "text": c("ink")},
-    "shadow": "var(--wp--preset--shadow--recessed)",
+    "shadow": shadow("recessed"),
     "spacing": {"padding": {"top": "11px", "bottom": "11px", "left": "14px", "right": "14px"}},
     "typography": {"fontFamily": "inherit", "fontSize": fs("field"), "lineHeight": "20px"},
 }
+
+# Button looks. Their gradients, hover and press movement are in style.css.
+SIGNAL = {
+    "color": {"background": c("signal"), "text": c("signal-ink")},
+    "shadow": cs("color-raised"),
+    ":active": {"color": {"background": c("signal")}, "shadow": cs("color-pressed")},
+}
+VARIATIONS = [
+    ("signal", "Signal", SIGNAL),
+    ("go", "Go", {
+        "color": {"background": c("go"), "text": c("go-ink")},
+        "shadow": cs("color-raised"),
+        ":active": {"color": {"background": c("go")}, "shadow": cs("color-pressed")},
+    }),
+    ("quiet", "Quiet", {
+        "color": {"background": "transparent", "text": c("ink-2")},
+        "shadow": "none",
+        ":active": {"color": {"background": c("housing-down")}, "shadow": shadow("pressed")},
+    }),
+    ("danger", "Danger", {"color": {"text": c("danger")}}),
+]
 
 theme = {
     "$schema": "https://schemas.wp.org/trunk/theme.json",
@@ -138,8 +201,10 @@ theme = {
             {"name": "Pill", "slug": "pill", "size": "999px"},
         ]},
         "color": {"defaultDuotone": False, "defaultGradients": False, "defaultPalette": False, "palette": palette(light)},
-        "custom": custom(light),
+        "custom": dict(custom(light), shadow=custom_shadows()),
         "layout": {"contentSize": "648px", "wideSize": "1136px"},
+        # The widths style.css breaks at: the menu key, then columns side by side.
+        "viewport": {"mobile": "599px", "tablet": "781px"},
         "shadow": {"defaultPresets": False, "presets": shadows(light)},
         "spacing": {
             "defaultSpacingSizes": False,
@@ -199,30 +264,37 @@ theme = {
             "h4": {"typography": {"fontSize": fs("body"), "letterSpacing": "0", "lineHeight": "1.4"}},
             "h5": {"typography": {"fontSize": fs("control"), "letterSpacing": "0"}},
             "h6": {"typography": {"fontSize": fs("label"), "letterSpacing": "0"}},
-            # Plastc `btn`: its cast body, press movement and colour variants are in style.css.
+            # Plastc `btn`: its cast gradient and press movement are in style.css.
             "button": {
                 "border": {"radius": "var(--wp--preset--border-radius--pill)", "width": "1px", "style": "solid", "color": "transparent"},
                 "color": {"background": c("housing"), "text": c("ink")},
-                "shadow": "var(--wp--preset--shadow--raised)",
+                "shadow": shadow("raised"),
                 "spacing": {"padding": {"top": "10px", "bottom": "10px", "left": "19px", "right": "19px"}},
                 "typography": {"fontFamily": "inherit", "fontSize": fs("control"), "fontWeight": "700", "lineHeight": "20px", "textDecoration": "none"},
                 ":focus-visible": focus("3px"),
+                ":active": {"color": {"background": c("housing")}, "shadow": shadow("pressed")},
             },
             "caption": {"color": {"text": c("ink-2")}, "typography": {"fontSize": fs("control"), "lineHeight": "1.5"}},
             "cite": {"color": {"text": c("ink-2")}, "typography": {"fontSize": fs("control"), "fontStyle": "normal", "fontWeight": "600"}},
             "label": {"typography": {"fontSize": fs("label"), "fontWeight": "700"}},
-            "textInput": dict(FIELD, **{"::placeholder": {"color": {"text": c("ink-3")}}, ":focus-visible": focus("2px")}),
+            "textInput": dict(FIELD, **{
+                "::placeholder": {"color": {"text": c("ink-3")}},
+                ":user-invalid": {"shadow": cs("recessed-invalid")},
+                ":focus-visible": focus("2px"),
+            }),
             "select": dict(FIELD, **{":focus-visible": focus("2px")}),
         },
         "blocks": {
             "core/code": {
                 "border": {"radius": "var(--wp--preset--border-radius--part)"},
                 "color": {"background": c("housing-down"), "text": c("ink")},
-                "shadow": "var(--wp--preset--shadow--recessed)",
+                "shadow": shadow("recessed"),
                 "spacing": {"padding": {"top": "14px", "bottom": "14px", "left": "16px", "right": "16px"}},
                 "typography": {"fontFamily": "var(--wp--preset--font-family--mono)", "fontSize": fs("label"), "fontWeight": "500", "lineHeight": "1.6"},
             },
             "core/image": {"border": {"radius": "var(--wp--preset--border-radius--picture)"}},
+            # A form's submit is its one primary action, so it looks like Signal.
+            "core/post-comments-form": {"elements": {"button": SIGNAL}},
             "core/post-featured-image": {"border": {"radius": "var(--wp--preset--border-radius--picture)"}},
             "core/post-title": {"elements": {"link": {"typography": {"textDecoration": "none", "fontWeight": "inherit"}}}},
             "core/quote": {
@@ -266,4 +338,13 @@ def write(path, data):
 
 write(os.path.join(out, "theme.json"), theme)
 write(os.path.join(out, "styles", "dark.json"), dark)
+for slug, title, styles in VARIATIONS:
+    write(os.path.join(out, "styles", "blocks", f"button-{slug}.json"), {
+        "$schema": "https://schemas.wp.org/trunk/theme.json",
+        "version": 3,
+        "title": title,
+        "slug": slug,
+        "blockTypes": ["core/button"],
+        "styles": styles,
+    })
 print("ok")

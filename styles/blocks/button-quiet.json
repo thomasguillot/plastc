@@ -1,0 +1,22 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "Quiet",
+	"slug": "quiet",
+	"blockTypes": [
+		"core/button"
+	],
+	"styles": {
+		"color": {
+			"background": "transparent",
+			"text": "var(--wp--preset--color--ink-2)"
+		},
+		"shadow": "none",
+		":active": {
+			"color": {
+				"background": "var(--wp--preset--color--housing-down)"
+			},
+			"shadow": "var(--wp--preset--shadow--pressed)"
+		}
+	}
+}
