@@ -1,0 +1,51 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"meta": {
+		"title": "Plastc shop demo",
+		"description": "The Plastc theme with its demo site and shop.",
+		"author": "thomasguillot"
+	},
+	"preferredVersions": {
+		"php": "8.3",
+		"wp": "7.2"
+	},
+	"landingPage": "/shop/",
+	"steps": [
+		{
+			"step": "activateTheme",
+			"themeFolderName": "plastc"
+		},
+		{
+			"step": "installPlugin",
+			"pluginData": {
+				"resource": "wordpress.org/plugins",
+				"slug": "simple-local-avatars"
+			},
+			"options": {
+				"activate": true
+			}
+		},
+		{
+			"step": "installPlugin",
+			"pluginData": {
+				"resource": "wordpress.org/plugins",
+				"slug": "woocommerce"
+			},
+			"options": {
+				"activate": true
+			}
+		},
+		{
+			"step": "wp-cli",
+			"command": "wp eval-file /wordpress/wp-content/themes/plastc/demo/seed.php"
+		},
+		{
+			"step": "wp-cli",
+			"command": "wp eval-file /wordpress/wp-content/themes/plastc/demo/seed-shop.php"
+		},
+		{
+			"step": "login",
+			"username": "admin"
+		}
+	]
+}

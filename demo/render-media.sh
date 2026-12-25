@@ -56,7 +56,17 @@ for name in "$@"; do
 		continue
 	fi
 
-	run_chrome --force-device-scale-factor=2 --window-size=800,500 \
+	# Product pictures are square, and there are many of them, so they are packed tighter.
+	size=800,500
+	image_quality="$quality"
+	case "$name" in
+		shop-*)
+			size=800,800
+			image_quality="${QUALITY:-0.86}"
+			;;
+	esac
+
+	run_chrome --force-device-scale-factor=2 --window-size="$size" \
 		--screenshot="$work/shot.png" "file://$source"
 
 	cat > "$work/encode.html" <<- HTML
@@ -67,7 +77,7 @@ for name in "$@"; do
 			canvas.width = image.naturalWidth;
 			canvas.height = image.naturalHeight;
 			canvas.getContext( '2d' ).drawImage( image, 0, 0 );
-			document.querySelector( 'pre' ).textContent = canvas.toDataURL( 'image/jpeg', $quality );
+			document.querySelector( 'pre' ).textContent = canvas.toDataURL( 'image/jpeg', $image_quality );
 		};
 		</script>
 	HTML

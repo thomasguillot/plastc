@@ -2,7 +2,10 @@
 /**
  * Seeds the Plastc demo site. Safe to run more than once.
  *
- * Usage: wp eval-file wp-content/themes/plastc/demo/seed.php
+ * Usage: wp eval-file wp-content/themes/plastc/demo/seed.php [reset-plugins]
+ *
+ * With reset-plugins, every plugin is switched off except Simple Local Avatars,
+ * and WooCommerce once the shop has been seeded.
  *
  * @package Plastc
  */
@@ -204,6 +207,27 @@ update_option( 'thread_comments', 1 );
 update_option( 'show_avatars', 1 );
 update_option( 'blog_public', 0 );
 
+$shop_seeded = (bool) get_posts(
+	array(
+		'post_type'    => 'product',
+		'post_status'  => 'publish',
+		'meta_key'     => PLASTC_DEMO_KEY, // phpcs:ignore WordPress.DB.SlowDBQuery
+		'meta_value'   => 'product:', // phpcs:ignore WordPress.DB.SlowDBQuery
+		'meta_compare' => 'LIKE',
+		'numberposts'  => 1,
+		'fields'       => 'ids',
+	)
+);
+
+if ( in_array( 'reset-plugins', $args, true ) ) {
+	require_once ABSPATH . 'wp-admin/includes/plugin.php';
+	$keep = array( 'simple-local-avatars/simple-local-avatars.php' );
+	if ( $shop_seeded ) {
+		$keep[] = 'woocommerce/woocommerce.php';
+	}
+	deactivate_plugins( array_diff( get_option( 'active_plugins', array() ), $keep ) );
+}
+
 $defaults = array(
 	'post'          => array( 'hello-world' ),
 	'page'          => array( 'sample-page', 'privacy-policy' ),
@@ -378,6 +402,33 @@ foreach ( $site['navigation'] as $slug ) {
 			'kind'  => 'post-type',
 		)
 	) . ' /-->';
+}
+$shop_page = $shop_seeded ? (int) get_option( 'woocommerce_shop_page_id' ) : 0;
+if ( $shop_seeded ) {
+	$shop = json_decode( file_get_contents( __DIR__ . '/content/shop/shop.json' ), true );
+	foreach ( array( 'shop', 'cart', 'checkout', 'myaccount', 'refund_returns' ) as $name ) {
+		$page_id = (int) get_option( 'woocommerce_' . $name . '_page_id' );
+		if ( $page_id && get_post( $page_id ) ) {
+			wp_update_post(
+				array(
+					'ID'          => $page_id,
+					'post_author' => username_exists( $shop['page_author'] ),
+				)
+			);
+		}
+	}
+	if ( $shop_page && 'publish' === get_post_status( $shop_page ) ) {
+		$link = '<!-- wp:navigation-link ' . serialize_block_attributes(
+			array(
+				'label' => get_the_title( $shop_page ),
+				'type'  => 'page',
+				'id'    => $shop_page,
+				'url'   => wp_make_link_relative( get_permalink( $shop_page ) ),
+				'kind'  => 'post-type',
+			)
+		) . ' /-->';
+		array_splice( $links, $shop['menu_position'], 0, $link );
+	}
 }
 plastc_demo_upsert( 'navigation:primary', $navigation + array( 'post_content' => implode( "\n", $links ) ) );
 

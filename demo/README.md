@@ -7,12 +7,24 @@ The demo site is Plastc, a fictional web and product studio in the fictional cit
 The theme must be in `wp-content/themes/plastc`. With a Docker environment, replace `<container>` with the container name:
 
 ```sh
-docker exec <container> sh -c "cd /var/www/html && wp plugin deactivate --all --allow-root && wp eval-file wp-content/themes/plastc/demo/seed.php --allow-root"
+docker exec <container> sh -c "cd /var/www/html && wp eval-file wp-content/themes/plastc/demo/seed.php reset-plugins --allow-root"
 ```
 
-The seed activates the theme, so no other step is needed. Running it again updates the same content without creating duplicates, and puts back any demo page or post edited in wp-admin.
+The seed activates the theme, so no other step is needed. `reset-plugins` switches off every plugin except Simple Local Avatars, and WooCommerce once the shop has been seeded; leave it out to keep your plugins. Running it again updates the same content without creating duplicates, and puts back any demo page or post edited in wp-admin.
 
 Use it on a throwaway site only. It changes the site title, reading, discussion and permalink settings, and permanently deletes the default WordPress post, pages and menu, and the Uncategorized category.
+
+## Add the shop
+
+The studio also sells twelve molded desk objects. [`seed-shop.php`](seed-shop.php) adds them, and needs WooCommerce:
+
+```sh
+docker exec <container> sh -c "cd /var/www/html && wp plugin install woocommerce --allow-root && wp eval-file wp-content/themes/plastc/demo/seed-shop.php --allow-root"
+```
+
+The two seeds can run in either order, and more than once, without creating duplicates. The shop seed switches WooCommerce on. After it has run, `seed.php` keeps WooCommerce on, keeps Shop in the menu and gives the shop pages their demo author.
+
+It changes the WooCommerce settings of the site: address, currency, shipping, payments, reviews and account options. The two payment methods, pay on delivery and bank transfer, take no money, so an order can be placed from start to finish. The coupon is `WORKBENCH10`.
 
 ## Try it locally in Playground
 
@@ -23,6 +35,8 @@ npx @wp-playground/cli@latest server --blueprint=demo/blueprint-local.json --mou
 ```
 
 Open the address it prints. The mount is writable, so changes made to theme files inside Playground change your checkout. A change to the steps in `../blueprint.json` needs the same change here.
+
+The shop has its own blueprints, `../blueprint-shop.json` and [`blueprint-shop-local.json`](blueprint-shop-local.json), because WooCommerce and the product pictures make the start slower. Use the second one in the command above to run your checkout with the shop.
 
 ## Static copy
 
@@ -65,21 +79,30 @@ The seed activates it, imports the photos and assigns them. Without the plugin, 
 - One navigation menu, a site logo and site icon
 - 7 posts per page, so the journal has 2 pages
 
+With the shop:
+
+- 12 products in 4 categories, with 37 pictures, two attributes, tags, sizes and weights. Two are on sale, one is out of stock, and Tuner Radio comes in three colors
+- 14 reviews, one coupon, two shipping methods for the United States and one for everywhere else
+- The Shop, Cart, Checkout and My account pages, owned by a demo author, and Shop in the menu
+- 9 products per page, so the shop has 2 pages
+
 ## Change it
 
 | File | Holds |
 | --- | --- |
 | `content/pages/*.html`, `content/posts/*.html` | Block markup, one file for each page or post |
 | `content/site.json` | Titles, dates, authors, categories, tags, excerpts, comments, menu and settings |
-| `media/` | Images |
+| `content/shop/shop.json` | Products, categories, attributes, reviews, coupon, shipping, payments and shop settings |
+| `media/` | Images. Product pictures start with `shop-` |
 | `media/avatars/` | Author photos, one for each login. These are photographs, not rendered from `media-src/` |
 | `media-src/*.html` | Source of each image, one HTML file named after the image |
 | `media-src/plastc-parts.css` | Colors, shadows and parts the images share, taken from the Plastc library |
+| `media-src/plastc-shop.css` | The square stage of the product pictures and the parts only they use |
 | `render-media.sh` | Renders `media-src/` to `media/` |
 
 In page and post markup, `{{url:name}}` and `{{id:name}}` stand for the URL and attachment ID of `media/name`. The image must be listed under `media` in `content/site.json`.
 
-The images are HTML and CSS rendered at 1600 x 1000. After changing a source, render the images again from the theme folder on your computer, then run the seed. Rendering needs Google Chrome or Chromium; seeding does not.
+The images are HTML and CSS rendered at 1600 x 1000, and the product pictures at 1600 x 1600. After changing a source, render the images again from the theme folder on your computer, then run the seed. Rendering needs Google Chrome or Chromium; seeding does not.
 
 ```sh
 demo/render-media.sh

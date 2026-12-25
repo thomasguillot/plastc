@@ -1,0 +1,887 @@
+{
+	"settings": {
+		"woocommerce_store_address": "14 Pier Street",
+		"woocommerce_store_city": "Port Halden",
+		"woocommerce_default_country": "US:ME",
+		"woocommerce_store_postcode": "04999",
+		"woocommerce_currency": "USD",
+		"woocommerce_weight_unit": "lbs",
+		"woocommerce_dimension_unit": "in",
+		"woocommerce_calc_taxes": "no",
+		"woocommerce_enable_coupons": "yes",
+		"woocommerce_enable_reviews": "yes",
+		"woocommerce_review_rating_required": "yes",
+		"woocommerce_manage_stock": "yes",
+		"woocommerce_notify_low_stock_amount": "3",
+		"woocommerce_stock_format": "low_amount",
+		"woocommerce_hide_out_of_stock_items": "no",
+		"woocommerce_enable_guest_checkout": "yes",
+		"woocommerce_enable_checkout_login_reminder": "yes",
+		"woocommerce_enable_signup_and_login_from_checkout": "yes",
+		"woocommerce_enable_myaccount_registration": "yes",
+		"woocommerce_catalog_columns": 3,
+		"woocommerce_catalog_rows": 3,
+		"woocommerce_coming_soon": "no",
+		"woocommerce_store_pages_only": "no",
+		"woocommerce_allow_tracking": "no",
+		"woocommerce_show_marketplace_suggestions": "no",
+		"woocommerce_task_list_hidden": "yes"
+	},
+	"page_author": "nora-quist",
+	"attributes": {
+		"color": {
+			"label": "Color",
+			"terms": [
+				"Pebble",
+				"Smoke",
+				"Signal"
+			]
+		},
+		"power": {
+			"label": "Power",
+			"terms": [
+				"USB-C",
+				"AA batteries",
+				"None"
+			]
+		}
+	},
+	"categories": [
+		{
+			"slug": "time",
+			"name": "Time",
+			"image": "shop-gauge-clock-front.jpg",
+			"description": "Clocks, calendars and timers you set by hand and read from across the room."
+		},
+		{
+			"slug": "sound",
+			"name": "Sound",
+			"image": "shop-tuner-radio-pebble.jpg",
+			"description": "Radios, speakers and a metronome, each with one control that does one thing."
+		},
+		{
+			"slug": "tools",
+			"name": "Tools",
+			"image": "shop-label-maker-front.jpg",
+			"description": "Small machines for labeling, counting and switching things off at night."
+		},
+		{
+			"slug": "storage",
+			"name": "Storage",
+			"image": "shop-paper-tray-front.jpg",
+			"description": "Trays and racks that give paper, keys and pens a place to go back to."
+		}
+	],
+	"products": [
+		{
+			"slug": "dial-timer",
+			"name": "Dial Timer",
+			"sku": "PL-101",
+			"category": "time",
+			"tags": [
+				"desk",
+				"gifts"
+			],
+			"price": "48",
+			"color": [
+				"Pebble"
+			],
+			"power": "AA batteries",
+			"images": [
+				[
+					"shop-dial-timer-front.jpg",
+					"Square desk timer with a readout at 25:00 above a round dial and an orange key on top"
+				],
+				[
+					"shop-dial-timer-detail.jpg",
+					"Close view of the timer dial, its orange mark pointing at 25"
+				],
+				[
+					"shop-dial-timer-smoke.jpg",
+					"The dial timer in dark smoke plastic, set to 40 minutes"
+				]
+			],
+			"date": "2026-10-05",
+			"featured": true,
+			"sales": 420,
+			"stock": 34,
+			"weight": "0.9",
+			"size": [
+				"4.1",
+				"1.8",
+				"5.0"
+			],
+			"summary": "Turn the dial to the minutes you want. Press the orange key to start. That is the whole manual.",
+			"text": [
+				"We made this for ourselves, because every timer on a phone comes with a phone attached. The dial moves in one minute clicks up to an hour, and the readout counts down in figures you can see from the other side of the room.",
+				"The bell is a short, low tone that rings twice and stops."
+			],
+			"points": [
+				"One minute steps, up to 60 minutes",
+				"Low tone at the end, with a silent mode",
+				"Magnet on the back for a fridge or a filing cabinet",
+				"Two AA batteries last about a year"
+			],
+			"upsells": [
+				"slide-metronome",
+				"gauge-clock"
+			],
+			"cross": [
+				"keycap-set",
+				"key-rack"
+			]
+		},
+		{
+			"slug": "drum-calendar",
+			"name": "Drum Calendar",
+			"sku": "PL-102",
+			"category": "time",
+			"tags": [
+				"desk",
+				"gifts"
+			],
+			"price": "64",
+			"color": [
+				"Pebble"
+			],
+			"power": "AA batteries",
+			"images": [
+				[
+					"shop-drum-calendar-front.jpg",
+					"Desk calendar with three number drums showing Thursday 24 December"
+				],
+				[
+					"shop-drum-calendar-detail.jpg",
+					"Close view of the date drum turned to 24"
+				],
+				[
+					"shop-drum-calendar-smoke.jpg",
+					"The drum calendar in dark smoke plastic, showing Tuesday 8 September"
+				]
+			],
+			"date": "2026-11-16",
+			"featured": true,
+			"sales": 148,
+			"stock": 21,
+			"weight": "1.6",
+			"size": [
+				"7.4",
+				"2.6",
+				"5.1"
+			],
+			"summary": "Three printed drums for the day, the date and the month. Turn the wheel each morning.",
+			"text": [
+				"The drums are printed, not lit, so the date is readable in full sun and does not glow at night. A wheel on each side turns them, and a small orange mark shows the line to read.",
+				"The strip below keeps the week number and one short note of your own."
+			],
+			"points": [
+				"Printed drums, no backlight",
+				"Week number and a 16 character note",
+				"Leap years are up to you",
+				"The strip needs two AA batteries; the drums need none"
+			],
+			"upsells": [
+				"gauge-clock"
+			],
+			"cross": [
+				"paper-tray"
+			]
+		},
+		{
+			"slug": "gauge-clock",
+			"name": "Gauge Clock",
+			"sku": "PL-103",
+			"category": "time",
+			"tags": [
+				"wall"
+			],
+			"price": "72",
+			"color": [
+				"Pebble"
+			],
+			"power": "AA batteries",
+			"images": [
+				[
+					"shop-gauge-clock-front.jpg",
+					"Round wall clock with dark hands, an orange second hand and a small readout at 10:09"
+				],
+				[
+					"shop-gauge-clock-detail.jpg",
+					"Close view of the clock hands and the numbers from 12 to 4"
+				],
+				[
+					"shop-gauge-clock-smoke.jpg",
+					"The gauge clock in dark smoke plastic, at 7:24"
+				]
+			],
+			"date": "2026-06-15",
+			"featured": false,
+			"sales": 96,
+			"stock": 12,
+			"weight": "2.1",
+			"size": [
+				"11.0",
+				"1.7",
+				"11.0"
+			],
+			"summary": "A wall clock drawn like a pressure gauge, with a small readout for people who prefer figures.",
+			"text": [
+				"The face sits below the rim, so the glass never catches the window. The second hand sweeps instead of ticking, which matters more than you would think in a quiet room."
+			],
+			"points": [
+				"Silent sweep movement",
+				"Eleven inches across",
+				"Hangs on one screw, which is in the box",
+				"One AA battery"
+			],
+			"upsells": [
+				"drum-calendar"
+			],
+			"cross": [
+				"dial-timer"
+			]
+		},
+		{
+			"slug": "tuner-radio",
+			"name": "Tuner Radio",
+			"sku": "PL-201",
+			"category": "sound",
+			"tags": [
+				"gifts"
+			],
+			"price": "148",
+			"power": "USB-C",
+			"variable": [
+				{
+					"color": "Pebble",
+					"price": "148",
+					"stock": 14,
+					"image": "shop-tuner-radio-pebble.jpg"
+				},
+				{
+					"color": "Smoke",
+					"price": "148",
+					"stock": 9,
+					"image": "shop-tuner-radio-smoke.jpg"
+				},
+				{
+					"color": "Signal",
+					"price": "158",
+					"stock": 3,
+					"image": "shop-tuner-radio-signal.jpg"
+				}
+			],
+			"images": [
+				[
+					"shop-tuner-radio-pebble.jpg",
+					"Radio with a tuning scale at 94.3, four preset keys, a speaker grille and a large knob"
+				],
+				[
+					"shop-tuner-radio-detail.jpg",
+					"Close view of the preset keys and the tuning knob"
+				],
+				[
+					"shop-tuner-radio-smoke.jpg",
+					"The tuner radio in dark smoke plastic, set to 101.5"
+				],
+				[
+					"shop-tuner-radio-signal.jpg",
+					"The tuner radio in signal orange, set to 98.1"
+				]
+			],
+			"date": "2026-09-01",
+			"featured": true,
+			"sales": 187,
+			"weight": "3.2",
+			"size": [
+				"8.6",
+				"2.9",
+				"6.1"
+			],
+			"summary": "An FM radio with a real tuning knob and four keys for the stations you listen to.",
+			"text": [
+				"Turn the knob and the needle moves along the scale. Hold a key for two seconds to keep the station. There is no app, no account and nothing to update.",
+				"The speaker is a single three inch driver behind the grille. It is tuned for voices first, so the news is clear at low volume."
+			],
+			"points": [
+				"FM, 88 to 108 MHz",
+				"Four presets",
+				"Headphone jack on the back",
+				"USB-C cable in the box"
+			],
+			"upsells": [
+				"desk-speaker"
+			],
+			"cross": [
+				"slide-metronome"
+			]
+		},
+		{
+			"slug": "desk-speaker",
+			"name": "Desk Speaker",
+			"sku": "PL-202",
+			"category": "sound",
+			"tags": [
+				"desk"
+			],
+			"price": "96",
+			"sale": "78",
+			"color": [
+				"Pebble"
+			],
+			"power": "USB-C",
+			"images": [
+				[
+					"shop-desk-speaker-front.jpg",
+					"Upright speaker with a round grille, a power lamp and an orange volume slider"
+				],
+				[
+					"shop-desk-speaker-detail.jpg",
+					"Close view of the volume slider"
+				],
+				[
+					"shop-desk-speaker-smoke.jpg",
+					"The desk speaker in dark smoke plastic"
+				]
+			],
+			"date": "2026-04-20",
+			"featured": false,
+			"sales": 131,
+			"stock": 18,
+			"weight": "2.4",
+			"size": [
+				"4.8",
+				"4.4",
+				"6.5"
+			],
+			"summary": "One round driver, one slider, one lamp. It plays whatever you plug into it.",
+			"text": [
+				"Desk Speaker was the first thing we molded, and the slider is still our favorite part. It moves with a little weight, so it stays where you leave it.",
+				"Pair a phone by holding the lamp, or use the cable on the back."
+			],
+			"points": [
+				"Bluetooth and a 3.5 mm input",
+				"About 12 hours on a charge",
+				"The lamp turns amber when the battery is low",
+				"Two of them pair as left and right"
+			],
+			"upsells": [
+				"tuner-radio"
+			],
+			"cross": [
+				"dial-timer"
+			]
+		},
+		{
+			"slug": "slide-metronome",
+			"name": "Slide Metronome",
+			"sku": "PL-203",
+			"category": "sound",
+			"tags": [
+				"gifts"
+			],
+			"price": "54",
+			"color": [
+				"Pebble"
+			],
+			"power": "AA batteries",
+			"images": [
+				[
+					"shop-slide-metronome-front.jpg",
+					"Tall metronome with a readout at 76, four lamps and a slider set to Andante"
+				],
+				[
+					"shop-slide-metronome-detail.jpg",
+					"Close view of the slider at the Andante mark"
+				],
+				[
+					"shop-slide-metronome-smoke.jpg",
+					"The slide metronome in dark smoke plastic, set to 144"
+				]
+			],
+			"date": "2026-12-01",
+			"featured": false,
+			"sales": 42,
+			"stock": 25,
+			"weight": "0.8",
+			"size": [
+				"3.2",
+				"1.4",
+				"6.8"
+			],
+			"summary": "Push the slider to a tempo. Four lamps show the beat, with or without the click.",
+			"text": [
+				"The names on the scale are the old ones, from Largo to Presto, and the readout has the number for everyone else. The click is a wooden sound, recorded from a real metronome that belongs to our neighbor."
+			],
+			"points": [
+				"40 to 208 beats per minute",
+				"2, 3 or 4 beats to the bar",
+				"Silent mode with lamps only",
+				"Two AA batteries"
+			],
+			"upsells": [
+				"dial-timer"
+			],
+			"cross": [
+				"desk-speaker"
+			]
+		},
+		{
+			"slug": "label-maker",
+			"name": "Label Maker",
+			"sku": "PL-301",
+			"category": "tools",
+			"tags": [
+				"desk",
+				"gifts"
+			],
+			"price": "58",
+			"color": [
+				"Pebble"
+			],
+			"power": "AA batteries",
+			"images": [
+				[
+					"shop-label-maker-front.jpg",
+					"Handheld label maker with letter keys, printing an orange label that says Sugar"
+				],
+				[
+					"shop-label-maker-detail.jpg",
+					"Closer view of the letter keys and the label leaving the machine"
+				],
+				[
+					"shop-label-maker-smoke.jpg",
+					"The label maker in dark smoke plastic, printing a green label that says Film"
+				]
+			],
+			"date": "2026-08-10",
+			"featured": true,
+			"sales": 264,
+			"stock": 40,
+			"weight": "1.1",
+			"size": [
+				"3.9",
+				"1.9",
+				"6.6"
+			],
+			"summary": "Round keys, one line of type and a tape that sticks to jars, cables and drawers.",
+			"text": [
+				"It prints one typeface in one size, because that is what makes a shelf of labels look like it belongs together. The tape is matte, wipes clean and comes off without leaving a mark."
+			],
+			"points": [
+				"Half inch tape, 26 feet to a roll",
+				"Letters, figures and basic punctuation",
+				"One orange roll in the box",
+				"Four AA batteries"
+			],
+			"upsells": [
+				"tally-counter"
+			],
+			"cross": [
+				"keycap-set"
+			]
+		},
+		{
+			"slug": "tally-counter",
+			"name": "Tally Counter",
+			"sku": "PL-302",
+			"category": "tools",
+			"tags": [
+				"gifts"
+			],
+			"price": "24",
+			"color": [
+				"Pebble"
+			],
+			"power": "None",
+			"images": [
+				[
+					"shop-tally-counter-front.jpg",
+					"Counter with four number drums at 0427 and a large orange key on top"
+				],
+				[
+					"shop-tally-counter-detail.jpg",
+					"Close view of the number drums"
+				],
+				[
+					"shop-tally-counter-smoke.jpg",
+					"The tally counter in dark smoke plastic, at 1086"
+				]
+			],
+			"date": "2026-05-18",
+			"featured": false,
+			"sales": 309,
+			"stock": 58,
+			"weight": "0.4",
+			"size": [
+				"3.0",
+				"1.5",
+				"3.6"
+			],
+			"summary": "Press the orange key and the number goes up by one. Good for doors, laps and birds.",
+			"text": [
+				"Four drums, one key, one wheel to set it back to zero. Slide the switch to Hold and the key stops counting, so nothing moves in a pocket."
+			],
+			"points": [
+				"Counts to 9,999",
+				"No batteries",
+				"Hold switch",
+				"Loop for a lanyard"
+			],
+			"upsells": [
+				"label-maker"
+			],
+			"cross": [
+				"key-rack"
+			]
+		},
+		{
+			"slug": "switch-panel",
+			"name": "Switch Panel",
+			"sku": "PL-303",
+			"category": "tools",
+			"tags": [
+				"desk"
+			],
+			"price": "69",
+			"color": [
+				"Pebble"
+			],
+			"power": "USB-C",
+			"images": [
+				[
+					"shop-switch-panel-front.jpg",
+					"Panel of four switches named Lamp, Radio, Heater and Fan, next to a round All off key"
+				],
+				[
+					"shop-switch-panel-detail.jpg",
+					"Close view of three switches, two of them on"
+				],
+				[
+					"shop-switch-panel-smoke.jpg",
+					"The switch panel in dark smoke plastic, with one switch on"
+				]
+			],
+			"date": "2026-07-06",
+			"featured": false,
+			"sales": 73,
+			"stock": 0,
+			"weight": "1.3",
+			"size": [
+				"8.8",
+				"1.6",
+				"5.6"
+			],
+			"summary": "Four switches for four plugs, and one key that turns the whole desk off.",
+			"text": [
+				"Pair each switch with a smart plug and write what it does on the strip below. When you leave, press the orange key once.",
+				"The next batch is molded in February."
+			],
+			"points": [
+				"Works with Matter plugs",
+				"Name strip under each switch",
+				"Lamps show what is on",
+				"USB-C powered"
+			],
+			"upsells": [
+				"label-maker"
+			],
+			"cross": [
+				"desk-speaker"
+			]
+		},
+		{
+			"slug": "key-rack",
+			"name": "Key Rack",
+			"sku": "PL-401",
+			"category": "storage",
+			"tags": [
+				"wall"
+			],
+			"price": "42",
+			"color": [
+				"Pebble"
+			],
+			"power": "AA batteries",
+			"images": [
+				[
+					"shop-key-rack-front.jpg",
+					"Rack with four recesses, three numbered key tags hanging and one empty peg"
+				],
+				[
+					"shop-key-rack-detail.jpg",
+					"Close view of an orange key tag with the number 2"
+				],
+				[
+					"shop-key-rack-smoke.jpg",
+					"The key rack in dark smoke plastic, with all four tags in"
+				]
+			],
+			"date": "2026-03-23",
+			"featured": false,
+			"sales": 88,
+			"stock": 27,
+			"weight": "1.4",
+			"size": [
+				"9.0",
+				"1.3",
+				"5.4"
+			],
+			"summary": "Four pegs, four numbered tags and a readout that says how many keys are home.",
+			"text": [
+				"Hang it by the door. The readout counts the tags on the pegs, so you know from the hall whether someone still has the bike key."
+			],
+			"points": [
+				"Four tags, one of them orange",
+				"Two screws and a paper template in the box",
+				"Beeps once if a tag is out after ten",
+				"Two AA batteries"
+			],
+			"upsells": [
+				"paper-tray"
+			],
+			"cross": [
+				"label-maker"
+			]
+		},
+		{
+			"slug": "paper-tray",
+			"name": "Paper Tray",
+			"sku": "PL-402",
+			"category": "storage",
+			"tags": [
+				"desk"
+			],
+			"price": "36",
+			"sale": "28",
+			"color": [
+				"Pebble"
+			],
+			"power": "None",
+			"images": [
+				[
+					"shop-paper-tray-front.jpg",
+					"Desk tray with a stack of paper, a slot for two pens and a small dish of round buttons"
+				],
+				[
+					"shop-paper-tray-detail.jpg",
+					"Close view of the pen slot and the small dish"
+				],
+				[
+					"shop-paper-tray-smoke.jpg",
+					"The paper tray in dark smoke plastic, holding a second draft"
+				]
+			],
+			"date": "2026-02-16",
+			"featured": false,
+			"sales": 119,
+			"stock": 33,
+			"weight": "1.8",
+			"size": [
+				"10.2",
+				"1.6",
+				"12.4"
+			],
+			"summary": "A place for the paper you are working on, two pens and the small things in your pocket.",
+			"text": [
+				"It holds about eighty sheets, letter or A4, with a cut in the front edge so you can pick up the last one. Trays stack, and the feet lock into the one below."
+			],
+			"points": [
+				"Letter and A4",
+				"Stacks up to five high",
+				"Felt feet",
+				"Wipes clean with a damp cloth"
+			],
+			"upsells": [
+				"key-rack"
+			],
+			"cross": [
+				"tally-counter"
+			]
+		},
+		{
+			"slug": "keycap-set",
+			"name": "Keycap Set",
+			"sku": "PL-403",
+			"category": "storage",
+			"tags": [
+				"desk",
+				"gifts"
+			],
+			"price": "32",
+			"color": [
+				"Pebble"
+			],
+			"power": "None",
+			"images": [
+				[
+					"shop-keycap-set-front.jpg",
+					"Tray of fifteen keycaps with an orange escape key and a green go key"
+				],
+				[
+					"shop-keycap-set-detail.jpg",
+					"Close view of the orange escape key and its neighbors"
+				],
+				[
+					"shop-keycap-set-smoke.jpg",
+					"The keycap set in dark smoke plastic"
+				]
+			],
+			"date": "2026-12-08",
+			"featured": true,
+			"sales": 57,
+			"stock": 46,
+			"weight": "0.5",
+			"size": [
+				"6.0",
+				"1.0",
+				"6.0"
+			],
+			"summary": "Fifteen caps in a tray that doubles as a dish. One orange escape, one green go.",
+			"text": [
+				"The caps are cast thick, so they sound lower than the ones that came with your keyboard. The legends are molded through and will not wear off."
+			],
+			"points": [
+				"Fits MX style switches",
+				"Double shot legends",
+				"Cap puller included",
+				"The tray is part of the set"
+			],
+			"upsells": [
+				"label-maker"
+			],
+			"cross": [
+				"paper-tray"
+			]
+		}
+	],
+	"reviews": [
+		[
+			"dial-timer",
+			"Maren Holt",
+			5,
+			"2026-10-19 09:12:00",
+			"It lives on the fridge and has replaced three apps. The orange key is very satisfying."
+		],
+		[
+			"dial-timer",
+			"Gus Ferreira",
+			5,
+			"2026-11-02 18:40:00",
+			"Bought one for my workshop, then one for my daughter, who practices piano by it."
+		],
+		[
+			"dial-timer",
+			"Lena Ortiz",
+			4,
+			"2026-11-21 14:05:00",
+			"Lovely thing. The tone is a little quiet for our kitchen, so I keep it closer now."
+		],
+		[
+			"tuner-radio",
+			"Tomas Birk",
+			5,
+			"2026-09-22 07:55:00",
+			"You turn it on and it is a radio. I had forgotten that was possible."
+		],
+		[
+			"tuner-radio",
+			"Ada Whitlock",
+			4,
+			"2026-10-30 20:18:00",
+			"Great for speech. For music I would pick the bigger speaker, but the knob makes up for a lot."
+		],
+		[
+			"tuner-radio",
+			"Joel Santos",
+			5,
+			"2026-12-03 11:26:00",
+			"The orange one is the best looking object in my house, and that includes me."
+		],
+		[
+			"label-maker",
+			"Lena Ortiz",
+			5,
+			"2026-08-29 10:30:00",
+			"Our whole library shelf is labeled. It took one afternoon and one roll."
+		],
+		[
+			"label-maker",
+			"Ivo Marsh",
+			4,
+			"2026-10-11 16:44:00",
+			"Good keys and good tape. I would like a lowercase option."
+		],
+		[
+			"tally-counter",
+			"Priit Aldous",
+			5,
+			"2026-06-27 08:20:00",
+			"I count seabirds with it. 1,086 last Sunday, and no flat battery."
+		],
+		[
+			"drum-calendar",
+			"Nell Okoro",
+			5,
+			"2026-12-10 09:02:00",
+			"Turning the wheel is now the first thing I do at work."
+		],
+		[
+			"gauge-clock",
+			"Gus Ferreira",
+			4,
+			"2026-08-14 12:15:00",
+			"Easy to read and silent. The rim collects a bit of dust."
+		],
+		[
+			"desk-speaker",
+			"Ada Whitlock",
+			5,
+			"2026-07-08 19:33:00",
+			"Clear, warm, and the slider stays put."
+		],
+		[
+			"paper-tray",
+			"Maren Holt",
+			4,
+			"2026-05-06 13:48:00",
+			"Holds everything on my desk that is not a cup."
+		],
+		[
+			"keycap-set",
+			"Joel Santos",
+			5,
+			"2026-12-18 21:10:00",
+			"The escape key alone is worth it."
+		]
+	],
+	"coupon": {
+		"code": "WORKBENCH10",
+		"type": "percent",
+		"amount": "10",
+		"description": "10% off the first order."
+	},
+	"shipping": {
+		"us": {
+			"name": "United States",
+			"flat": "6.00",
+			"free_min": "75"
+		},
+		"world": {
+			"flat": "18.00"
+		}
+	},
+	"payments": {
+		"cod": {
+			"title": "Pay on delivery",
+			"description": "Pay the courier in cash or by card when the parcel arrives.",
+			"instructions": "Pay the courier in cash or by card when the parcel arrives."
+		},
+		"bacs": {
+			"title": "Bank transfer",
+			"description": "We send the bank details by email and ship when the payment lands.",
+			"instructions": "Use your order number as the payment reference."
+		}
+	},
+	"menu_position": 1
+}
