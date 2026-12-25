@@ -24,7 +24,7 @@ if ( ! function_exists( 'plastc_woocommerce_setup' ) ) :
 				'thumbnail_image_width' => 600,
 				'single_image_width'    => 1000,
 				'product_grid'          => array(
-					'default_columns' => 3,
+					'default_columns' => 2,
 					'default_rows'    => 4,
 				),
 			)
@@ -51,7 +51,7 @@ if ( ! function_exists( 'plastc_woocommerce_enqueue_styles' ) ) :
 			'plastc-woocommerce',
 			get_parent_theme_file_uri( 'assets/css/woocommerce.css' ),
 			array( 'plastc-style' ),
-			wp_get_theme( get_template() )->get( 'Version' )
+			plastc_asset_version( 'assets/css/woocommerce.css' )
 		);
 	}
 endif;
@@ -76,6 +76,83 @@ add_filter( 'hooked_block_types', 'plastc_unhook_header_blocks', 20 );
 
 // The single product template has a block for upsells, so the classic list would repeat them.
 remove_action( 'woocommerce_after_single_product_summary', 'woocommerce_upsell_display', 15 );
+
+if ( ! function_exists( 'plastc_related_products_without_upsells' ) ) :
+	/**
+	 * Leaves a product's upsells out of its related products.
+	 *
+	 * The single product template lists both, one under the other.
+	 *
+	 * @since Plastc 1.0.0
+	 *
+	 * @param int[] $related    Related product IDs.
+	 * @param int   $product_id The product they are related to.
+	 * @return int[] Related product IDs, without the upsells.
+	 */
+	function plastc_related_products_without_upsells( $related, $product_id ) {
+		$product = wc_get_product( $product_id );
+
+		return $product ? array_values( array_diff( (array) $related, $product->get_upsell_ids() ) ) : $related;
+	}
+endif;
+add_filter( 'woocommerce_related_products', 'plastc_related_products_without_upsells', 10, 2 );
+
+if ( ! function_exists( 'plastc_register_shop_block_styles' ) ) :
+	/**
+	 * Registers the Key style, which puts a product filter behind a key.
+	 *
+	 * @since Plastc 1.0.0
+	 *
+	 * @return void
+	 */
+	function plastc_register_shop_block_styles() {
+		foreach ( array( 'price', 'attribute', 'taxonomy', 'rating', 'status' ) as $filter ) {
+			register_block_style(
+				'woocommerce/product-filter-' . $filter,
+				array(
+					'name'  => 'key',
+					'label' => __( 'Key', 'plastc' ),
+				)
+			);
+			add_filter( 'render_block_woocommerce/product-filter-' . $filter, 'plastc_render_filter_key', 10, 2 );
+		}
+	}
+endif;
+add_action( 'init', 'plastc_register_shop_block_styles' );
+
+if ( ! function_exists( 'plastc_render_filter_key' ) ) :
+	/**
+	 * Puts a filter in the Key style in a popover, opened by a key with its heading.
+	 *
+	 * The browser does the rest: the key says whether it is open, Escape or a
+	 * click elsewhere closes it, and the focus goes back to the key. On small
+	 * screens, where WooCommerce lists the filters in an overlay, the
+	 * stylesheet hides the key and shows the filter in place.
+	 *
+	 * @since Plastc 1.0.0
+	 *
+	 * @param string $block_content Markup of the filter.
+	 * @param array  $block         The parsed block.
+	 * @return string Markup with the key and the popover.
+	 */
+	function plastc_render_filter_key( $block_content, $block ) {
+		$classes = isset( $block['attrs']['className'] ) ? explode( ' ', $block['attrs']['className'] ) : array();
+		if ( ! in_array( 'is-style-key', $classes, true ) ) {
+			return $block_content;
+		}
+
+		if ( ! preg_match( '#^(\s*<div[^>]*>)(\s*<h[1-6][^>]*>(.*?)</h[1-6]>.*)(</div>\s*)$#s', $block_content, $parts ) ) {
+			return $block_content;
+		}
+
+		$id = wp_unique_prefixed_id( 'plastc-filter-' );
+
+		return $parts[1]
+			. '<button type="button" class="plastc-key" popovertarget="' . esc_attr( $id ) . '">' . esc_html( wp_strip_all_tags( $parts[3] ) ) . '</button>'
+			. '<div class="plastc-key-panel" id="' . esc_attr( $id ) . '" popover>' . $parts[2] . '</div>'
+			. $parts[4];
+	}
+endif;
 
 if ( ! function_exists( 'plastc_exclude_shop_utility_pages' ) ) :
 	/**

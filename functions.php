@@ -20,6 +20,26 @@ if ( ! function_exists( 'plastc_setup' ) ) :
 endif;
 add_action( 'after_setup_theme', 'plastc_setup' );
 
+if ( ! function_exists( 'plastc_asset_version' ) ) :
+	/**
+	 * Returns a version for a stylesheet that changes when the file does.
+	 *
+	 * With the theme version alone, browsers keep an edited file from their
+	 * cache until the next release.
+	 *
+	 * @since Plastc 1.0.0
+	 *
+	 * @param string $file Path of the file, from the theme folder.
+	 * @return string The theme version, followed by when the file last changed.
+	 */
+	function plastc_asset_version( $file ) {
+		$version = wp_get_theme( get_template() )->get( 'Version' );
+		$path    = get_parent_theme_file_path( $file );
+
+		return is_readable( $path ) ? $version . '-' . filemtime( $path ) : $version;
+	}
+endif;
+
 if ( ! function_exists( 'plastc_enqueue_styles' ) ) :
 	/**
 	 * Enqueues the theme stylesheet.
@@ -33,7 +53,7 @@ if ( ! function_exists( 'plastc_enqueue_styles' ) ) :
 			'plastc-style',
 			get_parent_theme_file_uri( 'style.css' ),
 			array(),
-			wp_get_theme( get_template() )->get( 'Version' )
+			plastc_asset_version( 'style.css' )
 		);
 
 		// Let WordPress inline the stylesheet, so it is not a render-blocking request.
@@ -73,6 +93,7 @@ if ( ! function_exists( 'plastc_register_block_styles' ) ) :
 			),
 			'core/columns'     => array(
 				'seams' => __( 'Seams', 'plastc' ),
+				'bays'  => __( 'Bays', 'plastc' ),
 			),
 			'core/paragraph'   => array(
 				'badge'        => __( 'Badge', 'plastc' ),

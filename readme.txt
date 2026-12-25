@@ -21,7 +21,7 @@ The theme is light by default and ships a Dark style. It has no build step. Pres
 
 * Button: Signal, Go, Quiet, Danger (the default button is the raised part).
 * Group and Column: Panel, Panel featured, Well, LCD. Group also has Alert and Alert danger.
-* Columns: Seams.
+* Columns: Seams, Bays.
 * Paragraph: Badge (plain, OK, warn, danger and signal lamps), Tag, Engraved, Hint.
 * Heading: Display, Engraved. Post Title and Query Title: Display.
 * List: Check list, Timeline, Description list, Logo strip.
@@ -29,13 +29,24 @@ The theme is light by default and ships a Dark style. It has no build step. Pres
 
 In a Timeline list, put the time of an entry in italics to set it on its own line. In a Description list, put the value in bold.
 
+== Layouts ==
+
+* The posts page opens with the newest post in a large panel. The others follow as a log: the date in a readout, the category, the title, a line of text, the author and the picture. Archives and search results use the same log.
+* The categories are a row of keys above the log, next to a search field.
+* An article opens with a wide panel: a label strip with the date, the author, the reading time and the category, then the title beside the picture. The text is a narrow column, and two large keys lead to the posts before and after it.
+* The menu folds into a round key at 781 pixels wide and below. With WooCommerce active the header also holds the cart and account keys, and the menu folds at 1023 pixels and below.
+
 == WooCommerce ==
 
 Plastc works with and without WooCommerce. With it active the theme adds:
 
 * Templates: product catalog (also used for categories, tags, brands and attributes), product search results, single product, cart, checkout, order confirmation and coming soon, plus the Mini-Cart and Checkout Header parts.
 * A cart key with a count and an account key in the header, and both in the small-screen menu.
-* Styles for the WooCommerce blocks and for My account: prices as LCD readouts, stock and order status as lamps, quantities as a stepper of two keys, filters, notices, forms and tables.
+* A catalog with a control panel across the top: the name, a readout of the results, a key for each category, and keys that open the price, attribute, rating and stock filters. The products are wide panels, two to a row.
+* A Key block style for the WooCommerce product filters, which puts a filter behind a key.
+* A product page as one panel: the name, the picture and its keys, then a deck with the price, the options and the button. The description, the specifications, the reviews and the related products follow.
+* An order summary that looks like a printed receipt, in the cart, the checkout and the order confirmation.
+* Styles for the WooCommerce blocks and for My account: prices as LCD readouts, stock and order status as lamps, quantities as a stepper of two keys, notices, forms and tables.
 * Nine patterns: product hero, featured products, new arrivals, best sellers, categories, sale band, reviews, shipping and returns, and a store home page.
 
 Without WooCommerce none of these load. A header you saved in the Site Editor before installing WooCommerce does not get the two keys by itself: reset the header, or add the Mini-Cart and Customer account blocks.
@@ -44,7 +55,7 @@ Tested with WooCommerce 11.4.1. The scripts on shop pages are WooCommerce's own.
 
 == Not included ==
 
-Parts of the library that need JavaScript or have no block to sit on are left out: menus, dialogs, tabs, comboboxes, the calendar, toasts, the segmented control as a filter, and the light and dark switch. Use the Dark style in the Site Editor instead of the switch. The sheets are the small-screen menu, which WordPress's Navigation block opens and closes, and in a shop the cart and the product filters, which WooCommerce opens and closes.
+Parts of the library that need JavaScript or have no block to sit on are left out: menus, dialogs, tabs, comboboxes, the calendar, toasts, and the light and dark switch. Use the Dark style in the Site Editor instead of the switch. The sheets are the small-screen menu, which WordPress's Navigation block opens and closes, and in a shop the cart and the product filters, which WooCommerce opens and closes.
 
 == Changelog ==
 

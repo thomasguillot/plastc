@@ -4,7 +4,7 @@
  * Slug: plastc/shop-featured
  * Categories: plastc
  * Keywords: products, featured, shop
- * Description: Four products marked as featured, as cards, under a heading and a link to the shop.
+ * Description: Four products marked as featured, as rows of a rack, under a heading and a link to the shop.
  *
  * @package Plastc
  * @since Plastc 1.0.0
@@ -24,19 +24,27 @@
 <!-- /wp:buttons --></div>
 <!-- /wp:group -->
 
-<!-- wp:woocommerce/product-collection {"queryId":22,"query":{"perPage":4,"pages":1,"offset":0,"postType":"product","order":"asc","orderBy":"title","search":"","exclude":[],"inherit":false,"taxQuery":{},"isProductCollectionBlock":true,"featured":true,"woocommerceOnSale":false,"woocommerceStockStatus":["instock","onbackorder"],"woocommerceAttributes":[],"woocommerceHandPickedProducts":[],"filterable":false},"tagName":"div","displayLayout":{"type":"flex","columns":4,"shrinkColumns":true},"dimensions":{"widthType":"fill"},"collection":"woocommerce/product-collection/featured","hideControls":["inherit"],"queryContextIncludes":["collection"]} -->
-<div class="wp-block-woocommerce-product-collection"><!-- wp:woocommerce/product-template -->
-<!-- wp:woocommerce/product-image {"showSaleBadge":false,"imageSizing":"thumbnail","aspectRatio":"1"} -->
+<!-- wp:woocommerce/product-collection {"queryId":22,"query":{"perPage":4,"pages":1,"offset":0,"postType":"product","order":"asc","orderBy":"title","search":"","exclude":[],"inherit":false,"taxQuery":{},"isProductCollectionBlock":true,"featured":true,"woocommerceOnSale":false,"woocommerceStockStatus":["instock","onbackorder"],"woocommerceAttributes":[],"woocommerceHandPickedProducts":[],"filterable":false},"tagName":"div","displayLayout":{"type":"flex","columns":2,"shrinkColumns":true},"dimensions":{"widthType":"fill"},"collection":"woocommerce/product-collection/featured","hideControls":["inherit"],"queryContextIncludes":["collection"],"className":"plastc-rack"} -->
+<div class="wp-block-woocommerce-product-collection plastc-rack"><!-- wp:woocommerce/product-template -->
+<!-- wp:group {"className":"plastc-module is-compact","layout":{"type":"default"}} -->
+<div class="wp-block-group plastc-module is-compact"><!-- wp:woocommerce/product-image {"showProductLink":false,"showSaleBadge":false,"imageSizing":"thumbnail","aspectRatio":"1"} -->
 <!-- wp:woocommerce/product-sale-badge {"align":"left"} /-->
 <!-- /wp:woocommerce/product-image -->
 
-<!-- wp:post-title {"level":3,"isLink":true,"__woocommerceNamespace":"woocommerce/product-title"} /-->
+<!-- wp:group {"className":"plastc-module-face","layout":{"type":"default"}} -->
+<div class="wp-block-group plastc-module-face"><!-- wp:post-title {"level":3,"isLink":true,"__woocommerceNamespace":"woocommerce/product-title"} /-->
 
-<!-- wp:woocommerce/product-stock-indicator /-->
+<!-- wp:group {"className":"is-style-lcd","layout":{"type":"default"}} -->
+<div class="wp-block-group is-style-lcd"><!-- wp:woocommerce/product-price /--></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
 
-<!-- wp:woocommerce/product-price /-->
+<!-- wp:group {"className":"plastc-module-foot","layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"space-between"}} -->
+<div class="wp-block-group plastc-module-foot"><!-- wp:woocommerce/product-stock-indicator /-->
 
-<!-- wp:woocommerce/product-button /-->
+<!-- wp:woocommerce/product-button /--></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
 <!-- /wp:woocommerce/product-template --></div>
 <!-- /wp:woocommerce/product-collection --></div>
 <!-- /wp:group -->

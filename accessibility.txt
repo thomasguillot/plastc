@@ -46,10 +46,21 @@ Shop screens, tested separately with WooCommerce 11.4.1 active, with axe-core 4.
 * Horizontal scrolling at nine widths from 320 to 1280, and right to left at 1280 and 390: none on any shop screen.
 * Forced colors, by emulation, on the catalog, a product, the checkout and login.
 
+Page layouts, tested after the catalog, the product page, the blog list and the single post were laid out again, on the demo site with WooCommerce 11.4.1, with axe-core and headless Chromium:
+
+* axe-core on the catalog, a product category, two products, product search results, the blog list, a post, a category archive, search results, three pages and the 404 page, in both styles at 1280 and 390 wide. One WCAG rule fails, "aria-prohibited-attr", on the stars of the rating filter while its popover is open: that markup is WooCommerce's. The best-practice rule "heading-order" fails on one page of the demo content, not in a template.
+* The product filters with the keyboard. Each category is a checkbox drawn as a key. The other keys are buttons that open a native popover: Enter opens it, the browser reports it as expanded, Tab goes to the first control inside, and Escape closes it and returns the focus to the key. The focus stays where it was after a filter is applied. The chosen filters are listed with a remove button each and a Clear all button.
+* Removing a filter from that list, or clearing all of them, takes the focused button off the page, and the focus goes back to the start of the page. That is how WooCommerce's blocks work.
+* Filtering by category, price, color, power, rating and stock; sorting; the next page of products; the filters overlay at 390 wide; choosing a variation, adding it to the cart and placing an order.
+* Tabbing through the filters, the product page and the blog list: every stop has a visible focus indicator. In the product gallery the thumbnails are reached before the picture, although they are placed after it.
+* Each row of the blog list is one large target for its post, and the category in it stays a separate link.
+* Contrast of the new text pairs, computed from the token values: 6.5:1 or more in both styles.
+* Horizontal scrolling at fourteen widths from 320 to 1440 on fourteen pages: none.
+
 == Known Limitations ==
 
-* The front page template and the previous and next post links were added after the runs above. They were checked with axe-core at both widths in both styles, not with the full set of checks.
-* In the shop: the cart drawer, the product filters drawer and the picture viewer are WooCommerce's dialogs. Their focus handling and announcements were not tested beyond opening them.
+* The front page template was added after the first runs above. It was checked with axe-core at both widths in both styles, not with the full set of checks. The page layouts were not checked again with text spacing overrides, and forced colors were checked by looking at four screens only.
+* In the shop: the cart drawer, the product filters overlay on small screens and the picture viewer are WooCommerce's dialogs. Their focus handling and announcements were not tested beyond opening them.
 * No screen reader testing. Announcements, reading order and the wording of names were not checked by ear.
 * Tested in Chromium only. Forced colours was emulated, not tested on Windows High Contrast.
 * Submenus, inline or inside the small-screen menu, were not tested: the test site had none.

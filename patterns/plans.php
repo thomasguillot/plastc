@@ -4,7 +4,7 @@
  * Slug: plastc/plans
  * Categories: plastc
  * Keywords: pricing, plans, price
- * Description: Three plans as panels. The recommended one has an ink parting line, a lamp and the signal button.
+ * Description: Three plans as the bays of one panel, each with its price in a readout. The recommended one has a lamp and the signal button.
  *
  * @package Plastc
  * @since Plastc 1.0.0
@@ -20,9 +20,9 @@
 <p class="has-ink-2-color has-text-color has-lead-font-size"><?php esc_html_e( 'Every shelf is loaded, fired and unloaded for you. Take one, or keep a kiln to yourself for the day.', 'plastc' ); ?></p>
 <!-- /wp:paragraph -->
 
-<!-- wp:columns {"style":{"spacing":{"margin":{"top":"var:preset|spacing|60"},"blockGap":{"top":"var:preset|spacing|40","left":"var:preset|spacing|40"}}}} -->
-<div class="wp-block-columns" style="margin-top:var(--wp--preset--spacing--60)"><!-- wp:column {"className":"is-style-panel"} -->
-<div class="wp-block-column is-style-panel"><!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|10"}},"layout":{"type":"default"}} -->
+<!-- wp:columns {"className":"is-style-bays","style":{"spacing":{"margin":{"top":"var:preset|spacing|60"}}}} -->
+<div class="wp-block-columns is-style-bays" style="margin-top:var(--wp--preset--spacing--60)"><!-- wp:column -->
+<div class="wp-block-column"><!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|10"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group"><!-- wp:group {"layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between"}} -->
 <div class="wp-block-group"><!-- wp:heading {"level":3,"fontSize":"lead"} -->
 <h3 class="wp-block-heading has-lead-font-size"><?php esc_html_e( 'Half shelf', 'plastc' ); ?></h3>
@@ -34,9 +34,11 @@
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
-<!-- wp:paragraph {"className":"plastc-price","fontSize":"price"} -->
+<!-- wp:group {"className":"is-style-lcd","layout":{"type":"default"}} -->
+<div class="wp-block-group is-style-lcd"><!-- wp:paragraph {"className":"plastc-price","fontSize":"price"} -->
 <p class="plastc-price has-price-font-size"><?php esc_html_e( '$11', 'plastc' ); ?> <span class="plastc-price-unit"><?php esc_html_e( '/ firing', 'plastc' ); ?></span></p>
-<!-- /wp:paragraph -->
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
 
 <!-- wp:list {"className":"is-style-check-list"} -->
 <ul class="wp-block-list is-style-check-list"><!-- wp:list-item -->
@@ -59,8 +61,8 @@
 <!-- /wp:buttons --></div>
 <!-- /wp:column -->
 
-<!-- wp:column {"className":"is-style-panel-featured"} -->
-<div class="wp-block-column is-style-panel-featured"><!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|10"}},"layout":{"type":"default"}} -->
+<!-- wp:column -->
+<div class="wp-block-column"><!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|10"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group"><!-- wp:group {"layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between"}} -->
 <div class="wp-block-group"><!-- wp:heading {"level":3,"fontSize":"lead"} -->
 <h3 class="wp-block-heading has-lead-font-size"><?php esc_html_e( 'Shelf', 'plastc' ); ?></h3>
@@ -76,9 +78,11 @@
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
-<!-- wp:paragraph {"className":"plastc-price","fontSize":"price"} -->
+<!-- wp:group {"className":"is-style-lcd","layout":{"type":"default"}} -->
+<div class="wp-block-group is-style-lcd"><!-- wp:paragraph {"className":"plastc-price","fontSize":"price"} -->
 <p class="plastc-price has-price-font-size"><?php esc_html_e( '$18', 'plastc' ); ?> <span class="plastc-price-unit"><?php esc_html_e( '/ firing', 'plastc' ); ?></span></p>
-<!-- /wp:paragraph -->
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
 
 <!-- wp:list {"className":"is-style-check-list"} -->
 <ul class="wp-block-list is-style-check-list"><!-- wp:list-item -->
@@ -105,8 +109,8 @@
 <!-- /wp:buttons --></div>
 <!-- /wp:column -->
 
-<!-- wp:column {"className":"is-style-panel"} -->
-<div class="wp-block-column is-style-panel"><!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|10"}},"layout":{"type":"default"}} -->
+<!-- wp:column -->
+<div class="wp-block-column"><!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|10"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group"><!-- wp:group {"layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between"}} -->
 <div class="wp-block-group"><!-- wp:heading {"level":3,"fontSize":"lead"} -->
 <h3 class="wp-block-heading has-lead-font-size"><?php esc_html_e( 'Whole kiln', 'plastc' ); ?></h3>
@@ -118,9 +122,11 @@
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
-<!-- wp:paragraph {"className":"plastc-price","fontSize":"price"} -->
+<!-- wp:group {"className":"is-style-lcd","layout":{"type":"default"}} -->
+<div class="wp-block-group is-style-lcd"><!-- wp:paragraph {"className":"plastc-price","fontSize":"price"} -->
 <p class="plastc-price has-price-font-size"><?php esc_html_e( '$140', 'plastc' ); ?> <span class="plastc-price-unit"><?php esc_html_e( '/ firing', 'plastc' ); ?></span></p>
-<!-- /wp:paragraph -->
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
 
 <!-- wp:list {"className":"is-style-check-list"} -->
 <ul class="wp-block-list is-style-check-list"><!-- wp:list-item -->

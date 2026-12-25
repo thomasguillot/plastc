@@ -22,9 +22,31 @@ With WooCommerce active the theme brings shop templates, nine shop patterns, a c
 - `patterns/header.php` and `patterns/navigation-overlay.php` print the shop keys only when WooCommerce is active. A header saved in the Site Editor keeps what it had when it was saved.
 - One template, `archive-product`, serves the shop, categories, tags, brands and attributes: WooCommerce falls back to it for each of them.
 - Type, colors and borders of the shop blocks are in `bin/build-theme-json.py` (`SHOP`). Shadows, gradients, states and layout, and the pages WooCommerce prints without blocks, such as My account, are in `assets/css/woocommerce.css`.
-- In `patterns/hidden-shop-product.php` the gallery's thumbnails come before the large picture. Keep that order: WooCommerce 11.4 moves the focus from the thumbnails to the picture on Tab, and in the other order the keyboard cannot leave the gallery.
+- The filters above the catalog are WooCommerce's own blocks. A filter in the **Key** block style sits behind a key: `plastc_render_filter_key()` in `inc/woocommerce.php` turns its heading into a button and the rest into a native popover, so there is no script. Up to 781px wide, WooCommerce lists the same filters in its overlay and the stylesheet hides the keys. The overlay's width comes from `settings.viewport.tablet` in `theme.json`; change both together.
+- In `patterns/hidden-shop-product.php` the gallery's thumbnails come before the large picture, and the stylesheet places them after it. Keep that order: WooCommerce 11.4 moves the focus from the thumbnails to the picture on Tab, and in the other order the keyboard cannot leave the gallery.
+- WooCommerce scrolls the gallery by the width of the whole picture area, so show one picture at a time there.
+- The accordion after the specifications in the same pattern is empty on purpose. WooCommerce adds the tabs of other plugins to it, and the stylesheet hides it when there are none.
+- Related products leave out the upsells, which have their own list on the page. See `plastc_related_products_without_upsells()`.
 
 Built and tested with WooCommerce 11.4.1.
+
+## Layouts
+
+The pages are laid out like the front of a device, not like a web app. The parts are shared, so change them in one place:
+
+| Part | Where it is used | Pattern or style |
+| --- | --- | --- |
+| Console | Shop, categories, tags, attributes and product search | `hidden-shop-archive`, `hidden-shop-search`, `hidden-shop-filters` |
+| Shelves | The products under the console, two to a row | `hidden-shop-shelves`, `hidden-shop-card` |
+| Rack | Short lists of products: related products, upsells and the shop patterns | `hidden-shop-row` |
+| Device and deck | Single product and the product hero pattern | `.plastc-device` |
+| Log | Posts page, archives, search results and the posts under an article | `hidden-post-log`, `hidden-post-row` |
+| Cover | The top of an article, with its label strip | `hidden-single` |
+| Receipt | Order summary in the cart and checkout, and the totals of an order | `assets/css/woocommerce.css` |
+
+On the first page of the blog, the newest post becomes a large panel. That is CSS only: every post in the log has the same markup.
+
+The menu folds into a key up to 781px wide, or 1023px when the shop's keys are in the header.
 
 ## Demo site
 
@@ -42,7 +64,9 @@ python3 bin/build-theme-json.py
 python3 bin/build-patterns.py
 ```
 
-They need Python 3 and nothing else. Everything else (`style.css`, `functions.php`, `assets/css/woocommerce.css`, templates, parts, and the `header`, `checkout-header`, `mini-cart`, `footer`, `navigation-overlay` and `hidden-*` patterns) is written by hand.
+They need Python 3 and nothing else. The shop patterns copy their product row from `patterns/hidden-shop-row.php`, so run `bin/build-patterns.py` again after editing that file.
+
+Everything else (`style.css`, `functions.php`, `assets/css/woocommerce.css`, templates, parts, and the `header`, `checkout-header`, `mini-cart`, `footer`, `navigation-overlay` and `hidden-*` patterns) is written by hand.
 
 The token values come from `plastc.css` in the Plastc library. When the library changes, update the values at the top of `bin/build-theme-json.py` and the matching recipes in `style.css`.
 

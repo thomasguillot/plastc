@@ -101,7 +101,7 @@ With the shop:
 - 12 products in 4 categories, with 37 pictures, two attributes, tags, sizes and weights. Two are on sale, one is out of stock, and Tuner Radio comes in three colors
 - 14 reviews, one coupon, two shipping methods for the United States and one for everywhere else
 - The Shop, Cart, Checkout and My account pages, owned by a demo author, and Shop in the menu
-- 9 products per page, so the shop has 2 pages
+- 8 products per page, so the shop has 2 pages
 
 ## Change it
 
@@ -126,7 +126,7 @@ demo/render-media.sh
 demo/render-media.sh work-radio studio
 ```
 
-The first line renders every image, the second only the ones named. Set `CHROME` to the browser binary if the script does not find it. Post cards crop images to 16:9, so keep 25 pixels clear at the top and bottom of the 800 x 500 page.
+The first line renders every image, the second only the ones named. Set `CHROME` to the browser binary if the script does not find it. The theme shows post images at 16:10, the shape they are drawn in, so nothing is cropped.
 
 The seed replaces an image in the media library when its file has changed. If an image shows something else after a change, update its alternative text in `content/site.json`, and in the page that uses it.
 

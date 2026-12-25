@@ -275,19 +275,19 @@ def plan(name, who, price, unit, items, cta, featured=False):
         head.append(p("Most booked", "is-style-badge-ok"))
     return column([
         group([group(head, layout=BETWEEN), p(who, "is-style-hint")], gap="var:preset|spacing|10"),
-        p('%s <span class="plastc-price-unit">%s</span>' % (T(price), T(unit)), "plastc-price", size="price", raw=True),
+        group([p('%s <span class="plastc-price-unit">%s</span>' % (T(price), T(unit)), "plastc-price", size="price", raw=True)], "is-style-lcd"),
         ul(items, "is-style-check-list"),
         buttons([button(cta, "is-style-signal" if featured else "", full=True)]),
-    ], "is-style-panel-featured" if featured else "is-style-panel")
+    ])
 
-write("plans", "Plans", "Three plans as panels. The recommended one has an ink parting line, a lamp and the signal button.", section([
+write("plans", "Plans", "Three plans as the bays of one panel, each with its price in a readout. The recommended one has a lamp and the signal button.", section([
     h(2, "Pay for the shelf you use", "is-style-display", "headline"),
     p("Every shelf is loaded, fired and unloaded for you. Take one, or keep a kiln to yourself for the day.", color="ink-2", size="lead"),
     columns([
         plan("Half shelf", "For a few test pieces.", "$11", "/ firing", ["20 × 40 cm, up to 15 cm tall", "Bisque or glaze", "Collect within a week"], "Book a half shelf"),
         plan("Shelf", "For a regular batch.", "$18", "/ firing", ["40 × 40 cm, up to 25 cm tall", "Bisque or glaze", "A photo before the door closes", "Collect within two weeks"], "Book a shelf", True),
         plan("Whole kiln", "For a studio or a class.", "$140", "/ firing", ["Six shelves, any layout", "Your own programme", "Loading with you in the room", "Same-week slots"], "Book the kiln"),
-    ], gap="var:preset|spacing|40", margin={"top": "var:preset|spacing|60"}),
+    ], "is-style-bays", margin={"top": "var:preset|spacing|60"}),
     p("Prices include the firing and the electricity. Glazes are not supplied.", "is-style-hint"),
 ]), "pricing, plans, price")
 
@@ -376,12 +376,12 @@ def dyn(name, attrs):
     return "<!-- wp:%s %s /-->" % (name, json.dumps(attrs, separators=(",", ":"), ensure_ascii=False))
 
 
-# The card is written once, in the pattern the shop templates use.
-with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "patterns", "hidden-shop-card.php")) as f:
-    CARD = f.read().split("?>\n", 1)[1].strip()
+# The product row is written once, in the pattern the product template uses.
+with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "patterns", "hidden-shop-row.php")) as f:
+    ROW = f.read().split("?>\n", 1)[1].strip()
 
 
-def products(query_id, inner, name="product-catalog", c="", columns_=4, **query):
+def products(query_id, inner, name="product-catalog", c="", columns_=2, **query):
     q = {"perPage": 4, "pages": 1, "offset": 0, "postType": "product", "order": "asc", "orderBy": "title", "search": "", "exclude": [],
          "inherit": False, "taxQuery": {}, "isProductCollectionBlock": True, "featured": False, "woocommerceOnSale": False,
          "woocommerceStockStatus": ["instock", "onbackorder"], "woocommerceAttributes": [], "woocommerceHandPickedProducts": [], "filterable": False}
@@ -402,20 +402,27 @@ def shop_link(text, c=""):
 def shelf(title, query_id, name, **query):
     return section([
         group([h(2, title, size="subhead"), buttons([shop_link("See everything", "is-style-quiet")])], layout=BETWEEN),
-        products(query_id, CARD, name, **query),
+        products(query_id, ROW, name, "plastc-rack", 2, **query),
     ], gap="var:preset|spacing|50")
 
 
-HERO = "\n\n".join([columns([
-    column([dyn("woocommerce/product-image", {"showSaleBadge": False, "imageSizing": "single", "aspectRatio": "1"})], width="54%", valign="center"),
-    column([
-        p("Most wanted", "is-style-badge-signal"),
-        dyn("post-title", {"level": 2, "isLink": True, "className": "is-style-display", "fontSize": "display", "__woocommerceNamespace": "woocommerce/product-title"}),
-        dyn("post-excerpt", {"textColor": "ink-2", "fontSize": "lead", "__woocommerceNamespace": "woocommerce/product-summary"}),
+HERO = group([
+    group([
+        group([
+            group([
+                p("Most wanted", "is-style-badge-signal"),
+                dyn("post-title", {"level": 2, "isLink": True, "className": "is-style-display", "__woocommerceNamespace": "woocommerce/product-title"}),
+            ]),
+            dyn("post-excerpt", {"textColor": "ink-2", "fontSize": "lead", "__woocommerceNamespace": "woocommerce/product-summary"}),
+        ], "plastc-device-name"),
+        dyn("woocommerce/product-image", {"showSaleBadge": False, "imageSizing": "single", "aspectRatio": "1"}),
+    ], "plastc-device-face"),
+    group([
         group([p("Price", "is-style-engraved"), dyn("woocommerce/product-price", {"fontSize": "readout"})], "is-style-lcd"),
+        "<!-- wp:woocommerce/product-stock-indicator /-->",
         "<!-- wp:woocommerce/product-button /-->",
-    ], valign="center"),
-], valign="center", gap="var:preset|spacing|60")])
+    ], "plastc-device-deck"),
+], "is-style-panel plastc-device")
 
 SHOP = {
     "hero": section([products(21, HERO, "best-sellers", "plastc-shop-hero", 1, perPage=1, orderBy="popularity", order="desc")]),
@@ -441,11 +448,11 @@ SHOP = {
     ], "is-style-seams")], align="wide", pad={"top": "var:preset|spacing|60", "bottom": "var:preset|spacing|60"}),
 }
 
-write("shop-hero", "Shop: product hero", "The best-selling product at full size: its picture in a well, the name, an LCD with the price, and the button.", SHOP["hero"], "product, hero, shop")
-write("shop-featured", "Shop: featured products", "Four products marked as featured, as cards, under a heading and a link to the shop.", SHOP["featured"], "products, featured, shop")
-write("shop-new-arrivals", "Shop: new arrivals", "The four newest products, as cards.", SHOP["new"], "products, new, shop")
-write("shop-best-sellers", "Shop: best sellers", "The four products that sell most, as cards.", SHOP["best"], "products, popular, shop")
-write("shop-categories", "Shop: categories", "Every product category as a card with its picture and the number of products.", SHOP["categories"], "categories, shop")
+write("shop-hero", "Shop: product hero", "The best-selling product as one wide panel: the name beside its picture in a well, then a deck with the price in a readout, the stock lamp and the button.", SHOP["hero"], "product, hero, shop")
+write("shop-featured", "Shop: featured products", "Four products marked as featured, as rows of a rack, under a heading and a link to the shop.", SHOP["featured"], "products, featured, shop")
+write("shop-new-arrivals", "Shop: new arrivals", "The four newest products, as rows of a rack.", SHOP["new"], "products, new, shop")
+write("shop-best-sellers", "Shop: best sellers", "The four products that sell most, as rows of a rack.", SHOP["best"], "products, popular, shop")
+write("shop-categories", "Shop: categories", "Every product category as a key with its picture and the number of products.", SHOP["categories"], "categories, shop")
 write("shop-sale-band", "Shop: sale band", "A band between two seams: a signal lamp, one line about the sale and a button.", SHOP["sale"], "sale, banner, notice, shop")
 write("shop-reviews", "Shop: reviews", "The latest product reviews, in two columns parted by seams.", SHOP["reviews"], "reviews, ratings, shop")
 write("shop-shipping", "Shop: shipping and returns", "Three short columns parted by seams: shipping, returns and repairs.", SHOP["shipping"], "shipping, returns, shop")

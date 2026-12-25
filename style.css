@@ -639,6 +639,41 @@ input[type="search"]::-webkit-search-cancel-button {
 	}
 }
 
+/* bays: choices side by side in one panel, parted by seams. */
+
+.wp-block-columns.is-style-bays {
+	gap: 0;
+	border: 1px solid var(--k-seam);
+	border-radius: var(--wp--preset--border-radius--panel);
+	box-shadow: var(--k-seam-line);
+}
+
+.wp-block-columns.is-style-bays > .wp-block-column {
+	display: flex;
+	flex-direction: column;
+	gap: var(--wp--preset--spacing--40);
+	padding: var(--wp--preset--spacing--50);
+}
+
+.wp-block-columns.is-style-bays > .wp-block-column > * {
+	margin-block: 0;
+}
+
+.wp-block-columns.is-style-bays > .wp-block-column > .wp-block-buttons:last-child {
+	margin-top: auto;
+}
+
+.wp-block-columns.is-style-bays > .wp-block-column + .wp-block-column {
+	border-top: 1px solid var(--k-seam);
+}
+
+@media (min-width: 782px) {
+	.wp-block-columns.is-style-bays > .wp-block-column + .wp-block-column {
+		border-top: 0;
+		border-inline-start: 1px solid var(--k-seam);
+	}
+}
+
 /* quote: the testimonial itself. */
 
 .wp-block-quote.is-style-testimonial {
@@ -1727,6 +1762,8 @@ main:has(> .plastc-page-content > :last-child:not([style*="padding-bottom"], [st
 	}
 }
 
+/* post-nav: two large keys, one for each neighbor. */
+
 .plastc-post-nav {
 	display: grid;
 	gap: var(--wp--preset--spacing--40);
@@ -1746,20 +1783,28 @@ main:has(> .plastc-page-content > :last-child:not([style*="padding-bottom"], [st
 
 .plastc-post-nav .wp-block-post-navigation-link {
 	position: relative;
-	padding: 16px;
-	border: 1px solid var(--k-seam);
+	display: flex;
+	align-items: center;
+	gap: var(--wp--preset--spacing--40);
+	min-height: 104px;
+	padding: var(--wp--preset--spacing--40) var(--wp--preset--spacing--50);
 	border-radius: var(--wp--preset--border-radius--panel);
-	background: var(--k-housing);
-	box-shadow: var(--k-seam-line);
-	transition: background-color 120ms ease;
+	background: var(--k-cast);
+	box-shadow: var(--k-raised);
+	box-sizing: border-box;
+	transition-property: box-shadow, translate, scale, background-color;
+	transition-duration: var(--k-press-up);
+	transition-timing-function: var(--k-ease-out);
 }
 
 .plastc-post-nav a {
+	flex: 1;
 	display: grid;
 	gap: 6px;
-	font-size: 16px;
+	font-size: 19px;
 	font-weight: 700;
-	line-height: 1.35;
+	line-height: 1.3;
+	letter-spacing: -0.01em;
 	text-decoration: none;
 	outline: none;
 }
@@ -1779,30 +1824,46 @@ main:has(> .plastc-page-content > :last-child:not([style*="padding-bottom"], [st
 	color: var(--k-ink-2);
 }
 
+.plastc-post-nav [class*="post-navigation-link__arrow"] {
+	flex: none;
+	margin: 0;
+	font-size: 22px;
+	line-height: 1;
+	color: var(--k-ink-2);
+}
+
 .plastc-post-nav .wp-block-post-navigation-link:has(a:focus-visible) {
 	outline: 2px solid var(--k-focus);
 	outline-offset: 3px;
 }
 
 @media (hover: hover) and (pointer: fine) {
-	.plastc-post-nav .wp-block-post-navigation-link:has(a:hover) {
-		background: var(--k-housing-up);
-	}
-
-	.plastc-post-nav a:hover .post-navigation-link__title {
-		text-decoration: underline;
-		text-decoration-thickness: 1px;
-		text-underline-offset: 0.18em;
+	.plastc-post-nav .wp-block-post-navigation-link:has(a:hover):not(:has(a:active)) {
+		box-shadow: var(--k-raised-hover);
 	}
 }
 
 .plastc-post-nav .wp-block-post-navigation-link:has(a:active) {
-	background: var(--k-housing-down);
+	transition-duration: var(--k-press-down);
+	translate: 0 1px;
+	scale: 0.995;
+	background: var(--k-housing);
 	box-shadow: var(--k-pressed);
 }
 
 .plastc-post-nav a:active {
 	box-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.plastc-post-nav .wp-block-post-navigation-link {
+		transition-property: box-shadow, background-color;
+	}
+
+	.plastc-post-nav .wp-block-post-navigation-link:has(a:active) {
+		translate: none;
+		scale: none;
+	}
 }
 
 @media (min-width: 600px) {
@@ -1816,141 +1877,426 @@ main:has(> .plastc-page-content > :last-child:not([style*="padding-bottom"], [st
 	}
 }
 
-/* post-card: the whole card is the link to its post. */
+/* A picture sits in a well, like everything else that is there to be looked at. */
 
-.plastc-post-card {
+:is(.plastc-log, .plastc-cover) .wp-block-post-featured-image {
 	position: relative;
-	display: flex;
-	flex-direction: column;
-	gap: var(--wp--preset--spacing--30);
-	height: 100%;
-	padding: 16px;
-	border: 1px solid var(--k-seam);
-	border-radius: var(--wp--preset--border-radius--panel);
-	background: var(--k-housing);
-	box-shadow: var(--k-seam-line);
-	box-sizing: border-box;
-	transition: background-color 120ms ease;
+	margin: 0;
+	line-height: 0;
 }
 
-.plastc-post-card > * {
-	margin-block: 0;
-}
-
-.plastc-post-card .wp-block-post-featured-image {
-	margin-bottom: 4px;
-}
-
-.plastc-post-card .wp-block-post-title {
-	font-size: 19px;
-	font-weight: 700;
-	line-height: 1.3;
-	letter-spacing: -0.01em;
-}
-
-.plastc-post-card .wp-block-post-title a {
-	outline: none;
-}
-
-.plastc-post-card .wp-block-post-title a::after {
+:is(.plastc-log, .plastc-cover) .wp-block-post-featured-image::after {
 	content: "";
 	position: absolute;
 	inset: 0;
-	border-radius: var(--wp--preset--border-radius--panel);
+	border-radius: var(--wp--preset--border-radius--picture);
+	box-shadow: var(--k-recessed);
+	pointer-events: none;
 }
 
-/* Other links in the card stay above the stretched title link. */
-.plastc-post-card a:not(.wp-block-post-title a) {
+/* channels: the categories, as one row of exclusive keys. */
+
+.plastc-channels {
+	gap: 2px;
+	max-width: 100%;
+	padding: 3px;
+	border-radius: 20px;
+	background: var(--k-well);
+	box-shadow: var(--k-pressed);
+	box-sizing: border-box;
+	font-size: 13px;
+}
+
+.plastc-channels > * {
+	margin: 0;
+}
+
+.plastc-channels .wp-block-categories {
+	display: contents;
+	list-style: none;
+}
+
+.plastc-channels .wp-block-categories > li {
+	margin: 0;
+}
+
+.plastc-channels a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 34px;
+	padding: 0 14px;
+	border-radius: 999px;
+	color: var(--k-ink-2);
+	font-weight: 700;
+	line-height: 1.3;
+	text-decoration: none;
+	transition: color 120ms ease, background-color 120ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.plastc-channels a:hover {
+		background: var(--k-housing-down);
+		color: var(--k-ink);
+		box-shadow: var(--k-seam-line);
+	}
+}
+
+.plastc-channels a:active {
+	color: var(--k-ink);
+	box-shadow: var(--k-pressed);
+}
+
+.plastc-channels a[aria-current="page"] {
+	background: var(--k-cast);
+	box-shadow: var(--k-raised);
+	color: var(--k-ink);
+}
+
+.plastc-log-controls {
+	gap: var(--wp--preset--spacing--30) var(--wp--preset--spacing--40);
+}
+
+@media (max-width: 599px) {
+	.plastc-log-controls > .wp-block-search {
+		flex: 1 1 100%;
+	}
+
+	.plastc-log-controls > .wp-block-search .wp-block-search__inside-wrapper {
+		width: auto !important;
+	}
+}
+
+/* log: posts as rows parted by seams. The whole row is the link to its post. */
+
+.plastc-log {
+	margin-block: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.plastc-log > li {
+	margin-block: 0;
+	border-top: 1px solid var(--k-seam);
+	box-shadow: inset 0 1px 0 var(--k-lip);
+}
+
+.plastc-log > li:last-child {
+	border-bottom: 1px solid var(--k-seam);
+	box-shadow: inset 0 1px 0 var(--k-lip), 0 1px 0 var(--k-lip);
+}
+
+.plastc-log-row {
 	position: relative;
+	display: grid;
+	grid-template-columns: 96px minmax(0, 1fr) 216px;
+	gap: var(--wp--preset--spacing--30) var(--wp--preset--spacing--60);
+	align-items: center;
+	padding: var(--wp--preset--spacing--50) var(--wp--preset--spacing--40);
+	transition: background-color 120ms ease;
+}
+
+.plastc-log-row > * {
+	margin-block: 0;
+}
+
+.plastc-log-row > .plastc-log-entry:last-child {
+	grid-column: 2 / -1;
+}
+
+.plastc-log-date.is-style-lcd {
+	padding: 12px 8px;
+	text-align: center;
+	line-height: 1.2;
+}
+
+.plastc-log-date > * {
+	margin: 0;
+}
+
+.plastc-log-date > :first-child {
+	font-size: 18px;
+	font-weight: 600;
+}
+
+.plastc-log-date > :last-child {
+	margin-block-start: 4px;
+	font-size: 12px;
+	letter-spacing: 0.12em;
+	color: var(--k-lcd-dim);
+}
+
+.plastc-log-entry {
+	display: flex;
+	flex-direction: column;
+	gap: var(--wp--preset--spacing--20);
+	min-width: 0;
+}
+
+.plastc-log-entry > * {
+	margin: 0;
+}
+
+.plastc-log-entry .wp-block-post-title {
+	font-size: 24px;
+	font-weight: 700;
+	line-height: 1.2;
+	letter-spacing: -0.02em;
+}
+
+.plastc-log-entry .wp-block-post-title a {
+	outline: none;
+}
+
+.plastc-log-entry .wp-block-post-title a::after {
+	content: "";
+	position: absolute;
+	inset: 0;
 	z-index: 1;
+	border-radius: var(--wp--preset--border-radius--part);
 }
 
-.plastc-post-card:has(.wp-block-post-title a:focus-visible) {
+/* Other links in the row stay above the stretched title link. */
+.plastc-log-row a:not(.wp-block-post-title a) {
+	position: relative;
+	z-index: 2;
+}
+
+.plastc-log-row:has(.wp-block-post-title a:focus-visible) {
 	outline: 2px solid var(--k-focus);
-	outline-offset: 3px;
+	outline-offset: -2px;
+	border-radius: var(--wp--preset--border-radius--part);
 }
 
-.plastc-post-card .wp-block-post-excerpt {
+.plastc-log-entry .wp-block-post-excerpt {
+	max-width: 60ch;
 	font-size: 15px;
 	line-height: 1.5;
 	color: var(--k-ink-2);
 }
 
-.plastc-post-card .wp-block-post-excerpt__excerpt {
+.plastc-log-entry .wp-block-post-excerpt__excerpt {
 	margin: 0;
 }
 
-.plastc-post-card > .plastc-byline {
-	margin-top: auto;
-	padding-top: var(--wp--preset--spacing--10);
+.plastc-log-entry .plastc-byline {
+	gap: 8px;
+	margin-block-start: 4px;
+	font-size: 13px;
+}
+
+.plastc-log-entry .plastc-byline > :not(:last-child, .wp-block-avatar)::after {
+	content: "·" / "";
+	margin-inline-start: 8px;
+	font-weight: 400;
+	color: var(--k-ink-2);
 }
 
 @media (hover: hover) and (pointer: fine) {
-	.plastc-post-card:has(.wp-block-post-title a:hover) {
+	.plastc-log-row:has(.wp-block-post-title a:hover) {
 		background: var(--k-housing-up);
 	}
 
-	.plastc-post-card:has(.wp-block-post-title a:hover) .wp-block-post-title a {
+	.plastc-log-row:has(.wp-block-post-title a:hover) .wp-block-post-title a {
 		text-decoration: underline;
 		text-decoration-thickness: 1px;
 		text-underline-offset: 0.18em;
 	}
 }
 
-.plastc-post-card:has(.wp-block-post-title a:active) {
+.plastc-log-row:has(.wp-block-post-title a:active) {
 	background: var(--k-housing-down);
-	box-shadow: var(--k-pressed);
 }
 
-.plastc-post-card .wp-block-post-title a:active {
+.plastc-log-row .wp-block-post-title a:active {
 	box-shadow: none;
 }
 
-/* post-card[data-featured]: on the first page of the blog, the newest post leads. */
+@media (max-width: 781px) {
+	.plastc-log-row {
+		grid-template-columns: minmax(0, 1fr) 128px;
+		gap: var(--wp--preset--spacing--30) var(--wp--preset--spacing--40);
+		padding-inline: 0;
+		align-items: start;
+	}
 
-body:is(.home, .blog):not(.paged) .plastc-posts.is-layout-grid > .wp-block-post:first-child {
+	.plastc-log-row > .plastc-log-entry,
+	.plastc-log-row > .plastc-log-entry:last-child {
+		grid-column: 1 / -1;
+	}
+
+	.plastc-log-row > .wp-block-post-featured-image {
+		grid-area: 1 / 2;
+	}
+
+	.plastc-log-row > .plastc-log-date {
+		justify-self: start;
+		min-width: 88px;
+	}
+
+	.plastc-log-entry .wp-block-post-title {
+		font-size: 21px;
+	}
+}
+
+/* On the first page of the blog the newest post is a panel, with the log under it. */
+
+body:is(.home, .blog):not(.paged) main .plastc-log > li:first-child {
+	margin-block-end: var(--wp--preset--spacing--50);
+	border: 1px solid var(--k-seam);
+	border-radius: var(--wp--preset--border-radius--panel);
+	box-shadow: var(--k-seam-line);
+	overflow: clip;
+}
+
+body:is(.home, .blog):not(.paged) main .plastc-log > li:first-child .plastc-log-row {
+	grid-template: auto 1fr / minmax(0, 1fr) minmax(0, 1.5fr);
+	gap: var(--wp--preset--spacing--40) var(--wp--preset--spacing--60);
+	align-items: end;
+	padding: var(--wp--preset--spacing--50);
+}
+
+body:is(.home, .blog):not(.paged) main .plastc-log > li:first-child .plastc-log-row:has(a:focus-visible) {
+	border-radius: 19px;
+}
+
+body:is(.home, .blog):not(.paged) main .plastc-log > li:first-child .plastc-log-date {
+	grid-area: 1 / 1;
+	justify-self: start;
+	display: flex;
+	align-items: baseline;
+	gap: 10px;
+	padding: 12px 16px;
+}
+
+body:is(.home, .blog):not(.paged) main .plastc-log > li:first-child .plastc-log-entry {
+	grid-area: 2 / 1;
+	gap: var(--wp--preset--spacing--30);
+}
+
+body:is(.home, .blog):not(.paged) main .plastc-log > li:first-child .plastc-log-entry:last-child {
 	grid-column: 1 / -1;
 }
 
-body:is(.home, .blog):not(.paged) .plastc-posts > .wp-block-post:first-child .plastc-post-card {
-	gap: var(--wp--preset--spacing--30);
-	padding: var(--wp--preset--spacing--40);
+body:is(.home, .blog):not(.paged) main .plastc-log > li:first-child .wp-block-post-featured-image {
+	grid-area: 1 / 2 / span 2;
 }
 
-body:is(.home, .blog):not(.paged) .plastc-posts > .wp-block-post:first-child .wp-block-post-title {
-	max-width: 22ch;
-	font-size: clamp(26px, 3.2vw, 36px);
-	line-height: 1.12;
-	letter-spacing: -0.025em;
+body:is(.home, .blog):not(.paged) main .plastc-log > li:first-child .wp-block-post-title {
+	font-size: clamp(28px, 4vw, 48px);
+	line-height: 1.02;
+	letter-spacing: -0.035em;
 }
 
-body:is(.home, .blog):not(.paged) .plastc-posts > .wp-block-post:first-child .wp-block-post-excerpt {
-	max-width: 44ch;
+body:is(.home, .blog):not(.paged) main .plastc-log > li:first-child .wp-block-post-excerpt {
 	font-size: 18px;
-	line-height: 1.6;
 }
 
-@media (min-width: 768px) {
-	body:is(.home, .blog):not(.paged) .plastc-posts > .wp-block-post:first-child .plastc-post-card {
-		padding: var(--wp--preset--spacing--50);
+@media (max-width: 781px) {
+	body:is(.home, .blog):not(.paged) main .plastc-log > li:first-child .plastc-log-row {
+		grid-template: auto auto auto / minmax(0, 1fr);
+		padding: var(--wp--preset--spacing--40);
 	}
 
-	body:is(.home, .blog):not(.paged) .plastc-posts > .wp-block-post:first-child .plastc-post-card:has(.wp-block-post-featured-image) {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+	body:is(.home, .blog):not(.paged) main .plastc-log > li:first-child .wp-block-post-featured-image {
+		grid-area: 1 / 1;
+	}
+
+	body:is(.home, .blog):not(.paged) main .plastc-log > li:first-child .plastc-log-date {
+		grid-area: 2 / 1;
+	}
+
+	body:is(.home, .blog):not(.paged) main .plastc-log > li:first-child .plastc-log-entry {
+		grid-area: 3 / 1;
+	}
+}
+
+/* The end of the log: how many there are, and the page keys. */
+
+.plastc-pager {
+	gap: var(--wp--preset--spacing--30) var(--wp--preset--spacing--40);
+}
+
+.plastc-pager > * {
+	margin: 0;
+}
+
+.plastc-pager > .is-style-lcd {
+	padding: 10px 16px;
+	font-size: 13px;
+}
+
+.wp-block-query:has(> .wp-block-post-template:empty) > .plastc-pager,
+.wp-block-query:not(:has(> .plastc-log)) > .plastc-pager {
+	display: none;
+}
+
+/* cover: the front of an article. A label strip, then the title beside its picture. */
+
+.plastc-cover.wp-block-group {
+	padding: 0;
+}
+
+.plastc-cover > * {
+	margin-block: 0;
+}
+
+.plastc-label-strip {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+	gap: 1px;
+	overflow: clip;
+	border-bottom: 1px solid var(--k-seam);
+	box-shadow: 0 1px 0 var(--k-lip);
+	font-size: 14px;
+	font-weight: 700;
+	line-height: 1.4;
+}
+
+.plastc-label-strip > .wp-block-group {
+	margin-block: 0;
+}
+
+.plastc-label-strip > * {
+	margin: 0;
+	padding: 14px var(--wp--preset--spacing--50);
+	box-shadow: 1px 0 0 var(--k-seam);
+}
+
+[dir="rtl"] .plastc-label-strip > * {
+	box-shadow: -1px 0 0 var(--k-seam);
+}
+
+.plastc-label-strip > * > * {
+	margin-block: 0;
+}
+
+.plastc-label-strip > * > * + * {
+	display: flex;
+	align-items: center;
+	min-height: 26px;
+	margin-block-start: 4px;
+}
+
+.plastc-label-strip .plastc-byline {
+	gap: 8px;
+}
+
+.plastc-cover-face {
+	display: grid;
+	gap: var(--wp--preset--spacing--50);
+	padding: var(--wp--preset--spacing--50);
+}
+
+.plastc-cover-face > * {
+	margin-block: 0;
+	min-width: 0;
+}
+
+@media (min-width: 900px) {
+	.plastc-cover-face:has(> .wp-block-post-featured-image) {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
 		column-gap: var(--wp--preset--spacing--60);
-		align-content: center;
-	}
-
-	body:is(.home, .blog):not(.paged) .plastc-posts > .wp-block-post:first-child .plastc-post-card:has(.wp-block-post-featured-image) > * {
-		grid-column: 1;
-	}
-
-	body:is(.home, .blog):not(.paged) .plastc-posts > .wp-block-post:first-child .plastc-post-card > .wp-block-post-featured-image {
-		grid-column: 2;
-		grid-row: 1 / span 6;
-		align-self: center;
-		margin: 0;
+		align-items: end;
 	}
 }
 
@@ -2204,6 +2550,14 @@ body.single .wp-block-post-content > .wp-block-separator {
 	color: var(--k-ink-2);
 }
 
+.is-style-lcd .plastc-price {
+	letter-spacing: -0.05em;
+}
+
+.is-style-lcd .plastc-price .plastc-price-unit {
+	color: var(--k-lcd-dim);
+}
+
 /* ---------------------------------------------------------- forced colours */
 
 /* Windows High Contrast drops every shadow, so parts get real edges. */
@@ -2219,8 +2573,16 @@ body.single .wp-block-post-content > .wp-block-separator {
 	.plastc-overlay,
 	.wp-block-navigation .wp-block-navigation__submenu-container,
 	.wp-block-navigation__responsive-container-open,
-	.plastc-overlay .wp-block-navigation-overlay-close {
+	.plastc-overlay .wp-block-navigation-overlay-close,
+	.plastc-channels,
+	.plastc-post-nav .wp-block-post-navigation-link {
 		border: 1px solid CanvasText;
+	}
+
+	.plastc-channels a[aria-current="page"] {
+		forced-color-adjust: none;
+		background: Highlight;
+		color: HighlightText;
 	}
 
 	.wp-block-search.wp-block-search__button-inside .wp-block-search__input {

@@ -14,21 +14,25 @@
 <!-- wp:group {"align":"wide","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"}}},"layout":{"type":"default"}} -->
 <div class="wp-block-group alignwide" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)"><!-- wp:woocommerce/product-collection {"queryId":21,"query":{"perPage":1,"pages":1,"offset":0,"postType":"product","order":"desc","orderBy":"popularity","search":"","exclude":[],"inherit":false,"taxQuery":{},"isProductCollectionBlock":true,"featured":false,"woocommerceOnSale":false,"woocommerceStockStatus":["instock","onbackorder"],"woocommerceAttributes":[],"woocommerceHandPickedProducts":[],"filterable":false},"tagName":"div","displayLayout":{"type":"flex","columns":1,"shrinkColumns":true},"dimensions":{"widthType":"fill"},"collection":"woocommerce/product-collection/best-sellers","hideControls":["inherit"],"queryContextIncludes":["collection"],"className":"plastc-shop-hero"} -->
 <div class="wp-block-woocommerce-product-collection plastc-shop-hero"><!-- wp:woocommerce/product-template -->
-<!-- wp:columns {"verticalAlignment":"center","style":{"spacing":{"blockGap":{"top":"var:preset|spacing|60","left":"var:preset|spacing|60"}}}} -->
-<div class="wp-block-columns are-vertically-aligned-center"><!-- wp:column {"verticalAlignment":"center","width":"54%"} -->
-<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:54%"><!-- wp:woocommerce/product-image {"showSaleBadge":false,"imageSizing":"single","aspectRatio":"1"} /--></div>
-<!-- /wp:column -->
-
-<!-- wp:column {"verticalAlignment":"center"} -->
-<div class="wp-block-column is-vertically-aligned-center"><!-- wp:paragraph {"className":"is-style-badge-signal"} -->
+<!-- wp:group {"className":"is-style-panel plastc-device","layout":{"type":"default"}} -->
+<div class="wp-block-group is-style-panel plastc-device"><!-- wp:group {"className":"plastc-device-face","layout":{"type":"default"}} -->
+<div class="wp-block-group plastc-device-face"><!-- wp:group {"className":"plastc-device-name","layout":{"type":"default"}} -->
+<div class="wp-block-group plastc-device-name"><!-- wp:group {"layout":{"type":"default"}} -->
+<div class="wp-block-group"><!-- wp:paragraph {"className":"is-style-badge-signal"} -->
 <p class="is-style-badge-signal"><?php esc_html_e( 'Most wanted', 'plastc' ); ?></p>
 <!-- /wp:paragraph -->
 
-<!-- wp:post-title {"level":2,"isLink":true,"className":"is-style-display","fontSize":"display","__woocommerceNamespace":"woocommerce/product-title"} /-->
+<!-- wp:post-title {"level":2,"isLink":true,"className":"is-style-display","__woocommerceNamespace":"woocommerce/product-title"} /--></div>
+<!-- /wp:group -->
 
-<!-- wp:post-excerpt {"textColor":"ink-2","fontSize":"lead","__woocommerceNamespace":"woocommerce/product-summary"} /-->
+<!-- wp:post-excerpt {"textColor":"ink-2","fontSize":"lead","__woocommerceNamespace":"woocommerce/product-summary"} /--></div>
+<!-- /wp:group -->
 
-<!-- wp:group {"className":"is-style-lcd","layout":{"type":"default"}} -->
+<!-- wp:woocommerce/product-image {"showSaleBadge":false,"imageSizing":"single","aspectRatio":"1"} /--></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"plastc-device-deck","layout":{"type":"default"}} -->
+<div class="wp-block-group plastc-device-deck"><!-- wp:group {"className":"is-style-lcd","layout":{"type":"default"}} -->
 <div class="wp-block-group is-style-lcd"><!-- wp:paragraph {"className":"is-style-engraved"} -->
 <p class="is-style-engraved"><?php esc_html_e( 'Price', 'plastc' ); ?></p>
 <!-- /wp:paragraph -->
@@ -36,9 +40,11 @@
 <!-- wp:woocommerce/product-price {"fontSize":"readout"} /--></div>
 <!-- /wp:group -->
 
+<!-- wp:woocommerce/product-stock-indicator /-->
+
 <!-- wp:woocommerce/product-button /--></div>
-<!-- /wp:column --></div>
-<!-- /wp:columns -->
+<!-- /wp:group --></div>
+<!-- /wp:group -->
 <!-- /wp:woocommerce/product-template --></div>
 <!-- /wp:woocommerce/product-collection --></div>
 <!-- /wp:group -->
@@ -76,19 +82,27 @@
 <!-- /wp:buttons --></div>
 <!-- /wp:group -->
 
-<!-- wp:woocommerce/product-collection {"queryId":23,"query":{"perPage":4,"pages":1,"offset":0,"postType":"product","order":"desc","orderBy":"date","search":"","exclude":[],"inherit":false,"taxQuery":{},"isProductCollectionBlock":true,"featured":false,"woocommerceOnSale":false,"woocommerceStockStatus":["instock","onbackorder"],"woocommerceAttributes":[],"woocommerceHandPickedProducts":[],"filterable":false},"tagName":"div","displayLayout":{"type":"flex","columns":4,"shrinkColumns":true},"dimensions":{"widthType":"fill"},"collection":"woocommerce/product-collection/new-arrivals","hideControls":["inherit"],"queryContextIncludes":["collection"]} -->
-<div class="wp-block-woocommerce-product-collection"><!-- wp:woocommerce/product-template -->
-<!-- wp:woocommerce/product-image {"showSaleBadge":false,"imageSizing":"thumbnail","aspectRatio":"1"} -->
+<!-- wp:woocommerce/product-collection {"queryId":23,"query":{"perPage":4,"pages":1,"offset":0,"postType":"product","order":"desc","orderBy":"date","search":"","exclude":[],"inherit":false,"taxQuery":{},"isProductCollectionBlock":true,"featured":false,"woocommerceOnSale":false,"woocommerceStockStatus":["instock","onbackorder"],"woocommerceAttributes":[],"woocommerceHandPickedProducts":[],"filterable":false},"tagName":"div","displayLayout":{"type":"flex","columns":2,"shrinkColumns":true},"dimensions":{"widthType":"fill"},"collection":"woocommerce/product-collection/new-arrivals","hideControls":["inherit"],"queryContextIncludes":["collection"],"className":"plastc-rack"} -->
+<div class="wp-block-woocommerce-product-collection plastc-rack"><!-- wp:woocommerce/product-template -->
+<!-- wp:group {"className":"plastc-module is-compact","layout":{"type":"default"}} -->
+<div class="wp-block-group plastc-module is-compact"><!-- wp:woocommerce/product-image {"showProductLink":false,"showSaleBadge":false,"imageSizing":"thumbnail","aspectRatio":"1"} -->
 <!-- wp:woocommerce/product-sale-badge {"align":"left"} /-->
 <!-- /wp:woocommerce/product-image -->
 
-<!-- wp:post-title {"level":3,"isLink":true,"__woocommerceNamespace":"woocommerce/product-title"} /-->
+<!-- wp:group {"className":"plastc-module-face","layout":{"type":"default"}} -->
+<div class="wp-block-group plastc-module-face"><!-- wp:post-title {"level":3,"isLink":true,"__woocommerceNamespace":"woocommerce/product-title"} /-->
 
-<!-- wp:woocommerce/product-stock-indicator /-->
+<!-- wp:group {"className":"is-style-lcd","layout":{"type":"default"}} -->
+<div class="wp-block-group is-style-lcd"><!-- wp:woocommerce/product-price /--></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
 
-<!-- wp:woocommerce/product-price /-->
+<!-- wp:group {"className":"plastc-module-foot","layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"space-between"}} -->
+<div class="wp-block-group plastc-module-foot"><!-- wp:woocommerce/product-stock-indicator /-->
 
-<!-- wp:woocommerce/product-button /-->
+<!-- wp:woocommerce/product-button /--></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
 <!-- /wp:woocommerce/product-template --></div>
 <!-- /wp:woocommerce/product-collection --></div>
 <!-- /wp:group -->
@@ -114,19 +128,27 @@
 <!-- /wp:buttons --></div>
 <!-- /wp:group -->
 
-<!-- wp:woocommerce/product-collection {"queryId":24,"query":{"perPage":4,"pages":1,"offset":0,"postType":"product","order":"desc","orderBy":"popularity","search":"","exclude":[],"inherit":false,"taxQuery":{},"isProductCollectionBlock":true,"featured":false,"woocommerceOnSale":false,"woocommerceStockStatus":["instock","onbackorder"],"woocommerceAttributes":[],"woocommerceHandPickedProducts":[],"filterable":false},"tagName":"div","displayLayout":{"type":"flex","columns":4,"shrinkColumns":true},"dimensions":{"widthType":"fill"},"collection":"woocommerce/product-collection/best-sellers","hideControls":["inherit"],"queryContextIncludes":["collection"]} -->
-<div class="wp-block-woocommerce-product-collection"><!-- wp:woocommerce/product-template -->
-<!-- wp:woocommerce/product-image {"showSaleBadge":false,"imageSizing":"thumbnail","aspectRatio":"1"} -->
+<!-- wp:woocommerce/product-collection {"queryId":24,"query":{"perPage":4,"pages":1,"offset":0,"postType":"product","order":"desc","orderBy":"popularity","search":"","exclude":[],"inherit":false,"taxQuery":{},"isProductCollectionBlock":true,"featured":false,"woocommerceOnSale":false,"woocommerceStockStatus":["instock","onbackorder"],"woocommerceAttributes":[],"woocommerceHandPickedProducts":[],"filterable":false},"tagName":"div","displayLayout":{"type":"flex","columns":2,"shrinkColumns":true},"dimensions":{"widthType":"fill"},"collection":"woocommerce/product-collection/best-sellers","hideControls":["inherit"],"queryContextIncludes":["collection"],"className":"plastc-rack"} -->
+<div class="wp-block-woocommerce-product-collection plastc-rack"><!-- wp:woocommerce/product-template -->
+<!-- wp:group {"className":"plastc-module is-compact","layout":{"type":"default"}} -->
+<div class="wp-block-group plastc-module is-compact"><!-- wp:woocommerce/product-image {"showProductLink":false,"showSaleBadge":false,"imageSizing":"thumbnail","aspectRatio":"1"} -->
 <!-- wp:woocommerce/product-sale-badge {"align":"left"} /-->
 <!-- /wp:woocommerce/product-image -->
 
-<!-- wp:post-title {"level":3,"isLink":true,"__woocommerceNamespace":"woocommerce/product-title"} /-->
+<!-- wp:group {"className":"plastc-module-face","layout":{"type":"default"}} -->
+<div class="wp-block-group plastc-module-face"><!-- wp:post-title {"level":3,"isLink":true,"__woocommerceNamespace":"woocommerce/product-title"} /-->
 
-<!-- wp:woocommerce/product-stock-indicator /-->
+<!-- wp:group {"className":"is-style-lcd","layout":{"type":"default"}} -->
+<div class="wp-block-group is-style-lcd"><!-- wp:woocommerce/product-price /--></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
 
-<!-- wp:woocommerce/product-price /-->
+<!-- wp:group {"className":"plastc-module-foot","layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"space-between"}} -->
+<div class="wp-block-group plastc-module-foot"><!-- wp:woocommerce/product-stock-indicator /-->
 
-<!-- wp:woocommerce/product-button /-->
+<!-- wp:woocommerce/product-button /--></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
 <!-- /wp:woocommerce/product-template --></div>
 <!-- /wp:woocommerce/product-collection --></div>
 <!-- /wp:group -->
