@@ -10,7 +10,7 @@ The theme must be in `wp-content/themes/plastc`. With a Docker environment, repl
 docker exec <container> sh -c "cd /var/www/html && wp eval-file wp-content/themes/plastc/demo/seed.php reset-plugins --allow-root"
 ```
 
-The seed activates the theme, so no other step is needed. `reset-plugins` switches off every plugin except Simple Local Avatars, and WooCommerce once the shop has been seeded; leave it out to keep your plugins. Running it again updates the same content without creating duplicates, and puts back any demo page or post edited in wp-admin.
+The seed activates the theme, so no other step is needed. It also puts [`static-export-switch.php`](static-export-switch.php) in `wp-content/mu-plugins/`, for the [static copy](#static-copy). `reset-plugins` switches off every plugin except Simple Local Avatars, and WooCommerce once the shop has been seeded; leave it out to keep your plugins. Running it again updates the same content without creating duplicates, and puts back any demo page or post edited in wp-admin.
 
 Use it on a throwaway site only. It changes the site title, reading, discussion and permalink settings, and permanently deletes the default WordPress post, pages and menu, and the Uncategorized category.
 
@@ -46,9 +46,26 @@ The shop has its own blueprints, `../blueprint-shop.json` and [`blueprint-shop-l
 demo/export-static.py https://plastc.test https://plastc-wp.space.fast
 ```
 
-The first address is the demo site, the second the address the copy will be served from. The files go to `demo/.export/`, which Git ignores. To use another folder, give it as a third argument. The folder is emptied first, and the script refuses to empty one it did not make. It prints a summary and exits with an error if a URL fails or the demo's address is still in the output.
+The first address is the demo site, the second the address the copy will be served from. The files go to `demo/.export/`, which Git ignores. To use another folder, give it as a third argument. The folder is emptied first, except for a `.spacefast/` folder, and the script refuses to empty one it did not make. It prints a summary and exits with an error if a URL fails or the demo's address is still in the output.
 
-The copy shows the style the site has saved. These are left out or changed:
+The copy shows the style the site has saved, and leaves out the shop. Two options change that:
+
+- `--style light` exports the theme's default Light style, whatever style the site has saved
+- `--shop` includes the shop
+
+```sh
+demo/export-static.py https://plastc.test https://plastc-wp.space.fast --style light
+```
+
+Without the shop, the copy has no shop, cart, checkout, account or product pages, no Shop menu item, no cart or account icons and no WooCommerce files. The summary lists any link to the shop that is left, for example one written into a post, and the script exits with an error.
+
+Both work through [`static-export-switch.php`](static-export-switch.php), a must-use plugin that the seed installs. It only acts on requests that carry the script's cookie, and saves nothing, so visitors see the site as before. Anyone who sends the cookie gets the same view, so keep it to demo sites. On a site seeded before it existed, or after changing it, copy it by hand:
+
+```sh
+docker exec <container> sh -c "cd /var/www/html && mkdir -p wp-content/mu-plugins && cp wp-content/themes/plastc/demo/static-export-switch.php wp-content/mu-plugins/plastc-static-export-switch.php"
+```
+
+These are also left out or changed:
 
 - Feeds, the REST API, oEmbed, RSD, shortlink and pingback links, the generator tag and prefetch rules
 - The author archive of any account with no posts

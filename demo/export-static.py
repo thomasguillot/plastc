@@ -3,15 +3,21 @@
 Export a WordPress demo site, seen signed out, as plain files for a static host.
 
 Usage:
-    demo/export-static.py SOURCE_URL TARGET_URL [OUTPUT_DIR] [--search WORD]
+    demo/export-static.py SOURCE_URL TARGET_URL [OUTPUT_DIR] [--style light] [--shop] [--search WORD]
 
     SOURCE_URL  Origin of the running demo, such as https://example.test
     TARGET_URL  Origin the copy will be served from, such as https://demo.example.com
-    OUTPUT_DIR  Defaults to .export next to this script. It is emptied first.
+    OUTPUT_DIR  Defaults to .export next to this script. It is emptied first,
+                except for a .spacefast/ folder, which is kept.
+    --style     "light" exports the theme's Light style, whatever style the
+                site has saved. Without it, the saved style is exported.
+    --shop      Include the shop. It is left out by default.
     --search    Query for the one sample search results page, posts only.
                 Defaults to "site". Only the first page of results is kept.
 
-Needs Python 3 only. Nothing is published.
+Needs Python 3 only. Nothing is published. Leaving out the shop, or choosing a
+style, needs static-export-switch.php in the site's mu-plugins folder; seed.php
+puts it there.
 """
 
 import argparse
@@ -30,6 +36,8 @@ MARKER = '# static-export'
 ASSET_DIRS = ('/wp-content/', '/wp-includes/')
 SKIP = re.compile(r'^/(wp-json|wp-admin|wp-login\.php|wp-signup\.php|wp-register\.php|xmlrpc\.php|wp-comments-post\.php|wp-trackback\.php)(/|$)|/(feed|embed|trackback)(/|$)')
 TEXT_TYPES = ('.css', '.js', '.mjs', '.json', '.svg')
+KEEP = '.spacefast'
+SHOP = r'plugins/woocommerce|class=["\'][^"\']*\bwc-block-|href=["\'][^"\']*/(?:shop|cart|checkout|my-account|product|product-category|product-tag)/'
 
 
 def origin_of(url):
@@ -40,12 +48,14 @@ def origin_of(url):
 
 
 class Export:
-    def __init__(self, source, target, out, search):
+    def __init__(self, source, target, out, search, style=None, shop=False):
         self.source = origin_of(source)
         self.target = origin_of(target)
         self.host = urlsplit(self.source).netloc
         self.out = out
         self.search = search
+        self.shop = shop
+        self.switch = '.'.join(([style] if style else []) + ([] if shop else ['noshop']))
         self.context = ssl.create_default_context()
         hostname = urlsplit(self.source).hostname
         if hostname in ('localhost', '127.0.0.1') or hostname.endswith(('.test', '.localhost')):
@@ -63,6 +73,8 @@ class Export:
 
     def fetch(self, url):
         request = urllib.request.Request(url, headers={'User-Agent': 'static-export'})
+        if self.switch and urlsplit(url).netloc == self.host:
+            request.add_header('Cookie', f'wp_static_export={self.switch}')
         try:
             with urllib.request.urlopen(request, context=self.context, timeout=60) as response:
                 return response.status, response.geturl(), response.headers, response.read()
@@ -276,18 +288,27 @@ class Export:
         self.page(text, path, final)
 
     def prepare(self):
-        if self.out.exists() and any(self.out.iterdir()):
+        if self.out.exists() and any(entry.name != KEEP for entry in self.out.iterdir()):
             robots = self.out / 'robots.txt'
             if not robots.is_file() or not robots.read_text().startswith(MARKER):
                 sys.exit(f'{self.out} is not empty and is not an earlier export. Nothing was changed.')
-            shutil.rmtree(self.out)
+            for entry in self.out.iterdir():
+                if entry.name == KEEP:
+                    continue
+                if entry.is_dir() and not entry.is_symlink():
+                    shutil.rmtree(entry)
+                else:
+                    entry.unlink()
         self.out.mkdir(parents=True, exist_ok=True)
         (self.out / 'robots.txt').write_text(f'{MARKER}\nUser-agent: *\nDisallow: /\n')
 
     def run(self):
-        status = self.fetch(self.source + '/')[0]
+        status, _, headers, _ = self.fetch(self.source + '/')
         if status != 200:
             sys.exit(f'{self.source}/ returned {status}. Nothing was changed.')
+        if self.switch and headers.get('X-Static-Export') != self.switch:
+            sys.exit(f'{self.source} did not answer the export switch. Copy demo/static-export-switch.php '
+                     'into its wp-content/mu-plugins/ folder, or run demo/seed.php. Nothing was changed.')
         self.prepare()
         self.seed()
         self.seen.add('/search/')
@@ -297,7 +318,7 @@ class Export:
         return self.report()
 
     def report(self):
-        files = [file for file in self.out.rglob('*') if file.is_file()]
+        files = [file for file in self.out.rglob('*') if file.is_file() and file.relative_to(self.out).parts[0] != KEEP]
         size = sum(file.stat().st_size for file in files)
         checks = {
             'Source host': re.escape(self.host),
@@ -308,6 +329,8 @@ class Export:
         }
         if self.private_names:
             checks['Accounts that are not post authors'] = '|'.join(rf'\b{re.escape(name)}\b' for name in self.private_names if name)
+        if not self.shop:
+            checks['Shop left in the copy'] = SHOP
         found = {}
         for file in files:
             text = file.read_bytes().decode('utf-8', 'ignore')
@@ -334,7 +357,7 @@ class Export:
                 print(f'  and {len(matches) - 10} more files')
         for note in self.notes:
             print(f'Note: {note}')
-        return 1 if self.errors or 'Source host' in found else 0
+        return 1 if self.errors or 'Source host' in found or 'Shop left in the copy' in found else 0
 
 
 def main():
@@ -343,8 +366,10 @@ def main():
     parser.add_argument('target_url')
     parser.add_argument('output_dir', nargs='?', default=Path(__file__).resolve().parent / '.export')
     parser.add_argument('--search', default='site')
+    parser.add_argument('--style', choices=['light'])
+    parser.add_argument('--shop', action='store_true')
     args = parser.parse_args()
-    export = Export(args.source_url, args.target_url, Path(args.output_dir).resolve(), args.search)
+    export = Export(args.source_url, args.target_url, Path(args.output_dir).resolve(), args.search, args.style, args.shop)
     sys.exit(export.run())
 
 

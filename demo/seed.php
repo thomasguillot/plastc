@@ -432,6 +432,11 @@ if ( $shop_seeded ) {
 }
 plastc_demo_upsert( 'navigation:primary', $navigation + array( 'post_content' => implode( "\n", $links ) ) );
 
+// export-static.py needs this to leave out the shop or choose a style.
+if ( ! wp_mkdir_p( WPMU_PLUGIN_DIR ) || ! copy( __DIR__ . '/static-export-switch.php', WPMU_PLUGIN_DIR . '/plastc-static-export-switch.php' ) ) {
+	WP_CLI::warning( 'Could not install the static export switch in ' . WPMU_PLUGIN_DIR );
+}
+
 flush_rewrite_rules();
 wp_cache_flush();
 
