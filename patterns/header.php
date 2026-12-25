@@ -21,6 +21,16 @@
 <!-- wp:navigation {"overlay":"navigation-overlay","icon":"menu","layout":{"type":"flex","justifyContent":"left"},"style":{"spacing":{"blockGap":"var:preset|spacing|10"}},"ariaLabel":"<?php echo esc_attr_x( 'Primary', 'Accessible name of the main site navigation', 'plastc' ); ?>"} /--></div>
 <!-- /wp:group -->
 
-<!-- wp:search {"label":"<?php esc_attr_e( 'Site search', 'plastc' ); ?>","showLabel":false,"placeholder":"<?php esc_attr_e( 'Search', 'plastc' ); ?>","buttonText":"<?php esc_attr_e( 'Search', 'plastc' ); ?>","buttonPosition":"no-button","metadata":{"blockVisibility":{"viewport":{"mobile":false}}}} /--></div>
+<?php if ( class_exists( 'WooCommerce' ) ) : ?>
+<!-- wp:group {"className":"plastc-header-tools","style":{"spacing":{"blockGap":"var:preset|spacing|30"}},"layout":{"type":"flex","flexWrap":"nowrap"}} -->
+<div class="wp-block-group plastc-header-tools"><!-- wp:search {"label":"<?php esc_attr_e( 'Site search', 'plastc' ); ?>","showLabel":false,"placeholder":"<?php esc_attr_e( 'Search', 'plastc' ); ?>","buttonText":"<?php esc_attr_e( 'Search', 'plastc' ); ?>","buttonPosition":"no-button","metadata":{"blockVisibility":{"viewport":{"mobile":false}}}} /-->
+
+<!-- wp:woocommerce/customer-account {"displayStyle":"icon_only","iconStyle":"line","iconClass":"wc-block-customer-account__account-icon"} /-->
+
+<!-- wp:woocommerce/mini-cart {"miniCartIcon":"bag"} /--></div>
+<!-- /wp:group -->
+<?php else : ?>
+<!-- wp:search {"label":"<?php esc_attr_e( 'Site search', 'plastc' ); ?>","showLabel":false,"placeholder":"<?php esc_attr_e( 'Search', 'plastc' ); ?>","buttonText":"<?php esc_attr_e( 'Search', 'plastc' ); ?>","buttonPosition":"no-button","metadata":{"blockVisibility":{"viewport":{"mobile":false}}}} /-->
+<?php endif; ?></div>
 <!-- /wp:group --></div>
 <!-- /wp:group -->

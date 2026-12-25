@@ -12,6 +12,20 @@ Copy or symlink this folder into `wp-content/themes/plastc` and activate **Plast
 
 The link works once this repository is public and `demo/` and `blueprint.json` are on `main`.
 
+[Open the shop version](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/thomasguillot/plastc/main/blueprint-shop.json) to try it with WooCommerce and twelve products. It takes longer to start.
+
+## WooCommerce
+
+With WooCommerce active the theme brings shop templates, nine shop patterns, a cart key and an account key in the header, and `assets/css/woocommerce.css`. Without it, none of that loads.
+
+- `inc/woocommerce.php` holds the PHP, and `functions.php` loads it only when WooCommerce is active. When it is not, `functions.php` drops the shop patterns and hides the shop templates, so a page called Cart stays an ordinary page.
+- `patterns/header.php` and `patterns/navigation-overlay.php` print the shop keys only when WooCommerce is active. A header saved in the Site Editor keeps what it had when it was saved.
+- One template, `archive-product`, serves the shop, categories, tags, brands and attributes: WooCommerce falls back to it for each of them.
+- Type, colors and borders of the shop blocks are in `bin/build-theme-json.py` (`SHOP`). Shadows, gradients, states and layout, and the pages WooCommerce prints without blocks, such as My account, are in `assets/css/woocommerce.css`.
+- In `patterns/hidden-shop-product.php` the gallery's thumbnails come before the large picture. Keep that order: WooCommerce 11.4 moves the focus from the thumbnails to the picture on Tab, and in the other order the keyboard cannot leave the gallery.
+
+Built and tested with WooCommerce 11.4.1.
+
 ## Demo site
 
 `demo/` seeds a fictional web studio site for trying changes and taking screenshots. See [demo/README.md](demo/README.md).
@@ -21,14 +35,14 @@ The link works once this repository is public and `demo/` and `blueprint.json` a
 These files are written by scripts, so edit the script and run it again instead of editing them by hand:
 
 - `theme.json`, `styles/dark.json` and the Button style variations in `styles/blocks/`, from `bin/build-theme-json.py`
-- The inserter patterns, from `bin/build-patterns.py`: `call-panel`, `compare`, `feature-rows`, `hero-readout`, `logo-strip`, `notice`, `parts`, `plans`, `questions`, `quotes` and `stats` in `patterns/`
+- The inserter patterns, from `bin/build-patterns.py`: `call-panel`, `compare`, `feature-rows`, `hero-readout`, `logo-strip`, `notice`, `parts`, `plans`, `questions`, `quotes`, `stats` and the nine `shop-*` ones in `patterns/`
 
 ```sh
 python3 bin/build-theme-json.py
 python3 bin/build-patterns.py
 ```
 
-They need Python 3 and nothing else. Everything else (`style.css`, `functions.php`, templates, parts, and the `header`, `footer` and `hidden-*` patterns) is written by hand.
+They need Python 3 and nothing else. Everything else (`style.css`, `functions.php`, `assets/css/woocommerce.css`, templates, parts, and the `header`, `checkout-header`, `mini-cart`, `footer`, `navigation-overlay` and `hidden-*` patterns) is written by hand.
 
 The token values come from `plastc.css` in the Plastc library. When the library changes, update the values at the top of `bin/build-theme-json.py` and the matching recipes in `style.css`.
 

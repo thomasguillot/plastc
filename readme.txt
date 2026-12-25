@@ -29,15 +29,29 @@ The theme is light by default and ships a Dark style. It has no build step. Pres
 
 In a Timeline list, put the time of an entry in italics to set it on its own line. In a Description list, put the value in bold.
 
+== WooCommerce ==
+
+Plastc works with and without WooCommerce. With it active the theme adds:
+
+* Templates: product catalog (also used for categories, tags, brands and attributes), product search results, single product, cart, checkout, order confirmation and coming soon, plus the Mini-Cart and Checkout Header parts.
+* A cart key with a count and an account key in the header, and both in the small-screen menu.
+* Styles for the WooCommerce blocks and for My account: prices as LCD readouts, stock and order status as lamps, quantities as a stepper of two keys, filters, notices, forms and tables.
+* Nine patterns: product hero, featured products, new arrivals, best sellers, categories, sale band, reviews, shipping and returns, and a store home page.
+
+Without WooCommerce none of these load. A header you saved in the Site Editor before installing WooCommerce does not get the two keys by itself: reset the header, or add the Mini-Cart and Customer account blocks.
+
+Tested with WooCommerce 11.4.1. The scripts on shop pages are WooCommerce's own.
+
 == Not included ==
 
-Parts of the library that need JavaScript or have no block to sit on are left out: menus, dialogs, tabs, comboboxes, the calendar, toasts, the segmented control as a filter, and the light and dark switch. Use the Dark style in the Site Editor instead of the switch. The one sheet is the small-screen menu, which WordPress's Navigation block opens and closes.
+Parts of the library that need JavaScript or have no block to sit on are left out: menus, dialogs, tabs, comboboxes, the calendar, toasts, the segmented control as a filter, and the light and dark switch. Use the Dark style in the Site Editor instead of the switch. The sheets are the small-screen menu, which WordPress's Navigation block opens and closes, and in a shop the cart and the product filters, which WooCommerce opens and closes.
 
 == Changelog ==
 
 = 1.0.0 =
 * First version.
-* Light and Dark styles, block styles named after the parts of the Plastc library, six templates, eleven patterns.
+* Light and Dark styles, block styles named after the parts of the Plastc library, seven templates, eleven patterns.
+* WooCommerce support: seven shop templates, nine shop patterns, a cart key and an account key in the header, and styles for the shop, the cart, the checkout and My account.
 * Right-to-left support through logical CSS properties. The light stays at the top left in both directions.
 * A small-screen menu: a round key in the header opens the Navigation Overlay template part, a sheet in the float depth with the menu and the search field.
 * Focus rings for links, buttons, fields and selects are set in theme.json, where the Styles panel can edit them.

@@ -10,7 +10,7 @@ Version: 1.0.0
 License: GNU General Public License v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: plastc
-Tags: one-column, grid-layout, custom-colors, custom-logo, custom-menu, editor-style, featured-images, full-site-editing, block-patterns, block-styles, style-variations, wide-blocks, threaded-comments, translation-ready, rtl-language-support, blog
+Tags: one-column, grid-layout, custom-colors, custom-logo, custom-menu, editor-style, featured-images, full-site-editing, block-patterns, block-styles, style-variations, wide-blocks, threaded-comments, translation-ready, rtl-language-support, blog, e-commerce
 */
 
 /*
@@ -1144,6 +1144,84 @@ p.is-style-hint {
 	color: var(--k-ink-2);
 }
 
+.wp-block-accordion-item {
+	margin-block: 0;
+	border-bottom: 1px solid var(--k-seam);
+}
+
+.wp-block-accordion > .wp-block-accordion-item:first-child {
+	border-top: 1px solid var(--k-seam);
+}
+
+.wp-block-accordion-heading {
+	margin: 0;
+	font-size: 15px;
+	line-height: 1.5;
+	letter-spacing: 0;
+}
+
+.wp-block-accordion-heading .wp-block-accordion-heading__toggle {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	padding: 16px 4px;
+	border-radius: 8px;
+	font-weight: 700;
+	transition: background-color 120ms ease;
+}
+
+.wp-block-accordion-heading__toggle:hover .wp-block-accordion-heading__toggle-title {
+	text-decoration: none;
+}
+
+.wp-block-accordion-heading .wp-block-accordion-heading__toggle-icon {
+	flex: none;
+	width: 16px;
+	height: 16px;
+	overflow: hidden;
+	background: var(--k-ink-2);
+	mask: var(--k-chevron) center / contain no-repeat;
+	color: transparent;
+	font-size: 0;
+	transition: none;
+}
+
+.wp-block-accordion-item.is-open > .wp-block-accordion-heading .wp-block-accordion-heading__toggle-icon {
+	transform: none;
+	rotate: 180deg;
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.wp-block-accordion-heading__toggle:hover {
+		background: var(--k-housing-up);
+	}
+}
+
+.wp-block-accordion-heading__toggle:active {
+	background: var(--k-housing-down);
+	box-shadow: var(--k-pressed);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.wp-block-accordion-heading .wp-block-accordion-heading__toggle-icon {
+		transition: rotate 200ms var(--k-ease-out);
+	}
+}
+
+.wp-block-accordion-panel {
+	margin-block: 0;
+	padding: 0 4px var(--wp--preset--spacing--40);
+}
+
+.wp-block-accordion-panel > * {
+	max-width: 64ch;
+}
+
+.wp-block-accordion-panel p {
+	color: var(--k-ink-2);
+}
+
 /* -------------------------------------------------------------- navigation */
 
 /* The primary navigation is a row of quiet, small buttons that wraps. No menu button, no script. */
@@ -1240,23 +1318,34 @@ p.is-style-hint {
 }
 
 .plastc-header > .wp-block-group > .wp-block-search {
-	flex: 0 1 260px;
+	flex: 1 1 120px;
 	min-width: 0;
+	max-width: 260px;
 }
 
 /*
- * Small screens: the menu folds into a round key at the end of the row, and
- * the search field moves into the menu.
+ * Narrow screens: the menu folds into a round key at the end of the row. On the
+ * smallest ones the search field moves into the menu.
  */
 
-@media (max-width: 599px) {
+@media (max-width: 781px) {
 	.plastc-header .wp-block-group:has(> .wp-block-navigation) {
-		flex: 1 1 100%;
+		flex: 1 1 auto;
 		flex-wrap: nowrap;
 	}
 
 	.plastc-header .wp-block-navigation {
 		margin-inline-start: auto;
+	}
+
+	.plastc-header .wp-block-navigation__responsive-container:not(.hidden-by-default):not(.is-menu-open) {
+		display: none;
+	}
+}
+
+@media (max-width: 599px) {
+	.plastc-header .wp-block-group:has(> .wp-block-navigation) {
+		flex: 1 1 100%;
 	}
 }
 
@@ -1283,6 +1372,12 @@ p.is-style-hint {
 @media (min-width: 600px) {
 	.wp-block-navigation__responsive-container-open:not(.always-shown) {
 		display: none;
+	}
+}
+
+@media (max-width: 781px) {
+	.plastc-header .wp-block-navigation__responsive-container-open:not(.always-shown) {
+		display: grid;
 	}
 }
 

@@ -37,9 +37,19 @@ Results:
 * With reduced motion, presses change light but do not move, and the menu fades in without sliding. Without it, a press moves a part by one pixel.
 * In forced colours every control, panel, well, LCD and field has an edge, focus is drawn as an outline, and the status lamps keep their colour.
 
+Shop screens, tested separately with WooCommerce 11.4.1 active, with axe-core 4.11.3 (the same rule tags) and headless Chromium:
+
+* axe-core on the catalog, a product with variations, the cart, the checkout, login, lost password, a page with the shop patterns, and My account with orders (dashboard, orders, one order, addresses, the address form, account details, downloads), in both styles at 1280 and 390 wide. The one rule that fails and belongs to a shop screen is "aria-prohibited-attr": WooCommerce puts aria-label on plain elements (rating stars in the filters, loading placeholders, the order summary, the all reviews list). That markup is WooCommerce's. On pages with the reviews pattern, axe-core also reports WordPress's hidden announcement text as content outside a landmark.
+* Contrast of the shop's text pairs, computed from the token values with the WCAG 2 formula: every pair is 4.5:1 or more in both styles. The lowest are field labels in the Light style (4.91:1) and white at the lightest point of the Signal button and the cart count (4.94:1). Prices are 11.8:1 or more, prices on an LCD 8.8:1 or more, error text 5.5:1 or more.
+* Tabbing forwards through the catalog, a product, the cart, the checkout, login, orders and account details at 1280 wide, and all but the last two at 390 wide: every stop has a visible focus indicator. A focus loop in the product gallery was found and fixed by placing the thumbnails before the large picture.
+* Orders placed as a guest and as a signed-in customer, validation errors at the checkout, a wrong coupon, an empty cart and an out-of-stock product.
+* Horizontal scrolling at nine widths from 320 to 1280, and right to left at 1280 and 390: none on any shop screen.
+* Forced colors, by emulation, on the catalog, a product, the checkout and login.
+
 == Known Limitations ==
 
 * The front page template and the previous and next post links were added after the runs above. They were checked with axe-core at both widths in both styles, not with the full set of checks.
+* In the shop: the cart drawer, the product filters drawer and the picture viewer are WooCommerce's dialogs. Their focus handling and announcements were not tested beyond opening them.
 * No screen reader testing. Announcements, reading order and the wording of names were not checked by ear.
 * Tested in Chromium only. Forced colours was emulated, not tested on Windows High Contrast.
 * Submenus, inline or inside the small-screen menu, were not tested: the test site had none.

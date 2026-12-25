@@ -185,6 +185,33 @@ VARIATIONS = [
     ("danger", "Danger", {"color": {"text": c("danger")}}),
 ]
 
+LABEL = {"fontSize": "12px", "fontWeight": "700", "lineHeight": "1.5"}
+# WordPress ignores the blocks of a plugin that is not active, so these do
+# nothing without WooCommerce. What theme.json cannot say about them is in
+# assets/css/woocommerce.css.
+SHOP = {
+    "woocommerce/breadcrumbs": {
+        "color": {"text": c("ink-2")},
+        "typography": {"fontSize": fs("control"), "fontWeight": "600"},
+        "elements": {"link": {"color": {"text": c("ink-2")}, "typography": {"fontWeight": "600", "textDecoration": "none"}}},
+    },
+    "woocommerce/product-price": {"typography": {"fontSize": fs("body"), "fontWeight": "700"}},
+    "woocommerce/product-stock-indicator": {"color": {"text": c("ink")}, "typography": LABEL},
+    "woocommerce/product-sale-badge": {
+        "border": {"color": c("seam"), "radius": "var(--wp--preset--border-radius--tag)", "style": "solid", "width": "1px"},
+        "color": {"background": c("housing"), "text": c("ink")},
+        "typography": LABEL,
+    },
+    "woocommerce/product-results-count": {"color": {"text": c("ink-2")}, "typography": {"fontSize": fs("control")}},
+    "woocommerce/product-sku": {"color": {"text": c("ink-2")}, "typography": {"fontSize": fs("label")}},
+    "woocommerce/product-review-author-name": {"typography": {"fontSize": fs("control"), "fontWeight": "700"}},
+    "woocommerce/product-review-date": {"color": {"text": c("ink-2")}, "typography": {"fontSize": fs("label")}},
+    # The one primary action of each shop screen looks like Signal.
+    "woocommerce/product-review-form": {"elements": {"button": SIGNAL}},
+    "woocommerce/proceed-to-checkout-block": {"elements": {"button": SIGNAL}},
+    "woocommerce/checkout-actions-block": {"elements": {"button": SIGNAL}},
+}
+
 theme = {
     "$schema": "https://schemas.wp.org/trunk/theme.json",
     "version": 3,
@@ -308,12 +335,14 @@ theme = {
             },
             "core/site-tagline": {"color": {"text": c("ink-2")}, "typography": {"fontSize": fs("control")}},
             "core/table": {"typography": {"fontSize": fs("control")}},
+            **SHOP,
         },
     },
     "templateParts": [
         {"area": "header", "name": "header", "title": "Header"},
         {"area": "footer", "name": "footer", "title": "Footer"},
         {"area": "navigation-overlay", "name": "navigation-overlay", "title": "Navigation Overlay"},
+        {"area": "header", "name": "checkout-header", "title": "Checkout Header"},
     ],
 }
 

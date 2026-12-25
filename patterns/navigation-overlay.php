@@ -20,5 +20,13 @@
 
 <!-- wp:navigation {"overlayMenu":"never","showSubmenuIcon":false,"submenuVisibility":"always","layout":{"type":"flex","orientation":"vertical"},"style":{"spacing":{"blockGap":"0"}},"ariaLabel":"<?php echo esc_attr_x( 'Menu', 'Accessible name of the navigation inside the small-screen menu', 'plastc' ); ?>"} /-->
 
+<?php if ( class_exists( 'WooCommerce' ) ) : ?>
+<!-- wp:group {"className":"plastc-overlay-shop","layout":{"type":"default"}} -->
+<div class="wp-block-group plastc-overlay-shop"><!-- wp:woocommerce/customer-account {"displayStyle":"icon_and_text","iconStyle":"line","iconClass":"wc-block-customer-account__account-icon"} /-->
+
+<!-- wp:woocommerce/cart-link {"cartIcon":"bag"} /--></div>
+<!-- /wp:group -->
+<?php endif; ?>
+
 <!-- wp:search {"label":"<?php esc_attr_e( 'Site search', 'plastc' ); ?>","showLabel":false,"placeholder":"<?php esc_attr_e( 'Search', 'plastc' ); ?>","buttonText":"<?php esc_attr_e( 'Search', 'plastc' ); ?>","buttonPosition":"button-inside"} /--></div>
 <!-- /wp:group -->

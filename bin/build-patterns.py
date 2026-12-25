@@ -369,6 +369,89 @@ write("notice", "Notices", "Two alerts: something to know, and something that we
     ], gap="var:preset|spacing|40", layout={"type": "constrained"}),
 ], pad="var:preset|spacing|60"), "alert, notice, banner")
 
+# These use WooCommerce blocks. functions.php drops every plastc/shop-* pattern
+# when WooCommerce is not active.
+
+def dyn(name, attrs):
+    return "<!-- wp:%s %s /-->" % (name, json.dumps(attrs, separators=(",", ":"), ensure_ascii=False))
+
+
+# The card is written once, in the pattern the shop templates use.
+with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "patterns", "hidden-shop-card.php")) as f:
+    CARD = f.read().split("?>\n", 1)[1].strip()
+
+
+def products(query_id, inner, name="product-catalog", c="", columns_=4, **query):
+    q = {"perPage": 4, "pages": 1, "offset": 0, "postType": "product", "order": "asc", "orderBy": "title", "search": "", "exclude": [],
+         "inherit": False, "taxQuery": {}, "isProductCollectionBlock": True, "featured": False, "woocommerceOnSale": False,
+         "woocommerceStockStatus": ["instock", "onbackorder"], "woocommerceAttributes": [], "woocommerceHandPickedProducts": [], "filterable": False}
+    q.update(query)
+    a = {"queryId": query_id, "query": q, "tagName": "div", "displayLayout": {"type": "flex", "columns": columns_, "shrinkColumns": True},
+         "dimensions": {"widthType": "fill"}, "collection": "woocommerce/product-collection/" + name, "hideControls": ["inherit"],
+         "queryContextIncludes": ["collection"]}
+    if c:
+        a["className"] = c
+    return '%s\n<div class="%s"><!-- wp:woocommerce/product-template -->\n%s\n<!-- /wp:woocommerce/product-template --></div>\n<!-- /wp:woocommerce/product-collection -->' % (
+        com("woocommerce/product-collection", a), cls("wp-block-woocommerce-product-collection", c), inner)
+
+
+def shop_link(text, c=""):
+    return button(text, c).replace('href="#"', 'href="<?php echo esc_url( wc_get_page_permalink( \'shop\' ) ); ?>"')
+
+
+def shelf(title, query_id, name, **query):
+    return section([
+        group([h(2, title, size="subhead"), buttons([shop_link("See everything", "is-style-quiet")])], layout=BETWEEN),
+        products(query_id, CARD, name, **query),
+    ], gap="var:preset|spacing|50")
+
+
+HERO = "\n\n".join([columns([
+    column([dyn("woocommerce/product-image", {"showSaleBadge": False, "imageSizing": "single", "aspectRatio": "1"})], width="54%", valign="center"),
+    column([
+        p("Most wanted", "is-style-badge-signal"),
+        dyn("post-title", {"level": 2, "isLink": True, "className": "is-style-display", "fontSize": "display", "__woocommerceNamespace": "woocommerce/product-title"}),
+        dyn("post-excerpt", {"textColor": "ink-2", "fontSize": "lead", "__woocommerceNamespace": "woocommerce/product-summary"}),
+        group([p("Price", "is-style-engraved"), dyn("woocommerce/product-price", {"fontSize": "readout"})], "is-style-lcd"),
+        "<!-- wp:woocommerce/product-button /-->",
+    ], valign="center"),
+], valign="center", gap="var:preset|spacing|60")])
+
+SHOP = {
+    "hero": section([products(21, HERO, "best-sellers", "plastc-shop-hero", 1, perPage=1, orderBy="popularity", order="desc")]),
+    "featured": shelf("Picked by the studio", 22, "featured", featured=True),
+    "new": shelf("New arrivals", 23, "new-arrivals", orderBy="date", order="desc"),
+    "best": shelf("Best sellers", 24, "best-sellers", orderBy="popularity", order="desc"),
+    "categories": section([
+        h(2, "Find it by shelf", size="subhead"),
+        dyn("woocommerce/product-categories", {"hasImage": True, "isHierarchical": False, "className": "plastc-shop-categories"}),
+    ], gap="var:preset|spacing|50"),
+    "sale": group([group([
+        group([p("Sale", "is-style-badge-signal"), p("<strong>%s</strong> %s" % (T("A few parts cost less this week."), T("When the shelf is empty, the price goes back up.")), raw=True)], layout=FLEX, gap="var:preset|spacing|40"),
+        buttons([shop_link("See the sale", "is-style-signal")]),
+    ], layout=BETWEEN, gap="var:preset|spacing|40")], c="plastc-seam-block", align="wide", pad={"top": "var:preset|spacing|40", "bottom": "var:preset|spacing|40"}),
+    "reviews": section([
+        h(2, "What people say", size="subhead"),
+        '<!-- wp:woocommerce/all-reviews {"reviewsOnLoadMore":4,"reviewsOnPageLoad":4,"showLoadMore":false,"showOrderby":false,"showReviewImage":false,"className":"plastc-shop-reviews"} -->\n<div class="wp-block-woocommerce-all-reviews wc-block-all-reviews plastc-shop-reviews has-name has-date has-rating has-content has-product-name" data-image-type="reviewer" data-orderby="most-recent" data-reviews-on-page-load="4" data-reviews-on-load-more="4" data-show-load-more="false" data-show-orderby="false"></div>\n<!-- /wp:woocommerce/all-reviews -->',
+    ], gap="var:preset|spacing|50"),
+    "shipping": group([columns([
+        column([h(3, "Shipping"), p("Orders leave the studio within two working days, in a box you can reuse. The cost shows in the cart before you pay.", color="ink-2")]),
+        column([h(3, "Returns"), p("You have 30 days to change your mind. Send it back as it was and we refund the price you paid.", color="ink-2")]),
+        column([h(3, "Repairs"), p("Every part can be replaced. Tell us what broke and we send the part, or fix it here.", color="ink-2")]),
+    ], "is-style-seams")], align="wide", pad={"top": "var:preset|spacing|60", "bottom": "var:preset|spacing|60"}),
+}
+
+write("shop-hero", "Shop: product hero", "The best-selling product at full size: its picture in a well, the name, an LCD with the price, and the button.", SHOP["hero"], "product, hero, shop")
+write("shop-featured", "Shop: featured products", "Four products marked as featured, as cards, under a heading and a link to the shop.", SHOP["featured"], "products, featured, shop")
+write("shop-new-arrivals", "Shop: new arrivals", "The four newest products, as cards.", SHOP["new"], "products, new, shop")
+write("shop-best-sellers", "Shop: best sellers", "The four products that sell most, as cards.", SHOP["best"], "products, popular, shop")
+write("shop-categories", "Shop: categories", "Every product category as a card with its picture and the number of products.", SHOP["categories"], "categories, shop")
+write("shop-sale-band", "Shop: sale band", "A band between two seams: a signal lamp, one line about the sale and a button.", SHOP["sale"], "sale, banner, notice, shop")
+write("shop-reviews", "Shop: reviews", "The latest product reviews, in two columns parted by seams.", SHOP["reviews"], "reviews, ratings, shop")
+write("shop-shipping", "Shop: shipping and returns", "Three short columns parted by seams: shipping, returns and repairs.", SHOP["shipping"], "shipping, returns, shop")
+write("shop-home", "Shop: store home page", "A whole home page for a store: the hero, a sale band, new arrivals, the categories, best sellers, reviews, and shipping and returns.",
+      "\n\n".join(SHOP[k] for k in ("hero", "sale", "new", "categories", "best", "reviews", "shipping")), "home, store, page, shop")
+
 # -------------------------------------------------------------------- parts
 
 def part(title, inner):
