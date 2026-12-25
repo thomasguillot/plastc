@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Room key board</title>
+<link rel="stylesheet" href="plastc-parts.css">
+<style>
+.peg { border-radius: 50%; background: var(--dome); box-shadow: 0 1px 1px rgb(48 38 24 / 0.4), 1px 4px 6px -1px rgb(48 38 24 / 0.5), inset 0 1px 0 rgb(255 253 248 / 0.9); z-index: 2; }
+.fob { border-radius: 34px 34px 18px 18px; display: grid; place-items: end center; padding-bottom: 9px; font-size: 32px; font-weight: 700; letter-spacing: -0.02em; transform-origin: 50% 14px; rotate: var(--a); }
+.fob::before { content: ""; position: absolute; left: 50%; top: 8px; width: 20px; height: 20px; translate: -50% 0; border-radius: 50%; background: var(--k-well); box-shadow: inset 0 2px 4px rgb(48 38 24 / 0.55), 0 1px 0 rgb(255 253 248 / 0.7); }
+.fob.signal::before { box-shadow: inset 0 2px 4px rgb(48 38 24 / 0.7), 0 1px 0 rgb(255 255 255 / 0.3); }
+.room { position: absolute; inset: auto 0 14px; text-align: center; font-size: 24px; font-weight: 700; color: var(--k-ink-3); text-shadow: 0 1px 0 rgb(255 253 248 / 0.5); }
+</style>
+</head>
+<body>
+<div class="at unit" style="--x:44;--y:36;--w:712;--h:428;--r:44px">
+<div class="at pit d1" style="--x:36;--y:34;--w:148;--h:112;--wr:22px"><div class="at fob cap " style="--x:40;--y:9;--w:68;--h:92;--a:-2deg"><span>1</span></div><div class="at peg" style="--x:67;--y:20;--w:14;--h:14"></div></div>
+<div class="at pit d1" style="--x:200;--y:34;--w:148;--h:112;--wr:22px"><div class="at fob cap " style="--x:40;--y:9;--w:68;--h:92;--a:1.5deg"><span>2</span></div><div class="at peg" style="--x:67;--y:20;--w:14;--h:14"></div></div>
+<div class="at pit d1" style="--x:364;--y:34;--w:148;--h:112;--wr:22px"><span class="room">3</span><div class="at peg" style="--x:67;--y:18;--w:14;--h:14"></div></div>
+<div class="at pit d1" style="--x:528;--y:34;--w:148;--h:112;--wr:22px"><div class="at fob cap " style="--x:40;--y:9;--w:68;--h:92;--a:2.5deg"><span>4</span></div><div class="at peg" style="--x:67;--y:20;--w:14;--h:14"></div></div>
+<div class="at pit d1" style="--x:36;--y:158;--w:148;--h:112;--wr:22px"><span class="room">5</span><div class="at peg" style="--x:67;--y:18;--w:14;--h:14"></div></div>
+<div class="at pit d1" style="--x:200;--y:158;--w:148;--h:112;--wr:22px"><div class="at fob cap " style="--x:40;--y:9;--w:68;--h:92;--a:0deg"><span>6</span></div><div class="at peg" style="--x:67;--y:20;--w:14;--h:14"></div></div>
+<div class="at pit d1" style="--x:364;--y:158;--w:148;--h:112;--wr:22px"><div class="at fob cap signal" style="--x:40;--y:9;--w:68;--h:92;--a:-3deg"><span>7</span></div><div class="at peg" style="--x:67;--y:20;--w:14;--h:14"></div></div>
+<div class="at pit d1" style="--x:528;--y:158;--w:148;--h:112;--wr:22px"><div class="at fob cap " style="--x:40;--y:9;--w:68;--h:92;--a:1deg"><span>8</span></div><div class="at peg" style="--x:67;--y:20;--w:14;--h:14"></div></div>
+<div class="at pit d1" style="--x:36;--y:282;--w:148;--h:112;--wr:22px"><div class="at fob cap " style="--x:40;--y:9;--w:68;--h:92;--a:2deg"><span>9</span></div><div class="at peg" style="--x:67;--y:20;--w:14;--h:14"></div></div>
+<div class="at pit d1" style="--x:200;--y:282;--w:148;--h:112;--wr:22px"><span class="room">10</span><div class="at peg" style="--x:67;--y:18;--w:14;--h:14"></div></div>
+<div class="at pit d1" style="--x:364;--y:282;--w:148;--h:112;--wr:22px"><div class="at fob cap " style="--x:40;--y:9;--w:68;--h:92;--a:0deg"><span>11</span></div><div class="at peg" style="--x:67;--y:20;--w:14;--h:14"></div></div>
+<div class="at pit d1" style="--x:528;--y:282;--w:148;--h:112;--wr:22px"><div class="at fob cap " style="--x:40;--y:9;--w:68;--h:92;--a:1.5deg"><span>12</span></div><div class="at peg" style="--x:67;--y:20;--w:14;--h:14"></div></div>
+</div>
+</body>
+</html>

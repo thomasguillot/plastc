@@ -1,5 +1,7 @@
 .git
 .github
+demo
 .distignore
 bin
 README.md
+blueprint.json

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Radio tuner</title>
+<link rel="stylesheet" href="plastc-parts.css">
+<style>
+.ticks { position: absolute; left: 28px; top: 54px; width: 541px; height: 22px; background: repeating-linear-gradient(90deg, currentColor 0 1.5px, transparent 1.5px 108px) 0 0 / 100% 22px no-repeat, repeating-linear-gradient(90deg, currentColor 0 1.5px, transparent 1.5px 27px) 0 9px / 100% 13px no-repeat, repeating-linear-gradient(90deg, currentColor 0 1.5px, transparent 1.5px 13.5px) 0 14px / 100% 8px no-repeat; }
+.band span { position: absolute; top: 86px; font-size: 17px; translate: -50% 0; }
+.band span:first-child { translate: -2px 0; }
+.band span:last-child { translate: calc(-100% + 2px) 0; }
+.needle { background: var(--k-signal-up); box-shadow: 0 0 10px var(--k-signal); border-radius: 2px; }
+.station { position: absolute; left: 28px; right: 28px; top: 16px; display: flex; justify-content: space-between; font-size: 22px; }
+.cap { font-size: 20px; font-weight: 700; color: var(--k-ink-2); --cr: 14px; }
+.cap.on { color: var(--k-ink); }
+</style>
+</head>
+<body>
+<div class="at unit" data-theme="dark" style="--x:70;--y:78;--w:660;--h:344;--r:44px">
+<div class="at lcd" style="--x:32;--y:32;--w:596;--h:124;--lr:18px"><div class="station"><span>Tidewater Radio</span><span>94.3</span></div><div class="ticks"></div><div class="band"><span style="left:28px">88</span><span style="left:136px">92</span><span style="left:244px">96</span><span style="left:352px">100</span><span style="left:460px">104</span><span style="left:568px">108</span></div><div class="at needle" style="--x:197;--y:44;--w:3;--h:68"></div></div>
+<div class="at grille" style="--x:35;--y:190;--w:221;--h:117"></div>
+<div class="at cap" style="--x:290;--y:190;--w:64;--h:52">1</div>
+<div class="at cap on" style="--x:368;--y:190;--w:64;--h:52">2</div>
+<div class="at cap" style="--x:290;--y:256;--w:64;--h:52">3</div>
+<div class="at cap" style="--x:368;--y:256;--w:64;--h:52">4</div>
+<div class="at knob d2" style="--x:478;--y:174;--w:150;--h:150;--turn:-52deg"><i></i></div>
+</div>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Timetable drums</title>
+<link rel="stylesheet" href="plastc-parts.css">
+<style>
+.pit { overflow: hidden; }
+.drum { position: absolute; inset: 0 10px; background: #f6f4f0; box-shadow: 0 0 6px rgb(48 38 24 / 0.6); }
+.drum span { position: absolute; left: 0; right: 0; text-align: center; font-size: 112px; line-height: 1; font-weight: 700; letter-spacing: -0.05em; }
+.drum span:nth-child(1) { top: -52px; transform: scaleY(0.72); }
+.drum span:nth-child(2) { top: 60px; }
+.drum span:nth-child(3) { bottom: -52px; transform: scaleY(0.72); }
+.drum::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(48 38 24 / 0.72), rgb(48 38 24 / 0.16) 24%, transparent 40%, transparent 58%, rgb(48 38 24 / 0.2) 78%, rgb(48 38 24 / 0.78)); }
+.mark { background: linear-gradient(180deg, var(--k-signal-up), var(--k-signal)); border-radius: 4px; box-shadow: var(--tinted); }
+.wheel { border-radius: 12px; background: linear-gradient(180deg, rgb(48 38 24 / 0.45), transparent 35%, transparent 60%, rgb(48 38 24 / 0.5)), repeating-linear-gradient(180deg, var(--k-housing-up) 0 5px, var(--k-ink-off) 5px 8px); box-shadow: 0 1px 1px rgb(48 38 24 / 0.4), 4px 10px 16px -4px rgb(48 38 24 / 0.4); }
+</style>
+</head>
+<body>
+<div class="at wheel" style="--x:34;--y:170;--w:40;--h:150"></div><div class="at wheel" style="--x:726;--y:170;--w:40;--h:150"></div><div class="at unit" style="--x:52;--y:64;--w:696;--h:372;--r:48px">
+<div class="at pit" style="--x:48;--y:44;--w:190;--h:236;--wr:24px"><div class="drum"><span>07</span><span>08</span><span>09</span></div></div>
+<div class="at pit" style="--x:258;--y:44;--w:190;--h:236;--wr:24px"><div class="drum"><span>45</span><span>15</span><span>30</span></div></div>
+<div class="at mark" style="--x:22;--y:155;--w:16;--h:14"></div>
+<div class="at lcd" style="--x:480;--y:44;--w:172;--h:236;--lr:20px"><div style="padding:26px 20px"><div class="dim" style="font-size:19px">Leaves in</div><div style="font-size:78px;line-height:1;margin-top:28px">4</div><div style="font-size:23px;margin-top:22px">minutes</div></div></div>
+<span class="at legend" style="--x:48;--y:306;width:auto;font-size:20px">North Pier to Gull Island</span></div>
+</body>
+</html>

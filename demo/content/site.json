@@ -1,0 +1,277 @@
+{
+	"options": {
+		"blogname": "Tactile Works",
+		"blogdescription": "A small web and product studio in Port Halden.",
+		"timezone_string": "America/New_York",
+		"date_format": "F j, Y",
+		"time_format": "g:i a",
+		"posts_per_page": 7
+	},
+	"authors": {
+		"nora": {
+			"login": "nora-quist",
+			"name": "Nora Quist",
+			"bio": "Design director at Tactile Works."
+		},
+		"ellis": {
+			"login": "ellis-marden",
+			"name": "Ellis Marden",
+			"bio": "Lead developer at Tactile Works."
+		},
+		"priya": {
+			"login": "priya-sandhu",
+			"name": "Priya Sandhu",
+			"bio": "Content and research at Tactile Works."
+		}
+	},
+	"categories": {
+		"Studio Notes": "What goes on at the studio.",
+		"Design": "Pages, words and how they fit together.",
+		"Engineering": "Building and looking after WordPress sites.",
+		"Client Work": "Projects we have shipped, and what we learned."
+	},
+	"default_category": "Studio Notes",
+	"media": {
+		"studio.jpg": "Molded parts laid out in a grid: a Tactile Works readout, a dial, a slider, a speaker and an orange key",
+		"mark.png": "Tactile Works mark",
+		"work-ferries.jpg": "Split-flap departure board showing the 08:15 boat to Gull Island",
+		"work-bakery.jpg": "Bakery order counter with bread keys, pickup times and a readout saying 6 left",
+		"work-radio.jpg": "Dark radio tuner set to Tidewater Radio at 94.3",
+		"work-dental.jpg": "Check-in keypad with number keys, a date of birth readout and a green Check in key",
+		"work-furniture.jpg": "Tray of six wood swatches with oak lifted out and a readout saying 6 weeks",
+		"work-inn.jpg": "Key board for twelve rooms, with three keys out and key 7 in orange",
+		"journal-content-first.jpg": "Label maker printing an orange label that says Open at 7",
+		"journal-type-scale.jpg": "Five keys in rising sizes, from Label to Display",
+		"journal-bakery-orders.jpg": "Order printer with a paper bakery order coming out",
+		"journal-slow-pages.jpg": "Round gauge with its needle at 3.2 seconds",
+		"journal-alt-text.jpg": "Framed picture of a ferry with the caption A red ferry nearing the pier",
+		"journal-block-patterns.jpg": "Page sections fitted in a tray, with one orange section lifted out",
+		"journal-care-plan.jpg": "September calendar with every Monday marked in green",
+		"journal-ferry-timetable.jpg": "Timetable with number drums at 08:15 and a readout saying leaves in 4 minutes",
+		"journal-launch-checklist.jpg": "Five switches, four of them on, next to a round Go live button",
+		"journal-port-halden.jpg": "Relief map of a harbor with fourteen pins, one of them orange"
+	},
+	"logo": "mark.png",
+	"pages": [
+		{
+			"slug": "home",
+			"title": "Home",
+			"order": 0
+		},
+		{
+			"slug": "work",
+			"title": "Work",
+			"order": 1
+		},
+		{
+			"slug": "services",
+			"title": "Services",
+			"order": 2
+		},
+		{
+			"slug": "pricing",
+			"title": "Pricing",
+			"order": 3
+		},
+		{
+			"slug": "journal",
+			"title": "Journal",
+			"order": 4
+		},
+		{
+			"slug": "about",
+			"title": "About",
+			"order": 5
+		},
+		{
+			"slug": "contact",
+			"title": "Contact",
+			"order": 6
+		}
+	],
+	"front_page": "home",
+	"posts_page": "journal",
+	"navigation": [
+		"work",
+		"services",
+		"pricing",
+		"journal",
+		"about",
+		"contact"
+	],
+	"posts": [
+		{
+			"slug": "content-first",
+			"title": "Write the words before you draw the page",
+			"image": "journal-content-first.jpg",
+			"category": "Design",
+			"tags": [
+				"content",
+				"process"
+			],
+			"author": "priya",
+			"date": "2026-04-07 09:15:00",
+			"excerpt": "A page plan with real sentences finds problems that a layout full of gray bars hides."
+		},
+		{
+			"slug": "type-scale",
+			"title": "A type scale you can remember",
+			"image": "journal-type-scale.jpg",
+			"category": "Design",
+			"tags": [
+				"typography",
+				"block themes"
+			],
+			"author": "nora",
+			"date": "2026-05-12 10:00:00",
+			"excerpt": "Five sizes, named after what they do, are enough for most small business sites."
+		},
+		{
+			"slug": "bakery-orders",
+			"title": "How a bakery stopped taking orders on paper",
+			"image": "journal-bakery-orders.jpg",
+			"category": "Client Work",
+			"tags": [
+				"launch",
+				"process"
+			],
+			"author": "ellis",
+			"date": "2026-06-09 08:30:00",
+			"excerpt": "Cobble Street Bakery wanted fewer phone calls on Friday. The order form was the easy part."
+		},
+		{
+			"slug": "slow-pages",
+			"title": "The three things that make small sites slow",
+			"image": "journal-slow-pages.jpg",
+			"category": "Engineering",
+			"tags": [
+				"performance",
+				"maintenance"
+			],
+			"author": "ellis",
+			"date": "2026-07-14 13:45:00",
+			"excerpt": "Large images, too many plugins and fonts loaded from somewhere else. In that order."
+		},
+		{
+			"slug": "alt-text",
+			"title": "Alt text your editors will write",
+			"image": "journal-alt-text.jpg",
+			"category": "Studio Notes",
+			"tags": [
+				"accessibility",
+				"content"
+			],
+			"author": "priya",
+			"date": "2026-08-04 09:00:00",
+			"excerpt": "A rule that fits on a sticky note gets followed. A forty page guide does not."
+		},
+		{
+			"slug": "block-patterns",
+			"title": "Patterns that keep a site looking like itself",
+			"image": "journal-block-patterns.jpg",
+			"category": "Engineering",
+			"tags": [
+				"block themes",
+				"maintenance"
+			],
+			"author": "nora",
+			"date": "2026-09-15 11:20:00",
+			"excerpt": "Hand editors finished sections instead of an empty page, and the design holds up."
+		},
+		{
+			"slug": "care-plan",
+			"title": "What a care plan does in an ordinary month",
+			"image": "journal-care-plan.jpg",
+			"category": "Studio Notes",
+			"tags": [
+				"maintenance"
+			],
+			"author": "ellis",
+			"date": "2026-10-06 08:00:00",
+			"excerpt": "Nothing dramatic, which is the point. Here is the list for one site in September."
+		},
+		{
+			"slug": "ferry-timetable",
+			"title": "Rebuilding a ferry timetable for people in a hurry",
+			"image": "journal-ferry-timetable.jpg",
+			"category": "Client Work",
+			"tags": [
+				"launch",
+				"accessibility"
+			],
+			"author": "nora",
+			"date": "2026-11-03 07:40:00",
+			"excerpt": "Most visitors want the next boat. So the next boat is now the first thing on the page."
+		},
+		{
+			"slug": "launch-checklist",
+			"title": "Our launch checklist, all of it",
+			"image": "journal-launch-checklist.jpg",
+			"category": "Engineering",
+			"tags": [
+				"launch",
+				"performance",
+				"accessibility"
+			],
+			"author": "ellis",
+			"date": "2026-12-01 09:30:00",
+			"excerpt": "What we check in the hour before a site goes live, and the day after."
+		},
+		{
+			"slug": "port-halden",
+			"title": "A year of small projects in Port Halden",
+			"image": "journal-port-halden.jpg",
+			"category": "Studio Notes",
+			"tags": [
+				"process"
+			],
+			"author": "nora",
+			"date": "2026-12-15 16:00:00",
+			"excerpt": "Fourteen projects, one new colleague on support and a few things we would do differently."
+		}
+	],
+	"comments": [
+		{
+			"key": "ferry-1",
+			"post": "ferry-timetable",
+			"author": "Maren Holt",
+			"email": "maren@yourgroovydomain.com",
+			"date": "2026-11-04 08:12:00",
+			"text": "I used the new page from the pier this morning. Next boat, right there. Thank you."
+		},
+		{
+			"key": "ferry-2",
+			"post": "ferry-timetable",
+			"author": "Nora Quist",
+			"user": "nora",
+			"parent": "ferry-1",
+			"date": "2026-11-04 10:30:00",
+			"text": "Good to hear. The west side fares are next on the list."
+		},
+		{
+			"key": "ferry-3",
+			"post": "ferry-timetable",
+			"author": "Gus Ferreira",
+			"email": "gus@yourgroovydomain.com",
+			"date": "2026-11-06 17:05:00",
+			"text": "Is there a way to get the alerts by text message? My signal drops halfway across."
+		},
+		{
+			"key": "check-1",
+			"post": "launch-checklist",
+			"author": "Lena Ortiz",
+			"email": "lena@yourgroovydomain.com",
+			"date": "2026-12-02 11:48:00",
+			"text": "Borrowing this for our library site. I would add: check the search box actually finds something."
+		},
+		{
+			"key": "check-2",
+			"post": "launch-checklist",
+			"author": "Ellis Marden",
+			"user": "ellis",
+			"parent": "check-1",
+			"date": "2026-12-02 14:02:00",
+			"text": "That one is going on the list. We have been caught by it before."
+		}
+	]
+}
