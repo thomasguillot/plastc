@@ -1,0 +1,32 @@
+<?php
+/**
+ * Title: Search Results
+ * Slug: plastc/hidden-search
+ * Template Types: search
+ * Inserter: no
+ * Description: Search results: the query as a display title, the search field again, then the post cards.
+ *
+ * @package Plastc
+ * @since Plastc 0.1.0
+ */
+
+?>
+<!-- wp:template-part {"slug":"header","tagName":"header"} /-->
+
+<!-- wp:group {"tagName":"main","style":{"spacing":{"margin":{"top":"0"},"padding":{"top":"var:preset|spacing|70"}}},"layout":{"type":"constrained"}} -->
+<main class="wp-block-group" style="margin-top:0;padding-top:var(--wp--preset--spacing--70)">
+<!-- wp:group {"align":"wide","style":{"spacing":{"blockGap":"24px","margin":{"bottom":"var:preset|spacing|60"}}},"layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide" style="margin-bottom:var(--wp--preset--spacing--60)"><!-- wp:paragraph {"className":"is-style-engraved"} -->
+<p class="is-style-engraved"><?php esc_html_e( 'Search', 'plastc' ); ?></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:query-title {"type":"search","className":"is-style-display","fontSize":"headline"} /-->
+
+<!-- wp:search {"label":"<?php esc_attr_e( 'Search again', 'plastc' ); ?>","placeholder":"<?php esc_attr_e( 'Search posts', 'plastc' ); ?>","width":420,"widthUnit":"px","buttonText":"<?php esc_attr_e( 'Search', 'plastc' ); ?>","buttonPosition":"button-inside"} /--></div>
+<!-- /wp:group -->
+
+<!-- wp:pattern {"slug":"plastc/hidden-post-cards"} /-->
+</main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->

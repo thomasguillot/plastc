@@ -1,0 +1,26 @@
+<?php
+/**
+ * Title: Header
+ * Slug: plastc/header
+ * Categories: header
+ * Block Types: core/template-part/header
+ * Description: Site title and a row of quiet navigation buttons on the left, a recessed search field on the right. It scrolls with the page.
+ *
+ * @package Plastc
+ * @since Plastc 0.1.0
+ */
+
+?>
+<!-- wp:group {"align":"full","className":"plastc-header","style":{"spacing":{"padding":{"top":"24px","bottom":"8px"}}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull plastc-header" style="padding-top:24px;padding-bottom:8px"><!-- wp:group {"align":"wide","style":{"spacing":{"blockGap":"12px"}},"layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between"}} -->
+<div class="wp-block-group alignwide"><!-- wp:group {"style":{"spacing":{"blockGap":"8px 28px"}},"layout":{"type":"flex","flexWrap":"wrap"}} -->
+<div class="wp-block-group"><!-- wp:site-logo {"width":28} /-->
+
+<!-- wp:site-title {"level":0} /-->
+
+<!-- wp:navigation {"overlayMenu":"never","layout":{"type":"flex","justifyContent":"left"},"style":{"spacing":{"blockGap":"4px"}},"ariaLabel":"<?php echo esc_attr_x( 'Primary', 'Accessible name of the main site navigation', 'plastc' ); ?>"} /--></div>
+<!-- /wp:group -->
+
+<!-- wp:search {"label":"<?php esc_attr_e( 'Search', 'plastc' ); ?>","showLabel":false,"placeholder":"<?php esc_attr_e( 'Search', 'plastc' ); ?>","buttonText":"<?php esc_attr_e( 'Search', 'plastc' ); ?>","buttonPosition":"no-button"} /--></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->

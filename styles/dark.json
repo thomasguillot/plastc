@@ -1,0 +1,179 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "Dark",
+	"settings": {
+		"color": {
+			"palette": [
+				{
+					"color": "#2b2a27",
+					"name": "Housing",
+					"slug": "housing"
+				},
+				{
+					"color": "#343330",
+					"name": "Housing Up",
+					"slug": "housing-up"
+				},
+				{
+					"color": "#21201c",
+					"name": "Housing Down",
+					"slug": "housing-down"
+				},
+				{
+					"color": "#171613",
+					"name": "Well",
+					"slug": "well"
+				},
+				{
+					"color": "#f0ede6",
+					"name": "Ink",
+					"slug": "ink"
+				},
+				{
+					"color": "#dbd7cf",
+					"name": "Ink 2",
+					"slug": "ink-2"
+				},
+				{
+					"color": "#a9a398",
+					"name": "Ink 3",
+					"slug": "ink-3"
+				},
+				{
+					"color": "#7a746c",
+					"name": "Ink Off",
+					"slug": "ink-off"
+				},
+				{
+					"color": "rgb(0 0 0 / 0.42)",
+					"name": "Seam",
+					"slug": "seam"
+				},
+				{
+					"color": "rgb(0 0 0 / 0.55)",
+					"name": "Edge",
+					"slug": "edge"
+				},
+				{
+					"color": "#b23c0a",
+					"name": "Signal",
+					"slug": "signal"
+				},
+				{
+					"color": "#c4470e",
+					"name": "Signal Up",
+					"slug": "signal-up"
+				},
+				{
+					"color": "#ffffff",
+					"name": "Signal Ink",
+					"slug": "signal-ink"
+				},
+				{
+					"color": "#ffa877",
+					"name": "Signal Text",
+					"slug": "signal-text"
+				},
+				{
+					"color": "#3d6a38",
+					"name": "Go",
+					"slug": "go"
+				},
+				{
+					"color": "#4f7f49",
+					"name": "Go Up",
+					"slug": "go-up"
+				},
+				{
+					"color": "#ffffff",
+					"name": "Go Ink",
+					"slug": "go-ink"
+				},
+				{
+					"color": "#fbbcb2",
+					"name": "Danger",
+					"slug": "danger"
+				},
+				{
+					"color": "#f0b35c",
+					"name": "Warn",
+					"slug": "warn"
+				},
+				{
+					"color": "#9fd08f",
+					"name": "OK",
+					"slug": "ok"
+				},
+				{
+					"color": "#e9a23a",
+					"name": "Lamp Warn",
+					"slug": "lamp-warn"
+				},
+				{
+					"color": "#ef5a4a",
+					"name": "Lamp Danger",
+					"slug": "lamp-danger"
+				},
+				{
+					"color": "#1f281a",
+					"name": "LCD",
+					"slug": "lcd"
+				},
+				{
+					"color": "#c8e2a4",
+					"name": "LCD Ink",
+					"slug": "lcd-ink"
+				},
+				{
+					"color": "#b3ca97",
+					"name": "LCD Dim",
+					"slug": "lcd-dim"
+				},
+				{
+					"color": "#f0ede6",
+					"name": "Focus",
+					"slug": "focus"
+				}
+			]
+		},
+		"custom": {
+			"k": {
+				"sh": "0 0 0",
+				"hl": "255 248 235",
+				"shA": "2.6",
+				"hlA": "0.16"
+			},
+			"colorScheme": "dark"
+		},
+		"shadow": {
+			"presets": [
+				{
+					"name": "Raised",
+					"slug": "raised",
+					"shadow": "inset 0 1px 0 rgb(255 248 235 / 0.136), inset 0 -1px 0 rgb(0 0 0 / 0.182), 0 1px 1px rgb(0 0 0 / 0.416), 0 2px 4px -1px rgb(0 0 0 / 0.312), 2px 7px 16px -4px rgb(0 0 0 / 0.52), -3px -3px 8px rgb(255 248 235 / 0.088)"
+				},
+				{
+					"name": "Pressed",
+					"slug": "pressed",
+					"shadow": "inset 0 2px 6px rgb(0 0 0 / 0.988), inset 0 1px 1px rgb(0 0 0 / 0.676), 0 1px 0 rgb(255 248 235 / 0.112)"
+				},
+				{
+					"name": "Recessed",
+					"slug": "recessed",
+					"shadow": "inset 0 0 0 1px rgb(0 0 0 / 0.55), inset 0 1px 2px rgb(0 0 0 / 0.364), inset 1px 3px 7px -2px rgb(0 0 0 / 0.416), 0 1px 0 rgb(255 248 235 / 0.128)"
+				},
+				{
+					"name": "Seam",
+					"slug": "seam",
+					"shadow": "inset 0 1px 0 rgb(255 248 235 / 0.096), 0 1px 0 rgb(255 248 235 / 0.088)"
+				},
+				{
+					"name": "Float",
+					"slug": "float",
+					"shadow": "inset 0 1px 0 rgb(255 248 235 / 0.128), 0 0 0 1px rgb(0 0 0 / 0.208), 0 2px 4px rgb(0 0 0 / 0.208), 0 12px 28px -6px rgb(0 0 0 / 0.572), 0 32px 64px -24px rgb(0 0 0 / 0.728)"
+				}
+			]
+		}
+	}
+}
