@@ -20,7 +20,6 @@
 	--k-off-line: 1px dashed color-mix(in oklab, var(--k-ink-off) 60%, transparent);
 	--k-eye: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z'/%3E%3Ccircle cx='12' cy='12' r='2.8'/%3E%3C/svg%3E");
 	--k-eye-off: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z'/%3E%3Ccircle cx='12' cy='12' r='2.8'/%3E%3Cpath d='M4 4l16 16'/%3E%3C/svg%3E");
-	--k-tick: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
 }
 
 body :is(.wp-element-button, .wp-block-button__link, .wc-block-components-button):is(:disabled, .disabled, [aria-disabled="true"]):not([aria-busy="true"], .loading) {
@@ -828,6 +827,48 @@ body .plastc-module-foot .wp-block-button.wc-block-components-product-button {
 
 	body .plastc-module-foot .wp-block-button.wc-block-components-product-button {
 		min-width: 0;
+	}
+}
+
+@container (min-width: 420px) {
+	.plastc-module:not(.is-compact) {
+		display: grid;
+		grid-template: auto 1fr / minmax(0, 1fr) minmax(0, 1.15fr);
+		gap: var(--wp--preset--spacing--30) var(--wp--preset--spacing--40);
+	}
+
+	.plastc-module:not(.is-compact) > .wc-block-components-product-image {
+		grid-row: 1 / span 2;
+		align-self: start;
+	}
+
+	.plastc-module:not(.is-compact) :is(.plastc-module-face, .plastc-module-foot) {
+		padding-inline: 0 8px;
+	}
+
+	.plastc-module:not(.is-compact) .plastc-module-face {
+		flex-direction: column;
+		align-items: stretch;
+		gap: var(--wp--preset--spacing--30);
+		padding-block-start: 8px;
+	}
+
+	.plastc-module:not(.is-compact) .plastc-module-face > * {
+		flex: none;
+	}
+
+	.plastc-module:not(.is-compact) .plastc-module-face > .is-style-lcd {
+		align-self: flex-start;
+	}
+
+	.plastc-module:not(.is-compact) .plastc-module-foot {
+		flex-wrap: wrap;
+		align-self: end;
+		margin-block-start: 0;
+	}
+
+	body .plastc-module:not(.is-compact) .plastc-module-foot .wp-block-button.wc-block-components-product-button {
+		flex: 1 0 auto;
 	}
 }
 
@@ -1901,7 +1942,7 @@ body .wc-block-components-quantity-selector .wc-block-components-quantity-select
 .plastc-device-name {
 	display: flex;
 	flex-direction: column;
-	justify-content: space-between;
+	justify-content: flex-start;
 	gap: var(--wp--preset--spacing--40);
 }
 

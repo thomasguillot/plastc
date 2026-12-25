@@ -3,7 +3,7 @@
  * Title: Product Panel
  * Slug: plastc/hidden-shop-card
  * Inserter: no
- * Description: What the catalog repeats: a large picture in a well with its sale label, then the name and summary beside a price readout, and the stock lamp beside the button. The panel around it is drawn by the stylesheet.
+ * Description: What the catalog repeats: a picture in a well with its sale label, the name, summary and price readout, then the stock lamp and the button. A wide panel puts the picture beside them. The panel around it is drawn by the stylesheet.
  *
  * @package Plastc
  * @since Plastc 1.0.0
