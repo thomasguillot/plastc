@@ -2,7 +2,7 @@
 	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
 	"meta": {
 		"title": "Plastc demo",
-		"description": "The Plastc theme with the Tactile Works demo site.",
+		"description": "The Plastc theme with its demo site.",
 		"author": "thomasguillot"
 	},
 	"preferredVersions": {

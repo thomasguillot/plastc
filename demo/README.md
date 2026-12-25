@@ -1,6 +1,6 @@
 # Demo site
 
-Tactile Works, a fictional web and product studio in the fictional city of Port Halden. Seed it into a fresh WordPress 7.2 or later site to check the theme after a change and to retake screenshots. This folder is listed in `.distignore` and is not part of a release.
+The demo site is Plastc, a fictional web and product studio in the fictional city of Port Halden. Seed it into a fresh WordPress 7.2 or later site to check the theme after a change and to retake screenshots. This folder is listed in `.distignore` and is not part of a release.
 
 ## Seed a site
 

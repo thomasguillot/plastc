@@ -1,6 +1,6 @@
 {
 	"options": {
-		"blogname": "Tactile Works",
+		"blogname": "Plastc",
 		"blogdescription": "A small web and product studio in Port Halden.",
 		"timezone_string": "America/New_York",
 		"date_format": "F j, Y",
@@ -11,17 +11,17 @@
 		"nora": {
 			"login": "nora-quist",
 			"name": "Nora Quist",
-			"bio": "Design director at Tactile Works."
+			"bio": "Design director at Plastc."
 		},
 		"ellis": {
 			"login": "ellis-marden",
 			"name": "Ellis Marden",
-			"bio": "Lead developer at Tactile Works."
+			"bio": "Lead developer at Plastc."
 		},
 		"priya": {
 			"login": "priya-sandhu",
 			"name": "Priya Sandhu",
-			"bio": "Content and research at Tactile Works."
+			"bio": "Content and research at Plastc."
 		}
 	},
 	"categories": {
@@ -32,8 +32,8 @@
 	},
 	"default_category": "Studio Notes",
 	"media": {
-		"studio.jpg": "Molded parts laid out in a grid: a Tactile Works readout, a dial, a slider, a speaker and an orange key",
-		"mark.png": "Tactile Works mark",
+		"studio.jpg": "Molded parts laid out in a grid: a Plastc readout, a dial, a slider, a speaker and an orange key",
+		"mark.png": "Plastc mark",
 		"work-ferries.jpg": "Split-flap departure board showing the 08:15 boat to Gull Island",
 		"work-bakery.jpg": "Bakery order counter with bread keys, pickup times and a readout saying 6 left",
 		"work-radio.jpg": "Dark radio tuner set to Tidewater Radio at 94.3",

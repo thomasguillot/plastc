@@ -1,6 +1,6 @@
 <?php
 /**
- * Seeds the Tactile Works demo site. Safe to run more than once.
+ * Seeds the Plastc demo site. Safe to run more than once.
  *
  * Usage: wp eval-file wp-content/themes/plastc/demo/seed.php
  *
@@ -293,7 +293,7 @@ foreach ( $site['pages'] as $page ) {
 			'post_name'      => $page['slug'],
 			'post_title'     => $page['title'],
 			'post_content'   => plastc_demo_content( 'pages/' . $page['slug'] . '.html', $media ),
-			'post_author'    => $admins[0]->ID,
+			'post_author'    => $authors['nora'],
 			'post_date'      => '2026-03-02 09:00:00',
 			'menu_order'     => $page['order'],
 			'comment_status' => 'closed',
@@ -364,7 +364,7 @@ $wp_rewrite->set_permalink_structure( '/%postname%/' );
 $navigation = array(
 	'post_type'   => 'wp_navigation',
 	'post_status' => 'publish',
-	'post_name'   => 'tactile-works-primary',
+	'post_name'   => 'plastc-primary',
 	'post_title'  => 'Primary',
 );
 $links      = array();
