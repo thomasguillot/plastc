@@ -5206,6 +5206,15 @@ body .wc-block-components-review-list-item__item {
 		background: CanvasText;
 	}
 
+	.plastc-key::after,
+	body .woocommerce-ordering::after,
+	body .woocommerce-input-wrapper:has(> select:not(.select2-hidden-accessible))::after,
+	.woocommerce form .form-row .password-input .show-password-input::before,
+	body.woocommerce-page form .form-row .select2-container .select2-selection--single .select2-selection__arrow {
+		forced-color-adjust: none;
+		background: CanvasText;
+	}
+
 	body .wc-block-components-radio-control__input:checked::before {
 		forced-color-adjust: none;
 		background: CanvasText;
