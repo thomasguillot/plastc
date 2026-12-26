@@ -8,7 +8,6 @@
 		inset 0 1px 0 rgb(var(--k-hl) / calc(0.85 * var(--k-hl-a))),
 		0 1px 1px rgb(var(--k-sh) / calc(0.14 * var(--k-sh-a))),
 		0 2px 5px -1px rgb(var(--k-sh) / calc(0.16 * var(--k-sh-a)));
-	--k-lamp-glow: inset 0 1px 1px rgb(255 255 255 / 0.35), 0 0 0 1.5px rgb(var(--k-sh) / calc(0.12 * var(--k-sh-a))), 0 0 6px color-mix(in oklab, var(--lamp) 55%, transparent);
 	--k-lcd-glass:
 		inset 0 0 0 1px rgb(0 0 0 / 0.14),
 		inset 0 2px 3px rgb(0 0 0 / 0.22),
@@ -608,7 +607,7 @@ body :is(.wc-block-components-product-sale-badge, .wc-block-grid__product-onsale
 	height: 8px;
 	border-radius: 50%;
 	background: var(--lamp);
-	box-shadow: var(--k-lamp-glow);
+	box-shadow: var(--k-lamp-rim), 0 0 6px color-mix(in oklab, var(--lamp) 55%, transparent);
 }
 
 body .wc-block-components-product-image__inner-container {
@@ -643,7 +642,7 @@ body .wc-block-components-product-stock-indicator::before,
 	height: 8px;
 	border-radius: 50%;
 	background: var(--lamp);
-	box-shadow: var(--k-lamp-glow);
+	box-shadow: var(--k-lamp-rim), 0 0 6px color-mix(in oklab, var(--lamp) 55%, transparent);
 }
 
 body .wc-block-components-product-stock-indicator:empty {
@@ -2559,7 +2558,7 @@ body :is(.wc-block-components-notice-banner, .woocommerce-store-notice, p.demo_s
 	height: 8px;
 	border-radius: 50%;
 	background: var(--lamp);
-	box-shadow: var(--k-lamp-glow);
+	box-shadow: var(--k-lamp-rim), 0 0 6px color-mix(in oklab, var(--lamp) 55%, transparent);
 }
 
 body .wc-block-components-notice-banner:is(.is-success, .is-error, .is-info, .is-warning, .is-default):not(.wc-block-components-notice-snackbar-list *) {
@@ -4447,7 +4446,7 @@ body .woocommerce-orders-table .woocommerce-orders-table__cell-order-status::aft
 	height: 8px;
 	border-radius: 50%;
 	background: var(--lamp);
-	box-shadow: var(--k-lamp-glow);
+	box-shadow: var(--k-lamp-rim), 0 0 6px color-mix(in oklab, var(--lamp) 55%, transparent);
 }
 
 body table.woocommerce-orders-table .woocommerce-orders-table__row--status-completed td.woocommerce-orders-table__cell-order-status {
@@ -4514,7 +4513,7 @@ body.woocommerce-account .shop_table .button {
 	height: 10px;
 	border-radius: 50%;
 	background: var(--lamp);
-	box-shadow: var(--k-lamp-glow);
+	box-shadow: var(--k-lamp-rim), 0 0 6px color-mix(in oklab, var(--lamp) 55%, transparent);
 }
 
 .woocommerce-OrderUpdate-meta,
