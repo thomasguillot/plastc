@@ -22,7 +22,7 @@
 		"lint:py": "ruff check bin demo",
 		"lint:sh": "shellcheck bin/*.sh demo/*.sh .github/scripts/*.sh",
 		"test": "npm run test:js && npm run test:generated && npm run test:schemas && npm run test:contrast && npm run test:php && npm run test:theme-check && npm run test:blocks",
-		"test:js": "node --test tests/release.mjs",
+		"test:js": "node --test tests/release.mjs tests/tooling.mjs",
 		"test:generated": "bin/check-generated.sh",
 		"test:schemas": "node tests/schemas.mjs",
 		"test:contrast": "node tests/contrast.mjs",

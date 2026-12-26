@@ -3,25 +3,14 @@
  * part of the theme is made of blocks the editor knows, in the markup those
  * blocks save today. Runs with and without WooCommerce.
  *
- * Run bin/install-wordpress.sh first, and pass the same folder.
+ * Run bin/install-wordpress.sh first.
  *
- * Usage: node tests/blocks.mjs [folder]
+ * Usage: node tests/blocks.mjs
  */
 
 /* eslint-disable no-console -- command-line script. */
-import path from 'node:path';
-import { execFileSync, spawn } from 'node:child_process';
 import { chromium } from 'playwright';
-
-const SLUG = 'plastc';
-const SITE = 'http://127.0.0.1:8889';
-
-const site = path.join(
-	process.argv[ 2 ] ?? `/tmp/${ SLUG }-tests`,
-	'wordpress'
-);
-const wp = ( ...args ) =>
-	execFileSync( 'wp', [ `--path=${ site }`, ...args ], { stdio: 'inherit' } );
+import { SITE, SLUG, serve, signIn, wp } from './site.mjs';
 
 // Runs in the editor. Returns how many items were checked and what is wrong.
 // Without a store, the hidden patterns of the shop templates are not in use.
@@ -90,18 +79,10 @@ async function check( { slug, store } ) {
 	return { count: items.length, report };
 }
 
-const server = spawn( 'php', [ '-S', new URL( SITE ).host, '-t', site ], {
-	env: { ...process.env, PHP_CLI_SERVER_WORKERS: '4' },
-	stdio: 'ignore',
-} );
+const stop = await serve();
 const browser = await chromium.launch();
 try {
-	const page = await browser.newPage();
-	await page.goto( `${ SITE }/wp-login.php` );
-	await page.fill( '#user_login', 'admin' );
-	await page.fill( '#user_pass', 'password' );
-	await page.click( '#wp-submit' );
-	await page.waitForURL( /wp-admin/ );
+	const page = await signIn( browser );
 
 	for ( const store of [ false, true ] ) {
 		wp( 'plugin', store ? 'activate' : 'deactivate', 'woocommerce' );
@@ -121,5 +102,5 @@ try {
 	}
 } finally {
 	await browser.close();
-	server.kill();
+	stop();
 }

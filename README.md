@@ -104,7 +104,7 @@ npx playwright install chromium
 
 npm run build                         # write the generated files again
 npm run lint                          # CSS, JavaScript, PHP, Python and shell scripts
-npm run test:js                       # the release scripts
+npm run test:js                       # the scripts for releases and for these checks
 npm run test:generated                # generated files match the scripts in bin/
 npm run test:schemas                  # theme.json, styles and blueprints are valid
 npm run test:contrast                 # text and focus colors, in Light and Dark
