@@ -19,10 +19,10 @@ The theme is light by default and comes with a Dark style, which you choose in A
 
 == Block styles ==
 
-Select a block and open its Styles panel to find these. The pattern Style guide shows all of them on one page.
+Select a block and open its Styles panel to find these. The pattern Style guide shows most of them on one page.
 
 * Button: the default (the editor calls it Fill) is a raised neutral button. Signal is orange, for the one main action on a page. Go is green, for confirming. Quiet has no plate, for secondary links. Danger has red text, for deleting.
-* Group and Column: Panel is an outlined box, Panel featured the same box with a darker outline, Well a recessed tray, LCD a green readout. Group also has Alert, a box with a green dot for good news, and Alert danger, with a red dot for problems.
+* Group and Column: Panel is an outlined box, Panel featured the same box with a stronger outline, Well a recessed tray, LCD a green readout. Group also has Alert, a box with a green dot for good news, and Alert danger, with a red dot for problems.
 * Columns: Seams draws a fine line between the columns. Bays also frames them as one panel.
 * Paragraph: Badge is a small label with a colored dot (gray, green, amber, red or orange; the editor calls the dot a lamp). Tag is a small outlined label. Engraved is a small label in capitals. Hint is a small note under something.
 * Heading: Display is large and tight, Engraved a small label in capitals. Post Title and Query Title also have Display.

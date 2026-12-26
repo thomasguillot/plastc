@@ -4,7 +4,7 @@
  * Slug: plastc/parts
  * Categories: plastc
  * Keywords: styles, components, kitchen sink
- * Description: Every block style of the theme on one page: buttons, labels, headings, panels, fields, lists, quotes and tables.
+ * Description: Most block styles of the theme on one page: buttons, labels, headings, panels, columns, fields, lists, quotes and tables.
  *
  * @package Plastc
  * @since Plastc 1.0.0
@@ -132,7 +132,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"textColor":"ink-2","fontSize":"control"} -->
-<p class="has-ink-2-color has-text-color has-control-font-size"><?php esc_html_e( 'The same box with a darker outline, for the one to pick.', 'plastc' ); ?></p>
+<p class="has-ink-2-color has-text-color has-control-font-size"><?php esc_html_e( 'The same box with a stronger outline, for the one to pick.', 'plastc' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 
@@ -180,6 +180,76 @@
 <p><?php esc_html_e( 'The dot is red, for something that went wrong.', 'plastc' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"plastc-seam-top","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"},"blockGap":"var:preset|spacing|40"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group plastc-seam-top" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)"><!-- wp:paragraph {"className":"is-style-engraved"} -->
+<p class="is-style-engraved"><?php esc_html_e( 'Columns: seams, bays', 'plastc' ); ?></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:columns {"className":"is-style-seams"} -->
+<div class="wp-block-columns is-style-seams"><!-- wp:column -->
+<div class="wp-block-column"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading"><?php esc_html_e( 'Seams', 'plastc' ); ?></h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"textColor":"ink-2"} -->
+<p class="has-ink-2-color has-text-color"><?php esc_html_e( 'A fine line between the columns.', 'plastc' ); ?></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:column -->
+
+<!-- wp:column -->
+<div class="wp-block-column"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading"><?php esc_html_e( 'Loading', 'plastc' ); ?></h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"textColor":"ink-2"} -->
+<p class="has-ink-2-color has-text-color"><?php esc_html_e( 'Tuesday and Friday, from 08:00.', 'plastc' ); ?></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:column -->
+
+<!-- wp:column -->
+<div class="wp-block-column"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading"><?php esc_html_e( 'Collecting', 'plastc' ); ?></h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"textColor":"ink-2"} -->
+<p class="has-ink-2-color has-text-color"><?php esc_html_e( 'Any day the studio is open.', 'plastc' ); ?></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns -->
+
+<!-- wp:columns {"className":"is-style-bays"} -->
+<div class="wp-block-columns is-style-bays"><!-- wp:column -->
+<div class="wp-block-column"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading"><?php esc_html_e( 'Bays', 'plastc' ); ?></h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"textColor":"ink-2"} -->
+<p class="has-ink-2-color has-text-color"><?php esc_html_e( 'The same lines, with a frame around them.', 'plastc' ); ?></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:column -->
+
+<!-- wp:column -->
+<div class="wp-block-column"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading"><?php esc_html_e( 'Kiln 1', 'plastc' ); ?></h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"textColor":"ink-2"} -->
+<p class="has-ink-2-color has-text-color"><?php esc_html_e( 'Bisque, cone 04.', 'plastc' ); ?></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:column -->
+
+<!-- wp:column -->
+<div class="wp-block-column"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading"><?php esc_html_e( 'Kiln 2', 'plastc' ); ?></h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"textColor":"ink-2"} -->
+<p class="has-ink-2-color has-text-color"><?php esc_html_e( 'Glaze, cone 6.', 'plastc' ); ?></p>
+<!-- /wp:paragraph --></div>
 <!-- /wp:column --></div>
 <!-- /wp:columns --></div>
 <!-- /wp:group -->

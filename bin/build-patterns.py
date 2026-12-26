@@ -322,7 +322,7 @@ def part(title, inner):
 
 
 def parts():
-    return pattern("parts", "Style guide", "Every block style of the theme on one page: buttons, labels, headings, panels, fields, lists, quotes and tables.", section([
+    return pattern("parts", "Style guide", "Most block styles of the theme on one page: buttons, labels, headings, panels, columns, fields, lists, quotes and tables.", section([
         heading(2, "Style guide", "is-style-display", "headline", margin={"bottom": "var:preset|spacing|60"}),
         part("Buttons: default, signal, go, quiet, danger", [
             buttons([button("Default"), button("Signal", "is-style-signal"), button("Go", "is-style-go"), button("Quiet", "is-style-quiet"), button("Danger", "is-style-danger")]),
@@ -341,7 +341,7 @@ def parts():
         part("Panels: panel, featured panel, well, LCD", [
             columns([
                 column([paragraph("<strong>%s</strong>" % translated("Panel"), raw=True), paragraph("An outlined box for text or other blocks.", color="ink-2", size="control")], "is-style-panel"),
-                column([paragraph("<strong>%s</strong>" % translated("Panel, featured"), raw=True), paragraph("The same box with a darker outline, for the one to pick.", color="ink-2", size="control")], "is-style-panel-featured"),
+                column([paragraph("<strong>%s</strong>" % translated("Panel, featured"), raw=True), paragraph("The same box with a stronger outline, for the one to pick.", color="ink-2", size="control")], "is-style-panel-featured"),
                 column([paragraph("<strong>%s</strong>" % translated("Well"), raw=True), paragraph("A recessed tray that holds other blocks.", color="ink-2", size="control")], "is-style-well"),
                 column(lcd_cell("LCD", "1,184 °C", "readout"), "is-style-lcd"),
             ], gap="var:preset|spacing|40"),
@@ -349,6 +349,18 @@ def parts():
                 column([group([paragraph("<strong>%s</strong>" % translated("Alert"), raw=True), paragraph("A box with a green dot, for good news.")], "is-style-alert")]),
                 column([group([paragraph("<strong>%s</strong>" % translated("Alert, danger"), raw=True), paragraph("The dot is red, for something that went wrong.")], "is-style-alert-danger")]),
             ], gap="var:preset|spacing|40"),
+        ]),
+        part("Columns: seams, bays", [
+            columns([
+                column([heading(3, "Seams"), paragraph("A fine line between the columns.", color="ink-2")]),
+                column([heading(3, "Loading"), paragraph("Tuesday and Friday, from 08:00.", color="ink-2")]),
+                column([heading(3, "Collecting"), paragraph("Any day the studio is open.", color="ink-2")]),
+            ], "is-style-seams"),
+            columns([
+                column([heading(3, "Bays"), paragraph("The same lines, with a frame around them.", color="ink-2")]),
+                column([heading(3, "Kiln 1"), paragraph("Bisque, cone 04.", color="ink-2")]),
+                column([heading(3, "Kiln 2"), paragraph("Glaze, cone 6.", color="ink-2")]),
+            ], "is-style-bays"),
         ]),
         part("Fields and code", [
             columns([
