@@ -239,27 +239,6 @@ if ( ! function_exists( 'plastc_is_shop_front_page' ) ) :
 	}
 endif;
 
-if ( ! function_exists( 'plastc_shop_front_page_template_hierarchy' ) ) :
-	/**
-	 * Shows the catalog when the shop page is the static front page.
-	 *
-	 * A front page template edited by the site owner comes first, as in the Site Editor.
-	 *
-	 * @since Plastc 1.0.0
-	 *
-	 * @param string[] $templates Template file names, by priority.
-	 * @return string[] Template file names.
-	 */
-	function plastc_shop_front_page_template_hierarchy( $templates ) {
-		if ( plastc_is_shop_front_page() ) {
-			array_splice( $templates, 1, 0, 'archive-product.php' );
-		}
-
-		return $templates;
-	}
-endif;
-add_filter( 'frontpage_template_hierarchy', 'plastc_shop_front_page_template_hierarchy' );
-
 if ( ! function_exists( 'plastc_shop_front_page_editor_hierarchy' ) ) :
 	/**
 	 * Opens the catalog in the Site Editor when the shop page is the static front page.
@@ -285,8 +264,9 @@ if ( ! function_exists( 'plastc_hide_front_page_template' ) ) :
 	/**
 	 * Hides the theme's front page template when the shop page is the static front page.
 	 *
-	 * Visitors get the catalog there, but the Site Editor picks a front page
-	 * template whenever one is listed. One edited by the site owner is kept.
+	 * WordPress and the Site Editor both pick a front page template whenever one
+	 * is listed. Without it, visitors get the catalog. One edited by the site
+	 * owner is kept.
 	 *
 	 * @since Plastc 1.0.0
 	 *
