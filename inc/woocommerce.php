@@ -243,6 +243,8 @@ if ( ! function_exists( 'plastc_shop_front_page_template_hierarchy' ) ) :
 	/**
 	 * Shows the catalog when the shop page is the static front page.
 	 *
+	 * A front page template edited by the site owner comes first, as in the Site Editor.
+	 *
 	 * @since Plastc 1.0.0
 	 *
 	 * @param string[] $templates Template file names, by priority.
@@ -250,7 +252,7 @@ if ( ! function_exists( 'plastc_shop_front_page_template_hierarchy' ) ) :
 	 */
 	function plastc_shop_front_page_template_hierarchy( $templates ) {
 		if ( plastc_is_shop_front_page() ) {
-			array_unshift( $templates, 'archive-product.php' );
+			array_splice( $templates, 1, 0, 'archive-product.php' );
 		}
 
 		return $templates;
