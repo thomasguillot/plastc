@@ -4079,7 +4079,7 @@ body.woocommerce-page form .form-row :is(input.input-text, textarea.input-text, 
 	padding: 0 14px;
 	border: 0;
 	border-radius: var(--wp--preset--border-radius--part);
-	background-color: var(--k-housing-down);
+	background: var(--k-housing-down);
 	box-shadow: var(--k-recessed);
 	color: var(--k-ink);
 	font-size: 15px;
