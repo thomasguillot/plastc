@@ -51,6 +51,32 @@ class Plastc_Shop_Test extends WP_UnitTestCase {
 	}
 
 	/**
+	 * A list prints a page under its parent, so a page under a hidden one would vanish with it.
+	 */
+	public function test_pages_under_the_account_stay_in_page_lists() {
+		$create_page = static function ( $title, $parent_id ) {
+			return self::factory()->post->create(
+				array(
+					'post_type'   => 'page',
+					'post_title'  => $title,
+					'post_parent' => $parent_id,
+				)
+			);
+		};
+		$account     = $create_page( 'Utility account', 0 );
+		update_option( 'woocommerce_myaccount_page_id', $account );
+		$create_page( 'Opening hours', $create_page( 'Help', $account ) );
+
+		$html = do_blocks( '<!-- wp:page-list /-->' );
+		$this->assertStringContainsString( 'Help', $html );
+		$this->assertStringContainsString( 'Opening hours', $html );
+		$this->assertStringNotContainsString( 'Utility', $html );
+
+		$below_account = do_blocks( sprintf( '<!-- wp:page-list {"parentPageID":%d} /-->', $account ) );
+		$this->assertStringContainsString( 'Help', $below_account );
+	}
+
+	/**
 	 * Data for test_pages_load_the_shop_stylesheets_they_use().
 	 *
 	 * @return array[]

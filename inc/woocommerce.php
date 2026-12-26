@@ -177,37 +177,55 @@ if ( ! function_exists( 'plastc_render_filter_key' ) ) :
 	}
 endif;
 
-if ( ! function_exists( 'plastc_exclude_shop_utility_pages' ) ) :
+if ( ! function_exists( 'plastc_shop_utility_page_ids' ) ) :
 	/**
-	 * Leaves the cart, checkout and account pages out of a list of pages.
+	 * Returns the shop pages that a list of pages leaves out.
 	 *
-	 * A menu leaves out the terms and refund pages too. The shop page stays.
+	 * These are the cart, checkout and account pages. A menu leaves out the terms
+	 * and refund pages too. The shop page stays.
 	 *
 	 * @since Plastc 1.0.0
 	 *
-	 * @param WP_Post[] $pages   Pages.
-	 * @param bool      $in_menu Whether the list is part of a menu.
-	 * @return WP_Post[] Pages without the utility ones.
+	 * @param bool $in_menu Whether the list is part of a menu.
+	 * @return int[] Page IDs, with -1 for a page the shop does not have.
 	 */
-	function plastc_exclude_shop_utility_pages( $pages, $in_menu = false ) {
+	function plastc_shop_utility_page_ids( $in_menu ) {
 		$names = array( 'cart', 'checkout', 'myaccount' );
 		if ( $in_menu ) {
 			$names = array_merge( $names, array( 'terms', 'refund_returns' ) );
 		}
 
-		$utility = array();
-		foreach ( $names as $name ) {
-			$utility[] = wc_get_page_id( $name );
+		return array_map( 'wc_get_page_id', $names );
+	}
+endif;
+
+if ( ! function_exists( 'plastc_without_pages' ) ) :
+	/**
+	 * Takes pages out of a list of pages.
+	 *
+	 * The pages below them move up a level, because a list leaves out a page whose
+	 * parent is not in it.
+	 *
+	 * @since Plastc 1.0.0
+	 *
+	 * @param WP_Post[] $pages  Pages.
+	 * @param int[]     $hidden IDs of the pages to take out.
+	 * @return WP_Post[] The other pages.
+	 */
+	function plastc_without_pages( $pages, $hidden ) {
+		$listed = array();
+		foreach ( $pages as $page ) {
+			if ( in_array( (int) $page->ID, $hidden, true ) ) {
+				continue;
+			}
+			while ( in_array( (int) $page->post_parent, $hidden, true ) ) {
+				$page              = clone $page;
+				$page->post_parent = (int) get_post_field( 'post_parent', $page->post_parent );
+			}
+			$listed[] = $page;
 		}
 
-		return array_values(
-			array_filter(
-				$pages,
-				static function ( $page ) use ( $utility ) {
-					return ! in_array( (int) $page->ID, $utility, true );
-				}
-			)
-		);
+		return $listed;
 	}
 endif;
 
@@ -216,7 +234,8 @@ if ( ! function_exists( 'plastc_page_list_without_utility_pages' ) ) :
 	 * Filters the pages only while the Page List block renders.
 	 *
 	 * The block takes no list of pages to leave out, and the Navigation block
-	 * renders it directly, so its render callback is wrapped.
+	 * renders it directly, so its render callback is wrapped. A list of the pages
+	 * below one of those pages stays as it is.
 	 *
 	 * @since Plastc 1.0.0
 	 *
@@ -233,8 +252,13 @@ if ( ! function_exists( 'plastc_page_list_without_utility_pages' ) ) :
 		$args['render_callback'] = static function ( ...$params ) use ( $render ) {
 			// Core's own test for whether the list is inside a Navigation block.
 			$in_menu = isset( $params[2] ) && array_key_exists( 'showSubmenuIcon', $params[2]->context );
-			$exclude = static function ( $pages ) use ( $in_menu ) {
-				return plastc_exclude_shop_utility_pages( $pages, $in_menu );
+			$hidden  = plastc_shop_utility_page_ids( $in_menu );
+			if ( in_array( (int) ( $params[0]['parentPageID'] ?? 0 ), $hidden, true ) ) {
+				return call_user_func_array( $render, $params );
+			}
+
+			$exclude = static function ( $pages ) use ( $hidden ) {
+				return plastc_without_pages( $pages, $hidden );
 			};
 
 			add_filter( 'get_pages', $exclude );
