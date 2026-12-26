@@ -27,7 +27,7 @@
 		"test:schemas": "node tests/schemas.mjs",
 		"test:contrast": "node tests/contrast.mjs",
 		"test:php": "composer test && WITH_WOOCOMMERCE=1 composer test",
-		"test:theme-check": "wp --path=/tmp/plastc-tests/wordpress theme-check run plastc",
+		"test:theme-check": "wp --path=\"${PLASTC_TESTS_DIR:-/tmp/plastc-tests}/wordpress\" theme-check run plastc",
 		"test:blocks": "node tests/blocks.mjs",
 		"release:archive": "node bin/build-archive.js",
 		"semantic-release": "semantic-release"

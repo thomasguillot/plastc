@@ -7,7 +7,8 @@
 # Needs WP-CLI and an empty MariaDB or MySQL database. Never point it at one that
 # is in use: the tests empty their tables.
 #
-# Usage: bin/install-wordpress.sh [folder]
+# Usage: bin/install-wordpress.sh
+# PLASTC_TESTS_DIR is the folder, for this script and for every test.
 
 set -euo pipefail
 
@@ -16,7 +17,7 @@ woocommerce_version="11.4.1"
 theme_check_version="20260901"
 
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-target="${1:-/tmp/plastc-tests}"
+target="${PLASTC_TESTS_DIR:-/tmp/plastc-tests}"
 db_host="${DB_HOST:-127.0.0.1}"
 db_name="${DB_NAME:-wordpress_tests}"
 db_user="${DB_USER:-root}"
