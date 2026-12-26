@@ -228,12 +228,16 @@ if ( ! function_exists( 'plastc_make_table_scrollable_by_keyboard' ) ) :
 	 * @since Plastc 1.0.0
 	 *
 	 * @param string $block_content Markup of the Table block.
-	 * @return string Markup with the figure focusable.
+	 * @return string Markup with the figure focusable, and named when it has no caption.
 	 */
 	function plastc_make_table_scrollable_by_keyboard( $block_content ) {
 		$tags = new WP_HTML_Tag_Processor( $block_content );
 		if ( $tags->next_tag( 'figure' ) && null === $tags->get_attribute( 'tabindex' ) ) {
 			$tags->set_attribute( 'tabindex', '0' );
+
+			if ( ! str_contains( $block_content, '<figcaption' ) ) {
+				$tags->set_attribute( 'aria-label', __( 'Table', 'plastc' ) );
+			}
 		}
 
 		return $tags->get_updated_html();
