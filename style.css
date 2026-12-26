@@ -1840,6 +1840,7 @@ main:has(> .plastc-page-content > :last-child:not([style*="padding-bottom"], [st
 @media (max-width: 599px) {
 	.plastc-log-controls > .wp-block-search {
 		flex: 1 1 100%;
+		min-width: 0;
 	}
 
 	.plastc-log-controls > .wp-block-search .wp-block-search__inside-wrapper {
