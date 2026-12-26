@@ -50,19 +50,22 @@ if ( ! function_exists( 'plastc_woocommerce_enqueue_styles' ) ) :
 	 * tables and addresses with the pages that show an order, and with the cart and
 	 * checkout shortcodes.
 	 *
+	 * A block theme renders the page before its head, so what the page holds is
+	 * known by now, also when it comes from a template or a synced pattern.
+	 *
 	 * @since Plastc 1.0.0
 	 *
 	 * @return void
 	 */
 	function plastc_woocommerce_enqueue_styles() {
-		$has_block   = is_singular() && ( has_block( 'woocommerce/cart' ) || has_block( 'woocommerce/checkout' ) );
+		$has_block   = did_filter( 'render_block_woocommerce/cart' ) || did_filter( 'render_block_woocommerce/checkout' );
 		$is_checkout = is_cart() || is_checkout() || $has_block;
 
 		$files = array( 'woocommerce' );
 		if ( $is_checkout ) {
 			$files[] = 'woocommerce-checkout';
 		}
-		if ( $is_checkout || is_account_page() || wc_post_content_has_shortcode( 'woocommerce_order_tracking' ) ) {
+		if ( $is_checkout || is_account_page() || did_action( 'plastc_account_shortcode' ) ) {
 			$files[] = 'woocommerce-account';
 		}
 
@@ -79,6 +82,26 @@ if ( ! function_exists( 'plastc_woocommerce_enqueue_styles' ) ) :
 	}
 endif;
 add_action( 'wp_enqueue_scripts', 'plastc_woocommerce_enqueue_styles', 20 );
+
+if ( ! function_exists( 'plastc_note_account_shortcode' ) ) :
+	/**
+	 * Notes that the page has a shortcode that looks like an account page.
+	 *
+	 * @since Plastc 1.0.0
+	 *
+	 * @param string $output Output of the shortcode.
+	 * @param string $tag    Name of the shortcode.
+	 * @return string The same output.
+	 */
+	function plastc_note_account_shortcode( $output, $tag ) {
+		if ( in_array( $tag, array( 'woocommerce_my_account', 'woocommerce_order_tracking' ), true ) ) {
+			do_action( 'plastc_account_shortcode' );
+		}
+
+		return $output;
+	}
+endif;
+add_filter( 'do_shortcode_tag', 'plastc_note_account_shortcode', 10, 2 );
 
 if ( ! function_exists( 'plastc_unhook_header_blocks' ) ) :
 	/**

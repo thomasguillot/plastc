@@ -88,11 +88,14 @@ class Plastc_Shop_Test extends WP_UnitTestCase {
 			'the checkout'              => array( 'woocommerce_is_checkout', '', array( 'woocommerce', 'woocommerce-checkout', 'woocommerce-account' ) ),
 			'the account'               => array( 'woocommerce_is_account_page', '', array( 'woocommerce', 'woocommerce-account' ) ),
 			'a second page with a cart' => array( '', '<!-- wp:woocommerce/cart /-->', array( 'woocommerce', 'woocommerce-checkout', 'woocommerce-account' ) ),
+			'a second checkout'         => array( '', '<!-- wp:woocommerce/checkout /-->', array( 'woocommerce', 'woocommerce-checkout', 'woocommerce-account' ) ),
 			'a page to track an order'  => array( '', '[woocommerce_order_tracking]', array( 'woocommerce', 'woocommerce-account' ) ),
+			'a second account page'     => array( '', '[woocommerce_my_account]', array( 'woocommerce', 'woocommerce-account' ) ),
 		);
 	}
 
 	/**
+	 * The content is in a synced pattern, so the page itself does not say what it holds.
 	 * Each stylesheet comes after the one before it, because the later ones build on the first.
 	 *
 	 * @dataProvider data_pages_and_stylesheets
@@ -102,16 +105,23 @@ class Plastc_Shop_Test extends WP_UnitTestCase {
 	 * @param string[] $expected Stylesheets, in order.
 	 */
 	public function test_pages_load_the_shop_stylesheets_they_use( $filter, $content, $expected ) {
-		$page = self::factory()->post->create(
+		$pattern = self::factory()->post->create(
+			array(
+				'post_type'    => 'wp_block',
+				'post_content' => $content,
+			)
+		);
+		$page    = self::factory()->post->create(
 			array(
 				'post_type'    => 'page',
-				'post_content' => $content,
+				'post_content' => sprintf( '<!-- wp:block {"ref":%d} /-->', $pattern ),
 			)
 		);
 		if ( $filter ) {
 			add_filter( $filter, '__return_true' );
 		}
 		$this->go_to( get_permalink( $page ) );
+		apply_filters( 'the_content', get_post_field( 'post_content', $page ) ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals -- Block themes render the page before they print its head.
 
 		unset( $GLOBALS['wp_styles'] );
 		plastc_woocommerce_enqueue_styles();
