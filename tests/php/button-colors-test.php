@@ -69,6 +69,19 @@ class Plastc_Button_Colors_Test extends WP_UnitTestCase {
 	}
 
 	/**
+	 * Rules of style.css weigh as much as the ones WordPress prints for layouts, so
+	 * the later ones win. The button colors come last, because they build on both.
+	 */
+	public function test_style_css_comes_after_the_global_styles() {
+		unset( $GLOBALS['wp_styles'] );
+		$this->go_to( home_url( '/' ) );
+		$head = get_echo( 'wp_head' );
+
+		preg_match_all( "/id=['\"](global-styles|plastc-style|plastc-button-colors)(?:-inline)?-css['\"]/", $head, $printed );
+		$this->assertSame( array( 'global-styles', 'plastc-style', 'plastc-button-colors' ), $printed[1] );
+	}
+
+	/**
 	 * The main buttons of the shop have no block style, so Signal lends them its colors.
 	 */
 	public function test_the_colors_of_signal_reach_the_shop_buttons() {

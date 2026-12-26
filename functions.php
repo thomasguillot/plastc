@@ -123,7 +123,13 @@ if ( ! function_exists( 'plastc_enqueue_button_colors' ) ) :
 		wp_enqueue_style( 'plastc-button-colors' );
 	}
 endif;
-add_action( 'enqueue_block_assets', 'plastc_enqueue_button_colors' );
+// On the front end enqueue_block_assets runs before the global styles are enqueued, and
+// this stylesheet would bring style.css along, so that WordPress wins over the theme.
+if ( is_admin() ) {
+	add_action( 'enqueue_block_assets', 'plastc_enqueue_button_colors' );
+} else {
+	add_action( 'wp_enqueue_scripts', 'plastc_enqueue_button_colors', 11 );
+}
 
 if ( ! function_exists( 'plastc_is_chosen_color' ) ) :
 	/**
