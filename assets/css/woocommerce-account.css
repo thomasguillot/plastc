@@ -437,6 +437,14 @@ body.woocommerce-account .woocommerce-MyAccount-navigation li.is-active a {
 	margin: 0;
 }
 
+.woocommerce-MyAccount-content > .is-style-panel > p {
+	margin-block: 0;
+}
+
+.woocommerce-MyAccount-content > .is-style-panel > p + p {
+	margin-block-start: var(--wp--preset--spacing--10);
+}
+
 .woocommerce-MyAccount-content > p {
 	max-width: 62ch;
 	color: var(--k-ink-2);

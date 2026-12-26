@@ -136,6 +136,18 @@ class Plastc_Shop_Test extends WP_UnitTestCase {
 	}
 
 	/**
+	 * An Alert has a green dot, which says that something is well.
+	 */
+	public function test_a_customer_without_orders_sees_a_plain_panel() {
+		wp_set_current_user( self::factory()->user->create() );
+
+		$dashboard = get_echo( 'do_action', array( 'woocommerce_account_dashboard' ) );
+		$this->assertStringContainsString( 'No orders yet', $dashboard );
+		$this->assertStringContainsString( 'is-style-panel', $dashboard );
+		$this->assertStringNotContainsString( 'is-style-alert', $dashboard );
+	}
+
+	/**
 	 * WooCommerce saves a draft order for a cart that reached the checkout. The
 	 * customer has not placed it, so the dashboard must not call it their last order.
 	 */
