@@ -351,6 +351,29 @@ if ( ! function_exists( 'plastc_name_search_landmark' ) ) :
 endif;
 add_filter( 'render_block_core/search', 'plastc_name_search_landmark', 10, 2 );
 
+if ( ! function_exists( 'plastc_hide_generated_lead' ) ) :
+	/**
+	 * Leaves out the lead of a post or product that has no excerpt of its own.
+	 *
+	 * WordPress would make one from the first words of the content, which follows
+	 * right below. Lists of posts keep it, because they do not show the content.
+	 *
+	 * @since Plastc 1.0.0
+	 *
+	 * @param string   $block_content Markup of the Excerpt block.
+	 * @param array    $block         The parsed block.
+	 * @param WP_Block $instance      The block instance, which knows its post.
+	 * @return string Markup, or nothing for a lead without an excerpt.
+	 */
+	function plastc_hide_generated_lead( $block_content, $block, $instance ) {
+		$class_name = $block['attrs']['className'] ?? '';
+		$is_lead    = is_string( $class_name ) && in_array( 'plastc-lead', explode( ' ', $class_name ), true );
+
+		return $is_lead && ! has_excerpt( $instance->context['postId'] ?? 0 ) ? '' : $block_content;
+	}
+endif;
+add_filter( 'render_block_core/post-excerpt', 'plastc_hide_generated_lead', 10, 3 );
+
 if ( ! function_exists( 'plastc_mark_current_term' ) ) :
 	/**
 	 * Marks the link to the category or tag that the page shows.

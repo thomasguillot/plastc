@@ -33,7 +33,7 @@
 <!-- /wp:group -->
 
 <!-- wp:group {"layout":{"type":"default"}} -->
-<div class="wp-block-group"><!-- wp:post-excerpt {"excerptLength":100,"textColor":"ink-2","fontSize":"lead","__woocommerceNamespace":"woocommerce/product-summary"} /-->
+<div class="wp-block-group"><!-- wp:post-excerpt {"excerptLength":100,"className":"plastc-lead","textColor":"ink-2","fontSize":"lead","__woocommerceNamespace":"woocommerce/product-summary"} /-->
 
 <!-- wp:woocommerce/product-meta -->
 <div class="wp-block-woocommerce-product-meta"><!-- wp:group {"layout":{"type":"flex","flexWrap":"wrap"}} -->

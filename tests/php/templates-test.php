@@ -170,6 +170,42 @@ class Plastc_Templates_Test extends WP_UnitTestCase {
 	}
 
 	/**
+	 * WordPress makes an excerpt from the first words of a post, and an article
+	 * would open with the same sentence twice. A list does not show the content.
+	 */
+	public function test_only_an_excerpt_written_by_hand_opens_an_article() {
+		$create = static function ( $excerpt ) {
+			return self::factory()->post->create(
+				array(
+					'post_content' => 'The kiln was cold.',
+					'post_excerpt' => $excerpt,
+				)
+			);
+		};
+		$lead   = static function ( $post ) {
+			return ( new WP_Block(
+				array(
+					'blockName' => 'core/post-excerpt',
+					'attrs'     => array( 'className' => 'plastc-lead' ),
+				),
+				array( 'postId' => $post )
+			) )->render();
+		};
+		$plain  = $create( '' );
+
+		$this->assertSame( '', $lead( $plain ) );
+		$this->assertStringContainsString( 'A cold morning.', $lead( $create( 'A cold morning.' ) ) );
+
+		$this->go_to( home_url( '/' ) );
+		$this->assertStringContainsString( 'The kiln was cold.', do_blocks( '<!-- wp:pattern {"slug":"plastc/hidden-post-log"} /-->' ) );
+
+		$this->go_to( get_permalink( $plain ) );
+		the_post();
+		$article = do_blocks( '<!-- wp:pattern {"slug":"plastc/hidden-single"} /-->' );
+		$this->assertStringNotContainsString( 'The kiln was cold.', substr( $article, 0, strpos( $article, 'wp-block-post-content' ) ) );
+	}
+
+	/**
 	 * An old blog can have hundreds of categories, and they come before the posts.
 	 */
 	public function test_archives_link_the_ten_most_used_categories_and_mark_the_current_one() {

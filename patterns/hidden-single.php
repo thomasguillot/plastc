@@ -62,7 +62,7 @@
 <div class="wp-block-group plastc-cover-face"><!-- wp:group {"className":"plastc-cover-title","layout":{"type":"default"}} -->
 <div class="wp-block-group plastc-cover-title"><!-- wp:post-title {"level":1,"className":"is-style-display","fontSize":"headline"} /-->
 
-<!-- wp:post-excerpt {"excerptLength":40,"showMoreOnNewLine":false,"textColor":"ink-2","fontSize":"lead"} /--></div>
+<!-- wp:post-excerpt {"excerptLength":40,"showMoreOnNewLine":false,"className":"plastc-lead","textColor":"ink-2","fontSize":"lead"} /--></div>
 <!-- /wp:group -->
 
 <!-- wp:post-featured-image {"aspectRatio":"16/10"} /--></div>
