@@ -11,9 +11,7 @@ if ( ! defined( 'WP_CLI' ) || ! WP_CLI ) {
 	exit;
 }
 
-require_once ABSPATH . 'wp-admin/includes/file.php';
-require_once ABSPATH . 'wp-admin/includes/media.php';
-require_once ABSPATH . 'wp-admin/includes/image.php';
+require_once __DIR__ . '/helpers.php';
 require_once ABSPATH . 'wp-admin/includes/plugin.php';
 
 if ( ! class_exists( 'WooCommerce' ) ) {
@@ -28,84 +26,6 @@ if ( ! class_exists( 'WooCommerce' ) ) {
 	return;
 }
 
-const PLASTC_DEMO_KEY = '_plastc_demo_key';
-
-/**
- * Stops the script when a WordPress call returns an error.
- *
- * @param mixed $result Result of the call.
- * @return mixed The result.
- */
-function plastc_shop_check( $result ) {
-	if ( is_wp_error( $result ) ) {
-		WP_CLI::error( $result->get_error_message() );
-	}
-	return $result;
-}
-
-/**
- * Finds a post that an earlier run created.
- *
- * @param string $key  Demo key.
- * @param string $type Post type.
- * @return int Post ID, or 0.
- */
-function plastc_shop_find( $key, $type ) {
-	$ids = get_posts(
-		array(
-			'post_type'   => $type,
-			'post_status' => 'any',
-			'meta_key'    => PLASTC_DEMO_KEY, // phpcs:ignore WordPress.DB.SlowDBQuery
-			'meta_value'  => $key, // phpcs:ignore WordPress.DB.SlowDBQuery
-			'numberposts' => 1,
-			'fields'      => 'ids',
-		)
-	);
-	return $ids ? (int) $ids[0] : 0;
-}
-
-/**
- * Imports a file from media/, replacing the attachment when the file has changed.
- *
- * @param string $file File name.
- * @param string $alt  Alternative text.
- * @return int Attachment ID.
- */
-function plastc_shop_media( $file, $alt ) {
-	$source = __DIR__ . '/media/' . $file;
-	if ( ! is_readable( $source ) ) {
-		WP_CLI::error( 'Missing image: media/' . $file );
-	}
-	$hash = md5_file( $source );
-	$key  = 'media:' . $file;
-	$id   = plastc_shop_find( $key, 'attachment' );
-
-	if ( $id && ( get_post_meta( $id, '_plastc_demo_hash', true ) !== $hash || ! file_exists( get_attached_file( $id ) ) ) ) {
-		wp_delete_attachment( $id, true );
-		$id = 0;
-	}
-
-	if ( ! $id ) {
-		$temp = wp_tempnam( $file );
-		copy( $source, $temp );
-		$id = plastc_shop_check(
-			media_handle_sideload(
-				array(
-					'name'     => $file,
-					'tmp_name' => $temp,
-				),
-				0,
-				pathinfo( $file, PATHINFO_FILENAME )
-			)
-		);
-		update_post_meta( $id, PLASTC_DEMO_KEY, $key );
-		update_post_meta( $id, '_plastc_demo_hash', $hash );
-	}
-
-	update_post_meta( $id, '_wp_attachment_image_alt', $alt );
-	return $id;
-}
-
 /**
  * Creates or updates a term.
  *
@@ -118,7 +38,7 @@ function plastc_shop_term( $taxonomy, $name, array $args = array() ) {
 	$args += array( 'slug' => sanitize_title( $name ) );
 	$term  = get_term_by( 'slug', $args['slug'], $taxonomy );
 	if ( ! $term ) {
-		$new = plastc_shop_check( wp_insert_term( $name, $taxonomy, $args ) );
+		$new = plastc_demo_check( wp_insert_term( $name, $taxonomy, $args ) );
 		return (int) $new['term_id'];
 	}
 	wp_update_term( $term->term_id, $taxonomy, $args + array( 'name' => $name ) );
@@ -226,7 +146,7 @@ foreach ( array( 'shop', 'cart', 'checkout', 'myaccount', 'refund_returns' ) as 
 
 foreach ( $shop['attributes'] as $slug => $attribute ) {
 	if ( ! wc_attribute_taxonomy_id_by_name( $slug ) ) {
-		plastc_shop_check(
+		plastc_demo_check(
 			wc_create_attribute(
 				array(
 					'name'         => $attribute['label'],
@@ -261,7 +181,7 @@ foreach ( $shop['categories'] as $order => $category ) {
 $media = array();
 foreach ( $shop['products'] as $item ) {
 	foreach ( $item['images'] as list( $file, $alt ) ) {
-		$media[ $file ] = plastc_shop_media( $file, $alt );
+		$media[ $file ] = plastc_demo_media( $file, $alt );
 	}
 }
 foreach ( $shop['categories'] as $category ) {
@@ -272,7 +192,7 @@ $products = array();
 foreach ( $shop['products'] as $order => $item ) {
 	$key      = 'product:' . $item['slug'];
 	$variable = isset( $item['variable'] );
-	$found    = plastc_shop_find( $key, 'product' );
+	$found    = plastc_demo_find( $key, 'product' );
 	$product  = $variable ? new WC_Product_Variable( $found ) : new WC_Product_Simple( $found );
 	$images   = array();
 	foreach ( $item['images'] as list( $file ) ) {
@@ -324,7 +244,7 @@ foreach ( $shop['products'] as $order => $item ) {
 	if ( $variable ) {
 		foreach ( $item['variable'] as $position => $choice ) {
 			$variation_key = 'variation:' . $item['slug'] . ':' . sanitize_title( $choice['color'] );
-			$variation     = new WC_Product_Variation( plastc_shop_find( $variation_key, 'product_variation' ) );
+			$variation     = new WC_Product_Variation( plastc_demo_find( $variation_key, 'product_variation' ) );
 			$variation->set_parent_id( $products[ $item['slug'] ] );
 			$variation->set_attributes( array( 'pa_color' => sanitize_title( $choice['color'] ) ) );
 			$variation->set_sku( $item['sku'] . '-' . strtoupper( substr( $choice['color'], 0, 2 ) ) );
@@ -437,7 +357,7 @@ foreach ( $shop['payments'] as $id => $settings ) {
 
 update_option( 'woocommerce_gateway_order', array_flip( array_keys( $shop['payments'] ) ) );
 
-$menu = plastc_shop_find( 'navigation:primary', 'wp_navigation' );
+$menu = plastc_demo_find( 'navigation:primary', 'wp_navigation' );
 $page = wc_get_page_id( 'shop' );
 if ( $menu && $page > 0 ) {
 	$links = array();

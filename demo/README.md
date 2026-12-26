@@ -22,7 +22,7 @@ The studio also sells twelve molded desk objects. [`seed-shop.php`](seed-shop.ph
 docker exec <container> sh -c "cd /var/www/html && wp plugin install woocommerce --allow-root && wp eval-file wp-content/themes/plastc/demo/seed-shop.php --allow-root"
 ```
 
-The two seeds can run in either order, and more than once, without creating duplicates. The shop seed switches WooCommerce on. After it has run, `seed.php` keeps WooCommerce on, keeps Shop in the menu and gives the shop pages their demo author.
+The two seeds share `helpers.php`. They can run in either order, and more than once, without creating duplicates. The shop seed switches WooCommerce on. After it has run, `seed.php` keeps WooCommerce on, keeps Shop in the menu and gives the shop pages their demo author.
 
 It changes the WooCommerce settings of the site: address, currency, shipping, payments, reviews and account options. The two payment methods, pay on delivery and bank transfer, take no money, so an order can be placed from start to finish. The coupon is `WORKBENCH10`.
 
