@@ -108,7 +108,7 @@
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
-<li><?php echo wp_kses_post( __( 'Programme <strong>Cone 6, slow cool</strong>', 'plastc' ) ); ?></li>
+<li><?php echo wp_kses_post( __( 'Program <strong>Cone 6, slow cool</strong>', 'plastc' ) ); ?></li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->

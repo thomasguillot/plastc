@@ -264,7 +264,7 @@ write("feature-rows", "Feature rows", "A display heading, then rows parted by se
     row("A shelf comes with the work around it", "The price of a shelf covers what a firing needs. Nothing is added at the counter.",
         ul(["Kiln wash and shelf furniture", "Loading and unloading by the studio", "Cone packs on every level", "A photo of your shelf before the door closes"], "is-style-check-list")),
     row("You know what you booked", "The booking says what will happen to your pieces, in the words you would use yourself.",
-        ul(["Kiln <strong>Kiln 2, front loader</strong>", "Programme <strong>Cone 6, slow cool</strong>", "Shelf <strong>B2, 40 × 40 cm</strong>", "Collect from <strong>Thursday, 09:00</strong>"], "is-style-desc-list", raw=True)),
+        ul(["Kiln <strong>Kiln 2, front loader</strong>", "Program <strong>Cone 6, slow cool</strong>", "Shelf <strong>B2, 40 × 40 cm</strong>", "Collect from <strong>Thursday, 09:00</strong>"], "is-style-desc-list", raw=True)),
 ], gap="0"), "features, timeline, check list")
 
 # -------------------------------------------------------------------- plans
@@ -286,7 +286,7 @@ write("plans", "Plans", "Three plans as the bays of one panel, each with its pri
     columns([
         plan("Half shelf", "For a few test pieces.", "$11", "/ firing", ["20 × 40 cm, up to 15 cm tall", "Bisque or glaze", "Collect within a week"], "Book a half shelf"),
         plan("Shelf", "For a regular batch.", "$18", "/ firing", ["40 × 40 cm, up to 25 cm tall", "Bisque or glaze", "A photo before the door closes", "Collect within two weeks"], "Book a shelf", True),
-        plan("Whole kiln", "For a studio or a class.", "$140", "/ firing", ["Six shelves, any layout", "Your own programme", "Loading with you in the room", "Same-week slots"], "Book the kiln"),
+        plan("Whole kiln", "For a studio or a class.", "$140", "/ firing", ["Six shelves, any layout", "Your own program", "Loading with you in the room", "Same-week slots"], "Book the kiln"),
     ], "is-style-bays", margin={"top": "var:preset|spacing|60"}),
     p("Prices include the firing and the electricity. Glazes are not supplied.", "is-style-hint"),
 ]), "pricing, plans, price")
@@ -302,7 +302,7 @@ write("compare", "Compare table", "A display heading over a table that sets the 
         ["Tallest piece", "15 cm", "25 cm", "60 cm"],
         ["Loading and unloading", Y, Y, Y],
         ["Photo before firing", N, Y, Y],
-        ["Your own programme", N, N, Y],
+        ["Your own program", N, N, Y],
         ["Storage after firing", "One week", "Two weeks", "Two weeks"],
     ], "is-style-compare")], margin={"top": "var:preset|spacing|60"}),
 ]), "compare, table, pricing")
@@ -334,7 +334,7 @@ write("quotes", "Quotes", "Three short quotes in a row, parted by seams.", group
 
 # -------------------------------------------------------------------- stats
 
-write("stats", "Readout panel", "A panel of key figures as LCD readouts, with the table they summarise.", section([
+write("stats", "Readout panel", "A panel of key figures as LCD readouts, with the table they summarize.", section([
     group([
         group([h(2, "This month in the kiln room", size="lead"), p("All kilns running", "is-style-badge-ok")], layout=BETWEEN),
         columns([
@@ -343,7 +343,7 @@ write("stats", "Readout panel", "A panel of key figures as LCD readouts, with th
             column(lcd_cell("Peak", "1,240 °C", "readout"), "is-style-lcd"),
             column(lcd_cell("Losses", "0.8 %", "readout"), "is-style-lcd"),
         ], gap="var:preset|spacing|30"),
-        table(["Kiln", "Programme", "Firings", "Next free"], [
+        table(["Kiln", "Program", "Firings", "Next free"], [
             ["Kiln 1", "Bisque, cone 04", "14", "Monday"],
             ["Kiln 2", "Glaze, cone 6", "17", "Thursday"],
             ["Kiln 3", "Glaze, cone 10", "7", "In two weeks"],

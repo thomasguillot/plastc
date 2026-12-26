@@ -4,7 +4,7 @@
  * Slug: plastc/stats
  * Categories: plastc
  * Keywords: stats, readout, dashboard
- * Description: A panel of key figures as LCD readouts, with the table they summarise.
+ * Description: A panel of key figures as LCD readouts, with the table they summarize.
  *
  * @package Plastc
  * @since Plastc 1.0.0
@@ -66,7 +66,7 @@
 <!-- /wp:columns -->
 
 <!-- wp:table -->
-<figure class="wp-block-table"><table class="has-fixed-layout"><thead><tr><th><?php esc_html_e( 'Kiln', 'plastc' ); ?></th><th><?php esc_html_e( 'Programme', 'plastc' ); ?></th><th><?php esc_html_e( 'Firings', 'plastc' ); ?></th><th><?php esc_html_e( 'Next free', 'plastc' ); ?></th></tr></thead><tbody><tr><td><?php esc_html_e( 'Kiln 1', 'plastc' ); ?></td><td><?php esc_html_e( 'Bisque, cone 04', 'plastc' ); ?></td><td><?php esc_html_e( '14', 'plastc' ); ?></td><td><?php esc_html_e( 'Monday', 'plastc' ); ?></td></tr><tr><td><?php esc_html_e( 'Kiln 2', 'plastc' ); ?></td><td><?php esc_html_e( 'Glaze, cone 6', 'plastc' ); ?></td><td><?php esc_html_e( '17', 'plastc' ); ?></td><td><?php esc_html_e( 'Thursday', 'plastc' ); ?></td></tr><tr><td><?php esc_html_e( 'Kiln 3', 'plastc' ); ?></td><td><?php esc_html_e( 'Glaze, cone 10', 'plastc' ); ?></td><td><?php esc_html_e( '7', 'plastc' ); ?></td><td><?php esc_html_e( 'In two weeks', 'plastc' ); ?></td></tr></tbody><tfoot><tr><td><?php esc_html_e( 'All kilns', 'plastc' ); ?></td><td><?php esc_html_e( '', 'plastc' ); ?></td><td><?php esc_html_e( '38', 'plastc' ); ?></td><td><?php esc_html_e( '', 'plastc' ); ?></td></tr></tfoot></table></figure>
+<figure class="wp-block-table"><table class="has-fixed-layout"><thead><tr><th><?php esc_html_e( 'Kiln', 'plastc' ); ?></th><th><?php esc_html_e( 'Program', 'plastc' ); ?></th><th><?php esc_html_e( 'Firings', 'plastc' ); ?></th><th><?php esc_html_e( 'Next free', 'plastc' ); ?></th></tr></thead><tbody><tr><td><?php esc_html_e( 'Kiln 1', 'plastc' ); ?></td><td><?php esc_html_e( 'Bisque, cone 04', 'plastc' ); ?></td><td><?php esc_html_e( '14', 'plastc' ); ?></td><td><?php esc_html_e( 'Monday', 'plastc' ); ?></td></tr><tr><td><?php esc_html_e( 'Kiln 2', 'plastc' ); ?></td><td><?php esc_html_e( 'Glaze, cone 6', 'plastc' ); ?></td><td><?php esc_html_e( '17', 'plastc' ); ?></td><td><?php esc_html_e( 'Thursday', 'plastc' ); ?></td></tr><tr><td><?php esc_html_e( 'Kiln 3', 'plastc' ); ?></td><td><?php esc_html_e( 'Glaze, cone 10', 'plastc' ); ?></td><td><?php esc_html_e( '7', 'plastc' ); ?></td><td><?php esc_html_e( 'In two weeks', 'plastc' ); ?></td></tr></tbody><tfoot><tr><td><?php esc_html_e( 'All kilns', 'plastc' ); ?></td><td><?php esc_html_e( '', 'plastc' ); ?></td><td><?php esc_html_e( '38', 'plastc' ); ?></td><td><?php esc_html_e( '', 'plastc' ); ?></td></tr></tfoot></table></figure>
 <!-- /wp:table --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group -->

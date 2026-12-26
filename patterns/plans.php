@@ -134,7 +134,7 @@
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
-<li><?php esc_html_e( 'Your own programme', 'plastc' ); ?></li>
+<li><?php esc_html_e( 'Your own program', 'plastc' ); ?></li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
