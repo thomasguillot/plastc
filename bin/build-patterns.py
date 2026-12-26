@@ -140,10 +140,10 @@ def columns(cols, c="", align=None, valign=None, gap=None, stack=True, margin=No
 def button(text, c="", full=False):
     a = {}
     if full:
-        a["width"] = 100
+        a["style"] = {"dimensions": {"width": "100%"}}
     if c:
         a["className"] = c
-    k = cls("wp-block-button", "has-custom-width wp-block-button__width-100" if full else "", c)
+    k = cls("wp-block-button", c)
     return "%s\n<div class=\"%s\"><a class=\"wp-block-button__link wp-element-button\" href=\"#\">%s</a></div>\n<!-- /wp:button -->" % (com("button", a), k, T(text))
 
 
