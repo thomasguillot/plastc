@@ -896,17 +896,17 @@ p.is-style-hint {
 }
 
 .wp-block-list.is-style-check-list > li {
-	display: flex;
-	align-items: flex-start;
-	gap: 10px;
+	position: relative;
+	padding-inline-start: 26px;
 }
 
 .wp-block-list.is-style-check-list > li::before {
 	content: "";
-	flex: none;
+	position: absolute;
+	inset-inline-start: 0;
+	top: 2px;
 	width: 16px;
 	height: 16px;
-	margin-top: 2px;
 	background: var(--k-ink-2);
 	mask: var(--k-check) center / contain no-repeat;
 }
