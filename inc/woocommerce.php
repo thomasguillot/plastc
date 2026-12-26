@@ -226,6 +226,19 @@ if ( ! function_exists( 'plastc_page_list_without_utility_pages' ) ) :
 endif;
 add_filter( 'register_block_type_args', 'plastc_page_list_without_utility_pages', 10, 2 );
 
+if ( ! function_exists( 'plastc_is_shop_front_page' ) ) :
+	/**
+	 * Says whether the shop page is the static front page.
+	 *
+	 * @since Plastc 1.0.0
+	 *
+	 * @return bool True when the site opens on the shop page.
+	 */
+	function plastc_is_shop_front_page() {
+		return 'page' === get_option( 'show_on_front' ) && (int) get_option( 'page_on_front' ) === wc_get_page_id( 'shop' );
+	}
+endif;
+
 if ( ! function_exists( 'plastc_shop_front_page_template_hierarchy' ) ) :
 	/**
 	 * Shows the catalog when the shop page is the static front page.
@@ -236,7 +249,7 @@ if ( ! function_exists( 'plastc_shop_front_page_template_hierarchy' ) ) :
 	 * @return string[] Template file names.
 	 */
 	function plastc_shop_front_page_template_hierarchy( $templates ) {
-		if ( is_shop() ) {
+		if ( plastc_is_shop_front_page() ) {
 			array_unshift( $templates, 'archive-product.php' );
 		}
 
@@ -244,6 +257,56 @@ if ( ! function_exists( 'plastc_shop_front_page_template_hierarchy' ) ) :
 	}
 endif;
 add_filter( 'frontpage_template_hierarchy', 'plastc_shop_front_page_template_hierarchy' );
+
+if ( ! function_exists( 'plastc_shop_front_page_editor_hierarchy' ) ) :
+	/**
+	 * Opens the catalog in the Site Editor when the shop page is the static front page.
+	 *
+	 * The editor looks the front page up as a page once no front page template is listed.
+	 *
+	 * @since Plastc 1.0.0
+	 *
+	 * @param string[] $templates Template file names, by priority.
+	 * @return string[] Template file names.
+	 */
+	function plastc_shop_front_page_editor_hierarchy( $templates ) {
+		if ( plastc_is_shop_front_page() && in_array( 'page-' . get_post_field( 'post_name', wc_get_page_id( 'shop' ) ), $templates, true ) ) {
+			array_unshift( $templates, 'archive-product' );
+		}
+
+		return $templates;
+	}
+endif;
+add_filter( 'page_template_hierarchy', 'plastc_shop_front_page_editor_hierarchy' );
+
+if ( ! function_exists( 'plastc_hide_front_page_template' ) ) :
+	/**
+	 * Hides the theme's front page template when the shop page is the static front page.
+	 *
+	 * Visitors get the catalog there, but the Site Editor picks a front page
+	 * template whenever one is listed. One edited by the site owner is kept.
+	 *
+	 * @since Plastc 1.0.0
+	 *
+	 * @param WP_Block_Template[] $templates Templates or template parts found.
+	 * @return WP_Block_Template[] The list without the front page template.
+	 */
+	function plastc_hide_front_page_template( $templates ) {
+		if ( ! plastc_is_shop_front_page() ) {
+			return $templates;
+		}
+
+		return array_values(
+			array_filter(
+				$templates,
+				static function ( $template ) {
+					return 'theme' !== $template->source || 'front-page' !== $template->slug;
+				}
+			)
+		);
+	}
+endif;
+add_filter( 'get_block_templates', 'plastc_hide_front_page_template' );
 
 if ( ! function_exists( 'plastc_account_dashboard' ) ) :
 	/**
