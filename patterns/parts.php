@@ -1,10 +1,10 @@
 <?php
 /**
- * Title: Parts
+ * Title: Style guide
  * Slug: plastc/parts
  * Categories: plastc
  * Keywords: styles, components, kitchen sink
- * Description: Every block style of the theme on one page: the pressable parts, the labels, the planes, the fields, the lists, the quotes and the tables.
+ * Description: Every block style of the theme on one page: buttons, labels, headings, panels, fields, lists, quotes and tables.
  *
  * @package Plastc
  * @since Plastc 1.0.0
@@ -13,7 +13,7 @@
 ?>
 <!-- wp:group {"align":"wide","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"},"blockGap":"0"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group alignwide" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)"><!-- wp:heading {"className":"is-style-display","style":{"spacing":{"margin":{"bottom":"var:preset|spacing|60"}}},"fontSize":"headline"} -->
-<h2 class="wp-block-heading is-style-display has-headline-font-size" style="margin-bottom:var(--wp--preset--spacing--60)"><?php esc_html_e( 'Parts', 'plastc' ); ?></h2>
+<h2 class="wp-block-heading is-style-display has-headline-font-size" style="margin-bottom:var(--wp--preset--spacing--60)"><?php esc_html_e( 'Style guide', 'plastc' ); ?></h2>
 <!-- /wp:heading -->
 
 <!-- wp:group {"className":"plastc-seam-top","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"},"blockGap":"var:preset|spacing|40"}},"layout":{"type":"default"}} -->
@@ -44,7 +44,11 @@
 <!-- /wp:buttons -->
 
 <!-- wp:paragraph {"className":"is-style-hint"} -->
-<p class="is-style-hint"><?php echo wp_kses_post( __( 'Keys are raised too: <kbd>⌘</kbd> <kbd>K</kbd> opens the search.', 'plastc' ) ); ?></p>
+<p class="is-style-hint"><?php esc_html_e( 'The default is for most buttons. Signal is for the one main action on a page, Go for confirming, Quiet for secondary links and Danger for deleting.', 'plastc' ); ?></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"is-style-hint"} -->
+<p class="is-style-hint"><?php echo wp_kses_post( __( 'Keyboard keys are raised too: <kbd>⌘</kbd> <kbd>K</kbd>.', 'plastc' ) ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
@@ -108,7 +112,7 @@
 
 <!-- wp:group {"className":"plastc-seam-top","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"},"blockGap":"var:preset|spacing|40"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group plastc-seam-top" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)"><!-- wp:paragraph {"className":"is-style-engraved"} -->
-<p class="is-style-engraved"><?php esc_html_e( 'Planes: panel, featured panel, well, LCD', 'plastc' ); ?></p>
+<p class="is-style-engraved"><?php esc_html_e( 'Panels: panel, featured panel, well, LCD', 'plastc' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:columns {"style":{"spacing":{"blockGap":{"top":"var:preset|spacing|40","left":"var:preset|spacing|40"}}}} -->
@@ -118,7 +122,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"textColor":"ink-2","fontSize":"control"} -->
-<p class="has-ink-2-color has-text-color has-control-font-size"><?php esc_html_e( 'A plane with its own seam. It never casts a shadow.', 'plastc' ); ?></p>
+<p class="has-ink-2-color has-text-color has-control-font-size"><?php esc_html_e( 'An outlined box for text or other blocks.', 'plastc' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 
@@ -128,7 +132,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"textColor":"ink-2","fontSize":"control"} -->
-<p class="has-ink-2-color has-text-color has-control-font-size"><?php esc_html_e( 'The same plane with an ink parting line, for the one to pick.', 'plastc' ); ?></p>
+<p class="has-ink-2-color has-text-color has-control-font-size"><?php esc_html_e( 'The same box with a darker outline, for the one to pick.', 'plastc' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 
@@ -138,7 +142,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"textColor":"ink-2","fontSize":"control"} -->
-<p class="has-ink-2-color has-text-color has-control-font-size"><?php esc_html_e( 'A recessed tray that holds other parts.', 'plastc' ); ?></p>
+<p class="has-ink-2-color has-text-color has-control-font-size"><?php esc_html_e( 'A recessed tray that holds other blocks.', 'plastc' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 
@@ -161,7 +165,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p><?php esc_html_e( 'A plane with a lamp, for something worth noticing.', 'plastc' ); ?></p>
+<p><?php esc_html_e( 'A box with a green dot, for good news.', 'plastc' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
 <!-- /wp:column -->
@@ -173,7 +177,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p><?php esc_html_e( 'The lamp turns red when something went wrong.', 'plastc' ); ?></p>
+<p><?php esc_html_e( 'The dot is red, for something that went wrong.', 'plastc' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
 <!-- /wp:column --></div>
@@ -182,7 +186,7 @@
 
 <!-- wp:group {"className":"plastc-seam-top","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"},"blockGap":"var:preset|spacing|40"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group plastc-seam-top" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)"><!-- wp:paragraph {"className":"is-style-engraved"} -->
-<p class="is-style-engraved"><?php esc_html_e( 'Fields: recessed', 'plastc' ); ?></p>
+<p class="is-style-engraved"><?php esc_html_e( 'Fields and code', 'plastc' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:columns {"style":{"spacing":{"blockGap":{"top":"var:preset|spacing|40","left":"var:preset|spacing|40"}}}} -->
@@ -206,22 +210,22 @@
 
 <!-- wp:group {"className":"plastc-seam-top","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"},"blockGap":"var:preset|spacing|40"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group plastc-seam-top" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)"><!-- wp:paragraph {"className":"is-style-engraved"} -->
-<p class="is-style-engraved"><?php esc_html_e( 'Lists: check list, timeline, description list, logo strip', 'plastc' ); ?></p>
+<p class="is-style-engraved"><?php esc_html_e( 'Lists: check list, timeline, description list, name strip', 'plastc' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:columns {"style":{"spacing":{"blockGap":{"top":"var:preset|spacing|60","left":"var:preset|spacing|60"}}}} -->
 <div class="wp-block-columns"><!-- wp:column -->
 <div class="wp-block-column"><!-- wp:list {"className":"is-style-check-list"} -->
 <ul class="wp-block-list is-style-check-list"><!-- wp:list-item -->
-<li><?php esc_html_e( 'Raised parts are pressed', 'plastc' ); ?></li>
+<li><?php esc_html_e( 'Raised means you can press it', 'plastc' ); ?></li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
-<li><?php esc_html_e( 'Recessed parts hold values', 'plastc' ); ?></li>
+<li><?php esc_html_e( 'Recessed means it holds something', 'plastc' ); ?></li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
-<li><?php esc_html_e( 'Planes meet at a seam', 'plastc' ); ?></li>
+<li><?php esc_html_e( 'A fine line divides two sections', 'plastc' ); ?></li>
 <!-- /wp:list-item --></ul>
 <!-- /wp:list --></div>
 <!-- /wp:column -->
@@ -287,7 +291,7 @@
 <div class="wp-block-columns"><!-- wp:column -->
 <div class="wp-block-column"><!-- wp:quote -->
 <blockquote class="wp-block-quote"><!-- wp:paragraph -->
-<p><?php esc_html_e( 'A quote in running text keeps to the left of a seam, a little larger than the words around it.', 'plastc' ); ?></p>
+<p><?php esc_html_e( 'A quote in running text sits beside a fine line, a little larger than the words around it.', 'plastc' ); ?></p>
 <!-- /wp:paragraph --><cite><?php esc_html_e( 'Default quote', 'plastc' ); ?></cite></blockquote>
 <!-- /wp:quote --></div>
 <!-- /wp:column -->
@@ -295,7 +299,7 @@
 <!-- wp:column -->
 <div class="wp-block-column"><!-- wp:quote {"className":"is-style-testimonial"} -->
 <blockquote class="wp-block-quote is-style-testimonial"><!-- wp:paragraph -->
-<p><?php esc_html_e( 'A testimonial drops the seam and lets the words carry it.', 'plastc' ); ?></p>
+<p><?php esc_html_e( 'A testimonial drops the line and lets the words carry it.', 'plastc' ); ?></p>
 <!-- /wp:paragraph --><cite><?php esc_html_e( 'Testimonial quote', 'plastc' ); ?></cite></blockquote>
 <!-- /wp:quote --></div>
 <!-- /wp:column --></div>
@@ -342,7 +346,7 @@
 
 <!-- wp:group {"className":"plastc-seam-top","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"},"blockGap":"var:preset|spacing|40"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group plastc-seam-top" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)"><!-- wp:paragraph {"className":"is-style-engraved"} -->
-<p class="is-style-engraved"><?php esc_html_e( 'Separator, as a seam', 'plastc' ); ?></p>
+<p class="is-style-engraved"><?php esc_html_e( 'Separator', 'plastc' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:separator -->

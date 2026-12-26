@@ -240,7 +240,7 @@ if ( ! function_exists( 'plastc_register_block_styles' ) ) :
 				'check-list' => __( 'Check list', 'plastc' ),
 				'timeline'   => __( 'Timeline', 'plastc' ),
 				'desc-list'  => __( 'Description list', 'plastc' ),
-				'logo-strip' => __( 'Logo strip', 'plastc' ),
+				'logo-strip' => __( 'Name strip', 'plastc' ),
 			),
 			'core/quote'       => array(
 				'testimonial' => __( 'Testimonial', 'plastc' ),

@@ -73,10 +73,10 @@ def hero_readout():
 
 
 def logo_strip():
-    return pattern("logo-strip", "Logo strip", "A row of names between two seams, under an engraved line.", group([
+    return pattern("logo-strip", "Client names", "A row of client names between two fine lines, under a small label.", group([
         paragraph("Studios that fire with us", "is-style-engraved", center=True),
         bullet_list(["Northlight Clay", "Studio Fenn", "Halden & Rye", "Low Tide Pottery", "Maru Works", "Atelier Ostra"], "is-style-logo-strip"),
-    ], c="plastc-seam-block", align="wide", pad={"top": "var:preset|spacing|60", "bottom": "var:preset|spacing|60"}, gap="var:preset|spacing|40"), "logos, clients")
+    ], c="plastc-seam-block", align="wide", pad={"top": "var:preset|spacing|60", "bottom": "var:preset|spacing|60"}, gap="var:preset|spacing|40"), "clients, customers, names")
 
 
 def row(title, text, box):
@@ -167,7 +167,7 @@ def quotes():
 
 
 def stats():
-    return pattern("stats", "Readout panel", "A panel of key figures as LCD readouts, with the table they summarize.", section([
+    return pattern("stats", "Key figures", "A panel of key figures in LCD readouts, with the table they summarize.", section([
         group([
             group([heading(2, "This month in the kiln room", size="lead"), paragraph("All kilns running", "is-style-badge-ok")], layout=BETWEEN),
             columns([
@@ -182,7 +182,7 @@ def stats():
                 ["Kiln 3", "Glaze, cone 10", "7", "In two weeks"],
             ], foot=["All kilns", "", "38", ""]),
         ], "is-style-panel", gap="var:preset|spacing|40"),
-    ]), "stats, readout, dashboard")
+    ]), "stats, numbers, readout, dashboard")
 
 
 def call_panel():
@@ -322,11 +322,12 @@ def part(title, inner):
 
 
 def parts():
-    return pattern("parts", "Parts", "Every block style of the theme on one page: the pressable parts, the labels, the planes, the fields, the lists, the quotes and the tables.", section([
-        heading(2, "Parts", "is-style-display", "headline", margin={"bottom": "var:preset|spacing|60"}),
+    return pattern("parts", "Style guide", "Every block style of the theme on one page: buttons, labels, headings, panels, fields, lists, quotes and tables.", section([
+        heading(2, "Style guide", "is-style-display", "headline", margin={"bottom": "var:preset|spacing|60"}),
         part("Buttons: default, signal, go, quiet, danger", [
             buttons([button("Default"), button("Signal", "is-style-signal"), button("Go", "is-style-go"), button("Quiet", "is-style-quiet"), button("Danger", "is-style-danger")]),
-            paragraph(translated_html("Keys are raised too: <kbd>⌘</kbd> <kbd>K</kbd> opens the search."), "is-style-hint", raw=True),
+            paragraph("The default is for most buttons. Signal is for the one main action on a page, Go for confirming, Quiet for secondary links and Danger for deleting.", "is-style-hint"),
+            paragraph(translated_html("Keyboard keys are raised too: <kbd>⌘</kbd> <kbd>K</kbd>."), "is-style-hint", raw=True),
         ]),
         part("Labels: badges, tag, engraved, hint", [
             group([paragraph("Draft", "is-style-badge"), paragraph("Fired", "is-style-badge-ok"), paragraph("Cooling", "is-style-badge-warn"), paragraph("Stopped", "is-style-badge-danger"), paragraph("New", "is-style-badge-signal"), paragraph("Stoneware", "is-style-tag"), paragraph("Cone 6", "is-style-tag")], layout=FLEX, gap="var:preset|spacing|30"),
@@ -337,19 +338,19 @@ def parts():
             heading(3, "A display heading is tight and heavy.", "is-style-display", "headline"),
             heading(3, "An engraved heading", "is-style-engraved"),
         ]),
-        part("Planes: panel, featured panel, well, LCD", [
+        part("Panels: panel, featured panel, well, LCD", [
             columns([
-                column([paragraph("<strong>%s</strong>" % translated("Panel"), raw=True), paragraph("A plane with its own seam. It never casts a shadow.", color="ink-2", size="control")], "is-style-panel"),
-                column([paragraph("<strong>%s</strong>" % translated("Panel, featured"), raw=True), paragraph("The same plane with an ink parting line, for the one to pick.", color="ink-2", size="control")], "is-style-panel-featured"),
-                column([paragraph("<strong>%s</strong>" % translated("Well"), raw=True), paragraph("A recessed tray that holds other parts.", color="ink-2", size="control")], "is-style-well"),
+                column([paragraph("<strong>%s</strong>" % translated("Panel"), raw=True), paragraph("An outlined box for text or other blocks.", color="ink-2", size="control")], "is-style-panel"),
+                column([paragraph("<strong>%s</strong>" % translated("Panel, featured"), raw=True), paragraph("The same box with a darker outline, for the one to pick.", color="ink-2", size="control")], "is-style-panel-featured"),
+                column([paragraph("<strong>%s</strong>" % translated("Well"), raw=True), paragraph("A recessed tray that holds other blocks.", color="ink-2", size="control")], "is-style-well"),
                 column(lcd_cell("LCD", "1,184 °C", "readout"), "is-style-lcd"),
             ], gap="var:preset|spacing|40"),
             columns([
-                column([group([paragraph("<strong>%s</strong>" % translated("Alert"), raw=True), paragraph("A plane with a lamp, for something worth noticing.")], "is-style-alert")]),
-                column([group([paragraph("<strong>%s</strong>" % translated("Alert, danger"), raw=True), paragraph("The lamp turns red when something went wrong.")], "is-style-alert-danger")]),
+                column([group([paragraph("<strong>%s</strong>" % translated("Alert"), raw=True), paragraph("A box with a green dot, for good news.")], "is-style-alert")]),
+                column([group([paragraph("<strong>%s</strong>" % translated("Alert, danger"), raw=True), paragraph("The dot is red, for something that went wrong.")], "is-style-alert-danger")]),
             ], gap="var:preset|spacing|40"),
         ]),
-        part("Fields: recessed", [
+        part("Fields and code", [
             columns([
                 column([search("Search, button outside", "Type a word")]),
                 column([search("Search, button inside", "Type a word", "button-inside")]),
@@ -357,9 +358,9 @@ def parts():
             code("wp theme activate plastc"),
             paragraph(translated_html("Inline code such as <code>is-style-lcd</code> sits in a small recess."), raw=True),
         ]),
-        part("Lists: check list, timeline, description list, logo strip", [
+        part("Lists: check list, timeline, description list, name strip", [
             columns([
-                column([bullet_list(["Raised parts are pressed", "Recessed parts hold values", "Planes meet at a seam"], "is-style-check-list")]),
+                column([bullet_list(["Raised means you can press it", "Recessed means it holds something", "A fine line divides two sections"], "is-style-check-list")]),
                 column([bullet_list(["<strong>Unloaded</strong> <em>Thu, 09:10</em>", "<strong>Cooling</strong> <em>Wed, 22:40</em>", "<strong>Loaded</strong> <em>Tue, 17:30</em>"], "is-style-timeline", raw=True)]),
                 column([bullet_list(["Kiln <strong>Kiln 2</strong>", "Cone <strong>6</strong>", "Shelf <strong>B2</strong>"], "is-style-desc-list", raw=True)]),
             ], gap="var:preset|spacing|60"),
@@ -367,8 +368,8 @@ def parts():
         ]),
         part("Quotes: default, testimonial", [
             columns([
-                column([quote("A quote in running text keeps to the left of a seam, a little larger than the words around it.", "Default quote")]),
-                column([quote("A testimonial drops the seam and lets the words carry it.", "Testimonial quote", "is-style-testimonial")]),
+                column([quote("A quote in running text sits beside a fine line, a little larger than the words around it.", "Default quote")]),
+                column([quote("A testimonial drops the line and lets the words carry it.", "Testimonial quote", "is-style-testimonial")]),
             ], gap="var:preset|spacing|60"),
         ]),
         part("Tables: default, stripes, compare", [
@@ -379,7 +380,7 @@ def parts():
         part("Details, as an accordion", [
             group([details("Does it need a script?", "No. It is the native details element, so it opens with a click, a tap or the keyboard."), details("Does the arrow turn?", "Yes, and it stays still for readers who ask for less motion.")], gap="0"),
         ]),
-        part("Separator, as a seam", [separator()]),
+        part("Separator", [separator()]),
     ], gap="0"), "styles, components, kitchen sink")
 
 

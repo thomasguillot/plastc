@@ -1,10 +1,10 @@
 <?php
 /**
- * Title: Logo strip
+ * Title: Client names
  * Slug: plastc/logo-strip
  * Categories: plastc
- * Keywords: logos, clients
- * Description: A row of names between two seams, under an engraved line.
+ * Keywords: clients, customers, names
+ * Description: A row of client names between two fine lines, under a small label.
  *
  * @package Plastc
  * @since Plastc 1.0.0

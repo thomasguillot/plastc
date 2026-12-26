@@ -1,10 +1,10 @@
 <?php
 /**
- * Title: Readout panel
+ * Title: Key figures
  * Slug: plastc/stats
  * Categories: plastc
- * Keywords: stats, readout, dashboard
- * Description: A panel of key figures as LCD readouts, with the table they summarize.
+ * Keywords: stats, numbers, readout, dashboard
+ * Description: A panel of key figures in LCD readouts, with the table they summarize.
  *
  * @package Plastc
  * @since Plastc 1.0.0
