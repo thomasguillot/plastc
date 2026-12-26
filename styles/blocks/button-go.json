@@ -8,14 +8,11 @@
 	],
 	"styles": {
 		"color": {
-			"background": "var(--wp--preset--color--go)",
+			"background": "color-mix(in srgb, var(--wp--preset--color--go) var(--btn-solid, 99.99%), transparent)",
 			"text": "var(--wp--preset--color--go-ink)"
 		},
 		"shadow": "var(--wp--custom--shadow--color-raised)",
 		":active": {
-			"color": {
-				"background": "var(--wp--preset--color--go)"
-			},
 			"shadow": "var(--wp--custom--shadow--color-pressed)"
 		}
 	}

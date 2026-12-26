@@ -19,13 +19,15 @@ The theme is light by default and ships a Dark style. It has no build step. Pres
 
 == Block styles ==
 
-* Button: Signal, Go, Quiet, Danger (the default button is the raised part).
+* Button: Signal, Go, Quiet, Danger (the default button is the raised part). Buttons keep their molded look in any color you choose, in Styles or on one button.
 * Group and Column: Panel, Panel featured, Well, LCD. Group also has Alert and Alert danger.
 * Columns: Seams, Bays.
 * Paragraph: Badge (plain, OK, warn, danger and signal lamps), Tag, Engraved, Hint.
 * Heading: Display, Engraved. Post Title and Query Title: Display.
 * List: Check list, Timeline, Description list, Logo strip.
 * Quote: Testimonial. Table: Compare. Post Terms: Tags.
+
+When you change the background color of buttons, check their text color too: it is in the same panel, and the theme does not adjust it for you.
 
 In a Timeline list, put the time of an entry in italics to set it on its own line. In a Description list, put the value in bold.
 

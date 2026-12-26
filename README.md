@@ -41,6 +41,12 @@ Every part sits at one of four depths, as in the Plastc library:
 
 Shadows are built from a light at the top left. Colors come from the `theme.json` palette and the `--wp--custom--k--*` tokens, so the Dark style only swaps values.
 
+### Button colors
+
+A button's `background-color` is its color, and its light and shade are translucent layers on top (`cast()` in `bin/build-theme-json.py`), so any color chosen in Styles or on one button gets the same molded look. Over the theme's own colors the layers give the gradients of the Plastc library. The main shop buttons follow the colors of the Signal style.
+
+When you change the background color of buttons, check their text color too: it is in the same panel, and the theme does not adjust it for you.
+
 ## Layouts
 
 The pages are laid out like the front of a device, not like a web app. The parts are shared, so change them in one place:

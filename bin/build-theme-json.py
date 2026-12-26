@@ -11,7 +11,7 @@ Also writes the Button block style variations to styles/blocks/.
 Run from the theme folder: python3 bin/build-theme-json.py
 (or pass another output folder as the first argument).
 """
-import json, os, sys
+import json, math, os, sys
 
 out = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -66,17 +66,21 @@ def recipes(sh, hl, edge):
     def cast(layers, alphas):
         return [f"{layer} {sh(x)}" for layer, x in zip(layers, alphas)]
 
+    raised = [f"inset 0 1px 0 {hl(0.85)}", f"inset 0 -1px 0 {sh(0.07)}",
+              *cast(raised_cast, [0.16, 0.12, 0.2]), f"-3px -3px 8px {hl(0.55)}"]
+    raised_hover = [f"inset 0 1px 0 {hl(1)}", f"inset 0 -1px 0 {sh(0.07)}", f"0 1px 1px {sh(0.18)}",
+                    f"0 2px 5px -1px {sh(0.14)}", f"2px 8px 18px -4px {sh(0.24)}", f"-3px -3px 8px {hl(0.7)}"]
     recess = [f"inset 0 1px 2px {sh(0.14)}", f"inset 1px 3px 7px -2px {sh(0.16)}", f"0 1px 0 {hl(0.8)}"]
     return {
-        "raised": [f"inset 0 1px 0 {hl(0.85)}", f"inset 0 -1px 0 {sh(0.07)}",
-                   *cast(raised_cast, [0.16, 0.12, 0.2]), f"-3px -3px 8px {hl(0.55)}"],
+        "raised": raised,
         "pressed": [f"inset 0 2px 6px {sh(0.38)}", f"inset 0 1px 1px {sh(0.26)}", f"0 1px 0 {hl(0.7)}"],
         "recessed": [f"inset 0 0 0 1px {edge}", *recess],
         "seam": [f"inset 0 1px 0 {hl(0.6)}", f"0 1px 0 {hl(0.55)}"],
         "float": [f"inset 0 1px 0 {hl(0.8)}", f"0 0 0 1px {sh(0.08)}", f"0 2px 4px {sh(0.08)}",
                   f"0 12px 28px -6px {sh(0.22)}", f"0 32px 64px -24px {sh(0.28)}"],
-        "raisedHover": [f"inset 0 1px 0 {hl(1)}", f"inset 0 -1px 0 {sh(0.07)}", f"0 1px 1px {sh(0.18)}",
-                        f"0 2px 5px -1px {sh(0.14)}", f"2px 8px 18px -4px {sh(0.24)}", f"-3px -3px 8px {hl(0.7)}"],
+        "raisedHover": raised_hover,
+        "buttonRaised": raised[1:],
+        "buttonRaisedHover": raised_hover[1:],
         "colorRaised": ["inset 0 1px 0 rgb(255 255 255 / 0.24)", "inset 0 -1px 0 rgb(0 0 0 / 0.12)",
                         *cast(raised_cast, [0.2, 0.16, 0.24]), f"-3px -3px 8px {hl(0.5)}"],
         "colorRaisedHover": ["inset 0 1px 0 rgb(255 255 255 / 0.34)", "inset 0 -1px 0 rgb(0 0 0 / 0.12)",
@@ -121,9 +125,60 @@ def focus(offset):
     return {"outline": {"color": c("focus"), "style": "solid", "width": "2px", "offset": offset}}
 
 
+# How the Plastc gradients are split over the layers of cast(). Several splits
+# give the same colors on paper. These keep Chrome, which rounds and dithers
+# every layer, within one step of 255 of the plain gradient. "scale" is per
+# channel, "nudge" and "shade_nudge" are parts of a step, and "stops" are where
+# the white and the dodge layer end, in percent.
+SPLIT = {
+    "light": {"scale": [1, 1.004, 1.009], "nudge": -0.02, "stops": [69.9, 70.4], "shade_nudge": 0.07, "shade_alpha": 0.078},
+    "dark": {"scale": [1.02] * 3, "nudge": 0.16, "stops": [70.3, 71.9], "shade_nudge": -0.04, "burn_from": 69.8},
+    "signal": {"scale": [1.062] * 3, "nudge": 0.24, "stops": [78.3, 74.5]},
+    "go": {"scale": [1.072] * 3, "nudge": -0.12, "stops": [75.9, 75.1]},
+}
+
+
+def rgb(color):
+    return [int(color[i:i + 2], 16) for i in (1, 3, 5)]
+
+
+def cast(split, fill, up, down=None):
+    """The light and shade of a button, as translucent layers over any background color.
+
+    Over its own fill the layers give the Plastc gradient from up, through fill,
+    to down. White and black alone cannot do that, so part of the light scales
+    the fill (a dodge), which also keeps the hue of other fills. style.css sets
+    the blend modes, in this order: normal, color-dodge, color-burn.
+    """
+    def color(channels, alpha):
+        return "color(srgb " + " ".join("%.4f" % min(1, max(0, x)) for x in channels) + f" / {alpha:g})"
+
+    def layer(*stops):
+        return f"linear-gradient(180deg in srgb, {', '.join(stops)})"
+
+    fill, up = rgb(fill), rgb(up)
+    white_end, dodge_end = split["stops"]
+    added = [u + split["nudge"] - k * f for u, k, f in zip(up, split["scale"], fill)]
+    alpha = math.ceil(max(added) / 255 * 1000) / 1000
+    dodge = [1 - (1 - alpha) / k for k in split["scale"]]
+    top = [color([x / alpha / 255 for x in added], alpha), f"transparent {white_end}%"]
+    layers = [layer(color(dodge, 1), f"{color(dodge, 0)} {dodge_end}%")]
+    if down:
+        down = [x - split["shade_nudge"] for x in rgb(down)]
+        if "shade_alpha" in split:
+            a = split["shade_alpha"]
+            top.append(color([(d - f * (1 - a)) / a / 255 for d, f in zip(down, fill)], a))
+        else:
+            burn = [(255 - f) / (255 - d) for d, f in zip(down, fill)]
+            layers.append(layer(f"{color(burn, 0)} {split['burn_from']}%", color(burn, 1)))
+    return ", ".join([layer(*top), *layers])
+
+
 def custom(k):
-    # Read by style.css to build every shadow recipe; see Depth in README.md.
-    return {"k": {"sh": k["sh"], "hl": k["hl"], "shA": str(k["sh-a"]), "hlA": str(k["hl-a"]), "scrim": k["scrim"]}, "colorScheme": k["scheme"]}
+    # Read by style.css; see Depth in README.md.
+    return {"k": {"sh": k["sh"], "hl": k["hl"], "shA": str(k["sh-a"]), "hlA": str(k["hl-a"]), "scrim": k["scrim"]}, "colorScheme": k["scheme"],
+            "cast": {"button": cast(SPLIT[k["scheme"]], k["housing"], k["housing-up"], k["housing-down"]),
+                     **{slug: cast(SPLIT[slug], k[slug], k[f"{slug}-up"]) for slug in ("signal", "go")}}}
 
 
 def c(slug):
@@ -155,6 +210,14 @@ def face(family, path, style, rng):
             "unicodeRange": rng, "src": [f"file:./assets/fonts/{path}"]}
 
 
+def fill(slug):
+    """A button color that is opaque to the eye but not to the browser, except when pressed.
+
+    Chrome draws the shadow of an opaque part further under its edge, which darkens the rim.
+    """
+    return f"color-mix(in srgb, {c(slug)} var(--btn-solid, 99.99%), transparent)"
+
+
 light = K["light"]
 FIELD = {
     "border": {"radius": "var(--wp--preset--border-radius--part)", "width": "0px", "style": "none"},
@@ -164,23 +227,30 @@ FIELD = {
     "typography": {"fontFamily": "inherit", "fontSize": fs("field"), "lineHeight": "20px"},
 }
 
-# Button looks. Their gradients, hover and press movement are in style.css.
+# Button looks. Their hover and press movement are in style.css.
 SIGNAL = {
-    "color": {"background": c("signal"), "text": c("signal-ink")},
+    "color": {"background": fill("signal"), "text": c("signal-ink")},
     "shadow": cs("color-raised"),
-    ":active": {"color": {"background": c("signal")}, "shadow": cs("color-pressed")},
+    ":active": {"shadow": cs("color-pressed")},
 }
+# Buttons that look like Signal without its block style. functions.php sets the
+# custom properties when the owner changes the colors of Signal in Styles.
+LIKE_SIGNAL = dict(SIGNAL, color={
+    "background": f"var(--wp--custom--colored--signal--background, {fill('signal')})",
+    "text": f"var(--wp--custom--colored--signal--text, {c('signal-ink')})",
+})
 VARIATIONS = [
     ("signal", "Signal", SIGNAL),
     ("go", "Go", {
-        "color": {"background": c("go"), "text": c("go-ink")},
+        "color": {"background": fill("go"), "text": c("go-ink")},
         "shadow": cs("color-raised"),
-        ":active": {"color": {"background": c("go")}, "shadow": cs("color-pressed")},
+        ":active": {"shadow": cs("color-pressed")},
     }),
     ("quiet", "Quiet", {
-        "color": {"background": "transparent", "text": c("ink-2")},
+        # style.css sets the --btn-* properties on hover and press. A color chosen in Styles replaces them, so it stays.
+        "color": {"background": "var(--btn-quiet, transparent)", "text": f"var(--btn-quiet-ink, {c('ink-2')})"},
         "shadow": "none",
-        ":active": {"color": {"background": c("housing-down")}, "shadow": shadow("pressed")},
+        ":active": {"shadow": shadow("pressed")},
     }),
     ("danger", "Danger", {"color": {"text": c("danger")}}),
 ]
@@ -207,9 +277,9 @@ SHOP = {
     "woocommerce/product-review-author-name": {"typography": {"fontSize": fs("control"), "fontWeight": "700"}},
     "woocommerce/product-review-date": {"color": {"text": c("ink-2")}, "typography": {"fontSize": fs("label")}},
     # The one primary action of each shop screen looks like Signal.
-    "woocommerce/product-review-form": {"elements": {"button": SIGNAL}},
-    "woocommerce/proceed-to-checkout-block": {"elements": {"button": SIGNAL}},
-    "woocommerce/checkout-actions-block": {"elements": {"button": SIGNAL}},
+    "woocommerce/product-review-form": {"elements": {"button": LIKE_SIGNAL}},
+    "woocommerce/proceed-to-checkout-block": {"elements": {"button": LIKE_SIGNAL}},
+    "woocommerce/checkout-actions-block": {"elements": {"button": LIKE_SIGNAL}},
 }
 
 theme = {
@@ -291,15 +361,16 @@ theme = {
             "h4": {"typography": {"fontSize": fs("body"), "letterSpacing": "0", "lineHeight": "1.4"}},
             "h5": {"typography": {"fontSize": fs("control"), "letterSpacing": "0"}},
             "h6": {"typography": {"fontSize": fs("label"), "letterSpacing": "0"}},
-            # Plastc `btn`: its cast gradient and press movement are in style.css.
+            # Plastc `btn`: its light and shade (casts()) and press movement are added in style.css.
             "button": {
                 "border": {"radius": "var(--wp--preset--border-radius--pill)", "width": "1px", "style": "solid", "color": "transparent"},
-                "color": {"background": c("housing"), "text": c("ink")},
-                "shadow": shadow("raised"),
+                "color": {"background": fill("housing"), "text": c("ink")},
+                # The lip is apart from the rest because style.css softens it under light text.
+                "shadow": f"inset 0 1px 0 var(--btn-lip, rgb(var(--wp--custom--k--hl) / calc(0.85 * var(--wp--custom--k--hl-a)))), {cs('button-raised')}",
                 "spacing": {"padding": {"top": "10px", "bottom": "10px", "left": "19px", "right": "19px"}},
                 "typography": {"fontFamily": "inherit", "fontSize": fs("control"), "fontWeight": "700", "lineHeight": "20px", "textDecoration": "none"},
                 ":focus-visible": focus("3px"),
-                ":active": {"color": {"background": c("housing")}, "shadow": shadow("pressed")},
+                ":active": {"shadow": shadow("pressed")},
             },
             "caption": {"color": {"text": c("ink-2")}, "typography": {"fontSize": fs("control"), "lineHeight": "1.5"}},
             "cite": {"color": {"text": c("ink-2")}, "typography": {"fontSize": fs("control"), "fontStyle": "normal", "fontWeight": "600"}},
@@ -321,7 +392,7 @@ theme = {
             },
             "core/image": {"border": {"radius": "var(--wp--preset--border-radius--picture)"}},
             # A form's submit is its one primary action, so it looks like Signal.
-            "core/post-comments-form": {"elements": {"button": SIGNAL}},
+            "core/post-comments-form": {"elements": {"button": LIKE_SIGNAL}},
             "core/post-featured-image": {"border": {"radius": "var(--wp--preset--border-radius--picture)"}},
             "core/post-title": {"elements": {"link": {"typography": {"textDecoration": "none", "fontWeight": "inherit"}}}},
             "core/quote": {

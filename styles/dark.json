@@ -145,7 +145,12 @@
 				"hlA": "0.16",
 				"scrim": "rgb(0 0 0 / 0.5)"
 			},
-			"colorScheme": "dark"
+			"colorScheme": "dark",
+			"cast": {
+				"button": "linear-gradient(180deg in srgb, color(srgb 0.9863 0.9887 0.9958 / 0.033), transparent 70.3%), linear-gradient(180deg in srgb, color(srgb 0.0520 0.0520 0.0520 / 1), color(srgb 0.0520 0.0520 0.0520 / 0) 71.9%), linear-gradient(180deg in srgb, color(srgb 0.9551 0.9553 0.9517 / 0) 69.8%, color(srgb 0.9551 0.9553 0.9517 / 1))",
+				"signal": "linear-gradient(180deg in srgb, color(srgb 0.9417 0.9830 0.4732 / 0.03), transparent 78.3%), linear-gradient(180deg in srgb, color(srgb 0.0866 0.0866 0.0866 / 1), color(srgb 0.0866 0.0866 0.0866 / 0) 74.5%)",
+				"go": "linear-gradient(180deg in srgb, color(srgb 0.9980 0.9802 0.9506 / 0.053), transparent 75.9%), linear-gradient(180deg in srgb, color(srgb 0.1166 0.1166 0.1166 / 1), color(srgb 0.1166 0.1166 0.1166 / 0) 75.1%)"
+			}
 		},
 		"shadow": {
 			"presets": [

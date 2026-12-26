@@ -49,30 +49,12 @@ body :is(
 	.wc-block-product-filters__apply
 ):not(:disabled, .disabled, [aria-disabled="true"]),
 body :is(#add_payment_method, #order_review) #place_order:not(:disabled, .disabled, [aria-disabled="true"]) {
+	--btn-cast: var(--wp--custom--cast--signal);
 	--btn-shadow-hover: var(--k-color-raised-hover);
+	background-color: var(--wp--custom--colored--signal--background, color-mix(in srgb, var(--k-signal) var(--btn-solid, 99.99%), transparent));
+	background-image: var(--btn-cast);
 	box-shadow: var(--wp--custom--shadow--color-raised);
-	color: var(--k-signal-ink);
-}
-
-body :is(
-	.single_add_to_cart_button,
-	.wc-block-cart__submit-button,
-	.wc-block-components-checkout-place-order-button,
-	.wc-block-mini-cart__footer-checkout,
-	.wp-block-woocommerce-product-review-form input[type="submit"],
-	.woocommerce-form-login__submit,
-	.woocommerce-form-register__submit,
-	.lost_reset_password .woocommerce-Button,
-	.woocommerce-address-fields .button,
-	.woocommerce-EditAccountForm .woocommerce-Button,
-	.track_order .button,
-	.woocommerce-orders-table .button.pay,
-	.order_details .button.pay,
-	.wc-block-order-confirmation-create-account-button,
-	.wc-block-product-filters__apply
-):not(:disabled, .disabled, [aria-disabled="true"]):where(:not(.has-background)),
-body :is(#add_payment_method, #order_review) #place_order:not(:disabled, .disabled, [aria-disabled="true"]):where(:not(.has-background)) {
-	background: var(--k-tint);
+	color: var(--wp--custom--colored--signal--text, var(--k-signal-ink));
 }
 
 body :is(
@@ -93,8 +75,18 @@ body :is(
 	.wc-block-product-filters__apply
 ):not(:disabled, .disabled, [aria-disabled="true"]):active,
 body :is(#add_payment_method, #order_review) #place_order:not(:disabled, .disabled, [aria-disabled="true"]):active {
-	background: var(--k-signal);
+	background-image: none;
 	box-shadow: var(--wp--custom--shadow--color-pressed);
+}
+
+body:not(.editor-styles-wrapper) .wc-block-components-product-button .wp-block-button__link:not(.has-background, :active, :disabled, .disabled, [aria-disabled="true"]) {
+	--btn-cast: var(--wp--custom--colored--button--cast, var(--k-cast));
+	background-color: var(--wp--custom--colored--button--background, transparent);
+}
+
+body:not(.editor-styles-wrapper) :is(.single_add_to_cart_button:not(:disabled, .disabled, [aria-disabled="true"]), .plastc-shop-hero .wc-block-components-product-button .wp-block-button__link):not(.has-background, :active) {
+	--btn-cast: var(--wp--custom--colored--signal--cast, var(--k-tint));
+	background-color: var(--wp--custom--colored--signal--background, transparent);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -3814,13 +3806,23 @@ body .wc-block-mini-cart__footer-actions .wc-block-components-button {
 
 body .wc-block-mini-cart__footer .wc-block-mini-cart__footer-actions .wc-block-components-button.wc-block-mini-cart__footer-cart.is-style-outline {
 	border: 1px solid transparent;
-	background: var(--k-cast);
+	background-color: var(--wp--custom--colored--button--background, transparent);
+	background-image: var(--wp--custom--colored--button--cast, var(--k-cast));
 	box-shadow: var(--k-raised);
-	color: var(--k-ink);
+	color: var(--wp--custom--colored--button--text, var(--k-ink));
+}
+
+body .wc-block-mini-cart__footer .wc-block-mini-cart__footer-actions .wc-block-components-button.wc-block-mini-cart__footer-cart.is-style-outline:is(:hover, :focus, :active) {
+	background-color: var(--wp--custom--colored--button--background, #1e1e1e);
+	color: var(--wp--custom--colored--button--text, #fff);
+}
+
+body .wc-block-mini-cart__footer .wc-block-mini-cart__footer-actions .wc-block-components-button.wc-block-mini-cart__footer-cart.is-style-outline.has-background {
+	background-image: var(--wp--custom--cast--button);
 }
 
 body .wc-block-mini-cart__footer-actions .wc-block-mini-cart__footer-cart:active {
-	background: var(--k-housing);
+	background-image: none;
 	box-shadow: var(--k-pressed);
 }
 
@@ -4976,19 +4978,18 @@ body .plastc-shop-hero .wc-block-product:has(.wp-block-post-title a:focus-visibl
 }
 
 body .plastc-shop-hero .wc-block-components-product-button .wp-block-button__link {
+	--btn-cast: var(--wp--custom--cast--signal);
 	--btn-shadow-hover: var(--k-color-raised-hover);
 	min-height: 50px;
+	background-image: var(--btn-cast);
+	background-color: var(--wp--custom--colored--signal--background, color-mix(in srgb, var(--k-signal) var(--btn-solid, 99.99%), transparent));
 	box-shadow: var(--wp--custom--shadow--color-raised);
-	color: var(--k-signal-ink);
+	color: var(--wp--custom--colored--signal--text, var(--k-signal-ink));
 	font-size: 16px;
 }
 
-body .plastc-shop-hero .wc-block-components-product-button .wp-block-button__link:where(:not(.has-background)) {
-	background: var(--k-tint);
-}
-
 body .plastc-shop-hero .wc-block-components-product-button .wp-block-button__link:active {
-	background: var(--k-signal);
+	background-image: none;
 	box-shadow: var(--wp--custom--shadow--color-pressed);
 }
 

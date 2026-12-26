@@ -168,6 +168,89 @@ if ( ! function_exists( 'plastc_block_type_metadata' ) ) :
 endif;
 add_filter( 'block_type_metadata', 'plastc_block_type_metadata' );
 
+if ( ! function_exists( 'plastc_apply_button_colors' ) ) :
+	/**
+	 * Carries the button colors chosen in Styles to the places Styles does not reach.
+	 *
+	 * The main buttons of the shop and the comment form look like Signal but do
+	 * not have its block style, so they get its colors as custom properties.
+	 *
+	 * Colored buttons also get the pressed shadow of Signal. The one of the
+	 * default button leaves a bright line around other colors in Dark, and CSS
+	 * cannot tell whether a color comes from the theme or from Styles.
+	 *
+	 * Add to cart buttons have no border, and Chrome draws the edge of their light
+	 * differently over a plain background color, so they get the translucent
+	 * layers only when they need them.
+	 *
+	 * @since Plastc 1.0.0
+	 *
+	 * @param WP_Theme_JSON_Data $theme_json What the site owner set in Styles.
+	 * @return WP_Theme_JSON_Data The same, with what the button colors need.
+	 */
+	function plastc_apply_button_colors( $theme_json ) {
+		$styles  = $theme_json->get_data()['styles'] ?? array();
+		$button  = $styles['blocks']['core/button'] ?? array();
+		$colored = static function ( $node ) {
+			return isset( $node['color']['background'] ) || isset( $node['color']['gradient'] ) || isset( $node['background']['gradient'] );
+		};
+		$press   = static function ( $node ) use ( $colored ) {
+			return $colored( $node ) && ! isset( $node[':active']['shadow'] )
+				? array( ':active' => array( 'shadow' => 'var(--wp--custom--shadow--color-pressed)' ) )
+				: array();
+		};
+
+		$block      = $press( $button );
+		$variations = array_filter( array_map( $press, $button['variations'] ?? array() ) );
+		if ( $variations ) {
+			$block['variations'] = $variations;
+		}
+
+		$added = array_filter(
+			array(
+				'elements' => array_filter( array( 'button' => $press( $styles['elements']['button'] ?? array() ) ) ),
+				'blocks'   => array_filter( array( 'core/button' => $block ) ),
+			)
+		);
+
+		$node_colors = static function ( $node ) {
+			$colors = array_filter(
+				array(
+					'background' => $node['color']['background'] ?? null,
+					'text'       => $node['color']['text'] ?? null,
+				),
+				'is_string'
+			);
+			return preg_replace( '#^var:preset\|color\|(.+)$#', 'var(--wp--preset--color--$1)', $colors );
+		};
+
+		$custom = array_filter(
+			array(
+				'button' => $node_colors( $button ) + $node_colors( $styles['elements']['button'] ?? array() ),
+				'signal' => $node_colors( $button['variations']['signal'] ?? array() ),
+			)
+		);
+		foreach ( $custom as $look => $colors ) {
+			if ( isset( $colors['background'] ) ) {
+				$custom[ $look ]['cast'] = "var(--wp--custom--cast--$look)";
+			}
+		}
+
+		if ( ! $added && ! $custom ) {
+			return $theme_json;
+		}
+
+		return $theme_json->update_with(
+			array(
+				'version'  => 3,
+				'settings' => $custom ? array( 'custom' => array( 'colored' => $custom ) ) : array(),
+				'styles'   => $added,
+			)
+		);
+	}
+endif;
+add_filter( 'wp_theme_json_data_user', 'plastc_apply_button_colors' );
+
 if ( ! function_exists( 'plastc_register_pattern_categories' ) ) :
 	/**
 	 * Registers the pattern category the theme's patterns share.
