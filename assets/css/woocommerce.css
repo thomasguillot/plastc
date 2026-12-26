@@ -30,6 +30,11 @@ body :is(.wp-element-button, .wp-block-button__link, .wc-block-components-button
 	scale: none;
 }
 
+:where(.wp-element-button, .wp-block-button__link):active {
+	--btn-face: none;
+	--btn-depth: var(--btn-shadow-pressed, var(--k-pressed));
+}
+
 body :is(
 	.single_add_to_cart_button,
 	.wc-block-cart__submit-button,
@@ -49,55 +54,17 @@ body :is(
 ):not(:disabled, .disabled, [aria-disabled="true"]),
 body :is(#add_payment_method, #order_review) #place_order:not(:disabled, .disabled, [aria-disabled="true"]) {
 	--btn-shadow-hover: var(--k-color-raised-hover);
-	background: var(--k-signal-cast, var(--k-tint)) var(--k-signal-color, var(--k-signal));
-	box-shadow: var(--wp--custom--shadow--color-raised);
+	--btn-shadow-pressed: var(--wp--custom--shadow--color-pressed);
+	background: var(--btn-face, var(--k-signal-cast, var(--k-tint))) var(--k-signal-color, var(--k-signal));
+	box-shadow: var(--btn-depth, var(--wp--custom--shadow--color-raised));
 	color: var(--k-signal-text, var(--k-signal-ink));
-}
-
-body :is(
-	.single_add_to_cart_button,
-	.wc-block-cart__submit-button,
-	.wc-block-components-checkout-place-order-button,
-	.wc-block-mini-cart__footer-checkout,
-	.wp-block-woocommerce-product-review-form input[type="submit"],
-	.woocommerce-form-login__submit,
-	.woocommerce-form-register__submit,
-	.lost_reset_password .woocommerce-Button,
-	.woocommerce-address-fields .button,
-	.woocommerce-EditAccountForm .woocommerce-Button,
-	.track_order .button,
-	.woocommerce-orders-table .button.pay,
-	.order_details .button.pay,
-	.wc-block-order-confirmation-create-account-button,
-	.wc-block-product-filters__apply
-):not(:disabled, .disabled, [aria-disabled="true"]):active,
-body :is(#add_payment_method, #order_review) #place_order:not(:disabled, .disabled, [aria-disabled="true"]):active {
-	background: var(--k-signal-color, var(--k-signal));
-	box-shadow: var(--wp--custom--shadow--color-pressed);
+	opacity: 1;
 }
 
 @media (hover: hover) and (pointer: fine) {
 
-	body :is(
-		.single_add_to_cart_button,
-		.wc-block-cart__submit-button,
-		.wc-block-components-checkout-place-order-button,
-		.wc-block-mini-cart__footer-checkout,
-		.wp-block-woocommerce-product-review-form input[type="submit"],
-		.woocommerce-form-login__submit,
-		.woocommerce-form-register__submit,
-		.lost_reset_password .woocommerce-Button,
-		.woocommerce-address-fields .button,
-		.woocommerce-EditAccountForm .woocommerce-Button,
-		.track_order .button,
-		.woocommerce-orders-table .button.pay,
-		.order_details .button.pay,
-		.wc-block-order-confirmation-create-account-button,
-		.wc-block-product-filters__apply
-	):not(:disabled, .disabled, [aria-disabled="true"]):hover:not(:active),
-	body :is(#add_payment_method, #order_review) #place_order:not(:disabled, .disabled, [aria-disabled="true"]):hover:not(:active) {
-		box-shadow: var(--k-color-raised-hover);
-		opacity: 1;
+	:where(.wp-element-button, .wp-block-button__link):hover:where(:not(:active)) {
+		--btn-depth: var(--btn-shadow-hover, var(--k-raised-hover));
 	}
 
 	body #respond.wp-block-woocommerce-product-review-form input#submit:hover {
@@ -178,6 +145,29 @@ body .wc-block-mini-cart,
 	line-height: 0;
 }
 
+:where(a, button):active {
+	--key-face: var(--k-housing);
+	--key-depth: var(--k-pressed);
+	--key-shift: 0 1px;
+	--key-scale: 0.985;
+	--key-time: var(--k-press-down);
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+	:where(a, button):hover:where(:not(:active)) {
+		--key-depth: var(--k-raised-hover);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	:where(a, button):active {
+		--key-shift: none;
+		--key-scale: none;
+	}
+}
+
 body :is(.wc-block-mini-cart__button, .wc-block-next-previous-buttons__button, .plastc-header .wc-block-customer-account__link) {
 	position: relative;
 	display: inline-grid;
@@ -190,34 +180,16 @@ body :is(.wc-block-mini-cart__button, .wc-block-next-previous-buttons__button, .
 	border: 0;
 	border-radius: 50%;
 	color: var(--k-ink);
-	background: var(--k-dome);
-	box-shadow: var(--k-raised);
+	background: var(--key-face, var(--k-dome));
+	box-shadow: var(--key-depth, var(--k-raised));
+	opacity: 1;
+	translate: var(--key-shift, none);
+	scale: var(--key-scale, none);
 	cursor: pointer;
 	text-decoration: none;
 	transition-property: box-shadow, translate, scale, background-color;
-	transition-duration: var(--k-press-up);
+	transition-duration: var(--key-time, var(--k-press-up));
 	transition-timing-function: var(--k-ease-out);
-}
-
-@media (hover: hover) and (pointer: fine) {
-
-	body :is(.wc-block-mini-cart__button, .wc-block-next-previous-buttons__button:not(:disabled, [aria-disabled="true"]), .plastc-header .wc-block-customer-account__link):hover:not(:active) {
-		opacity: 1;
-		box-shadow: var(--k-raised-hover);
-	}
-}
-
-body :is(.wc-block-mini-cart__button, .wc-block-next-previous-buttons__button:not(:disabled, [aria-disabled="true"]), .plastc-header .wc-block-customer-account__link):active {
-	transition-duration: var(--k-press-down);
-	translate: 0 1px;
-	scale: 0.985;
-	background: var(--k-housing);
-	box-shadow: var(--k-pressed);
-}
-
-body :is(.wc-block-mini-cart__button, .wc-block-next-previous-buttons__button, .wc-block-customer-account__link):focus-visible {
-	outline: 2px solid var(--k-focus);
-	outline-offset: 3px;
 }
 
 body .wc-block-next-previous-buttons__button:is(:disabled, [aria-disabled="true"]) {
@@ -225,6 +197,8 @@ body .wc-block-next-previous-buttons__button:is(:disabled, [aria-disabled="true"
 	background: var(--k-housing);
 	box-shadow: none;
 	color: var(--k-ink-off);
+	translate: none;
+	scale: none;
 	cursor: not-allowed;
 }
 
@@ -409,18 +383,6 @@ body .plastc-overlay-shop :is(.wc-block-customer-account__account-icon, .wc-bloc
 .plastc-header a.wc-block-cart-link:active {
 	background: var(--k-housing-down);
 	box-shadow: var(--k-pressed);
-}
-
-@media (prefers-reduced-motion: reduce) {
-
-	body :is(.wc-block-mini-cart__button, .wc-block-next-previous-buttons__button, .plastc-header .wc-block-customer-account__link) {
-		transition-property: box-shadow, background-color;
-	}
-
-	body :is(.wc-block-mini-cart__button, .wc-block-next-previous-buttons__button, .plastc-header .wc-block-customer-account__link):active {
-		translate: none;
-		scale: none;
-	}
 }
 
 .woocommerce-breadcrumb,
@@ -1464,13 +1426,28 @@ body .wc-block-product-filter-checkbox-list__show-more {
 	text-decoration: underline;
 }
 
+:where(input[type="checkbox"]):checked {
+	--check-on: 1;
+}
+
+:where(input[type="checkbox"]):focus-visible {
+	--check-ring: 2px solid var(--k-focus);
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	:where(input[type="checkbox"]) {
+		--check-growth: 0ms;
+	}
+}
+
 body :is(
 	.wc-block-product-filter-checkbox-list__input,
 	.wc-block-components-checkbox .wc-block-components-checkbox__input[type="checkbox"],
 	.woocommerce-form__input-checkbox,
 	.wp-block-woocommerce-product-review-form input[type="checkbox"],
 	.woocommerce-page form .input-checkbox
-) {
+):is(input, :checked, :focus) {
 	appearance: none;
 	display: inline-grid;
 	place-items: center;
@@ -1485,16 +1462,12 @@ body :is(
 	background: var(--k-housing-down);
 	box-shadow: var(--k-recessed);
 	opacity: 1;
+	outline: var(--check-ring, none);
+	outline-offset: 2px;
 	cursor: pointer;
 }
 
-body :is(
-	.wc-block-product-filter-checkbox-list__input,
-	.wc-block-components-checkbox .wc-block-components-checkbox__input[type="checkbox"],
-	.woocommerce-form__input-checkbox,
-	.wp-block-woocommerce-product-review-form input[type="checkbox"],
-	.woocommerce-page form .input-checkbox
-)::before {
+body input[type="checkbox"]::before {
 	display: none;
 }
 
@@ -1510,64 +1483,9 @@ body :is(
 	height: 12px;
 	background: var(--k-ok);
 	clip-path: var(--k-tick);
-	opacity: 0;
-	scale: 0.5;
-	transition: scale 160ms var(--k-ease-out), opacity 120ms var(--k-ease-out);
-}
-
-body :is(
-	.wc-block-product-filter-checkbox-list__input,
-	.wc-block-components-checkbox .wc-block-components-checkbox__input[type="checkbox"],
-	.woocommerce-form__input-checkbox,
-	.wp-block-woocommerce-product-review-form input[type="checkbox"],
-	.woocommerce-page form .input-checkbox
-):checked {
-	background: var(--k-housing-down);
-}
-
-body :is(
-	.wc-block-product-filter-checkbox-list__input,
-	.wc-block-components-checkbox .wc-block-components-checkbox__input[type="checkbox"],
-	.woocommerce-form__input-checkbox,
-	.wp-block-woocommerce-product-review-form input[type="checkbox"],
-	.woocommerce-page form .input-checkbox
-):checked::after {
-	opacity: 1;
-	scale: 1;
-}
-
-@media (prefers-reduced-motion: reduce) {
-
-	body :is(
-		.wc-block-product-filter-checkbox-list__input,
-		.wc-block-components-checkbox .wc-block-components-checkbox__input[type="checkbox"],
-		.woocommerce-form__input-checkbox,
-		.wp-block-woocommerce-product-review-form input[type="checkbox"],
-		.woocommerce-page form .input-checkbox
-	)::after {
-		transition-property: opacity;
-	}
-}
-
-body :is(
-	.wc-block-product-filter-checkbox-list__input,
-	.wc-block-components-checkbox .wc-block-components-checkbox__input[type="checkbox"],
-	.woocommerce-form__input-checkbox,
-	.wp-block-woocommerce-product-review-form input[type="checkbox"],
-	.woocommerce-page form .input-checkbox
-):focus {
-	outline: none;
-}
-
-body :is(
-	.wc-block-product-filter-checkbox-list__input,
-	.wc-block-components-checkbox .wc-block-components-checkbox__input[type="checkbox"],
-	.woocommerce-form__input-checkbox,
-	.wp-block-woocommerce-product-review-form input[type="checkbox"],
-	.woocommerce-page form .input-checkbox
-):focus-visible {
-	outline: 2px solid var(--k-focus);
-	outline-offset: 2px;
+	opacity: var(--check-on, 0);
+	scale: calc(0.5 + 0.5 * var(--check-on, 0));
+	transition: scale var(--check-growth, 160ms) var(--k-ease-out), opacity 120ms var(--k-ease-out);
 }
 
 body .wc-block-product-filter-price-slider__range {
@@ -2349,32 +2267,12 @@ body .wc-block-product-gallery-dialog__close-button {
 	padding: 0;
 	border: 0;
 	border-radius: 50%;
-	background: var(--k-dome);
-	box-shadow: var(--k-raised);
+	background: var(--key-face, var(--k-dome));
+	box-shadow: var(--key-depth, var(--k-raised));
+	translate: var(--key-shift, none);
+	scale: var(--key-scale, none);
 	color: var(--k-ink);
 	cursor: pointer;
-}
-
-@media (hover: hover) and (pointer: fine) {
-
-	body .wc-block-product-gallery-dialog__close-button:hover:not(:active) {
-		box-shadow: var(--k-raised-hover);
-	}
-}
-
-body .wc-block-product-gallery-dialog__close-button:active {
-	translate: 0 1px;
-	scale: 0.985;
-	background: var(--k-housing);
-	box-shadow: var(--k-pressed);
-}
-
-@media (prefers-reduced-motion: reduce) {
-
-	body .wc-block-product-gallery-dialog__close-button:active {
-		translate: none;
-		scale: none;
-	}
 }
 
 .wp-block-woocommerce-product-reviews {
