@@ -385,6 +385,12 @@ input[type="search"]::-webkit-search-cancel-button {
 	scale: 1;
 }
 
+@media (prefers-reduced-motion: reduce) {
+	.wp-block-post-comments-form #wp-comment-cookies-consent::after {
+		transition-property: opacity;
+	}
+}
+
 .wp-block-post-comments-form #wp-comment-cookies-consent:focus-visible {
 	outline: 2px solid var(--k-focus);
 	outline-offset: 2px;
