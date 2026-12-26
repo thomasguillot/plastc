@@ -2645,6 +2645,13 @@ body.single .wp-block-post-content > .wp-block-separator {
 		background: CanvasText;
 	}
 
+	.wp-block-details summary::after,
+	.wp-block-accordion-heading .wp-block-accordion-heading__toggle-icon,
+	.wp-block-list.is-style-check-list > li::before {
+		forced-color-adjust: none;
+		background: CanvasText;
+	}
+
 	.wp-block-button:is(.is-style-signal, .is-style-go) > .wp-block-button__link,
 	.wp-block-post-comments-form input[type="submit"] {
 		border: 2px solid ButtonText;
