@@ -864,6 +864,16 @@ body .plastc-module.is-compact .plastc-module-face .wp-block-post-title {
 	font-size: 18px !important;
 }
 
+.plastc-module.is-compact .is-style-lcd {
+	box-sizing: border-box;
+	max-width: 100%;
+}
+
+body .plastc-module.is-compact .is-style-lcd .wc-block-components-product-price,
+.plastc-module.is-compact .wc-block-components-product-price * {
+	white-space: normal;
+}
+
 .plastc-module.is-compact .plastc-module-foot {
 	padding-block: 10px 4px;
 	padding-inline-end: 4px;
