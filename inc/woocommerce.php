@@ -158,16 +158,22 @@ if ( ! function_exists( 'plastc_exclude_shop_utility_pages' ) ) :
 	/**
 	 * Leaves the cart, checkout and account pages out of a list of pages.
 	 *
-	 * The terms and refund pages go too when they are set. The shop page stays.
+	 * A menu leaves out the terms and refund pages too. The shop page stays.
 	 *
 	 * @since Plastc 1.0.0
 	 *
-	 * @param WP_Post[] $pages Pages.
+	 * @param WP_Post[] $pages   Pages.
+	 * @param bool      $in_menu Whether the list is part of a menu.
 	 * @return WP_Post[] Pages without the utility ones.
 	 */
-	function plastc_exclude_shop_utility_pages( $pages ) {
+	function plastc_exclude_shop_utility_pages( $pages, $in_menu = false ) {
+		$names = array( 'cart', 'checkout', 'myaccount' );
+		if ( $in_menu ) {
+			$names = array_merge( $names, array( 'terms', 'refund_returns' ) );
+		}
+
 		$utility = array();
-		foreach ( array( 'cart', 'checkout', 'myaccount', 'terms', 'refund_returns' ) as $name ) {
+		foreach ( $names as $name ) {
 			$utility[] = wc_get_page_id( $name );
 		}
 
@@ -202,9 +208,15 @@ if ( ! function_exists( 'plastc_page_list_without_utility_pages' ) ) :
 
 		$render                  = $args['render_callback'];
 		$args['render_callback'] = static function ( ...$params ) use ( $render ) {
-			add_filter( 'get_pages', 'plastc_exclude_shop_utility_pages' );
+			// Core's own test for whether the list is inside a Navigation block.
+			$in_menu = isset( $params[2] ) && array_key_exists( 'showSubmenuIcon', $params[2]->context );
+			$exclude = static function ( $pages ) use ( $in_menu ) {
+				return plastc_exclude_shop_utility_pages( $pages, $in_menu );
+			};
+
+			add_filter( 'get_pages', $exclude );
 			$output = call_user_func_array( $render, $params );
-			remove_filter( 'get_pages', 'plastc_exclude_shop_utility_pages' );
+			remove_filter( 'get_pages', $exclude );
 
 			return $output;
 		};
