@@ -11,7 +11,9 @@ Also writes the Button block style variations to styles/blocks/.
 Run from the theme folder: python3 bin/build-theme-json.py
 (or pass another output folder as the first argument).
 """
-import json, os, sys
+import json
+import os
+import sys
 
 out = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -64,7 +66,7 @@ def recipes(sh, hl, edge):
     raised_cast = ["0 1px 1px", "0 2px 4px -1px", "2px 7px 16px -4px"]
 
     def cast(layers, alphas):
-        return [f"{layer} {sh(x)}" for layer, x in zip(layers, alphas)]
+        return [f"{layer} {sh(x)}" for layer, x in zip(layers, alphas, strict=True)]
 
     recess = [f"inset 0 1px 2px {sh(0.14)}", f"inset 1px 3px 7px -2px {sh(0.16)}", f"0 1px 0 {hl(0.8)}"]
     return {

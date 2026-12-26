@@ -159,7 +159,7 @@ class Export:
         host = re.escape(self.host)
         target_host = self.target.split('://', 1)[1]
         for slash in ('/', '\\/'):
-            text = re.sub(rf'(?:https?:)?{re.escape(slash * 2)}{host}(?![\w.-])', lambda _: self.target.replace('/', slash), text)
+            text = re.sub(rf'(?:https?:)?{re.escape(slash * 2)}{host}(?![\w.-])', lambda _, slash=slash: self.target.replace('/', slash), text)
         text = re.sub(rf'https?%3A%2F%2F{host}(?![\w.-])', lambda _: quote(self.target, safe=''), text, flags=re.I)
         return text.replace(f'"{self.host}"', f'"{target_host}"')
 

@@ -15,14 +15,14 @@ if ( ! defined( 'ABSPATH' ) || ! isset( $_COOKIE['wp_static_export'] ) ) {
 }
 
 ( static function () {
-	$asked  = explode( '.', preg_replace( '/[^a-z.]/', '', (string) wp_unslash( $_COOKIE['wp_static_export'] ) ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+	$asked  = explode( '.', preg_replace( '/[^a-z.]/', '', (string) wp_unslash( $_COOKIE['wp_static_export'] ) ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput -- Checked above, and reduced to letters.
 	$wanted = array_values( array_intersect( array( 'light', 'noshop' ), $asked ) );
 	if ( ! $wanted ) {
 		return;
 	}
 
 	if ( ! defined( 'DONOTCACHEPAGE' ) ) {
-		define( 'DONOTCACHEPAGE', true );
+		define( 'DONOTCACHEPAGE', true ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals -- Page cache plugins read it.
 	}
 	if ( ! headers_sent() ) {
 		header( 'X-Static-Export: ' . implode( '.', $wanted ) );

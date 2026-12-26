@@ -1,0 +1,25 @@
+{
+	"extends": "@wordpress/stylelint-config/stylistic",
+	"rules": {
+		"comment-pattern": [
+			"^\\s*Theme Name:",
+			{
+				"message": "Remove the comment. Only the theme header may be one."
+			}
+		],
+		"declaration-property-unit-allowed-list": {
+			"line-height": [
+				"px",
+				"rem"
+			]
+		},
+		"no-descending-specificity": null,
+		"selector-class-pattern": [
+			"^(?!plastc)|^plastc(-[a-z0-9]+)*$",
+			{
+				"message": "Classes of the theme start with plastc, in lowercase, with words separated by hyphens."
+			}
+		],
+		"selector-id-pattern": null
+	}
+}

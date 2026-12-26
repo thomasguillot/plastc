@@ -6,7 +6,9 @@ and the saved HTML cannot drift apart. Copy is original to the theme.
 Run from the theme folder: python3 bin/build-patterns.py
 (or pass another output folder as the first argument).
 """
-import json, os, sys
+import json
+import os
+import sys
 
 out = os.path.join(sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "patterns")
 

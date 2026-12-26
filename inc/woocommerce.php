@@ -321,6 +321,7 @@ if ( ! function_exists( 'plastc_account_dashboard' ) ) :
 	function plastc_account_dashboard() {
 		$result = wc_get_orders(
 			apply_filters(
+				// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals -- WooCommerce leaves checkout drafts out through this filter of its own.
 				'woocommerce_my_account_my_orders_query',
 				array(
 					'customer' => get_current_user_id(),

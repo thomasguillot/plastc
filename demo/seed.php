@@ -88,9 +88,9 @@ function plastc_demo_media( $file, $alt ) {
 	if ( ! is_readable( $source ) ) {
 		WP_CLI::error( 'Missing image: media/' . $file );
 	}
-	$hash   = md5_file( $source );
-	$key    = 'media:' . $file;
-	$id     = plastc_demo_find( $key, 'attachment' );
+	$hash = md5_file( $source );
+	$key  = 'media:' . $file;
+	$id   = plastc_demo_find( $key, 'attachment' );
 
 	if ( $id && ( get_post_meta( $id, '_plastc_demo_hash', true ) !== $hash || ! file_exists( get_attached_file( $id ) ) ) ) {
 		wp_delete_attachment( $id, true );
