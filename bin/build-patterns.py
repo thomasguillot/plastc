@@ -213,8 +213,6 @@ def write(slug, title, desc, body, keywords=""):
         f.write(head + body + "\n")
 
 
-# --------------------------------------------------------------------- hero
-
 write("hero-readout", "Hero with a readout panel", "A display headline, a lead and two buttons, beside a panel that holds an LCD readout and a short table.", section([
     columns([
         column([
@@ -242,14 +240,12 @@ write("hero-readout", "Hero with a readout panel", "A display headline, a lead a
     ], valign="center", gap="var:preset|spacing|60"),
 ]), "hero, intro, readout")
 
-# --------------------------------------------------------------- logo strip
 
 write("logo-strip", "Logo strip", "A row of names between two seams, under an engraved line.", group([
     p("Studios that fire with us", "is-style-engraved", center=True),
     ul(["Northlight Clay", "Studio Fenn", "Halden & Rye", "Low Tide Pottery", "Maru Works", "Atelier Ostra"], "is-style-logo-strip"),
 ], c="plastc-seam-block", align="wide", pad={"top": "var:preset|spacing|60", "bottom": "var:preset|spacing|60"}, gap="var:preset|spacing|40"), "logos, clients")
 
-# ------------------------------------------------------------- feature rows
 
 def row(title, text, box):
     return group([columns([
@@ -267,7 +263,6 @@ write("feature-rows", "Feature rows", "A display heading, then rows parted by se
         ul(["Kiln <strong>Kiln 2, front loader</strong>", "Program <strong>Cone 6, slow cool</strong>", "Shelf <strong>B2, 40 × 40 cm</strong>", "Collect from <strong>Thursday, 09:00</strong>"], "is-style-desc-list", raw=True)),
 ], gap="0"), "features, timeline, check list")
 
-# -------------------------------------------------------------------- plans
 
 def plan(name, who, price, unit, items, cta, featured=False):
     head = [h(3, name, size="lead")]
@@ -291,7 +286,6 @@ write("plans", "Plans", "Three plans as the bays of one panel, each with its pri
     p("Prices include the firing and the electricity. Glazes are not supplied.", "is-style-hint"),
 ]), "pricing, plans, price")
 
-# ------------------------------------------------------------------ compare
 
 Y, N = "Yes", "No"
 write("compare", "Compare table", "A display heading over a table that sets the choices side by side.", section([
@@ -307,7 +301,6 @@ write("compare", "Compare table", "A display heading over a table that sets the 
     ], "is-style-compare")], margin={"top": "var:preset|spacing|60"}),
 ]), "compare, table, pricing")
 
-# ---------------------------------------------------------------- questions
 
 write("questions", "Questions", "A heading and a lead on the left, questions that open in place on the right.", section([
     columns([
@@ -322,7 +315,6 @@ write("questions", "Questions", "A heading and a lead on the left, questions tha
     ], gap="var:preset|spacing|60"),
 ]), "faq, questions, accordion")
 
-# ------------------------------------------------------------------- quotes
 
 write("quotes", "Quotes", "Three short quotes in a row, parted by seams.", group([
     columns([
@@ -332,7 +324,6 @@ write("quotes", "Quotes", "Three short quotes in a row, parted by seams.", group
     ], "is-style-seams"),
 ], align="wide", pad={"top": "var:preset|spacing|60", "bottom": "var:preset|spacing|60"}), "testimonials, quotes")
 
-# -------------------------------------------------------------------- stats
 
 write("stats", "Readout panel", "A panel of key figures as LCD readouts, with the table they summarize.", section([
     group([
@@ -351,7 +342,6 @@ write("stats", "Readout panel", "A panel of key figures as LCD readouts, with th
     ], "is-style-panel", gap="var:preset|spacing|40"),
 ]), "stats, readout, dashboard")
 
-# --------------------------------------------------------------- call panel
 
 write("call-panel", "Call to action panel", "A panel with a heading and a line on the left, and the two buttons on the right.", section([
     group([columns([
@@ -360,7 +350,6 @@ write("call-panel", "Call to action panel", "A panel with a heading and a line o
     ], valign="center", gap="var:preset|spacing|40")], "is-style-panel"),
 ]), "cta, call to action")
 
-# ------------------------------------------------------------------- notice
 
 write("notice", "Notices", "Two alerts: something to know, and something that went wrong.", section([
     group([
@@ -459,7 +448,6 @@ write("shop-shipping", "Shop: shipping and returns", "Three short columns parted
 write("shop-home", "Shop: store home page", "A whole home page for a store: the hero, a sale band, new arrivals, the categories, best sellers, reviews, and shipping and returns.",
       "\n\n".join(SHOP[k] for k in ("hero", "sale", "new", "categories", "best", "reviews", "shipping")), "home, store, page, shop")
 
-# -------------------------------------------------------------------- parts
 
 def part(title, inner):
     return group([p(title, "is-style-engraved")] + inner, c="plastc-seam-top", pad={"top": "var:preset|spacing|60", "bottom": "var:preset|spacing|60"}, gap="var:preset|spacing|40")
