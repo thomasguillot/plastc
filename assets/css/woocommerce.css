@@ -1999,7 +1999,7 @@ body .wc-block-components-quantity-selector .wc-block-components-quantity-select
 	margin-block-end: var(--wp--preset--spacing--30);
 }
 
-.plastc-sheet > :not(:has(> :not(.wp-block-heading))) {
+.plastc-sheet > :is(.plastc-sheet-text, .plastc-plate):not(.wp-block, :has(> :not(.wp-block-heading:first-child))) {
 	display: none;
 }
 
@@ -2009,8 +2009,8 @@ body .wc-block-components-quantity-selector .wc-block-components-quantity-select
 		grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
 	}
 
-	.plastc-sheet-text:not(:has(+ * > :not(.wp-block-heading))),
-	.plastc-sheet-text:not(:has(> :not(.wp-block-heading))) + * {
+	.plastc-sheet-text:has(+ .plastc-plate:last-child):not(.wp-block, :has(+ .plastc-plate > :not(.wp-block-heading:first-child))),
+	.plastc-sheet-text:not(.wp-block, :has(> :not(.wp-block-heading:first-child))) + .plastc-plate:last-child {
 		grid-column: 1 / -1;
 	}
 }

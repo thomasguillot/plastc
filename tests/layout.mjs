@@ -190,6 +190,15 @@ try {
 			problems.push( `${ heading } shows without anything under it` );
 		}
 	}
+	const shown = await page.evaluate( () => {
+		const note = document.createElement( 'p' );
+		note.textContent = 'Ships within two days.';
+		document.querySelector( '.plastc-sheet' ).append( note );
+		return note.checkVisibility();
+	} );
+	if ( ! shown ) {
+		problems.push( 'A paragraph beside the product sections is hidden' );
+	}
 
 	for ( const state of [ 'deactivate', 'activate' ] ) {
 		wp( 'plugin', state, 'woocommerce' );
