@@ -313,8 +313,8 @@ def shop_shipping():
 
 
 def shop_home():
-    return pattern("shop-home", "Shop: store home page", "A whole home page for a store: the hero, a sale band, new arrivals, the categories, best sellers, reviews, and shipping and returns.",
-          "\n\n".join(SHOP[k] for k in ("hero", "sale", "new", "categories", "best", "reviews", "shipping")), "home, store, page, shop")
+    return pattern("shop-home", "Shop: store home page", "A whole home page for a store: the hero, a sale band, new arrivals, the categories, reviews, and shipping and returns.",
+          "\n\n".join(SHOP[k] for k in ("hero", "sale", "new", "categories", "reviews", "shipping")), "home, store, page, shop")
 
 
 def part(title, inner):
