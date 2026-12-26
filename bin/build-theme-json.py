@@ -192,7 +192,7 @@ VARIATIONS = [
 LABEL = {"fontSize": "12px", "fontWeight": "700", "lineHeight": "1.5"}
 # WordPress ignores the blocks of a plugin that is not active, so these do
 # nothing without WooCommerce. What theme.json cannot say about them is in
-# assets/css/woocommerce.css.
+# assets/css/.
 SHOP = {
     "woocommerce/breadcrumbs": {
         "color": {"text": c("ink-2")},

@@ -8,7 +8,7 @@
 
 if ( ! function_exists( 'plastc_woocommerce_setup' ) ) :
 	/**
-	 * Declares WooCommerce support and loads the shop styles in the editors.
+	 * Declares WooCommerce support and loads the shop stylesheets in the editors.
 	 *
 	 * The gallery features (zoom, lightbox, slider) are not declared here:
 	 * WooCommerce adds them to every block theme.
@@ -30,29 +30,52 @@ if ( ! function_exists( 'plastc_woocommerce_setup' ) ) :
 			)
 		);
 
-		add_editor_style( 'assets/css/woocommerce.css' );
+		add_editor_style(
+			array(
+				'assets/css/woocommerce.css',
+				'assets/css/woocommerce-checkout.css',
+				'assets/css/woocommerce-account.css',
+			)
+		);
 	}
 endif;
 add_action( 'after_setup_theme', 'plastc_woocommerce_setup' );
 
 if ( ! function_exists( 'plastc_woocommerce_enqueue_styles' ) ) :
 	/**
-	 * Enqueues the shop stylesheet after the theme's own.
+	 * Enqueues the shop stylesheets after the theme's own.
 	 *
-	 * It loads on every page, because the header has the cart on every page
-	 * and product blocks can be anywhere.
+	 * The first loads on every page, because the header has the cart on every page
+	 * and product blocks can be anywhere. The account pages share their forms,
+	 * tables and addresses with the pages that show an order, and with the cart and
+	 * checkout shortcodes.
 	 *
 	 * @since Plastc 1.0.0
 	 *
 	 * @return void
 	 */
 	function plastc_woocommerce_enqueue_styles() {
-		wp_enqueue_style(
-			'plastc-woocommerce',
-			get_parent_theme_file_uri( 'assets/css/woocommerce.css' ),
-			array( 'plastc-style' ),
-			plastc_asset_version( 'assets/css/woocommerce.css' )
-		);
+		$has_block   = is_singular() && ( has_block( 'woocommerce/cart' ) || has_block( 'woocommerce/checkout' ) );
+		$is_checkout = is_cart() || is_checkout() || $has_block;
+
+		$files = array( 'woocommerce' );
+		if ( $is_checkout ) {
+			$files[] = 'woocommerce-checkout';
+		}
+		if ( $is_checkout || is_account_page() || wc_post_content_has_shortcode( 'woocommerce_order_tracking' ) ) {
+			$files[] = 'woocommerce-account';
+		}
+
+		$after = 'plastc-style';
+		foreach ( $files as $file ) {
+			wp_enqueue_style(
+				"plastc-$file",
+				get_parent_theme_file_uri( "assets/css/$file.css" ),
+				array( $after ),
+				plastc_asset_version( "assets/css/$file.css" )
+			);
+			$after = "plastc-$file";
+		}
 	}
 endif;
 add_action( 'wp_enqueue_scripts', 'plastc_woocommerce_enqueue_styles', 20 );
