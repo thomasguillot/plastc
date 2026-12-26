@@ -61,12 +61,12 @@ add_action( 'wp_enqueue_scripts', 'plastc_enqueue_styles' );
 
 if ( ! function_exists( 'plastc_enqueue_button_colors' ) ) :
 	/**
-	 * Tells the stylesheets which button looks have a color of their own.
+	 * Tells the stylesheets which buttons have a color of their own.
 	 *
 	 * The theme's buttons are opaque gradients, which would cover a color set in
 	 * Styles, in a style variation or in the theme.json of a child theme. CSS
 	 * cannot see such a color. The shop's main buttons and the comment form also
-	 * get the color of Signal this way.
+	 * get the colors of Signal this way.
 	 *
 	 * The editors show every button in its plain color with translucent light and
 	 * shade, so that a color picked in Styles shows before it is saved.
@@ -76,39 +76,61 @@ if ( ! function_exists( 'plastc_enqueue_button_colors' ) ) :
 	 * @return void
 	 */
 	function plastc_enqueue_button_colors() {
-		$styles = wp_get_global_styles();
-		$button = $styles['blocks']['core/button'] ?? array();
-		$looks  = array(
-			'button' => ( $button['color'] ?? array() ) + ( $styles['elements']['button']['color'] ?? array() ),
-			'signal' => $button['variations']['signal']['color'] ?? array(),
-			'go'     => $button['variations']['go']['color'] ?? array(),
+		$styles  = wp_get_global_styles();
+		$block   = $styles['blocks']['core/button'] ?? array();
+		$plain   = ':not(.is-style-signal > *, .is-style-go > *, .is-style-quiet > *)';
+		$buttons = array(
+			":is(.wp-element-button, .wp-block-button__link)$plain" => $styles['elements']['button'] ?? array(),
+			".wp-block-button__link$plain" => $block,
 		);
+		foreach ( $block['variations'] ?? array() as $variation => $variation_styles ) {
+			$buttons[ ".is-style-$variation > .wp-block-button__link" ] = $variation_styles;
+		}
 
-		$css = is_admin() ? '--k-rest:initial;--k-button-cast:var(--k-shade);--k-signal-cast:var(--k-shade);--k-go-cast:var(--k-shade);' : '';
-		foreach ( $looks as $look => $color ) {
-			// The theme's own values contain this property, chosen colors do not.
-			$color = array_filter( $color, 'is_string' );
-			if ( empty( $color['background'] ) || str_contains( $color['background'], '--btn-fill' ) ) {
+		$css = '';
+		foreach ( $buttons as $selector => $button ) {
+			$color = $button['color'] ?? array();
+			if ( ! plastc_is_chosen_color( $color['background'] ?? '' ) ) {
 				continue;
 			}
 
-			$css .= "--k-$look-color:{$color['background']};--k-$look-cast:var(--k-shade);";
-			if ( ! empty( $color['text'] ) && ! str_contains( $color['text'], "--k-$look-text" ) ) {
-				$css .= "--k-$look-text:{$color['text']};";
-			}
-			if ( 'button' === $look ) {
-				$css .= '--btn-shadow:var(--wp--custom--shadow--color-raised);--btn-shadow-hover:var(--k-color-raised-hover);--btn-shadow-pressed:var(--wp--custom--shadow--color-pressed);';
-			}
+			$text = plastc_is_chosen_color( $color['text'] ?? '' ) ? "--k-button-text:{$color['text']};" : '';
+			$css .= ":where($selector){--btn-cast:var(--k-shade);--btn-shadow:var(--wp--custom--shadow--color-raised);--btn-shadow-hover:var(--k-color-raised-hover);--btn-shadow-pressed:var(--wp--custom--shadow--color-pressed);--k-button-color:{$color['background']};$text}";
 		}
 
+		$signal = $block['variations']['signal'] ?? array();
+		$filled = plastc_is_chosen_color( $signal['color']['background'] ?? '' );
+		$body   = is_admin() ? '--k-rest:initial;--k-button-cast:var(--k-shade);--k-signal-cast:var(--k-shade);--k-go-cast:var(--k-shade);--k-button-color:var(--k-housing);--k-signal-color:var(--k-signal);' : '';
+		if ( $filled ) {
+			$body .= "--k-signal-cast:var(--k-shade);--k-signal-color:{$signal['color']['background']};";
+		}
+		if ( $filled && plastc_is_chosen_color( $signal['color']['text'] ?? '' ) ) {
+			$body .= "--k-signal-text:{$signal['color']['text']};";
+		}
+		$css .= $body ? ":root body{{$body}}" : '';
+
 		if ( $css ) {
-			wp_register_style( 'plastc-button-colors', false, array(), wp_get_theme( get_template() )->get( 'Version' ) );
-			wp_add_inline_style( 'plastc-button-colors', ":root body{{$css}}" );
+			wp_register_style( 'plastc-button-colors', false, is_admin() ? array() : array( 'plastc-style' ), wp_get_theme( get_template() )->get( 'Version' ) );
+			wp_add_inline_style( 'plastc-button-colors', $css );
 			wp_enqueue_style( 'plastc-button-colors' );
 		}
 	}
 endif;
 add_action( 'enqueue_block_assets', 'plastc_enqueue_button_colors' );
+
+if ( ! function_exists( 'plastc_is_chosen_color' ) ) :
+	/**
+	 * Tells a chosen button color from the theme's own, which contains a custom property of style.css.
+	 *
+	 * @since Plastc 1.0.0
+	 *
+	 * @param mixed $color Color of a button in global styles or in a block.
+	 * @return bool Whether someone chose the color.
+	 */
+	function plastc_is_chosen_color( $color ) {
+		return is_string( $color ) && '' !== $color && ! preg_match( '/--(?:btn|k)-/', $color );
+	}
+endif;
 
 if ( ! function_exists( 'plastc_register_block_styles' ) ) :
 	/**
