@@ -2082,6 +2082,10 @@ body .wp-block-woocommerce-product-meta > .wp-block-group {
 	box-shadow: inset 0 1px 0 var(--k-lip);
 }
 
+body .wp-block-woocommerce-product-meta:not(:has(> * > *, > :not(.wp-block-group))) {
+	display: none;
+}
+
 body .wc-block-product-gallery {
 	flex-direction: column-reverse;
 	align-items: stretch;
@@ -3253,6 +3257,19 @@ body .plastc-shop-hero .wc-block-components-product-button .wp-block-button__lin
 	max-width: none;
 	margin: 0;
 	border-radius: var(--wp--preset--border-radius--part);
+}
+
+.plastc-shop-categories .wc-block-product-categories-list-item__name {
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+.plastc-shop-categories .wc-block-product-categories-list-item__image--placeholder {
+	display: none;
+}
+
+.plastc-shop-categories .wc-block-product-categories-list-item__image--placeholder + * {
+	padding: 10px;
 }
 
 .plastc-shop-categories .wc-block-product-categories-list-item__image::after {

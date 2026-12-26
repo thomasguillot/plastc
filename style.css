@@ -2170,6 +2170,10 @@ body:is(.home, .blog):not(.paged) main .plastc-log > li:first-child .wp-block-po
 	display: none;
 }
 
+.plastc-more:not(:has(> .plastc-log)) {
+	display: none;
+}
+
 .plastc-cover.wp-block-group {
 	padding: 0;
 }

@@ -113,8 +113,8 @@
 <!-- wp:post-navigation-link {"label":<?php echo serialize_block_attributes( __( 'Next post', 'plastc' ) ); ?>,"showTitle":true,"linkLabel":true,"arrow":"arrow"} /--></nav>
 <!-- /wp:group -->
 
-<!-- wp:group {"align":"wide","style":{"spacing":{"margin":{"top":"var:preset|spacing|60"}}},"layout":{"type":"default"}} -->
-<div class="wp-block-group alignwide" style="margin-top:var(--wp--preset--spacing--60)"><!-- wp:group {"layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between"}} -->
+<!-- wp:query {"query":{"perPage":3,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","author":"","search":"","exclude":[],"sticky":"exclude","inherit":false,"excludeCurrent":true},"align":"wide","className":"plastc-more","style":{"spacing":{"margin":{"top":"var:preset|spacing|60"}}},"layout":{"type":"default"}} -->
+<div class="wp-block-query alignwide plastc-more" style="margin-top:var(--wp--preset--spacing--60)"><!-- wp:group {"layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between"}} -->
 <div class="wp-block-group"><!-- wp:heading -->
 <h2 class="wp-block-heading"><?php esc_html_e( 'More posts', 'plastc' ); ?></h2>
 <!-- /wp:heading -->
@@ -126,12 +126,10 @@
 <!-- /wp:buttons --></div>
 <!-- /wp:group -->
 
-<!-- wp:query {"query":{"perPage":3,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","author":"","search":"","exclude":[],"sticky":"exclude","inherit":false,"excludeCurrent":true},"layout":{"type":"default"}} -->
-<div class="wp-block-query"><!-- wp:post-template {"className":"plastc-log","layout":{"type":"default"}} -->
+<!-- wp:post-template {"className":"plastc-log","layout":{"type":"default"}} -->
 <!-- wp:pattern {"slug":"plastc/hidden-post-row"} /-->
 <!-- /wp:post-template --></div>
-<!-- /wp:query --></div>
-<!-- /wp:group -->
+<!-- /wp:query -->
 </main>
 <!-- /wp:group -->
 

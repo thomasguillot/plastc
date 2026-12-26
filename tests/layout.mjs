@@ -1,8 +1,9 @@
 /**
  * Checks in a browser that content of any length fits on the screen: the header
  * stays in reach of a long site name, long words and price ranges stay in their
- * panels, no page scrolls sideways, and a product without details shows no empty
- * sections. The posts and the header are checked with and without WooCommerce.
+ * panels, no page scrolls sideways, and headings, lines and frames for pictures
+ * do not show with nothing to go with them. The posts and the header are checked
+ * with and without WooCommerce.
  *
  * Run bin/install-wordpress.sh first.
  *
@@ -92,6 +93,7 @@ echo wp_json_encode( array(
 	'Order in the account' => $order->get_view_order_url(),
 	'Cart shortcode' => add_query_arg( 'add-to-cart', $mug->get_id(), get_permalink( wp_insert_post( array( 'post_type' => 'page', 'post_title' => 'Basket', 'post_status' => 'publish', 'post_content' => '[woocommerce_cart]' ) ) ) ),
 	'Account' => wc_get_page_permalink( 'myaccount' ),
+	'Categories' => get_permalink( wp_insert_post( array( 'post_type' => 'page', 'post_title' => 'Categories', 'post_status' => 'publish', 'post_content' => '<!-- wp:pattern {"slug":"plastc/shop-categories"} /-->' ) ) ),
 ) );`;
 
 // Deletes what the two above made.
@@ -207,13 +209,36 @@ try {
 		}
 	};
 
+	const reportIfShown = async ( selector, problem ) => {
+		if ( await page.locator( selector ).first().isVisible() ) {
+			problems.push( problem );
+		}
+	};
+
+	await page.goto( `${ SITE }/?p=1` );
+	await reportIfShown( '.plastc-more', 'More posts shows on the only post' );
+
 	const store = run( STORE );
 	const content = run( CONTENT );
+	await page.goto( content[ 'Post 1' ] );
+	if ( ! ( await page.locator( '.plastc-more' ).isVisible() ) ) {
+		problems.push( 'More posts is hidden on a blog with other posts' );
+	}
 	for ( const [ name, url ] of Object.entries( store ) ) {
 		await check( name, url );
 	}
 
+	await page.goto( store.Categories );
+	await reportIfShown(
+		'.plastc-shop-categories img',
+		'A category without a picture shows a placeholder'
+	);
+
 	await page.goto( store.Product );
+	await reportIfShown(
+		'.wp-block-woocommerce-product-meta',
+		'A product without a summary or a code shows a line under its name'
+	);
 	for ( const heading of [ 'Description', 'Specifications' ] ) {
 		if (
 			await page
