@@ -259,7 +259,7 @@ if ( ! function_exists( 'plastc_front_page_template_hierarchy' ) ) :
 	 * @return string[] Template file names.
 	 */
 	function plastc_front_page_template_hierarchy( $templates ) {
-		return 'page' === get_option( 'show_on_front' ) ? $templates : array();
+		return 'page' === get_option( 'show_on_front' ) ? $templates : array_values( array_diff( $templates, array( 'front-page', 'front-page.php' ) ) );
 	}
 endif;
 add_filter( 'frontpage_template_hierarchy', 'plastc_front_page_template_hierarchy' );
