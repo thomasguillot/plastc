@@ -68,7 +68,6 @@ Page layouts, tested after the catalog, the product page, the blog list and the 
 * Two lamps are below 3:1 against the housing: the warn lamp in the Light style (1.94:1) and the signal lamp in the Dark style (2.42:1). Each sits beside a word that says the same thing.
 * Seams between planes are low-contrast by design and carry no information of their own.
 * The comment form's "Leave a Reply" heading is an h3 printed by WordPress.
-* The checkbox of the comment form is the browser's own 13 pixel control.
 * Content written in the editor can break any of the above: heading levels, link text, alternative text and colours chosen per block are the author's.
 
 == Screen Reader Text Class ==
