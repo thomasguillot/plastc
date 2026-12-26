@@ -154,6 +154,27 @@ class Plastc_Shop_Test extends WP_UnitTestCase {
 	}
 
 	/**
+	 * The theme reads the markup of the filter, which WooCommerce can change. Without
+	 * a key the filter still works, so nobody would see an error.
+	 */
+	public function test_a_filter_in_the_key_style_opens_from_a_key() {
+		$product = new WC_Product_Simple();
+		$product->set_name( 'Lamp' );
+		$product->set_regular_price( '5' );
+		$product->save();
+
+		$html = do_blocks( '<!-- wp:pattern {"slug":"plastc/hidden-shop-filters"} /-->' );
+		$tags = new WP_HTML_Tag_Processor( $html );
+		$this->assertTrue( $tags->next_tag( array( 'class_name' => 'plastc-key' ) ), 'No key' );
+		$this->assertSame( 'BUTTON', $tags->get_tag() );
+		$opens = $tags->get_attribute( 'popovertarget' );
+
+		$this->assertTrue( $tags->next_tag( array( 'class_name' => 'plastc-key-panel' ) ), 'No panel' );
+		$this->assertSame( $opens, $tags->get_attribute( 'id' ) );
+		$this->assertNotNull( $tags->get_attribute( 'popover' ) );
+	}
+
+	/**
 	 * Post content can hold any JSON, and WordPress passes it to block filters as it is.
 	 */
 	public function test_a_filter_with_a_class_of_the_wrong_type_is_left_alone() {
