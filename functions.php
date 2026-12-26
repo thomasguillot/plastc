@@ -89,13 +89,15 @@ if ( ! function_exists( 'plastc_enqueue_button_colors' ) ) :
 
 		$css = '';
 		foreach ( $buttons as $selector => $button ) {
-			$color = $button['color'] ?? array();
-			if ( ! plastc_is_chosen_color( $color['background'] ?? '' ) ) {
-				continue;
-			}
+			foreach ( array( '', ':hover', ':focus', ':focus-visible' ) as $state ) {
+				$color = ( '' === $state ? $button : $button[ $state ] ?? array() )['color'] ?? array();
+				if ( ! plastc_is_chosen_color( $color['background'] ?? '' ) ) {
+					continue;
+				}
 
-			$text = plastc_is_chosen_color( $color['text'] ?? '' ) ? "--k-button-text:{$color['text']};" : '';
-			$css .= ":where($selector){--btn-cast:var(--k-shade);--btn-shadow:var(--wp--custom--shadow--color-raised);--btn-shadow-hover:var(--k-color-raised-hover);--btn-shadow-pressed:var(--wp--custom--shadow--color-pressed);--k-button-color:{$color['background']};$text}";
+				$text = plastc_is_chosen_color( $color['text'] ?? '' ) ? "--k-button-text:{$color['text']};" : '';
+				$css .= ":where($selector$state){--btn-cast:var(--k-shade);--btn-shadow:var(--wp--custom--shadow--color-raised);--btn-shadow-hover:var(--k-color-raised-hover);--btn-shadow-pressed:var(--wp--custom--shadow--color-pressed);--k-button-color:{$color['background']};$text}";
+			}
 		}
 
 		$signal = $block['variations']['signal'] ?? array();
