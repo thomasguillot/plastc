@@ -4,6 +4,8 @@
 # the WordPress test library. The site runs the theme from release/, so build the
 # archive first.
 #
+# Downloads everything again when the versions below are not the ones in the folder.
+#
 # Needs WP-CLI and an empty MariaDB or MySQL database. Never point it at one that
 # is in use: the tests empty their tables.
 #
@@ -26,6 +28,16 @@ db_password="${DB_PASSWORD:-root}"
 mkdir -p "$target"
 cd "$target"
 
+versions="WordPress $wp_version, WooCommerce $woocommerce_version, Theme Check $theme_check_version"
+if [ "$(cat installed-versions.txt 2>/dev/null)" != "$versions" ]; then
+	if [ ! -f installed-versions.txt ] && [ -e wordpress ]; then
+		echo "$target/wordpress was not put there by this version of the script. Remove it, or set PLASTC_TESTS_DIR to another folder." >&2
+		exit 1
+	fi
+	echo "incomplete" >installed-versions.txt
+	rm -rf wordpress wordpress-develop
+fi
+
 if [ ! -d wordpress ]; then
 	curl -fsSL "https://wordpress.org/wordpress-$wp_version.tar.gz" | tar -xz
 fi
@@ -38,9 +50,13 @@ for plugin in "woocommerce.$woocommerce_version" "theme-check.$theme_check_versi
 done
 
 if [ ! -d wordpress-develop ]; then
-	git -c advice.detachedHead=false clone --quiet --depth 1 --branch "$wp_version.0" --filter=blob:none --sparse https://github.com/WordPress/wordpress-develop.git
+	# The tags have three parts, also for a release with two.
+	[[ "$wp_version" == *.*.* ]] && wp_tag="$wp_version" || wp_tag="$wp_version.0"
+	git -c advice.detachedHead=false clone --quiet --depth 1 --branch "$wp_tag" --filter=blob:none --sparse https://github.com/WordPress/wordpress-develop.git
 	git -C wordpress-develop sparse-checkout set tests/phpunit/includes tests/phpunit/data
 fi
+echo "$versions" >installed-versions.txt
+
 sed \
 	-e "s|dirname( __FILE__ ) . '/src/'|'$target/wordpress/'|" \
 	-e "s/youremptytestdbnamehere/$db_name/" \
@@ -57,5 +73,6 @@ mkdir -p wp-content/mu-plugins
 echo "<?php add_filter( 'woocommerce_prevent_automatic_wizard_redirect', '__return_true' );" > wp-content/mu-plugins/no-setup-wizard.php
 wp config create --force --skip-check --dbhost="$db_host" --dbname="$db_name" --dbuser="$db_user" --dbpass="$db_password"
 wp core install --url="http://127.0.0.1:8889" --title="Plastc" --admin_user=admin --admin_password=password --admin_email=admin@example.test --skip-email
+wp core update-db
 wp theme activate plastc
 wp plugin activate woocommerce theme-check

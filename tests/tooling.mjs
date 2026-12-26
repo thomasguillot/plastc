@@ -74,3 +74,65 @@ describe( 'bin/check-generated.sh', () => {
 		} );
 	}
 } );
+
+describe( 'bin/install-wordpress.sh', () => {
+	// Stand-ins for the commands that download, which write down what they were asked for.
+	const commands = folder( 'commands' );
+	const downloads = path.join( temporary, 'downloads.txt' );
+	for ( const [ name, script ] of Object.entries( {
+		curl: `echo "$*" >>"${ downloads }"`,
+		tar: 'mkdir -p wordpress/wp-content/plugins wordpress/wp-content/themes',
+		unzip: `slug="$(tail -1 "${ downloads }" | sed 's|.*/||; s|\\..*||')"; mkdir "wordpress/wp-content/plugins/$slug"; touch plugin.zip`,
+		git: `case "$*" in *clone*) echo "$*" >>"${ downloads }"; mkdir wordpress-develop; touch wordpress-develop/wp-tests-config-sample.php;; esac`,
+		wp: 'exit 0',
+	} ) ) {
+		fs.writeFileSync(
+			path.join( commands, name ),
+			`#!/bin/sh\n${ script }\n`,
+			{ mode: 0o755 }
+		);
+	}
+
+	const install = ( versions = {} ) => {
+		let script = fs.readFileSync(
+			path.join( root, 'bin/install-wordpress.sh' ),
+			'utf8'
+		);
+		for ( const [ name, version ] of Object.entries( versions ) ) {
+			script = script.replace(
+				new RegExp( `^${ name }_version=.*$`, 'm' ),
+				`${ name }_version="${ version }"`
+			);
+		}
+		const file = path.join( folder( 'theme/bin' ), 'install-wordpress.sh' );
+		fs.writeFileSync( file, script );
+		fs.writeFileSync( downloads, '' );
+		const { status, stderr } = spawnSync( 'bash', [ file ], {
+			encoding: 'utf8',
+			env: {
+				...process.env,
+				PLASTC_TESTS_DIR: path.join( temporary, 'installed' ),
+				PATH: `${ commands }:${ process.env.PATH }`,
+			},
+		} );
+		assert.equal( status, 0, stderr );
+		return fs.readFileSync( downloads, 'utf8' );
+	};
+
+	it( 'installs again only when a version changes', () => {
+		assert.match(
+			install( { woocommerce: '11.0.0' } ),
+			/woocommerce\.11\.0\.0/
+		);
+		assert.equal( install( { woocommerce: '11.0.0' } ), '' );
+		assert.match(
+			install( { woocommerce: '11.0.1' } ),
+			/woocommerce\.11\.0\.1/
+		);
+	} );
+
+	it( 'asks for the test library by a tag of three parts', () => {
+		assert.match( install( { wp: '7.2' } ), /--branch 7\.2\.0 / );
+		assert.match( install( { wp: '7.2.1' } ), /--branch 7\.2\.1 / );
+	} );
+} );
