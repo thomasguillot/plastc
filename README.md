@@ -4,7 +4,7 @@ The WordPress block theme of the [Plastc](https://github.com/thomasguillot/plast
 
 ## Install
 
-Copy or symlink this folder into `wp-content/themes/plastc` and activate **Plastc**. Needs WordPress 7.2 or later.
+Copy or symlink this folder into `wp-content/themes/plastc` and activate **Plastc**. Needs WordPress 7.2 and PHP 8.3, or later.
 
 ## Try it in Playground
 
@@ -94,7 +94,7 @@ The token values come from `plastc.css` in the Plastc library. When the library 
 
 ## Development
 
-The tools below check the theme, and none of them ship. They need Node 26, PHP 8.3 with Composer, Python 3, ShellCheck, WP-CLI and rsync.
+The tools below check the theme, and none of them ship. They need Node 26, PHP 8.3 or later with Composer, Python 3, ShellCheck, WP-CLI and rsync.
 
 ```sh
 npm install

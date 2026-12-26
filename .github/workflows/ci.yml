@@ -23,19 +23,13 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      # The oldest PHP the theme supports reads every file.
-      - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
-        with:
-          php-version: '7.4'
-          coverage: none
-
-      - run: git ls-files -z '*.php' | xargs -0 -n1 php -l
-
       - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
         with:
           php-version: '8.3'
           tools: composer
           coverage: none
+
+      - run: git ls-files -z '*.php' | xargs -0 -n1 php -l
 
       - run: composer install --no-interaction --no-progress
 
@@ -69,8 +63,13 @@ jobs:
       - run: npm run test:schemas
 
   test:
-    name: Test in WordPress
+    name: Test in WordPress (PHP ${{ matrix.php }})
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # The oldest PHP the theme supports, and the newest.
+        php: ['8.3', '8.6']
     services:
       mariadb:
         image: mariadb:11.8
@@ -94,7 +93,7 @@ jobs:
 
       - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
         with:
-          php-version: '8.3'
+          php-version: ${{ matrix.php }}
           extensions: mysqli
           tools: composer, wp-cli
           coverage: none
@@ -119,6 +118,7 @@ jobs:
       - run: npm run test:blocks
 
       - name: Upload the theme zip
+        if: matrix.php == '8.3'
         # Unzips to a plastc/ folder, ready to install for testing.
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
