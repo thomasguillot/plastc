@@ -1479,7 +1479,13 @@ p.is-style-hint {
 	box-shadow: var(--k-pressed);
 }
 
-.plastc-overlay .wp-block-navigation .wp-block-navigation__submenu-container {
+.plastc-overlay .wp-block-navigation .wp-block-navigation-item.has-child.open-always,
+.plastc-overlay .wp-block-navigation .has-child.open-always .wp-block-navigation__submenu-container {
+	align-items: stretch;
+	gap: 4px;
+}
+
+.plastc-overlay .wp-block-navigation .has-child.open-always .wp-block-navigation__submenu-container {
 	position: static;
 	width: auto;
 	padding: 0;
