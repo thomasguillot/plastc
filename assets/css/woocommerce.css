@@ -3614,7 +3614,7 @@ body .wc-block-components-spinner {
 }
 
 @media (prefers-reduced-motion: reduce) {
-	body :is(.wc-block-components-skeleton__element, .is-loading .wc-block-components-totals-item__value) {
+	body :is(.wc-block-components-skeleton__element, .is-loading .wc-block-components-totals-item__value, .wc-block-components-loading-mask__children .is-loading) {
 		background: var(--k-housing-down);
 		animation: plastc-breathe 1.6s ease-in-out infinite;
 	}
