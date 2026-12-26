@@ -94,6 +94,7 @@ echo wp_json_encode( array(
 	'Cart shortcode' => add_query_arg( 'add-to-cart', $mug->get_id(), get_permalink( wp_insert_post( array( 'post_type' => 'page', 'post_title' => 'Basket', 'post_status' => 'publish', 'post_content' => '[woocommerce_cart]' ) ) ) ),
 	'Account' => wc_get_page_permalink( 'myaccount' ),
 	'Categories' => get_permalink( wp_insert_post( array( 'post_type' => 'page', 'post_title' => 'Categories', 'post_status' => 'publish', 'post_content' => '<!-- wp:pattern {"slug":"plastc/shop-categories"} /-->' ) ) ),
+	'Shop' => wc_get_page_permalink( 'shop' ),
 ) );`;
 
 // Deletes what the two above made.
@@ -233,6 +234,21 @@ try {
 		'.plastc-shop-categories img',
 		'A category without a picture shows a placeholder'
 	);
+
+	await page.goto( store.Shop );
+	await page.click( '.wp-block-woocommerce-product-filter-price button' );
+	for ( const cut of await page
+		.locator( '.wc-block-product-filter-price-slider input[type="text"]' )
+		.evaluateAll( ( fields ) =>
+			fields
+				.filter(
+					( { clientWidth, scrollWidth } ) =>
+						! clientWidth || scrollWidth > clientWidth
+				)
+				.map( ( { value } ) => value )
+		) ) {
+		problems.push( `The price filter cuts off ${ cut }` );
+	}
 
 	await page.goto( store.Product );
 	await reportIfShown(

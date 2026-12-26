@@ -1569,7 +1569,8 @@ body .wc-block-product-filter-price-slider__range input[type="range"]:focus-visi
 
 body .wc-block-product-filter-price-slider .text input[type="text"] {
 	box-sizing: border-box;
-	width: 84px;
+	width: 104px;
+	max-width: none;
 	height: 36px;
 	padding: 0 10px;
 	border: 0;
