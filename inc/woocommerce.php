@@ -242,16 +242,20 @@ if ( ! function_exists( 'plastc_account_dashboard' ) ) :
 	 * @return void
 	 */
 	function plastc_account_dashboard() {
-		$orders = wc_get_orders(
-			array(
-				'customer' => get_current_user_id(),
-				'limit'    => 1,
-				'orderby'  => 'date',
-				'order'    => 'DESC',
+		$result = wc_get_orders(
+			apply_filters(
+				'woocommerce_my_account_my_orders_query',
+				array(
+					'customer' => get_current_user_id(),
+					'limit'    => 1,
+					'paginate' => true,
+					'orderby'  => 'date',
+					'order'    => 'DESC',
+				)
 			)
 		);
 
-		if ( ! $orders ) {
+		if ( ! $result->orders ) {
 			printf(
 				'<div class="wp-block-group is-style-alert"><p><strong>%1$s</strong></p><p>%2$s</p></div><div class="plastc-account-keys"><a class="button wp-element-button" href="%3$s">%4$s</a></div>',
 				esc_html__( 'No orders yet', 'plastc' ),
@@ -262,9 +266,9 @@ if ( ! function_exists( 'plastc_account_dashboard' ) ) :
 			return;
 		}
 
-		$order = $orders[0];
+		$order = $result->orders[0];
 		$cells = array(
-			__( 'Orders', 'plastc' )     => number_format_i18n( wc_get_customer_order_count( get_current_user_id() ) ),
+			__( 'Orders', 'plastc' )     => number_format_i18n( $result->total ),
 			__( 'Last order', 'plastc' ) => '#' . $order->get_order_number(),
 			__( 'Status', 'plastc' )     => wc_get_order_status_name( $order->get_status() ),
 			__( 'Total', 'plastc' )      => wp_strip_all_tags( wc_price( $order->get_total(), array( 'currency' => $order->get_currency() ) ) ),
