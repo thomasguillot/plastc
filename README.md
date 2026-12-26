@@ -43,7 +43,7 @@ Shadows are built from a light at the top left. Colors come from the `theme.json
 
 ### Button colors
 
-The theme's own buttons are the opaque gradients of the Plastc library. A color chosen on a button, in Styles or in a child theme's `theme.json` gets translucent light and shade on top instead (`--k-shade` in `style.css`). `plastc_enqueue_button_colors()` in `functions.php` tells the stylesheets which button styles have such a color. The main shop buttons follow the background and text colors of the Signal style. In the editors every button gets the translucent light, so a color shows before it is saved.
+The theme's own buttons are the opaque gradients of the Plastc library. A color chosen on a button, in Styles or in a child theme's `theme.json` gets translucent light and shade on top instead (`--k-shade` in `style.css`). `plastc_enqueue_button_colors()` in `functions.php` tells the stylesheets which button styles have such a color. The main shop buttons follow the background and text colors of the Signal style. In the editors every button gets the translucent light, so a color shows before it is saved. Two choices in Styles do not show: a hover color alone for the buttons in a Group, and a color set only for phones or tablets.
 
 When you change the background color of buttons, check their text color too: it is in the same panel, and the theme does not adjust it for you.
 
