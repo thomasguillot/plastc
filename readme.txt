@@ -11,9 +11,9 @@ The block theme of the Plastc library: molded-plastic neumorphism for WordPress.
 
 == Description ==
 
-Plastc is the block theme of the Plastc library (thomasguillot/plastc-tailwind). The library is the design source: its colour tokens, its depth grammar, its components and its example screens are what this theme translates into theme.json, block styles, templates and patterns.
+Plastc is the block theme of the Plastc library (thomasguillot/plastc-tailwind). The library is the design source: its color tokens, its depth grammar, its components and its example screens are what this theme translates into theme.json, block styles, templates and patterns.
 
-The grammar is short. The page is a warm housing. Parts you press are raised and go down under the pointer. Parts that hold input or output are recessed. Planes are separated by a moulded seam, never by a drop shadow. Readouts are small LCDs.
+The grammar is short. The page is a warm housing. Parts you press are raised and go down under the pointer. Parts that hold input or output are recessed. Planes are separated by a molded seam, never by a drop shadow. Readouts are small LCDs.
 
 The theme is light by default and ships a Dark style. It has no build step. Presses use CSS only and respect the reduced-motion preference.
 
@@ -66,7 +66,7 @@ Parts of the library that need JavaScript or have no block to sit on are left ou
 * Right-to-left support through logical CSS properties. The light stays at the top left in both directions.
 * A small-screen menu: a round key in the header opens the Navigation Overlay template part, a sheet in the float depth with the menu and the search field.
 * Focus rings for links, buttons, fields and selects are set in theme.json, where the Styles panel can edit them.
-* Edges for forced-colours mode, where shadows are not drawn.
+* Edges for forced-colors mode, where shadows are not drawn.
 * Accessibility pass: see accessibility.txt for what was tested and what was not.
 
 == Copyright ==
@@ -86,7 +86,7 @@ GNU General Public License for more details.
 
 This theme bundles the following third-party resources:
 
-Plastc library (plastc.css): colour tokens, shadow recipes and component measurements, rewritten in theme.json and style.css
+Plastc library (plastc.css): color tokens, shadow recipes and component measurements, rewritten in theme.json and style.css
 Copyright (c) Thomas Guillot
 License: MIT License
 Source: https://github.com/thomasguillot/plastc-tailwind

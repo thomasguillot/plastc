@@ -117,7 +117,7 @@ def custom_shadows():
 
 
 def focus(offset):
-    """The focus ring: a 2px line in the focus colour, set off from the part."""
+    """The focus ring: a 2px line in the focus color, set off from the part."""
     return {"outline": {"color": c("focus"), "style": "solid", "width": "2px", "offset": offset}}
 
 

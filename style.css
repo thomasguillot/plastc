@@ -2,7 +2,7 @@
 Theme Name: Plastc
 Author: Thomas Guillot
 Author URI: https://profiles.wordpress.org/thomasguillot/
-Description: The block theme of the Plastc library: molded-plastic neumorphism. A warm housing, parts you press that are raised, parts that hold input or output that are recessed, and planes separated by a moulded seam instead of a shadow. Light by default, with a Dark style.
+Description: The block theme of the Plastc library: molded-plastic neumorphism. A warm housing, parts you press that are raised, parts that hold input or output that are recessed, and planes separated by a molded seam instead of a shadow. Light by default, with a Dark style.
 Requires at least: 7.2
 Tested up to: 7.2
 Requires PHP: 7.4
@@ -16,12 +16,12 @@ Tags: one-column, grid-layout, custom-colors, custom-logo, custom-menu, editor-s
 /*
  * Depth grammar (the whole theme follows it, as the Plastc library does):
  *   plane    the housing and every layout container. Flush. Separated by a
- *            moulded seam (hairline + highlight lip), never by shadow.
+ *            molded seam (hairline + highlight lip), never by shadow.
  *   raised   only parts you press: buttons, keys.
  *   recessed only parts that hold input or output: fields, wells, readouts.
  *   float    only overlays: submenus.
  *
- * Shadows are built from physical light, top-left. Colours come from the
+ * Shadows are built from physical light, top-left. Colors come from the
  * theme.json palette and the --wp--custom--k--* tokens, so the Dark style
  * only has to swap data.
  */
@@ -66,7 +66,7 @@ Tags: one-column, grid-layout, custom-colors, custom-logo, custom-menu, editor-s
 
 	--k-raised: var(--wp--preset--shadow--raised);
 	--k-raised-hover: var(--wp--custom--shadow--raised-hover);
-	--k-colour-raised-hover: var(--wp--custom--shadow--color-raised-hover);
+	--k-color-raised-hover: var(--wp--custom--shadow--color-raised-hover);
 	--k-pressed: var(--wp--preset--shadow--pressed);
 	--k-recessed: var(--wp--preset--shadow--recessed);
 	--k-tick: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
@@ -236,7 +236,7 @@ b {
 
 .wp-block-button.is-style-signal > .wp-block-button__link,
 .wp-block-post-comments-form input[type="submit"] {
-	--btn-shadow-hover: var(--k-colour-raised-hover);
+	--btn-shadow-hover: var(--k-color-raised-hover);
 }
 
 .wp-block-button.is-style-signal > .wp-block-button__link:where(:not(:active, .has-background)),
@@ -247,7 +247,7 @@ b {
 /* btn-go: confirm, complete. */
 
 .wp-block-button.is-style-go > .wp-block-button__link {
-	--btn-shadow-hover: var(--k-colour-raised-hover);
+	--btn-shadow-hover: var(--k-color-raised-hover);
 }
 
 .wp-block-button.is-style-go > .wp-block-button__link:where(:not(:active, .has-background)) {
@@ -790,7 +790,7 @@ p.is-style-badge-signal {
 	margin-inline: auto !important;
 }
 
-/* tag: a flush moulded label with a seam. */
+/* tag: a flush molded label with a seam. */
 
 p.is-style-tag,
 .wp-block-post-terms.is-style-tags a {
@@ -2559,7 +2559,7 @@ body.single .wp-block-post-content > .wp-block-separator {
 	color: var(--k-lcd-dim);
 }
 
-/* ---------------------------------------------------------- forced colours */
+/* ---------------------------------------------------------- forced colors */
 
 /* Windows High Contrast drops every shadow, so parts get real edges. */
 
@@ -2621,7 +2621,7 @@ body.single .wp-block-post-content > .wp-block-separator {
 		border: 2px solid ButtonText;
 	}
 
-	/* The lamps keep their colour: it is the status, next to the word for it. */
+	/* The lamps keep their color: it is the status, next to the word for it. */
 	p[class*="is-style-badge"]::before,
 	.wp-block-group[class*="is-style-alert"]::before {
 		forced-color-adjust: none;
