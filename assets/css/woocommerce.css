@@ -3,16 +3,10 @@
 		inset 0 3px 8px rgb(var(--k-sh) / calc(0.42 * var(--k-sh-a))),
 		inset 0 1px 2px rgb(var(--k-sh) / calc(0.3 * var(--k-sh-a))),
 		0 1px 0 rgb(var(--k-hl) / calc(0.9 * var(--k-hl-a)));
-	--k-dome: radial-gradient(circle at 50% 30%, var(--k-housing-up), var(--k-housing) 55%, var(--k-housing-down));
 	--k-segment:
 		inset 0 1px 0 rgb(var(--k-hl) / calc(0.85 * var(--k-hl-a))),
 		0 1px 1px rgb(var(--k-sh) / calc(0.14 * var(--k-sh-a))),
 		0 2px 5px -1px rgb(var(--k-sh) / calc(0.16 * var(--k-sh-a)));
-	--k-lcd-glass:
-		inset 0 0 0 1px rgb(0 0 0 / 0.14),
-		inset 0 2px 3px rgb(0 0 0 / 0.22),
-		inset 0 6px 14px -6px rgb(0 0 0 / 0.25),
-		0 1px 0 rgb(var(--k-hl) / calc(0.8 * var(--k-hl-a)));
 	--k-off-line: 1px dashed color-mix(in oklab, var(--k-ink-off) 60%, transparent);
 	--k-eye: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z'/%3E%3Ccircle cx='12' cy='12' r='2.8'/%3E%3C/svg%3E");
 	--k-eye-off: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z'/%3E%3Ccircle cx='12' cy='12' r='2.8'/%3E%3Cpath d='M4 4l16 16'/%3E%3C/svg%3E");
@@ -2956,7 +2950,7 @@ body .wc-block-components-totals-wrapper:has(> .wc-block-components-totals-foote
 	padding: 14px 16px;
 	border: 0;
 	border-radius: var(--wp--preset--border-radius--lcd);
-	background: linear-gradient(180deg, rgb(255 255 255 / 0.06), transparent 40%), var(--k-lcd);
+	background: var(--k-lcd-face), var(--k-lcd);
 	box-shadow: var(--k-lcd-glass);
 	color: var(--k-lcd-ink);
 	font-family: var(--wp--preset--font-family--mono);
@@ -3685,7 +3679,7 @@ body .wc-block-mini-cart__drawer .wc-block-mini-cart__footer-subtotal {
 	margin-block-end: 14px;
 	padding: 12px 16px;
 	border-radius: var(--wp--preset--border-radius--lcd);
-	background: linear-gradient(180deg, rgb(255 255 255 / 0.06), transparent 40%), var(--k-lcd);
+	background: var(--k-lcd-face), var(--k-lcd);
 	box-shadow: var(--k-lcd-glass);
 	color: var(--k-lcd-ink);
 	font-family: var(--wp--preset--font-family--mono);
@@ -3774,7 +3768,7 @@ body :is(.wc-block-order-confirmation-summary-list, .woocommerce-order-overview)
 	padding: 16px 20px;
 	border: 0;
 	border-radius: var(--wp--preset--border-radius--lcd);
-	background: linear-gradient(180deg, rgb(255 255 255 / 0.06), transparent 40%), var(--k-lcd);
+	background: var(--k-lcd-face), var(--k-lcd);
 	box-shadow: var(--k-lcd-glass);
 	color: var(--k-lcd-ink);
 	font-family: var(--wp--preset--font-family--mono);
@@ -3876,7 +3870,7 @@ body .wc-block-order-confirmation-totals table.wc-block-order-confirmation-total
 body .wc-block-order-confirmation-totals table.wc-block-order-confirmation-totals__table tfoot tr:last-child > * {
 	padding: 14px 16px;
 	border: 0;
-	background: linear-gradient(180deg, rgb(255 255 255 / 0.06), transparent 40%), var(--k-lcd);
+	background: var(--k-lcd-face), var(--k-lcd);
 	color: var(--k-lcd-ink);
 }
 
