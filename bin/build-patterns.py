@@ -48,7 +48,7 @@ def hero_readout():
         columns([
             column([
                 paragraph("Kiln 2 is back in service", "is-style-badge-ok"),
-                heading(2, "Fire your work without owning a kiln.", "is-style-display", "display"),
+                heading(1, "Fire your work without owning a kiln.", "is-style-display", "display"),
                 paragraph("Book a shelf, drop your pieces off, and follow the firing from wherever you are. We load, fire and unload.", color="ink-2", size="lead"),
                 buttons([button("Book a shelf", "is-style-signal"), button("See the schedule")], c="plastc-buttons-xl", margin={"top": "var:preset|spacing|60"}),
                 paragraph("No membership. You pay for the shelf you use.", "is-style-hint"),
@@ -242,7 +242,7 @@ HERO = group([
         group([
             group([
                 paragraph("Most wanted", "is-style-badge-signal"),
-                self_closing("post-title", {"level": 2, "isLink": True, "className": "is-style-display", "__woocommerceNamespace": "woocommerce/product-title"}),
+                self_closing("post-title", {"level": 1, "isLink": True, "className": "is-style-display", "__woocommerceNamespace": "woocommerce/product-title"}),
             ]),
             self_closing("post-excerpt", {"textColor": "ink-2", "fontSize": "lead", "__woocommerceNamespace": "woocommerce/product-summary"}),
         ], "plastc-device-name"),

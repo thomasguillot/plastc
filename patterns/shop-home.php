@@ -22,7 +22,7 @@
 <p class="is-style-badge-signal"><?php esc_html_e( 'Most wanted', 'plastc' ); ?></p>
 <!-- /wp:paragraph -->
 
-<!-- wp:post-title {"level":2,"isLink":true,"className":"is-style-display","__woocommerceNamespace":"woocommerce/product-title"} /--></div>
+<!-- wp:post-title {"level":1,"isLink":true,"className":"is-style-display","__woocommerceNamespace":"woocommerce/product-title"} /--></div>
 <!-- /wp:group -->
 
 <!-- wp:post-excerpt {"textColor":"ink-2","fontSize":"lead","__woocommerceNamespace":"woocommerce/product-summary"} /--></div>
