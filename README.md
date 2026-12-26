@@ -77,8 +77,7 @@ These files are written by scripts, so edit the script and run it again instead 
 - The inserter patterns, from `bin/build-patterns.py`: `call-panel`, `compare`, `feature-rows`, `hero-readout`, `logo-strip`, `notice`, `parts`, `plans`, `questions`, `quotes`, `stats` and the nine `shop-*` ones in `patterns/`
 
 ```sh
-python3 bin/build-theme-json.py
-python3 bin/build-patterns.py
+npm run build   # or: python3 bin/build-theme-json.py && python3 bin/build-patterns.py
 ```
 
 They need Python 3 and nothing else. The shop patterns copy their product row from `patterns/hidden-shop-row.php`, so run `bin/build-patterns.py` again after editing that file.
@@ -89,9 +88,77 @@ The token values come from `plastc.css` in the Plastc library. When the library 
 
 `accessibility.txt` says what was tested for accessibility, with which tools, and what still needs a person with a screen reader. Update it when a template, a pattern or a color changes.
 
-`bin/`, `demo/` and this file are for development; `.distignore` lists what to leave out of a release zip.
+`bin/`, `demo/`, `tests/`, the settings of the tools and this file are for development; `.distignore` lists what to leave out of a release zip.
 
 `screenshot.png` (1200×900) is the picture WordPress and the WordPress.org theme directory show for the theme. It is a capture of the theme's own patterns in its default style; retake it when the design changes.
+
+## Development
+
+The tools below check the theme, and none of them ship. They need Node 26, PHP 8.3 with Composer, Python 3, ShellCheck, WP-CLI and rsync.
+
+```sh
+npm install
+composer install
+pip install -r requirements-dev.txt   # Ruff
+npx playwright install chromium
+
+npm run build                         # write the generated files again
+npm run lint                          # CSS, JavaScript, PHP, Python and shell scripts
+npm run test:js                       # the release scripts
+npm run test:generated                # generated files match the scripts in bin/
+npm run test:schemas                  # theme.json, styles and blueprints are valid
+npm run test:contrast                 # text and focus colors, in Light and Dark
+npm run release:archive               # release/plastc.zip, with a list of its files
+```
+
+The other tests need WordPress and an empty database. `bin/install-wordpress.sh` puts WordPress, WooCommerce, Theme Check and the WordPress test library in `/tmp/plastc-tests`. The site there runs the theme from `release/`, so build the archive again after a change.
+
+```sh
+docker run -d --name plastc-db -p 3306:3306 -e MARIADB_ROOT_PASSWORD=root -e MARIADB_DATABASE=wordpress_tests mariadb:11.8
+npm run release:archive && bin/install-wordpress.sh
+
+npm run test:php                      # PHPUnit, without and with WooCommerce
+npm run test:theme-check              # the checks of the WordPress.org theme directory
+npm run test:blocks                   # every pattern and template opens in the editor without an invalid block
+```
+
+`DB_HOST`, `DB_NAME`, `DB_USER` and `DB_PASSWORD` point the script at another database. The tests empty their tables, so never use one that matters. `npm test` runs all of them.
+
+CI runs the same commands on every pull request and on `main`. The versions of WordPress, WooCommerce and Theme Check are at the top of `bin/install-wordpress.sh`.
+
+Rules that differ from the standards, and why:
+
+- Stylelint: `no-descending-specificity` is off, because the stylesheets are ordered by component and the rule compares selectors that never meet. `selector-id-pattern` is off and `selector-class-pattern` looks at classes of the theme only, because the others belong to WordPress and WooCommerce. Line heights may be in `rem`, like the text sizes they belong to. `comment-pattern` allows no comment but the theme header.
+- PHPCS: the checks for global variables, slow queries and file functions skip `demo/`, whose scripts run once on a throwaway site.
+
+## Releasing
+
+Work lands on `main`. Merging `main` into `release` runs the CI checks and, when they pass, publishes a version:
+
+```sh
+git switch release && git pull
+git merge origin/main
+git push
+```
+
+1. [semantic-release](https://semantic-release.gitbook.io/) picks the version from the commit messages since the last tag: `fix:` is a patch, `feat:` a minor, and `feat!:` or a `BREAKING CHANGE:` footer a major. Commits scoped `demo` or `site` do not ship with the theme, so they release nothing and stay out of the changelog in `readme.txt`. Commits follow [Conventional Commits](https://www.conventionalcommits.org/).
+2. It writes the version into `style.css`, `readme.txt` and `package.json`, updates `CHANGELOG.md` and the changelog in `readme.txt`, tags the commit and attaches the theme zip to a GitHub release.
+3. The release is merged back into `main`. Once it is switched on, the deploy to WordPress.org runs as well.
+
+Pushing to `alpha` publishes a pre-release on GitHub only. It works once the `release` branch exists.
+
+For the first release, create the branch: `git push origin origin/main:refs/heads/release`. Without an earlier tag it is always 1.0.0, whatever the commits say. Its notes are the `= 1.0.0 =` entry in `readme.txt`, so edit that entry first.
+
+If a release fails, re-run the workflow: the deploy and the merge into `main` run after every successful run on `release`. If the tag was pushed but the GitHub release is missing, the re-run does not create it, so create it by hand and attach the zip.
+
+### WordPress.org
+
+Upload the first version by hand: run `npm run release:archive` and send `release/plastc.zip` at <https://wordpress.org/themes/upload/>. After it is approved, new versions can go [through SVN](https://developer.wordpress.org/themes/releasing-your-theme/updating-your-theme/), which is what the "Deploy to WordPress.org" workflow does. It is off until, in the repository settings, you:
+
+- add the secrets `WP_ORG_USERNAME` and `WP_ORG_PASSWORD`;
+- add the variable `WP_ORG_DEPLOY` with the value `true`.
+
+A version on WordPress.org can never be changed, only followed by a higher one. The workflow can also be run by hand, as a dry run by default, to preview what would be committed.
 
 ## Credits
 
