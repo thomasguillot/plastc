@@ -342,6 +342,9 @@ theme = {
             **SHOP,
         },
     },
+    "customTemplates": [
+        {"name": "page-no-title", "postTypes": ["page"], "title": "Page, no title"},
+    ],
     "templateParts": [
         {"area": "header", "name": "header", "title": "Header"},
         {"area": "footer", "name": "footer", "title": "Footer"},

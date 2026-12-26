@@ -135,6 +135,52 @@ class Plastc_Templates_Test extends WP_UnitTestCase {
 	}
 
 	/**
+	 * Patterns bring large headings of their own, so a page can go without its title.
+	 */
+	public function test_a_page_can_be_shown_without_its_title() {
+		$page = $this->create_page( 'pricing' );
+		update_post_meta( $page, '_wp_page_template', 'page-no-title' );
+
+		$this->assertSame( 'Page, no title', wp_get_theme()->get_page_templates()['page-no-title'] );
+		$this->assertSame( 'page-no-title', $this->visited_template( get_permalink( $page ) ) );
+		$this->assertStringNotContainsString( 'wp-block-post-title', do_blocks( get_block_template( 'plastc//page-no-title' )->content ) );
+	}
+
+	/**
+	 * Data for test_a_front_page_made_of_a_pattern_has_one_main_heading().
+	 *
+	 * @return array[]
+	 */
+	public function data_patterns_for_a_front_page() {
+		return array(
+			'the hero'            => array( 'hero-readout' ),
+			'the product hero'    => array( 'shop-hero' ),
+			'the store home page' => array( 'shop-home' ),
+		);
+	}
+
+	/**
+	 * The front page template prints no title, so the pattern at the top has to bring it.
+	 *
+	 * @dataProvider data_patterns_for_a_front_page
+	 *
+	 * @param string $pattern Slug of the pattern.
+	 */
+	public function test_a_front_page_made_of_a_pattern_has_one_main_heading( $pattern ) {
+		if ( str_starts_with( $pattern, 'shop-' ) ) {
+			if ( ! class_exists( 'WooCommerce' ) ) {
+				$this->markTestSkipped( 'Needs WooCommerce.' );
+			}
+			$product = new WC_Product_Simple();
+			$product->set_name( 'Lamp' );
+			$product->set_regular_price( '5' );
+			$product->save();
+		}
+
+		$this->assertSame( 1, substr_count( do_blocks( "<!-- wp:pattern {\"slug\":\"plastc/$pattern\"} /-->" ), '<h1' ) );
+	}
+
+	/**
 	 * A front page template the site owner edited wins over the catalog.
 	 *
 	 * @group shop
