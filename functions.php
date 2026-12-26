@@ -61,15 +61,15 @@ add_action( 'wp_enqueue_scripts', 'plastc_enqueue_styles' );
 
 if ( ! function_exists( 'plastc_enqueue_button_colors' ) ) :
 	/**
-	 * Tells the stylesheets which buttons have a color of their own.
+	 * Gives buttons with a color of their own translucent light and shade.
 	 *
-	 * The theme's buttons are opaque gradients, which would cover a color set in
-	 * Styles, in a style variation or in the theme.json of a child theme. CSS
-	 * cannot see such a color. The shop's main buttons and the comment form also
-	 * get the colors of Signal this way.
+	 * The theme's buttons are opaque gradients, which would cover such a color. It
+	 * can be on the button, on a block around it, in Styles, in a style variation or
+	 * in the theme.json of a child theme, and CSS cannot see the last three. The
+	 * shop's main buttons and the comment form also get the colors of Signal here.
 	 *
-	 * The editors show every button in its plain color with translucent light and
-	 * shade, so that a color picked in Styles shows before it is saved.
+	 * The editors show every button this way, so that a color picked in Styles
+	 * shows before it is saved.
 	 *
 	 * @since Plastc 1.0.0
 	 *
@@ -78,16 +78,18 @@ if ( ! function_exists( 'plastc_enqueue_button_colors' ) ) :
 	function plastc_enqueue_button_colors() {
 		$styles  = wp_get_global_styles();
 		$block   = $styles['blocks']['core/button'] ?? array();
+		$every   = ':is(.wp-element-button, .wp-block-button__link)';
 		$plain   = ':not(.is-style-signal > *, .is-style-go > *, .is-style-quiet > *)';
 		$buttons = array(
-			":is(.wp-element-button, .wp-block-button__link)$plain" => $styles['elements']['button'] ?? array(),
+			"$every$plain"                 => $styles['elements']['button'] ?? array(),
 			".wp-block-button__link$plain" => $block,
 		);
 		foreach ( $block['variations'] ?? array() as $variation => $variation_styles ) {
 			$buttons[ ".is-style-$variation > .wp-block-button__link" ] = $variation_styles;
 		}
 
-		$css = '';
+		$colored = array( "$every.has-background", ".has-button-color $every", ".has-plain-button-color $every$plain" );
+		$css     = '';
 		foreach ( $buttons as $selector => $button ) {
 			foreach ( array( '', ':hover', ':focus', ':focus-visible' ) as $state ) {
 				$color = ( '' === $state ? $button : $button[ $state ] ?? array() )['color'] ?? array();
@@ -95,17 +97,20 @@ if ( ! function_exists( 'plastc_enqueue_button_colors' ) ) :
 					continue;
 				}
 
-				$text = plastc_is_chosen_color( $color['text'] ?? '' ) ? "--k-button-text:{$color['text']};" : '';
-				$css .= ":where($selector$state){--btn-cast:var(--k-shade);--btn-shadow:var(--wp--custom--shadow--color-raised);--btn-shadow-hover:var(--k-color-raised-hover);--btn-shadow-pressed:var(--wp--custom--shadow--color-pressed);--k-button-color:{$color['background']};$text}";
+				$colored[] = "$selector$state";
+				$text      = plastc_is_chosen_color( $color['text'] ?? '' ) ? "--k-button-text:{$color['text']};" : '';
+				$css      .= ":where($selector$state){--k-button-color:{$color['background']};$text}";
 			}
 		}
 
+		// The editors put a class in front of the selectors of style.css, so these need more than one.
+		$css .= is_admin() ? ":root body :where($every){--btn-cast:var(--k-shade);}" : '';
+		$css .= ':root body :where(' . implode( ',', $colored ) . '){--btn-cast:var(--k-shade);--btn-shadow:var(--wp--custom--shadow--color-raised);--btn-shadow-hover:var(--k-color-raised-hover);--btn-shadow-pressed:var(--wp--custom--shadow--color-pressed);}';
+
 		$signal = $block['variations']['signal'] ?? array();
 		$filled = plastc_is_chosen_color( $signal['color']['background'] ?? '' );
-		$body   = is_admin() ? '--k-button-cast:var(--k-shade);--k-signal-cast:var(--k-shade);--k-go-cast:var(--k-shade);--k-button-color:var(--k-housing);--k-signal-color:var(--k-signal);' : '';
-		if ( $filled ) {
-			$body .= "--k-signal-cast:var(--k-shade);--k-signal-color:{$signal['color']['background']};";
-		}
+		$body   = $filled || is_admin() ? '--k-signal-cast:var(--k-shade);' : '';
+		$body  .= $filled ? "--k-signal-color:{$signal['color']['background']};" : '';
 		// A text color made for a gradient would not fit the fill of the shop's buttons.
 		$gradient = $signal['color']['gradient'] ?? $signal['background']['gradient'] ?? '';
 		if ( ( $filled || ! $gradient ) && plastc_is_chosen_color( $signal['color']['text'] ?? '' ) ) {
@@ -113,11 +118,9 @@ if ( ! function_exists( 'plastc_enqueue_button_colors' ) ) :
 		}
 		$css .= $body ? ":root body{{$body}}" : '';
 
-		if ( $css ) {
-			wp_register_style( 'plastc-button-colors', false, is_admin() ? array() : array( 'plastc-style' ), wp_get_theme( get_template() )->get( 'Version' ) );
-			wp_add_inline_style( 'plastc-button-colors', $css );
-			wp_enqueue_style( 'plastc-button-colors' );
-		}
+		wp_register_style( 'plastc-button-colors', false, is_admin() ? array() : array( 'plastc-style' ), wp_get_theme( get_template() )->get( 'Version' ) );
+		wp_add_inline_style( 'plastc-button-colors', $css );
+		wp_enqueue_style( 'plastc-button-colors' );
 	}
 endif;
 add_action( 'enqueue_block_assets', 'plastc_enqueue_button_colors' );

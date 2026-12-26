@@ -49,7 +49,7 @@ body :is(
 ):not(:disabled, .disabled, [aria-disabled="true"]),
 body :is(#add_payment_method, #order_review) #place_order:not(:disabled, .disabled, [aria-disabled="true"]) {
 	--btn-shadow-hover: var(--k-color-raised-hover);
-	background: var(--k-signal-cast, var(--k-tint)) var(--k-signal-color, transparent);
+	background: var(--k-signal-cast, var(--k-tint)) var(--k-signal-color, var(--k-signal));
 	box-shadow: var(--wp--custom--shadow--color-raised);
 	color: var(--k-signal-text, var(--k-signal-ink));
 }
@@ -103,6 +103,10 @@ body :is(#add_payment_method, #order_review) #place_order:not(:disabled, .disabl
 	body #respond.wp-block-woocommerce-product-review-form input#submit:hover {
 		opacity: 1;
 	}
+}
+
+:where(.wp-element-button, .wp-block-button__link):where(.has-background) {
+	--k-signal-cast: var(--k-shade);
 }
 
 body .wp-element-button.loading,
@@ -3839,13 +3843,13 @@ body .wc-block-mini-cart__footer-actions .wc-block-components-button {
 
 body .wc-block-mini-cart__footer .wc-block-mini-cart__footer-actions .wc-block-components-button.wc-block-mini-cart__footer-cart.is-style-outline {
 	border: 1px solid transparent;
-	background: var(--btn-cast, var(--k-button-cast, var(--k-cast))) var(--k-button-color, transparent);
+	background: var(--btn-cast, var(--k-cast)) var(--k-button-color, var(--k-housing));
 	box-shadow: var(--btn-shadow, var(--k-raised));
 	color: var(--k-button-text, var(--k-ink));
 }
 
 body .wc-block-mini-cart__footer .wc-block-mini-cart__footer-actions .wc-block-components-button.wc-block-mini-cart__footer-cart.is-style-outline:is(:hover, :focus) {
-	background-color: var(--k-button-color, transparent);
+	background-color: var(--k-button-color, var(--k-housing));
 	color: var(--k-button-text, var(--k-ink));
 }
 
@@ -5016,7 +5020,7 @@ body .plastc-shop-hero .wc-block-product:has(.wp-block-post-title a:focus-visibl
 body .plastc-shop-hero .wc-block-components-product-button .wp-block-button__link {
 	--btn-shadow-hover: var(--k-color-raised-hover);
 	min-height: 50px;
-	background: var(--k-signal-cast, var(--k-tint)) var(--k-signal-color, transparent);
+	background: var(--k-signal-cast, var(--k-tint)) var(--k-signal-color, var(--k-signal));
 	box-shadow: var(--wp--custom--shadow--color-raised);
 	color: var(--k-signal-text, var(--k-signal-ink));
 	font-size: 16px;

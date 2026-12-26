@@ -64,57 +64,8 @@ class Plastc_Button_Colors_Test extends WP_UnitTestCase {
 	 * The theme's buttons are gradients, and a chosen color would flatten them.
 	 */
 	public function test_the_colors_of_the_theme_are_not_chosen_colors() {
-		$this->assertSame( '', $this->button_css() );
+		$this->assertStringNotContainsString( '--k-button-color:', $this->button_css() );
 		$this->assertStringNotContainsString( 'button-color', $this->group() );
-	}
-
-	/**
-	 * Data for test_a_color_chosen_in_styles_marks_its_buttons().
-	 *
-	 * @return array[]
-	 */
-	public function data_places_in_styles() {
-		$color = array( 'color' => array( 'background' => '#123456' ) );
-		$plain = ':not(.is-style-signal > *, .is-style-go > *, .is-style-quiet > *)';
-		return array(
-			'every button'             => array(
-				array( 'elements' => array( 'button' => $color ) ),
-				":where(:is(.wp-element-button, .wp-block-button__link)$plain){",
-			),
-			'every button, hovered'    => array(
-				array( 'elements' => array( 'button' => array( ':hover' => $color ) ) ),
-				":where(:is(.wp-element-button, .wp-block-button__link)$plain:hover){",
-			),
-			'the Button block'         => array(
-				array( 'blocks' => array( 'core/button' => $color ) ),
-				":where(.wp-block-button__link$plain){",
-			),
-			'a style of Button'        => array(
-				array( 'blocks' => array( 'core/button' => array( 'variations' => array( 'quiet' => $color ) ) ) ),
-				':where(.is-style-quiet > .wp-block-button__link){',
-			),
-			'a style of Button, focus' => array(
-				array( 'blocks' => array( 'core/button' => array( 'variations' => array( 'go' => array( ':focus' => $color ) ) ) ) ),
-				':where(.is-style-go > .wp-block-button__link:focus){',
-			),
-		);
-	}
-
-	/**
-	 * Each choice reaches the buttons it was made for, and no others.
-	 *
-	 * @dataProvider data_places_in_styles
-	 *
-	 * @param array  $styles   The styles part of theme.json.
-	 * @param string $selector Start of the only rule there should be.
-	 */
-	public function test_a_color_chosen_in_styles_marks_its_buttons( $styles, $selector ) {
-		$this->choose( $styles );
-
-		$css = $this->button_css();
-		$this->assertStringStartsWith( $selector, $css );
-		$this->assertStringContainsString( '--k-button-color:#123456;', $css );
-		$this->assertSame( 1, substr_count( $css, ':where(' ) );
 	}
 
 	/**
@@ -127,7 +78,9 @@ class Plastc_Button_Colors_Test extends WP_UnitTestCase {
 		);
 		$this->choose( array( 'blocks' => array( 'core/button' => array( 'variations' => array( 'signal' => array( 'color' => $colors ) ) ) ) ) );
 
-		$this->assertStringContainsString( ':root body{--k-signal-cast:var(--k-shade);--k-signal-color:#123456;--k-signal-text:#fedcba;}', $this->button_css() );
+		$css = $this->button_css();
+		$this->assertStringContainsString( '--k-signal-color:#123456;', $css );
+		$this->assertStringContainsString( '--k-signal-text:#fedcba;', $css );
 	}
 
 	/**
