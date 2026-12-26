@@ -167,7 +167,7 @@ def table(head, rows, c="", foot=None):
     a = {"className": c} if c else {}
     th = "<thead><tr>%s</tr></thead>" % "".join("<th>%s</th>" % (T(x) if x else "") for x in head)
     tb = "<tbody>%s</tbody>" % "".join("<tr>%s</tr>" % "".join("<td>%s</td>" % T(x) for x in r) for r in rows)
-    tf = "<tfoot><tr>%s</tr></tfoot>" % "".join("<td>%s</td>" % T(x) for x in foot) if foot else ""
+    tf = "<tfoot><tr>%s</tr></tfoot>" % "".join("<td>%s</td>" % (T(x) if x else "") for x in foot) if foot else ""
     return "%s\n<figure class=\"%s\"><table class=\"has-fixed-layout\">%s%s%s</table></figure>\n<!-- /wp:table -->" % (com("table", a), cls("wp-block-table", c), th, tb, tf)
 
 
