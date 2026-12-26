@@ -470,6 +470,10 @@ body .wc-block-grid__products .wc-block-grid__product .wc-block-grid__product-pr
 	font-weight: 700;
 }
 
+body :is(.star-rating, .wc-block-components-review-list-item__rating__stars, .wc-block-grid__product-rating__stars) {
+	overflow-wrap: normal;
+}
+
 body .wc-block-grid__product-rating :is(.star-rating, .wc-block-grid__product-rating__stars) {
 	margin-inline: 0;
 }
