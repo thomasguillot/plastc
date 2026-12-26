@@ -1,0 +1,127 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+  # Release runs these checks before it publishes.
+  workflow_call:
+
+concurrency:
+  # The prefix keeps a called run out of the caller's group, which would cancel it.
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # The oldest PHP the theme supports reads every file.
+      - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
+        with:
+          php-version: '7.4'
+          coverage: none
+
+      - run: git ls-files -z '*.php' | xargs -0 -n1 php -l
+
+      - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
+        with:
+          php-version: '8.3'
+          tools: composer
+          coverage: none
+
+      - run: composer install --no-interaction --no-progress
+
+      - run: npm run lint:php
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: '.nvmrc'
+          cache: 'npm'
+
+      - run: npm ci
+
+      - run: npm run lint:css
+
+      - run: npm run lint:js
+
+      - run: npm run test:js
+
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: '3.13'
+
+      - run: pip install -r requirements-dev.txt
+
+      - run: npm run lint:py
+
+      - run: npm run lint:sh
+
+      - run: npm run test:generated
+
+      - run: npm run test:schemas
+
+  test:
+    name: Test in WordPress
+    runs-on: ubuntu-latest
+    services:
+      mariadb:
+        image: mariadb:11.8
+        env:
+          MARIADB_ROOT_PASSWORD: root
+          MARIADB_DATABASE: wordpress_tests
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: '.nvmrc'
+          cache: 'npm'
+
+      - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
+        with:
+          php-version: '8.3'
+          extensions: mysqli
+          tools: composer, wp-cli
+          coverage: none
+
+      - run: npm ci
+
+      - run: composer install --no-interaction --no-progress
+
+      - name: Build the theme zip
+        run: npm run release:archive
+
+      - run: bin/install-wordpress.sh
+
+      - run: npm run test:php
+
+      - run: npm run test:theme-check
+
+      - run: npx playwright install --with-deps --only-shell chromium
+
+      - run: npm run test:contrast
+
+      - run: npm run test:blocks
+
+      - name: Upload the theme zip
+        # Unzips to a plastc/ folder, ready to install for testing.
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: plastc
+          path: release/plastc
+          if-no-files-found: error

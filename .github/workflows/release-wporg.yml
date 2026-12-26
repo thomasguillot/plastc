@@ -1,0 +1,88 @@
+name: Deploy to WordPress.org
+
+# Publishes the latest stable release to the WordPress.org theme repository, as
+# a new version folder.
+#
+# Runs after every successful release run on `release` (called from
+# release.yml), and by hand from the Actions tab when a release did not reach
+# WordPress.org. A manual run can be a dry run, which builds everything and
+# prints what would change without committing.
+#
+# The theme files always come from the latest stable tag, and the deploy script
+# from the branch the run was started from.
+
+on:
+  workflow_call:
+    secrets:
+      WP_ORG_USERNAME:
+        required: true
+      WP_ORG_PASSWORD:
+        required: true
+  workflow_dispatch:
+    inputs:
+      dry-run:
+        description: 'Build and show the pending changes without committing to WordPress.org.'
+        type: boolean
+        default: true
+
+jobs:
+  deploy:
+    name: Deploy to WordPress.org
+    runs-on: ubuntu-latest
+    # Reads the repository and pushes to SVN; it never writes to GitHub.
+    permissions:
+      contents: read
+    # Two runs committing to the same SVN repository would race.
+    concurrency:
+      group: release-wporg
+      cancel-in-progress: false
+    env:
+      THEME_SLUG: plastc
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Keep the deploy script from this ref
+        # The next step moves the working tree to the release tag, which may
+        # carry an older one.
+        run: cp .github/scripts/release-wporg.sh "$RUNNER_TEMP/"
+
+      - name: Check out the latest stable release
+        # The commit that triggers a release never carries the released
+        # version: semantic-release commits the version bump afterwards and
+        # tags that commit, so build the tag.
+        id: release
+        run: |
+          set -euo pipefail
+          git fetch --tags --quiet
+          tag=$( git tag --list --sort=-v:refname | { grep -E '^[0-9]+\.[0-9]+\.[0-9]+$' || true; } | head -n 1 )
+          if [ -z "$tag" ]; then
+            echo "::error::No stable release tag found."
+            exit 1
+          fi
+          git checkout --detach "$tag"
+          echo "version=$tag" >> "$GITHUB_OUTPUT"
+          echo "::notice::Deploying $tag."
+
+      - name: Setup Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: '.nvmrc'
+
+      - name: Build the theme
+        run: node bin/build-archive.js
+
+      - name: Install Subversion
+        # ubuntu-latest no longer ships svn.
+        run: sudo apt-get update && sudo apt-get install -y subversion
+
+      - name: Deploy to WordPress.org
+        env:
+          WP_ORG_USERNAME: ${{ secrets.WP_ORG_USERNAME }}
+          WP_ORG_PASSWORD: ${{ secrets.WP_ORG_PASSWORD }}
+          WP_ORG_THEME_SLUG: ${{ env.THEME_SLUG }}
+          WP_ORG_THEME_VERSION: ${{ steps.release.outputs.version }}
+          WP_ORG_DRY_RUN: ${{ inputs.dry-run || false }}
+        run: bash "$RUNNER_TEMP/release-wporg.sh"

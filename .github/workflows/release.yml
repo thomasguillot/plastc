@@ -1,0 +1,90 @@
+name: Release
+
+# A push to `release` publishes a stable version; a push to `alpha` publishes a
+# pre-release. semantic-release reads the commits since the last tag, picks the
+# version from their types (fix → patch, feat → minor, "!" or BREAKING CHANGE →
+# major), writes it into the theme files, updates the changelogs, tags the
+# commit and attaches the theme zip to a GitHub release.
+#
+# Every successful run on `release` then deploys the latest stable version to
+# WordPress.org and merges `release` into `main`, so a re-run finishes a release
+# that failed part way. Both steps do nothing when they are already up to date.
+
+on:
+  push:
+    branches:
+      - release
+      - alpha
+  # Retries a release that didn't run.
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Checks
+    uses: ./.github/workflows/ci.yml
+
+  release:
+    name: Release
+    needs: checks
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: '.nvmrc'
+          cache: 'npm'
+
+      - run: npm ci
+
+      - name: Release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npx semantic-release
+
+  release-wporg:
+    name: WordPress.org
+    # Set the WP_ORG_DEPLOY repository variable to "true" once the theme has
+    # been approved on WordPress.org and the two secrets are in place.
+    if: github.ref == 'refs/heads/release' && vars.WP_ORG_DEPLOY == 'true'
+    needs: release
+    uses: ./.github/workflows/release-wporg.yml
+    secrets:
+      WP_ORG_USERNAME: ${{ secrets.WP_ORG_USERNAME }}
+      WP_ORG_PASSWORD: ${{ secrets.WP_ORG_PASSWORD }}
+
+  merge-back:
+    name: Merge release into main
+    # Brings the version bump and changelog back, so `main` never falls behind
+    # the last release.
+    if: github.ref == 'refs/heads/release'
+    needs: release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Merge
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin release
+          git merge --no-edit origin/release
+          git push origin main
