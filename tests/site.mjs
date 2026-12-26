@@ -18,7 +18,8 @@ const wordpress = path.join(
 
 export const wp = ( ...args ) =>
 	execFileSync( 'wp', [ `--path=${ wordpress }`, ...args ], {
-		stdio: 'inherit',
+		encoding: 'utf8',
+		stdio: [ 'ignore', 'pipe', 'inherit' ],
 	} );
 
 const answers = ( port ) =>

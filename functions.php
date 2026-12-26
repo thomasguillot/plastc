@@ -102,7 +102,7 @@ if ( ! function_exists( 'plastc_enqueue_button_colors' ) ) :
 
 		$signal = $block['variations']['signal'] ?? array();
 		$filled = plastc_is_chosen_color( $signal['color']['background'] ?? '' );
-		$body   = is_admin() ? '--k-rest:initial;--k-button-cast:var(--k-shade);--k-signal-cast:var(--k-shade);--k-go-cast:var(--k-shade);--k-button-color:var(--k-housing);--k-signal-color:var(--k-signal);' : '';
+		$body   = is_admin() ? '--k-button-cast:var(--k-shade);--k-signal-cast:var(--k-shade);--k-go-cast:var(--k-shade);--k-button-color:var(--k-housing);--k-signal-color:var(--k-signal);' : '';
 		if ( $filled ) {
 			$body .= "--k-signal-cast:var(--k-shade);--k-signal-color:{$signal['color']['background']};";
 		}

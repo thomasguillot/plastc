@@ -117,6 +117,8 @@ jobs:
 
       - run: npm run test:blocks
 
+      - run: npm run test:buttons
+
       - name: Upload the theme zip
         if: matrix.php == '8.3'
         # Unzips to a plastc/ folder, ready to install for testing.

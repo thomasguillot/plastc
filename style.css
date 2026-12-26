@@ -62,7 +62,6 @@ Tags: one-column, grid-layout, custom-colors, custom-logo, custom-menu, editor-s
 	--k-cast: linear-gradient(180deg, var(--k-housing-up), var(--k-housing) 70%, var(--k-housing-down));
 	--k-tint: linear-gradient(180deg, var(--k-signal-up), var(--k-signal) 75%);
 	--k-shade: linear-gradient(180deg, rgb(255 255 255 / 0.12), transparent 65%, rgb(0 0 0 / 0.1));
-	--k-rest: transparent;
 	--k-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E");
 	--k-clear: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6 6 18'/%3E%3C/svg%3E");
 	--k-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
@@ -173,12 +172,7 @@ b {
 }
 
 :where(.wp-element-button, .wp-block-button__link):where(:not(:active)) {
-	--btn-fill: var(--k-rest);
 	background-image: var(--btn-cast, var(--k-button-cast, var(--k-cast)));
-}
-
-:where(.has-plain-button-color) {
-	--k-rest: initial;
 }
 
 :where(.wp-block-button.is-style-signal > .wp-block-button__link, .wp-block-post-comments-form input[type="submit"]) {
