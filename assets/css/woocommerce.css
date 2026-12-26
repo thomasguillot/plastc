@@ -5187,7 +5187,10 @@ body .wc-block-components-review-list-item__item {
 		.wc-block-mini-cart__drawer,
 		.woocommerce-MyAccount-navigation ul,
 		.select2-selection--single,
-		.select2-dropdown
+		.select2-dropdown,
+		.woocommerce form .form-row :is(input.input-text, textarea.input-text, select),
+		.wp-block-woocommerce-product-review-form input[type="checkbox"],
+		.woocommerce-page form .input-checkbox
 	) {
 		border: 1px solid CanvasText !important;
 	}
@@ -5198,7 +5201,7 @@ body .wc-block-components-review-list-item__item {
 		color: HighlightText;
 	}
 
-	body :is(.wc-block-product-filter-checkbox-list__input, .wc-block-components-checkbox__input, .woocommerce-form__input-checkbox)::after {
+	body :is(.wc-block-product-filter-checkbox-list__input, .wc-block-components-checkbox .wc-block-components-checkbox__input[type="checkbox"], .woocommerce-form__input-checkbox, .wp-block-woocommerce-product-review-form input[type="checkbox"], .woocommerce-page form .input-checkbox)::after {
 		forced-color-adjust: none;
 		background: CanvasText;
 	}
