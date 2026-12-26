@@ -46,7 +46,6 @@ Tags: one-column, grid-layout, custom-colors, custom-logo, custom-menu, editor-s
 	--k-signal-ink: var(--wp--preset--color--signal-ink);
 	--k-go: var(--wp--preset--color--go);
 	--k-go-up: var(--wp--preset--color--go-up);
-	--k-go-ink: var(--wp--preset--color--go-ink);
 	--k-danger: var(--wp--preset--color--danger);
 	--k-ok: var(--wp--preset--color--ok);
 	--k-lamp-warn: var(--wp--preset--color--lamp-warn);
@@ -143,7 +142,7 @@ a {
 		text-decoration-thickness: 2px;
 	}
 
-	:is(.wp-block-site-title, .wp-block-post-title, .plastc-post-meta, .wp-block-comment-author-name, .wp-block-comment-date, .plastc-byline) a:hover {
+	:is(.wp-block-site-title, .wp-block-post-title, .wp-block-comment-author-name, .wp-block-comment-date, .plastc-byline) a:hover {
 		text-decoration-line: underline;
 		text-decoration-thickness: 1px;
 	}
@@ -1678,11 +1677,6 @@ p.is-style-hint {
 	box-shadow: inset 0 1px 0 var(--k-lip);
 }
 
-.plastc-seam-bottom {
-	border-bottom: 1px solid var(--k-seam);
-	box-shadow: 0 1px 0 var(--k-lip);
-}
-
 .plastc-seam-block {
 	border-block: 1px solid var(--k-seam);
 	box-shadow: inset 0 1px 0 var(--k-lip), 0 1px 0 var(--k-lip);
@@ -1710,36 +1704,6 @@ main > .plastc-page-content:not(.wp-block-post-title + *) > :first-child:not([st
 
 main:has(> .plastc-page-content > :last-child:not([style*="padding-bottom"], [style*="padding:"], .alignfull)) {
 	padding-block-end: var(--wp--preset--spacing--60);
-}
-
-.plastc-post-meta {
-	gap: 0;
-	font-size: 13px;
-	font-weight: 600;
-	line-height: 1.4;
-	color: var(--k-ink-2);
-}
-
-.plastc-post-meta > * {
-	margin: 0;
-	font-size: inherit;
-	color: inherit;
-}
-
-.plastc-post-meta a {
-	color: inherit;
-	font-weight: inherit;
-	text-decoration: none;
-}
-
-.plastc-post-meta > *:not(:last-child)::after {
-	content: "·" / "";
-	margin-inline: 7px;
-	font-weight: 400;
-}
-
-.plastc-post-meta time {
-	font-variant-numeric: tabular-nums;
 }
 
 /* byline: avatar, then who and what. */
