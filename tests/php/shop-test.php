@@ -185,6 +185,16 @@ class Plastc_Shop_Test extends WP_UnitTestCase {
 	}
 
 	/**
+	 * A new store has no reviews, and their heading would stand over nothing.
+	 */
+	public function test_the_store_home_page_leaves_reviews_to_their_own_pattern() {
+		$patterns = WP_Block_Patterns_Registry::get_instance();
+
+		$this->assertStringNotContainsString( 'wp:woocommerce/all-reviews', $patterns->get_registered( 'plastc/shop-home' )['content'] );
+		$this->assertStringContainsString( 'wp:woocommerce/all-reviews', $patterns->get_registered( 'plastc/shop-reviews' )['content'] );
+	}
+
+	/**
 	 * Post content can hold any JSON, and WordPress passes it to block filters as it is.
 	 */
 	public function test_a_filter_with_a_class_of_the_wrong_type_is_left_alone() {
