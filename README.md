@@ -80,7 +80,11 @@ These files are written by scripts, so edit the script and run it again instead 
 npm run build   # or: python3 bin/build-theme-json.py && python3 bin/build-patterns.py
 ```
 
-They need Python 3 and nothing else. The shop patterns copy their product row from `patterns/hidden-shop-row.php`, so run `bin/build-patterns.py` again after editing that file.
+They need Python 3.10 or later and nothing else.
+
+To add a pattern, write a function in `bin/build-patterns.py` with the blocks of `bin/block_markup.py` and add it to `PATTERNS`. To write one by hand instead, start its name with `hidden-`, or add the name to the list in `bin/check-generated.sh`. After removing or renaming one, delete the old file; `npm run test:generated` names it.
+
+The shop patterns copy their product row from `patterns/hidden-shop-row.php`, so run `bin/build-patterns.py` again after editing that file.
 
 Everything else (`style.css`, `functions.php`, `inc/`, `assets/css/`, templates, parts, and the `header`, `checkout-header`, `mini-cart`, `footer`, `navigation-overlay` and `hidden-*` patterns) is written by hand.
 
@@ -94,7 +98,7 @@ The token values come from `plastc.css` in the Plastc library. When the library 
 
 ## Development
 
-The tools below check the theme, and none of them ship. They need Node 26, PHP 8.3 or later with Composer, Python 3, ShellCheck, WP-CLI and rsync.
+The tools below check the theme, and none of them ship. They need Node 26, PHP 8.3 or later with Composer, Python 3.10 or later, ShellCheck, WP-CLI and rsync.
 
 ```sh
 npm install

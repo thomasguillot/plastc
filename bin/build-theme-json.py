@@ -9,13 +9,11 @@ hover, color-button and invalid shadows as custom values built from the
 
 Also writes the Button block style variations to styles/blocks/.
 Run from the theme folder: python3 bin/build-theme-json.py
-(or pass another output folder as the first argument).
 """
 import json
 import os
-import sys
 
-out = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+out = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 K = {
     "light": {

@@ -2,6 +2,7 @@
 !.github/
 .DS_Store
 *.cache
+__pycache__/
 node_modules/
 release/
 vendor/
