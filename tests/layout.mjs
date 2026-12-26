@@ -11,10 +11,10 @@
 
 /* eslint-disable no-console -- command-line script. */
 import { chromium } from 'playwright';
-import { serve, signIn, wp } from './site.mjs';
+import { SITE, serve, signIn, wp } from './site.mjs';
 
 // 640 pixels is a window of 1280 at 200% zoom, 320 the same window at 400%.
-const WIDTHS = [ 320, 390, 599, 600, 640, 700, 782, 1023, 1280 ];
+const WIDTHS = [ 320, 390, 599, 600, 640, 700, 768, 782, 1023, 1024, 1280 ];
 const LONG_WORD = 'Rechtsschutzversicherungsgesellschaften';
 const NAMES = [
 	'Plastc',
@@ -77,14 +77,20 @@ $bare->set_name( $word );
 $bare->set_regular_price( '5' );
 $bare->set_category_ids( array( $category ) );
 $bare->save();
+$mug = new WC_Product_Simple();
+$mug->set_name( 'Hand-thrown stoneware coffee mug with walnut lid, large, speckled white glaze' );
+$mug->set_regular_price( '2498' );
+$mug->save();
 $order = wc_create_order( array( 'customer_id' => 1 ) );
 $order->add_product( $bare );
+$order->add_product( $mug );
 $order->calculate_totals();
 $order->update_status( 'processing' );
 echo wp_json_encode( array(
 	'Product' => get_permalink( $bare->get_id() ),
 	'Order confirmation' => $order->get_checkout_order_received_url(),
 	'Order in the account' => $order->get_view_order_url(),
+	'Cart shortcode' => add_query_arg( 'add-to-cart', $mug->get_id(), get_permalink( wp_insert_post( array( 'post_type' => 'page', 'post_title' => 'Basket', 'post_status' => 'publish', 'post_content' => '[woocommerce_cart]' ) ) ) ),
 	'Account' => wc_get_page_permalink( 'myaccount' ),
 ) );`;
 
@@ -143,6 +149,28 @@ const misfits = () => {
 		}
 	}
 
+	// An amount or the label of a cell on more than one line cannot be read at a glance.
+	for ( const amount of document.querySelectorAll(
+		'.wp-site-blocks .woocommerce-Price-amount'
+	) ) {
+		const range = document.createRange();
+		range.selectNodeContents( amount );
+		const { height } = range.getBoundingClientRect();
+		const { fontSize } = window.getComputedStyle( amount );
+		if ( amount.checkVisibility() && height > 2 * parseFloat( fontSize ) ) {
+			found.push( `${ amount.textContent } on more than one line` );
+		}
+	}
+	for ( const cell of document.querySelectorAll( 'td[data-title]' ) ) {
+		const { height, fontSize } = window.getComputedStyle(
+			cell,
+			'::before'
+		);
+		if ( parseFloat( height ) > 2 * parseFloat( fontSize ) ) {
+			found.push( `${ cell.dataset.title } on more than one line` );
+		}
+	}
+
 	if ( scrollWidth > clientWidth ) {
 		found.push( `the page, ${ scrollWidth }px wide` );
 	}
@@ -160,6 +188,11 @@ const last = wp(
 ).trim();
 try {
 	const page = await signIn( browser );
+	// Pictures of commenters come from another site, which can keep a page waiting.
+	await page.route(
+		( url ) => url.origin !== SITE,
+		( route ) => route.abort()
+	);
 	const run = ( code ) =>
 		JSON.parse(
 			wp( 'eval', code, '--user=admin' ).trim().split( '\n' ).pop()

@@ -870,7 +870,7 @@ body .plastc-module.is-compact .plastc-module-face .wp-block-post-title {
 }
 
 body .plastc-module.is-compact .is-style-lcd .wc-block-components-product-price,
-.plastc-module.is-compact .wc-block-components-product-price * {
+.plastc-module.is-compact .wc-block-components-product-price :not(.woocommerce-Price-amount, .woocommerce-Price-amount *) {
 	white-space: normal;
 }
 

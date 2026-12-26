@@ -20,8 +20,12 @@ body table:is(.shop_table, .wc-block-order-confirmation-totals__table) :is(th, t
 	vertical-align: middle;
 }
 
-body table:is(.shop_table, .wc-block-order-confirmation-totals__table) td {
+body table:is(.shop_table, .wc-block-order-confirmation-totals__table) td:is(.product-name, .download-product, .wc-block-order-confirmation-totals__product) {
 	overflow-wrap: anywhere;
+}
+
+body table:is(.shop_table, .wc-block-order-confirmation-totals__table) .woocommerce-Price-amount {
+	white-space: nowrap;
 }
 
 body table:is(.shop_table, .wc-block-order-confirmation-totals__table) thead th {
@@ -855,6 +859,7 @@ body .select2-container--default .select2-results__option:is([aria-selected="tru
 
 	body.woocommerce-page table.shop_table_responsive tbody tr > :is(th, td)::before {
 		content: attr(data-title);
+		flex: none;
 		order: -2;
 		float: none;
 		margin-inline-end: auto;
@@ -862,6 +867,7 @@ body .select2-container--default .select2-results__option:is([aria-selected="tru
 		font-weight: 700;
 		letter-spacing: 0.09em;
 		text-transform: uppercase;
+		white-space: nowrap;
 		color: var(--k-ink-2);
 	}
 
