@@ -13,7 +13,7 @@
 ?>
 <!-- wp:group {"align":"wide","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"},"blockGap":"var:preset|spacing|50"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group alignwide" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)"><!-- wp:heading {"fontSize":"subhead"} -->
-<h2 class="wp-block-heading has-subhead-font-size"><?php esc_html_e( 'Find it by shelf', 'plastc' ); ?></h2>
+<h2 class="wp-block-heading has-subhead-font-size"><?php esc_html_e( 'Browse by category', 'plastc' ); ?></h2>
 <!-- /wp:heading -->
 
 <!-- wp:woocommerce/product-categories {"hasImage":true,"isHierarchical":false,"className":"plastc-shop-categories"} /--></div>

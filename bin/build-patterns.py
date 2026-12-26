@@ -261,12 +261,12 @@ SHOP = {
     "new": shelf("New arrivals", 23, "new-arrivals", orderBy="date", order="desc"),
     "best": shelf("Best sellers", 24, "best-sellers", orderBy="popularity", order="desc"),
     "categories": section([
-        heading(2, "Find it by shelf", size="subhead"),
+        heading(2, "Browse by category", size="subhead"),
         self_closing("woocommerce/product-categories", {"hasImage": True, "isHierarchical": False, "className": "plastc-shop-categories"}),
     ], gap="var:preset|spacing|50"),
     "sale": group([group([
-        group([paragraph("Sale", "is-style-badge-signal"), paragraph("<strong>%s</strong> %s" % (translated("A few parts cost less this week."), translated("When the shelf is empty, the price goes back up.")), raw=True)], layout=FLEX, gap="var:preset|spacing|40"),
-        buttons([shop_link("See the sale", "is-style-signal")]),
+        group([paragraph("Sale", "is-style-badge-signal"), paragraph("<strong>%s</strong> %s" % (translated("A few things cost less this week."), translated("When the shelf is empty, the price goes back up.")), raw=True)], layout=FLEX, gap="var:preset|spacing|40"),
+        buttons([shop_link("Go to the shop", "is-style-signal")]),
     ], layout=BETWEEN, gap="var:preset|spacing|40")], c="plastc-seam-block", align="wide", pad={"top": "var:preset|spacing|40", "bottom": "var:preset|spacing|40"}),
     "reviews": section([
         heading(2, "What people say", size="subhead"),
