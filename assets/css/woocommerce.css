@@ -1999,10 +1999,19 @@ body .wc-block-components-quantity-selector .wc-block-components-quantity-select
 	margin-block-end: var(--wp--preset--spacing--30);
 }
 
+.plastc-sheet > :not(:has(> :not(.wp-block-heading))) {
+	display: none;
+}
+
 @media (min-width: 900px) {
 
 	.plastc-sheet {
 		grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+	}
+
+	.plastc-sheet-text:not(:has(+ * > :not(.wp-block-heading))),
+	.plastc-sheet-text:not(:has(> :not(.wp-block-heading))) + * {
+		grid-column: 1 / -1;
 	}
 }
 
