@@ -415,12 +415,6 @@
 					}
 				},
 				{
-					"name": "Readout",
-					"slug": "readout",
-					"size": "32px",
-					"fluid": false
-				},
-				{
 					"name": "Subhead",
 					"slug": "subhead",
 					"size": "30px",
@@ -428,6 +422,12 @@
 						"min": "26px",
 						"max": "30px"
 					}
+				},
+				{
+					"name": "Readout",
+					"slug": "readout",
+					"size": "32px",
+					"fluid": false
 				},
 				{
 					"name": "Price",
