@@ -8,7 +8,7 @@
 	],
 	"styles": {
 		"color": {
-			"background": "color-mix(in srgb, var(--wp--preset--color--go) var(--btn-solid, 99.99%), transparent)",
+			"background": "var(--btn-fill, var(--wp--preset--color--go))",
 			"text": "var(--wp--preset--color--go-ink)"
 		},
 		"shadow": "var(--wp--custom--shadow--color-raised)",

@@ -8,12 +8,12 @@
 	],
 	"styles": {
 		"color": {
-			"background": "var(--btn-quiet, transparent)",
-			"text": "var(--btn-quiet-ink, var(--wp--preset--color--ink-2))"
+			"background": "var(--btn-fill, transparent)",
+			"text": "var(--btn-text, var(--wp--preset--color--ink-2))"
 		},
 		"shadow": "none",
 		":active": {
-			"shadow": "var(--wp--preset--shadow--pressed)"
+			"shadow": "var(--btn-shadow-pressed, var(--wp--preset--shadow--pressed))"
 		}
 	}
 }

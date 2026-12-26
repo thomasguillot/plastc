@@ -30,6 +30,7 @@ Tags: one-column, grid-layout, custom-colors, custom-logo, custom-menu, editor-s
 	--k-signal-up: var(--wp--preset--color--signal-up);
 	--k-signal-ink: var(--wp--preset--color--signal-ink);
 	--k-go: var(--wp--preset--color--go);
+	--k-go-up: var(--wp--preset--color--go-up);
 	--k-danger: var(--wp--preset--color--danger);
 	--k-ok: var(--wp--preset--color--ok);
 	--k-lamp-warn: var(--wp--preset--color--lamp-warn);
@@ -59,6 +60,9 @@ Tags: one-column, grid-layout, custom-colors, custom-logo, custom-menu, editor-s
 	--k-float: var(--wp--preset--shadow--float);
 	--k-lip: rgb(var(--k-hl) / calc(0.5 * var(--k-hl-a)));
 	--k-cast: linear-gradient(180deg, var(--k-housing-up), var(--k-housing) 70%, var(--k-housing-down));
+	--k-tint: linear-gradient(180deg, var(--k-signal-up), var(--k-signal) 75%);
+	--k-shade: linear-gradient(180deg, rgb(255 255 255 / 0.12), transparent 65%, rgb(0 0 0 / 0.1));
+	--k-rest: transparent;
 	--k-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E");
 	--k-clear: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6 6 18'/%3E%3C/svg%3E");
 	--k-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
@@ -149,7 +153,6 @@ b {
 
 .wp-element-button,
 .wp-block-button__link {
-	--btn-shadow-hover: inset 0 1px 0 var(--btn-lip-hover, rgb(var(--k-hl) / var(--k-hl-a))), var(--wp--custom--shadow--button-raised-hover);
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
@@ -167,27 +170,39 @@ b {
 	text-align: center;
 }
 
-:where(.wp-element-button, .wp-block-button__link) {
-	background-image: var(--btn-cast, var(--wp--custom--cast--button));
-	background-blend-mode: normal, color-dodge, color-burn;
+:where(.wp-element-button, .wp-block-button__link):where(:not(:active)) {
+	--btn-fill: var(--k-rest);
+	background-image: var(--btn-cast, var(--k-button-cast, var(--k-cast)));
 }
 
-:where(.wp-element-button, .wp-block-button__link):where(:active) {
-	--btn-solid: 100%;
+:where(.wp-block-button.is-style-signal > .wp-block-button__link, .wp-block-post-comments-form input[type="submit"]) {
+	--btn-cast: var(--k-signal-cast, var(--k-tint));
+	--btn-shadow-hover: var(--k-color-raised-hover);
+}
+
+:where(.wp-block-button.is-style-go > .wp-block-button__link) {
+	--btn-cast: var(--k-go-cast, linear-gradient(180deg, var(--k-go-up), var(--k-go) 75%));
+	--btn-shadow-hover: var(--k-color-raised-hover);
+}
+
+:where(.wp-block-button.is-style-quiet > .wp-block-button__link) {
+	--btn-shadow-hover: var(--k-seam-line);
+	--btn-shadow-pressed: var(--k-pressed);
 	background-image: none;
 }
 
-@supports (color: rgb(from currentcolor r g b)) {
-	:where(.wp-element-button, .wp-block-button__link) {
-		--btn-lip: rgb(from currentcolor var(--k-hl) / min(0.85 * var(--k-hl-a), clamp(0.24, (170 - g) / 60, 1)));
-		--btn-lip-hover: rgb(from currentcolor var(--k-hl) / min(var(--k-hl-a), clamp(0.34, (170 - g) / 60, 1)));
-	}
+:where(.wp-element-button, .wp-block-button__link):where(.has-background) {
+	--k-signal-cast: var(--k-shade);
+	--btn-cast: var(--k-shade);
+	--btn-shadow: var(--wp--custom--shadow--color-raised);
+	--btn-shadow-hover: var(--k-color-raised-hover);
+	--btn-shadow-pressed: var(--wp--custom--shadow--color-pressed);
 }
 
 @media (hover: hover) and (pointer: fine) {
 	.wp-element-button:hover:not(:active),
 	.wp-block-button__link:hover:not(:active) {
-		box-shadow: var(--btn-shadow-hover);
+		box-shadow: var(--btn-shadow-hover, var(--k-raised-hover));
 	}
 }
 
@@ -211,34 +226,14 @@ b {
 	}
 }
 
-:where(.wp-element-button, .wp-block-button__link):where(.has-background):active {
-	box-shadow: var(--wp--custom--shadow--color-pressed);
-}
-
-.wp-block-button.is-style-signal > .wp-block-button__link,
-.wp-block-post-comments-form input[type="submit"] {
-	--btn-cast: var(--wp--custom--cast--signal);
-	--btn-shadow-hover: var(--k-color-raised-hover);
-}
-
-.wp-block-button.is-style-go > .wp-block-button__link {
-	--btn-cast: var(--wp--custom--cast--go);
-	--btn-shadow-hover: var(--k-color-raised-hover);
-}
-
-.wp-block-button.is-style-quiet > .wp-block-button__link {
-	--btn-cast: none;
-	--btn-shadow-hover: var(--k-seam-line);
-}
-
 .wp-block-button.is-style-quiet > .wp-block-button__link:active {
-	--btn-quiet: var(--k-housing-down);
+	--btn-fill: var(--k-housing-down);
 }
 
 @media (hover: hover) and (pointer: fine) {
 	.wp-block-button.is-style-quiet > .wp-block-button__link:hover:not(:active) {
-		--btn-quiet: var(--k-housing-up);
-		--btn-quiet-ink: var(--k-ink);
+		--btn-fill: var(--k-housing-up);
+		--btn-text: var(--k-ink);
 		border-color: var(--k-seam);
 	}
 }

@@ -8,8 +8,8 @@
 	],
 	"styles": {
 		"color": {
-			"background": "color-mix(in srgb, var(--wp--preset--color--signal) var(--btn-solid, 99.99%), transparent)",
-			"text": "var(--wp--preset--color--signal-ink)"
+			"background": "var(--k-signal-color, var(--btn-fill, var(--wp--preset--color--signal)))",
+			"text": "var(--k-signal-text, var(--wp--preset--color--signal-ink))"
 		},
 		"shadow": "var(--wp--custom--shadow--color-raised)",
 		":active": {

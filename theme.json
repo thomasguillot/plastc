@@ -189,15 +189,8 @@
 				"scrim": "rgb(48 38 24 / 0.28)"
 			},
 			"colorScheme": "light",
-			"cast": {
-				"button": "linear-gradient(180deg in srgb, color(srgb 0.9786 0.9907 0.9908 / 0.044), transparent 69.9%, color(srgb 0.3062 0.2402 0.1547 / 0.078)), linear-gradient(180deg in srgb, color(srgb 0.0440 0.0478 0.0525 / 1), color(srgb 0.0440 0.0478 0.0525 / 0) 70.4%)",
-				"signal": "linear-gradient(180deg in srgb, color(srgb 0.9417 0.9830 0.4732 / 0.03), transparent 78.3%), linear-gradient(180deg in srgb, color(srgb 0.0866 0.0866 0.0866 / 1), color(srgb 0.0866 0.0866 0.0866 / 0) 74.5%)",
-				"go": "linear-gradient(180deg in srgb, color(srgb 0.9980 0.9802 0.9506 / 0.053), transparent 75.9%), linear-gradient(180deg in srgb, color(srgb 0.1166 0.1166 0.1166 / 1), color(srgb 0.1166 0.1166 0.1166 / 0) 75.1%)"
-			},
 			"shadow": {
 				"raisedHover": "inset 0 1px 0 rgb(var(--wp--custom--k--hl) / calc(1 * var(--wp--custom--k--hl-a))), inset 0 -1px 0 rgb(var(--wp--custom--k--sh) / calc(0.07 * var(--wp--custom--k--sh-a))), 0 1px 1px rgb(var(--wp--custom--k--sh) / calc(0.18 * var(--wp--custom--k--sh-a))), 0 2px 5px -1px rgb(var(--wp--custom--k--sh) / calc(0.14 * var(--wp--custom--k--sh-a))), 2px 8px 18px -4px rgb(var(--wp--custom--k--sh) / calc(0.24 * var(--wp--custom--k--sh-a))), -3px -3px 8px rgb(var(--wp--custom--k--hl) / calc(0.7 * var(--wp--custom--k--hl-a)))",
-				"buttonRaised": "inset 0 -1px 0 rgb(var(--wp--custom--k--sh) / calc(0.07 * var(--wp--custom--k--sh-a))), 0 1px 1px rgb(var(--wp--custom--k--sh) / calc(0.16 * var(--wp--custom--k--sh-a))), 0 2px 4px -1px rgb(var(--wp--custom--k--sh) / calc(0.12 * var(--wp--custom--k--sh-a))), 2px 7px 16px -4px rgb(var(--wp--custom--k--sh) / calc(0.2 * var(--wp--custom--k--sh-a))), -3px -3px 8px rgb(var(--wp--custom--k--hl) / calc(0.55 * var(--wp--custom--k--hl-a)))",
-				"buttonRaisedHover": "inset 0 -1px 0 rgb(var(--wp--custom--k--sh) / calc(0.07 * var(--wp--custom--k--sh-a))), 0 1px 1px rgb(var(--wp--custom--k--sh) / calc(0.18 * var(--wp--custom--k--sh-a))), 0 2px 5px -1px rgb(var(--wp--custom--k--sh) / calc(0.14 * var(--wp--custom--k--sh-a))), 2px 8px 18px -4px rgb(var(--wp--custom--k--sh) / calc(0.24 * var(--wp--custom--k--sh-a))), -3px -3px 8px rgb(var(--wp--custom--k--hl) / calc(0.7 * var(--wp--custom--k--hl-a)))",
 				"colorRaised": "inset 0 1px 0 rgb(255 255 255 / 0.24), inset 0 -1px 0 rgb(0 0 0 / 0.12), 0 1px 1px rgb(var(--wp--custom--k--sh) / calc(0.2 * var(--wp--custom--k--sh-a))), 0 2px 4px -1px rgb(var(--wp--custom--k--sh) / calc(0.16 * var(--wp--custom--k--sh-a))), 2px 7px 16px -4px rgb(var(--wp--custom--k--sh) / calc(0.24 * var(--wp--custom--k--sh-a))), -3px -3px 8px rgb(var(--wp--custom--k--hl) / calc(0.5 * var(--wp--custom--k--hl-a)))",
 				"colorRaisedHover": "inset 0 1px 0 rgb(255 255 255 / 0.34), inset 0 -1px 0 rgb(0 0 0 / 0.12), 0 1px 1px rgb(var(--wp--custom--k--sh) / calc(0.22 * var(--wp--custom--k--sh-a))), 0 2px 5px -1px rgb(var(--wp--custom--k--sh) / calc(0.18 * var(--wp--custom--k--sh-a))), 2px 8px 18px -4px rgb(var(--wp--custom--k--sh) / calc(0.28 * var(--wp--custom--k--sh-a))), -3px -3px 8px rgb(var(--wp--custom--k--hl) / calc(0.6 * var(--wp--custom--k--hl-a)))",
 				"colorPressed": "inset 0 2px 4px rgb(0 0 0 / 0.3), 0 1px 0 rgb(var(--wp--custom--k--hl) / calc(0.7 * var(--wp--custom--k--hl-a)))",
@@ -556,10 +549,10 @@
 					"color": "transparent"
 				},
 				"color": {
-					"background": "color-mix(in srgb, var(--wp--preset--color--housing) var(--btn-solid, 99.99%), transparent)",
+					"background": "var(--btn-fill, var(--wp--preset--color--housing))",
 					"text": "var(--wp--preset--color--ink)"
 				},
-				"shadow": "inset 0 1px 0 var(--btn-lip, rgb(var(--wp--custom--k--hl) / calc(0.85 * var(--wp--custom--k--hl-a)))), var(--wp--custom--shadow--button-raised)",
+				"shadow": "var(--btn-shadow, var(--wp--preset--shadow--raised))",
 				"spacing": {
 					"padding": {
 						"top": "10px",
@@ -584,7 +577,7 @@
 					}
 				},
 				":active": {
-					"shadow": "var(--wp--preset--shadow--pressed)"
+					"shadow": "var(--btn-shadow-pressed, var(--wp--preset--shadow--pressed))"
 				}
 			},
 			"caption": {
@@ -721,8 +714,8 @@
 				"elements": {
 					"button": {
 						"color": {
-							"background": "var(--wp--custom--colored--signal--background, color-mix(in srgb, var(--wp--preset--color--signal) var(--btn-solid, 99.99%), transparent))",
-							"text": "var(--wp--custom--colored--signal--text, var(--wp--preset--color--signal-ink))"
+							"background": "var(--k-signal-color, var(--btn-fill, var(--wp--preset--color--signal)))",
+							"text": "var(--k-signal-text, var(--wp--preset--color--signal-ink))"
 						},
 						"shadow": "var(--wp--custom--shadow--color-raised)",
 						":active": {
@@ -872,8 +865,8 @@
 				"elements": {
 					"button": {
 						"color": {
-							"background": "var(--wp--custom--colored--signal--background, color-mix(in srgb, var(--wp--preset--color--signal) var(--btn-solid, 99.99%), transparent))",
-							"text": "var(--wp--custom--colored--signal--text, var(--wp--preset--color--signal-ink))"
+							"background": "var(--k-signal-color, var(--btn-fill, var(--wp--preset--color--signal)))",
+							"text": "var(--k-signal-text, var(--wp--preset--color--signal-ink))"
 						},
 						"shadow": "var(--wp--custom--shadow--color-raised)",
 						":active": {
@@ -886,8 +879,8 @@
 				"elements": {
 					"button": {
 						"color": {
-							"background": "var(--wp--custom--colored--signal--background, color-mix(in srgb, var(--wp--preset--color--signal) var(--btn-solid, 99.99%), transparent))",
-							"text": "var(--wp--custom--colored--signal--text, var(--wp--preset--color--signal-ink))"
+							"background": "var(--k-signal-color, var(--btn-fill, var(--wp--preset--color--signal)))",
+							"text": "var(--k-signal-text, var(--wp--preset--color--signal-ink))"
 						},
 						"shadow": "var(--wp--custom--shadow--color-raised)",
 						":active": {
@@ -900,8 +893,8 @@
 				"elements": {
 					"button": {
 						"color": {
-							"background": "var(--wp--custom--colored--signal--background, color-mix(in srgb, var(--wp--preset--color--signal) var(--btn-solid, 99.99%), transparent))",
-							"text": "var(--wp--custom--colored--signal--text, var(--wp--preset--color--signal-ink))"
+							"background": "var(--k-signal-color, var(--btn-fill, var(--wp--preset--color--signal)))",
+							"text": "var(--k-signal-text, var(--wp--preset--color--signal-ink))"
 						},
 						"shadow": "var(--wp--custom--shadow--color-raised)",
 						":active": {
