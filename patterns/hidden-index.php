@@ -4,7 +4,7 @@
  * Slug: plastc/hidden-index
  * Template Types: index, home
  * Inserter: no
- * Description: The posts page: its title, a row of categories and a search field, then the newest post in a large panel and the others as a log.
+ * Description: The posts page: its title, a row of the most used categories and a search field, then the newest post in a large panel and the others as a log.
  *
  * @package Plastc
  * @since Plastc 1.0.0
@@ -26,7 +26,11 @@
 <p><a href="<?php echo esc_url( get_post_type_archive_link( 'post' ) ); ?>" aria-current="page"><?php echo esc_html_x( 'All', 'Link to every post, first in the row of categories', 'plastc' ); ?></a></p>
 <!-- /wp:paragraph -->
 
-<!-- wp:categories /--></nav>
+<!-- wp:terms-query {"termQuery":{"perPage":10,"taxonomy":"category","order":"desc","orderBy":"count","include":[],"hideEmpty":true,"showNested":true,"inherit":false}} -->
+<div class="wp-block-terms-query"><!-- wp:term-template -->
+<!-- wp:term-name {"isLink":true} /-->
+<!-- /wp:term-template --></div>
+<!-- /wp:terms-query --></nav>
 <!-- /wp:group -->
 
 <!-- wp:search {"label":<?php echo serialize_block_attributes( __( 'Search posts', 'plastc' ) ); ?>,"showLabel":false,"placeholder":<?php echo serialize_block_attributes( __( 'Search posts', 'plastc' ) ); ?>,"width":288,"widthUnit":"px","buttonText":<?php echo serialize_block_attributes( __( 'Search', 'plastc' ) ); ?>,"buttonPosition":"button-inside"} /--></div>

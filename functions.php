@@ -345,6 +345,33 @@ if ( ! function_exists( 'plastc_name_search_landmark' ) ) :
 endif;
 add_filter( 'render_block_core/search', 'plastc_name_search_landmark', 10, 2 );
 
+if ( ! function_exists( 'plastc_mark_current_term' ) ) :
+	/**
+	 * Marks the link to the category or tag that the page shows.
+	 *
+	 * @since Plastc 1.0.0
+	 *
+	 * @param string   $block_content Markup of the Term Name block.
+	 * @param array    $block         The parsed block.
+	 * @param WP_Block $instance      The block instance, which knows its term.
+	 * @return string Markup, with the link marked when its term is the current one.
+	 */
+	function plastc_mark_current_term( $block_content, $block, $instance ) {
+		$term = get_queried_object();
+		if ( ! $term instanceof WP_Term || (int) ( $instance->context['termId'] ?? 0 ) !== $term->term_id ) {
+			return $block_content;
+		}
+
+		$tags = new WP_HTML_Tag_Processor( $block_content );
+		if ( $tags->next_tag( 'a' ) ) {
+			$tags->set_attribute( 'aria-current', 'page' );
+		}
+
+		return $tags->get_updated_html();
+	}
+endif;
+add_filter( 'render_block_core/term-name', 'plastc_mark_current_term', 10, 3 );
+
 if ( ! function_exists( 'plastc_make_table_scrollable_by_keyboard' ) ) :
 	/**
 	 * Lets the keyboard reach a table that scrolls sideways.

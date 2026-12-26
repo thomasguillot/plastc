@@ -1829,12 +1829,12 @@ main:has(> .plastc-page-content > :last-child:not([style*="padding-bottom"], [st
 	margin: 0;
 }
 
-.plastc-channels .wp-block-categories {
+.plastc-channels :is(.wp-block-terms-query, .wp-block-term-template) {
 	display: contents;
 	list-style: none;
 }
 
-.plastc-channels .wp-block-categories > li {
+.plastc-channels :is(.wp-block-term, .wp-block-term-name) {
 	margin: 0;
 }
 

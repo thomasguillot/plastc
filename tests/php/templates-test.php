@@ -170,6 +170,24 @@ class Plastc_Templates_Test extends WP_UnitTestCase {
 	}
 
 	/**
+	 * An old blog can have hundreds of categories, and they come before the posts.
+	 */
+	public function test_archives_link_the_ten_most_used_categories_and_mark_the_current_one() {
+		$categories = array();
+		for ( $count = 1; $count <= 11; $count++ ) {
+			$categories[ $count ] = self::factory()->category->create( array( 'name' => "Used $count times" ) );
+			self::factory()->post->create_many( $count, array( 'post_category' => array( $categories[ $count ] ) ) );
+		}
+		$this->go_to( get_term_link( $categories[9] ) );
+
+		$html = do_blocks( '<!-- wp:pattern {"slug":"plastc/hidden-archive"} /-->' );
+		$row  = substr( $html, 0, strpos( $html, 'wp-block-post-template' ) );
+		preg_match_all( '#<a [^>]*>Used (\d+) times#', $row, $listed );
+		$this->assertSame( array( '11', '10', '9', '8', '7', '6', '5', '4', '3', '2' ), $listed[1] );
+		$this->assertSame( array( '9' ), preg_match_all( '#aria-current="page"[^>]*>Used (\d+) times#', $row, $current ) ? $current[1] : array() );
+	}
+
+	/**
 	 * Without WooCommerce the cart template would show an empty page.
 	 *
 	 * @group no-shop

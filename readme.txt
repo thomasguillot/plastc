@@ -34,7 +34,7 @@ In a Timeline list, put the time of an entry in italics to set it on its own lin
 == Layouts ==
 
 * The posts page opens with the newest post in a large panel. The others follow as a log: the date in a readout, the category, the title, a line of text, the author and the picture. Archives and search results use the same log.
-* The categories are a row of keys above the log, next to a search field.
+* The ten most used categories are a row of keys above the log, next to a search field.
 * An article opens with a wide panel: a label strip with the date, the author, the reading time and the category, then the title beside the picture. The text is a narrow column, and two large keys lead to the posts before and after it.
 * The menu folds into a round key at 781 pixels wide and below. With WooCommerce active the header also holds the cart and account keys, and the menu folds at 1023 pixels and below.
 
