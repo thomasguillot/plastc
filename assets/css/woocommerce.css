@@ -51,7 +51,7 @@ body :is(
 	.wc-block-product-filters__apply
 ):not(:disabled, .disabled, [aria-disabled="true"]),
 body :is(#add_payment_method, #order_review) #place_order:not(:disabled, .disabled, [aria-disabled="true"]) {
-	--btn-shadow-hover: var(--k-colour-raised-hover);
+	--btn-shadow-hover: var(--k-color-raised-hover);
 	background: var(--k-tint);
 	box-shadow: var(--wp--custom--shadow--color-raised);
 	color: var(--k-signal-ink);
@@ -98,7 +98,7 @@ body :is(#add_payment_method, #order_review) #place_order:not(:disabled, .disabl
 		.wc-block-product-filters__apply
 	):not(:disabled, .disabled, [aria-disabled="true"]):hover:not(:active),
 	body :is(#add_payment_method, #order_review) #place_order:not(:disabled, .disabled, [aria-disabled="true"]):hover:not(:active) {
-		box-shadow: var(--k-colour-raised-hover);
+		box-shadow: var(--k-color-raised-hover);
 		opacity: 1;
 	}
 
@@ -4936,7 +4936,7 @@ body .plastc-shop-hero .wc-block-product:has(.wp-block-post-title a:focus-visibl
 }
 
 body .plastc-shop-hero .wc-block-components-product-button .wp-block-button__link {
-	--btn-shadow-hover: var(--k-colour-raised-hover);
+	--btn-shadow-hover: var(--k-color-raised-hover);
 	min-height: 50px;
 	background: var(--k-tint);
 	box-shadow: var(--wp--custom--shadow--color-raised);
