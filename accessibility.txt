@@ -30,12 +30,12 @@ Results:
 * Text contrast: every pair is 4.5:1 or more in both styles. The lowest are placeholder text in a field in the Light style (4.91:1), white on the Go button (5.26:1) and white on the Signal button (5.29:1).
 * Focus indicators: 10:1 or more against every surface in both styles.
 * Keyboard: the skip link is the first stop and lands on the main region in every template. Every stop has a visible indicator and none is covered. No trap, other than the open menu, which holds focus until it is closed, as a modal dialog should.
-* Small-screen menu: Enter and Space open it; it is announced as a modal dialog named "Menu"; focus moves to the first link inside; Tab cycles through the site title, the close button, the menu links, the search field and its button; Escape and the close button close it and return focus to the key that opened it.
-* One h1 per view and no skipped heading level in the templates and patterns. The front page template prints no title, so the h1 of a static front page comes from its content. Header, main, footer, navigation and search landmarks are present, and repeated ones have distinct names.
+* Small-screen menu: Enter and Space open it; it is announced as a modal dialog named "Menu"; focus moves to the first link inside; Tab cycles through the site title, the close button, the menu links, the search field and its button; Escape and the close button close it and return focus to the button that opened it.
+* One h1 per view and no skipped heading level in the templates and patterns. The front page template and the template "Page, no title" print no title, so the h1 comes from the content: the two hero patterns and the store home page pattern bring one. On a page that shows its title they add a second h1, so set their heading to level 2 there. Header, main, footer, navigation and search landmarks are present, and repeated ones have distinct names.
 * No horizontal scrolling at 640 or 320 wide, except inside a table that is wider than the screen, which scrolls on its own and can be reached and scrolled with the keyboard. No clipped text with the text spacing overrides.
 * axe-core reports no target smaller than 24 by 24 CSS pixels that is not excused by its spacing.
 * With reduced motion, presses change light but do not move, and the menu fades in without sliding. Without it, a press moves a part by one pixel.
-* In forced colors every control, panel, well, LCD and field has an edge, focus is drawn as an outline, and the status lamps keep their color.
+* In forced colors every control, panel, well, LCD and field has an edge, focus is drawn as an outline, and the colored dots beside a status keep their color.
 
 Shop screens, tested separately with WooCommerce 11.4.1 active, with axe-core 4.11.3 (the same rule tags) and headless Chromium:
 
@@ -49,13 +49,17 @@ Shop screens, tested separately with WooCommerce 11.4.1 active, with axe-core 4.
 Page layouts, tested after the catalog, the product page, the blog list and the single post were laid out again, on the demo site with WooCommerce 11.4.1, with axe-core and headless Chromium:
 
 * axe-core on the catalog, a product category, two products, product search results, the blog list, a post, a category archive, search results, three pages and the 404 page, in both styles at 1280 and 390 wide. One WCAG rule fails, "aria-prohibited-attr", on the stars of the rating filter while its popover is open: that markup is WooCommerce's. The best-practice rule "heading-order" fails on one page of the demo content, not in a template.
-* The product filters with the keyboard. Each category is a checkbox drawn as a key. The other keys are buttons that open a native popover: Enter opens it, the browser reports it as expanded, Tab goes to the first control inside, and Escape closes it and returns the focus to the key. The focus stays where it was after a filter is applied. The chosen filters are listed with a remove button each and a Clear all button.
+* The product filters with the keyboard. Each category is a checkbox drawn as a button. The other buttons open a native popover: Enter opens it, the browser reports it as expanded, Tab goes to the first control inside, and Escape closes it and returns the focus to the button. The focus stays where it was after a filter is applied. The chosen filters are listed with a remove button each and a Clear all button.
 * Removing a filter from that list, or clearing all of them, takes the focused button off the page, and the focus goes back to the start of the page. That is how WooCommerce's blocks work.
 * Filtering by category, price, color, power, rating and stock; sorting; the next page of products; the filters overlay at 390 wide; choosing a variation, adding it to the cart and placing an order.
 * Tabbing through the filters, the product page and the blog list: every stop has a visible focus indicator. In the product gallery the thumbnails are reached before the picture, although they are placed after it.
 * Each row of the blog list is one large target for its post, and the category in it stays a separate link.
 * Contrast of the new text pairs, computed from the token values: 6.5:1 or more in both styles.
 * Horizontal scrolling at fourteen widths from 320 to 1440 on fourteen pages: none.
+
+Later changes, tested on a WordPress 7.2 install with WooCommerce 11.4.1, with axe-core 4.14.1 (the same rule tags) and headless Chromium:
+
+* axe-core on the template "Page, no title", the Style guide, notices and categories patterns, posts with and without an excerpt, a product without a summary, the blog list, the catalog, and both searches without results, in both styles at 1280 and 390 wide. Two rules fail, "list" on the Navigation block without a menu and "heading-order" on the "Leave a Reply" heading of a post without comments. Both are WordPress's markup.
 
 == Known Limitations ==
 
@@ -64,9 +68,9 @@ Page layouts, tested after the catalog, the product page, the blog list and the 
 * No screen reader testing. Announcements, reading order and the wording of names were not checked by ear.
 * The checks above were run in Chromium only; submenus were also tested in WebKit and Firefox. Forced colors was emulated, not tested on Windows High Contrast.
 * Submenus were tested with a scripted keyboard only, in the Dark style, with one submenu inside another: inline at 1280 and 1024 wide, and inside the small-screen menu at 781, 390 and 320 wide. Inline submenus open with Enter and close with Escape, which returns the focus. In the small-screen menu they are always open and Tab goes through them. Submenus were not checked with axe-core, for contrast or in the Light style.
-* The edge of a text field is below 3:1 against the housing: between 2.0:1 and 2.6:1 in the Light style and about 1.4:1 in the Dark style. A field is also marked by its recess, its darker fill, its label and its placeholder, but a visitor who cannot see low contrast may not see where it begins. The colors are those of the Plastc library and were left as they are.
-* Two lamps are below 3:1 against the housing: the warn lamp in the Light style (1.94:1) and the signal lamp in the Dark style (2.42:1). Each sits beside a word that says the same thing.
-* Seams between planes are low-contrast by design and carry no information of their own.
+* The edge of a text field is below 3:1 against the page background: between 2.0:1 and 2.6:1 in the Light style and about 1.4:1 in the Dark style. A field is also marked by its inner shadow, its darker fill, its label and its placeholder, but a visitor who cannot see low contrast may not see where it begins.
+* Two of the colored dots beside a status are below 3:1 against the page background: the amber one in the Light style (1.94:1) and the orange one in the Dark style (2.42:1). Each sits beside a word that says the same thing.
+* The fine lines between sections are low-contrast by design and carry no information of their own.
 * The comment form's "Leave a Reply" heading is an h3 printed by WordPress.
 * Content written in the editor can break any of the above: heading levels, link text, alternative text and colors chosen per block are the author's.
 
@@ -83,7 +87,7 @@ WordPress provides the styles for this class to block themes. Enter `screen-read
 * Links in text are underlined.
 * Named landmarks for the two navigation regions and for every search form.
 * Text contrast of 4.5:1 or more in both styles.
-* Status is never a color alone: every lamp sits beside a word, and the compare table says Yes and No.
+* Status is never a color alone: every colored dot sits beside a word, and the compare table says Yes and No.
 * Presses and the menu's slide only run when the visitor has not asked for reduced motion.
 * Real edges in forced-colors mode, where the shadows that normally draw them are not painted.
 * A table that is wider than the screen scrolls inside its own box, which the keyboard can reach.
@@ -94,4 +98,4 @@ For help with accessibility in this theme, contact the author through the theme'
 
 == Where to Report Issues ==
 
-Please report accessibility issues in the theme's support forum on WordPress.org, or in the theme's repository.
+Please report accessibility issues in the theme's support forum on WordPress.org.

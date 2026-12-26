@@ -1,6 +1,8 @@
 # Plastc
 
-The WordPress block theme of the [Plastc](https://github.com/thomasguillot/plastc-tailwind) library: a warm housing, raised parts you press, recessed parts that hold input, and planes separated by a molded seam. Light by default, with a Dark style. No build step: the folder is the theme.
+A WordPress block theme with a soft, molded plastic look for blogs and WooCommerce shops. Buttons are raised and go down when pressed, fields and readouts are set into the page, and fine molded lines divide the sections. Light by default, with a Dark style. No build step: the folder is the theme.
+
+The look comes from [Plastc](https://github.com/thomasguillot/plastc-tailwind), a CSS library. The parts of the library that need JavaScript or have no block to sit on are left out: menus, dialogs, tabs, comboboxes, the calendar, toasts, and the light and dark switch.
 
 ## Install
 
@@ -43,7 +45,7 @@ Shadows are built from a light at the top left. Colors come from the `theme.json
 
 ### Button colors
 
-The theme's own buttons are the opaque gradients of the Plastc library. A color chosen on a button, in Styles or in a child theme's `theme.json` gets translucent light and shade on top instead (`--k-shade` in `style.css`). `plastc_enqueue_button_colors()` in `functions.php` finds these buttons and prints the rule that gives it to them. The main shop buttons follow the background and text colors of the Signal style. In the editors every button gets the translucent light, so a color shows before it is saved. Two choices in Styles do not show: a hover color alone for the buttons in a Group, and a color set only for phones or tablets.
+The theme's own buttons are the opaque gradients of the Plastc library. A color chosen on a button, in Styles or in a child theme's `theme.json` gets translucent light and shade on top instead (`--k-shade` in `style.css`). `plastc_enqueue_button_colors()` in `functions.php` finds these buttons and prints the rule that gives it to them. A color for all buttons leaves Signal, Go, Quiet and Danger as they are, because each has a fill of its own; Danger needs it so that its red text stays readable. The main shop buttons follow the background and text colors of the Signal style. In the editors every button gets the translucent light, so a color shows before it is saved. Two choices in Styles do not show: a hover color alone for the buttons in a Group, and a color set only for phones or tablets.
 
 When you change the background color of buttons, check their text color too: it is in the same panel, and the theme does not adjust it for you.
 
@@ -60,6 +62,10 @@ The pages are laid out like the front of a device, not like a web app. The parts
 | Log | Posts page, archives, search results and the posts under an article | `hidden-post-log`, `hidden-post-row` |
 | Cover | The top of an article, with its label strip | `hidden-single` |
 | Receipt | Order summary in the cart and checkout, and the totals of an order | `assets/css/woocommerce-checkout.css` |
+
+An article and a product show a lead under the title only when they have an excerpt of their own: `plastc_hide_generated_lead()` leaves out the one WordPress would make from the first words of the text. It looks for the class `plastc-lead` on the Excerpt block.
+
+The front page and the custom template `page-no-title` print no title. The hero patterns (`hero-readout`, `shop-hero` and `shop-home`) bring the h1.
 
 On the first page of the blog, the newest post becomes a large panel. That is CSS only: every post in the log has the same markup.
 
@@ -94,7 +100,7 @@ The token values come from `plastc.css` in the Plastc library. When the library 
 
 `bin/`, `demo/`, `tests/`, the settings of the tools and this file are for development; `.distignore` lists what to leave out of a release zip.
 
-`screenshot.png` (1200×900) is the picture WordPress and the WordPress.org theme directory show for the theme. It is a capture of the theme's own patterns in its default style; retake it when the design changes.
+`screenshot.png` (1200×900) is the picture WordPress and the WordPress.org theme directory show for the theme. It shows the theme's patterns in the default style, with the text and logo of the demo site; retake it when the design changes.
 
 ## Development
 
