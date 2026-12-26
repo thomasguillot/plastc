@@ -448,10 +448,11 @@ add_filter( 'frontpage_template_hierarchy', 'plastc_front_page_template_hierarch
 
 if ( ! function_exists( 'plastc_register_block_bindings' ) ) :
 	/**
-	 * Registers the source that gives the blog heading the name of the posts page.
+	 * Registers the sources of the blog heading and of the text of an empty log.
 	 *
-	 * No core block or binding prints that title, and a bound value stays
-	 * current after the template is saved in the Site Editor.
+	 * No core block or binding prints the title of the posts page, and the blog,
+	 * archives and search share one log. A bound value stays current after the
+	 * template is saved in the Site Editor.
 	 *
 	 * @since Plastc 1.0.0
 	 *
@@ -463,6 +464,13 @@ if ( ! function_exists( 'plastc_register_block_bindings' ) ) :
 			array(
 				'label'              => __( 'Posts page title', 'plastc' ),
 				'get_value_callback' => 'plastc_get_posts_page_title',
+			)
+		);
+		register_block_bindings_source(
+			'plastc/empty-log-text',
+			array(
+				'label'              => __( 'Text of an empty list of posts', 'plastc' ),
+				'get_value_callback' => 'plastc_get_empty_log_text',
 			)
 		);
 	}
@@ -531,6 +539,19 @@ if ( ! function_exists( 'plastc_hide_shop_templates' ) ) :
 				}
 			)
 		);
+	}
+endif;
+
+if ( ! function_exists( 'plastc_get_empty_log_text' ) ) :
+	/**
+	 * Returns what to do about a search without results.
+	 *
+	 * @since Plastc 1.0.0
+	 *
+	 * @return string|null The text, or null to keep the block's own on other pages.
+	 */
+	function plastc_get_empty_log_text() {
+		return is_search() ? esc_html__( 'Nothing matched. Try other words.', 'plastc' ) : null;
 	}
 endif;
 

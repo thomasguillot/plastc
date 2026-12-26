@@ -216,6 +216,24 @@ class Plastc_Templates_Test extends WP_UnitTestCase {
 	}
 
 	/**
+	 * Search and archives share one log, and only a search has words to change.
+	 */
+	public function test_only_an_empty_search_suggests_other_words() {
+		$category = self::factory()->category->create();
+		$log      = '<!-- wp:pattern {"slug":"plastc/hidden-post-log"} /-->';
+
+		$this->go_to( get_term_link( $category ) );
+		$archive = do_blocks( $log );
+		$this->assertStringContainsString( 'There are no posts here yet.', $archive );
+		$this->assertStringNotContainsString( 'Try other words', $archive );
+
+		$this->go_to( home_url( '/?s=zzzz' ) );
+		$search = do_blocks( $log );
+		$this->assertStringContainsString( 'Nothing matched. Try other words.', $search );
+		$this->assertStringNotContainsString( 'no posts here yet', $search );
+	}
+
+	/**
 	 * WordPress makes an excerpt from the first words of a post, and an article
 	 * would open with the same sentence twice. A list does not show the content.
 	 */

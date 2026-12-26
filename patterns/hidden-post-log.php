@@ -35,8 +35,8 @@
 <p><strong><?php esc_html_e( 'Nothing to show', 'plastc' ); ?></strong></p>
 <!-- /wp:paragraph -->
 
-<!-- wp:paragraph -->
-<p><?php esc_html_e( 'Nothing matched. Try other words.', 'plastc' ); ?></p>
+<!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"plastc/empty-log-text"}}}} -->
+<p><?php esc_html_e( 'There are no posts here yet.', 'plastc' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 <!-- /wp:query-no-results --></div>
