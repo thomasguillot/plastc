@@ -1,8 +1,3 @@
-/**
- * Shared parts for the demo images. Colors and shadow recipes are the ones of
- * the Plastc library; --d scales a shadow with the size of the part it is on.
- */
-
 @font-face {
 	font-family: Geist;
 	font-weight: 100 900;

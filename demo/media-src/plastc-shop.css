@@ -1,9 +1,3 @@
-/**
- * The square stage and the extra parts of the shop images, on top of
- * plastc-parts.css. Draw a product once in .product; a detail view is the
- * same product, enlarged with --zoom and moved with --px and --py.
- */
-
 html,
 body {
 	width: 800px;

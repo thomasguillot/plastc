@@ -1,5 +1,3 @@
-/* The shop: WooCommerce blocks and pages, in the depth grammar described at the top of style.css. */
-
 :root {
 	--k-latched:
 		inset 0 3px 8px rgb(var(--k-sh) / calc(0.42 * var(--k-sh-a))),
