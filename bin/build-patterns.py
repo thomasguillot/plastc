@@ -195,9 +195,9 @@ def call_panel():
 
 
 def notice():
-    return pattern("notice", "Notices", "Two alerts: something to know, and something that went wrong.", section([
+    return pattern("notice", "Notices", "Two alerts: good news, and something that went wrong.", section([
         group([
-            group([paragraph("<strong>%s</strong>" % translated("The studio is closed on the first Monday of each month"), raw=True), paragraph("Shelves booked for that day are fired on the Tuesday.")], "is-style-alert"),
+            group([paragraph("<strong>%s</strong>" % translated("Kiln 2 is back in service"), raw=True), paragraph("You can book its shelves again from Thursday.")], "is-style-alert"),
             group([paragraph("<strong>%s</strong>" % translated("Kiln 3 stopped during its last firing"), raw=True), paragraph("The pieces are safe. We will fire them again this week, at no charge.")], "is-style-alert-danger"),
         ], gap="var:preset|spacing|40", layout={"type": "constrained"}),
     ], pad="var:preset|spacing|60"), "alert, notice, banner")

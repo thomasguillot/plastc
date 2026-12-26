@@ -4,7 +4,7 @@
  * Slug: plastc/notice
  * Categories: plastc
  * Keywords: alert, notice, banner
- * Description: Two alerts: something to know, and something that went wrong.
+ * Description: Two alerts: good news, and something that went wrong.
  *
  * @package Plastc
  * @since Plastc 1.0.0
@@ -15,11 +15,11 @@
 <div class="wp-block-group alignwide" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)"><!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|40"}},"layout":{"type":"constrained"}} -->
 <div class="wp-block-group"><!-- wp:group {"className":"is-style-alert","layout":{"type":"default"}} -->
 <div class="wp-block-group is-style-alert"><!-- wp:paragraph -->
-<p><strong><?php esc_html_e( 'The studio is closed on the first Monday of each month', 'plastc' ); ?></strong></p>
+<p><strong><?php esc_html_e( 'Kiln 2 is back in service', 'plastc' ); ?></strong></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p><?php esc_html_e( 'Shelves booked for that day are fired on the Tuesday.', 'plastc' ); ?></p>
+<p><?php esc_html_e( 'You can book its shelves again from Thursday.', 'plastc' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
