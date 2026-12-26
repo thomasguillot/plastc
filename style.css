@@ -1932,6 +1932,11 @@ main:has(> .plastc-page-content > :last-child:not([style*="padding-bottom"], [st
 	margin: 0;
 }
 
+.plastc-log-date a {
+	font-weight: inherit;
+	text-decoration: none;
+}
+
 .plastc-log-date > :first-child {
 	font-size: 18px;
 	font-weight: 600;
