@@ -214,6 +214,25 @@ if ( ! function_exists( 'plastc_page_list_without_utility_pages' ) ) :
 endif;
 add_filter( 'register_block_type_args', 'plastc_page_list_without_utility_pages', 10, 2 );
 
+if ( ! function_exists( 'plastc_shop_front_page_template_hierarchy' ) ) :
+	/**
+	 * Shows the catalog when the shop page is the static front page.
+	 *
+	 * @since Plastc 1.0.0
+	 *
+	 * @param string[] $templates Template file names, by priority.
+	 * @return string[] Template file names.
+	 */
+	function plastc_shop_front_page_template_hierarchy( $templates ) {
+		if ( is_shop() ) {
+			array_unshift( $templates, 'archive-product.php' );
+		}
+
+		return $templates;
+	}
+endif;
+add_filter( 'frontpage_template_hierarchy', 'plastc_shop_front_page_template_hierarchy' );
+
 if ( ! function_exists( 'plastc_account_dashboard' ) ) :
 	/**
 	 * Opens the account dashboard with a readout of the customer's orders.
