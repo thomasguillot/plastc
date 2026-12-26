@@ -12,9 +12,9 @@
 ?>
 <!-- wp:group {"className":"plastc-log-row","layout":{"type":"default"}} -->
 <div class="wp-block-group plastc-log-row"><!-- wp:group {"className":"is-style-lcd plastc-log-date","layout":{"type":"default"}} -->
-<div class="wp-block-group is-style-lcd plastc-log-date"><!-- wp:post-date {"format":"<?php echo esc_attr_x( 'M j', 'Date format of the day in a log of posts', 'plastc' ); ?>"} /-->
+<div class="wp-block-group is-style-lcd plastc-log-date"><!-- wp:post-date <?php /* translators: PHP date format. */ echo serialize_block_attributes( array( 'format' => _x( 'M j', 'Date format of the day in a log of posts', 'plastc' ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escapes its JSON for a block comment. ?> /-->
 
-<!-- wp:post-date {"format":"<?php echo esc_attr_x( 'Y', 'Date format of the year in a log of posts', 'plastc' ); ?>"} /--></div>
+<!-- wp:post-date <?php /* translators: PHP date format. */ echo serialize_block_attributes( array( 'format' => _x( 'Y', 'Date format of the year in a log of posts', 'plastc' ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escapes its JSON for a block comment. ?> /--></div>
 <!-- /wp:group -->
 
 <!-- wp:group {"className":"plastc-log-entry","layout":{"type":"default"}} -->
