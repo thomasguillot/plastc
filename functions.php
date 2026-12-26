@@ -49,17 +49,12 @@ if ( ! function_exists( 'plastc_enqueue_styles' ) ) :
 	 * @return void
 	 */
 	function plastc_enqueue_styles() {
-		wp_register_style(
+		wp_enqueue_style(
 			'plastc-style',
 			get_parent_theme_file_uri( 'style.css' ),
 			array(),
 			plastc_asset_version( 'style.css' )
 		);
-
-		// Let WordPress inline the stylesheet, so it is not a render-blocking request.
-		wp_style_add_data( 'plastc-style', 'path', get_parent_theme_file_path( 'style.css' ) );
-
-		wp_enqueue_style( 'plastc-style' );
 	}
 endif;
 add_action( 'wp_enqueue_scripts', 'plastc_enqueue_styles' );
