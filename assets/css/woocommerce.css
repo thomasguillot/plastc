@@ -436,7 +436,7 @@ body :is(.wc-block-product-template > .wc-block-product, .wc-block-grid__product
 	gap: var(--wp--preset--spacing--20);
 	float: none;
 	box-sizing: border-box;
-	width: auto;
+	width: auto !important;
 	max-width: none;
 	margin: 0;
 	padding: 12px;
