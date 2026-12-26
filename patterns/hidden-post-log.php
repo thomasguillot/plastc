@@ -30,13 +30,13 @@
 <!-- /wp:group -->
 
 <!-- wp:query-no-results -->
-<!-- wp:group {"className":"is-style-alert","layout":{"type":"default"}} -->
-<div class="wp-block-group is-style-alert"><!-- wp:paragraph -->
+<!-- wp:group {"className":"is-style-panel","style":{"spacing":{"blockGap":"var:preset|spacing|10"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group is-style-panel"><!-- wp:paragraph -->
 <p><strong><?php esc_html_e( 'Nothing to show', 'plastc' ); ?></strong></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p><?php esc_html_e( 'No post matched. Try other words, or come back later.', 'plastc' ); ?></p>
+<p><?php esc_html_e( 'Nothing matched. Try other words.', 'plastc' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 <!-- /wp:query-no-results --></div>

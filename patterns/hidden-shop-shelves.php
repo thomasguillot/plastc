@@ -28,8 +28,8 @@
 <!-- /wp:query-pagination -->
 
 <!-- wp:woocommerce/product-collection-no-results -->
-<!-- wp:group {"className":"is-style-alert","layout":{"type":"default"}} -->
-<div class="wp-block-group is-style-alert"><!-- wp:paragraph -->
+<!-- wp:group {"className":"is-style-panel","style":{"spacing":{"blockGap":"var:preset|spacing|10"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group is-style-panel"><!-- wp:paragraph -->
 <p><strong><?php esc_html_e( 'No products here', 'plastc' ); ?></strong></p>
 <!-- /wp:paragraph -->
 

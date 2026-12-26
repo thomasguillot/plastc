@@ -37,7 +37,7 @@
 <!-- /wp:terms-query --></nav>
 <!-- /wp:group -->
 
-<!-- wp:search {"label":<?php echo serialize_block_attributes( __( 'Search posts', 'plastc' ) ); ?>,"showLabel":false,"placeholder":<?php echo serialize_block_attributes( __( 'Search posts', 'plastc' ) ); ?>,"width":288,"widthUnit":"px","buttonText":<?php echo serialize_block_attributes( __( 'Search', 'plastc' ) ); ?>,"buttonPosition":"button-inside"} /--></div>
+<!-- wp:search {"label":<?php echo serialize_block_attributes( __( 'Search', 'plastc' ) ); ?>,"showLabel":false,"placeholder":<?php echo serialize_block_attributes( __( 'Search', 'plastc' ) ); ?>,"width":288,"widthUnit":"px","buttonText":<?php echo serialize_block_attributes( __( 'Search', 'plastc' ) ); ?>,"buttonPosition":"button-inside"} /--></div>
 <!-- /wp:group --></div>
 <!-- /wp:group -->
 
