@@ -13,21 +13,6 @@ Text Domain: plastc
 Tags: one-column, grid-layout, custom-colors, custom-logo, custom-menu, editor-style, featured-images, full-site-editing, block-patterns, block-styles, style-variations, wide-blocks, threaded-comments, translation-ready, rtl-language-support, blog, e-commerce
 */
 
-/*
- * Depth grammar (the whole theme follows it, as the Plastc library does):
- *   plane    the housing and every layout container. Flush. Separated by a
- *            molded seam (hairline + highlight lip), never by shadow.
- *   raised   only parts you press: buttons, keys.
- *   recessed only parts that hold input or output: fields, wells, readouts.
- *   float    only overlays: submenus.
- *
- * Shadows are built from physical light, top-left. Colors come from the
- * theme.json palette and the --wp--custom--k--* tokens, so the Dark style
- * only has to swap data.
- */
-
-/* ------------------------------------------------------------------ tokens */
-
 :root {
 	color-scheme: var(--wp--custom--color-scheme);
 
@@ -80,8 +65,6 @@ Tags: one-column, grid-layout, custom-colors, custom-logo, custom-menu, editor-s
 	--k-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
 }
 
-/* -------------------------------------------------------------------- base */
-
 body {
 	-webkit-font-smoothing: antialiased;
 	-moz-osx-font-smoothing: grayscale;
@@ -98,7 +81,6 @@ h2,
 h3,
 h4 {
 	text-wrap: balance;
-	/* A long single word breaks instead of pushing the page sideways when zoomed in. */
 	overflow-wrap: break-word;
 }
 
@@ -106,13 +88,6 @@ h4 {
 	background: color-mix(in oklab, var(--k-ink) 22%, transparent);
 	color: var(--k-ink);
 }
-
-/*
- * Focus ring. Links, buttons, text fields and selects take theirs from
- * theme.json, where it can be edited; these two rules carry the same ring to
- * everything theme.json has no element for (summary, checkboxes, the menu
- * controls, a scrolling table), at a specificity theme.json can outrank.
- */
 
 :where(:focus-visible) {
 	outline: 2px solid var(--k-focus);
@@ -134,8 +109,6 @@ a {
 	text-decoration-thickness: 1px;
 	border-radius: 3px;
 }
-
-/* A text link thickens or gains its underline under the pointer, and sinks while pressed. */
 
 @media (hover: hover) and (pointer: fine) {
 	a:where(:not(.wp-element-button)):hover {
@@ -174,10 +147,6 @@ strong,
 b {
 	font-weight: 700;
 }
-
-/* ------------------------------------------------------------------ raised */
-
-/* btn: the default button. A cast part with a body, that goes down when pressed. */
 
 .wp-element-button,
 .wp-block-button__link {
@@ -218,7 +187,6 @@ b {
 	scale: 0.985;
 }
 
-/* Presses keep their change of light, but drop the movement. */
 @media (prefers-reduced-motion: reduce) {
 	.wp-element-button,
 	.wp-block-button__link {
@@ -232,8 +200,6 @@ b {
 	}
 }
 
-/* btn-signal: the one primary action. Also every form's submit. */
-
 .wp-block-button.is-style-signal > .wp-block-button__link,
 .wp-block-post-comments-form input[type="submit"] {
 	--btn-shadow-hover: var(--k-color-raised-hover);
@@ -244,8 +210,6 @@ b {
 	background: linear-gradient(180deg, var(--k-signal-up), var(--k-signal) 75%);
 }
 
-/* btn-go: confirm, complete. */
-
 .wp-block-button.is-style-go > .wp-block-button__link {
 	--btn-shadow-hover: var(--k-color-raised-hover);
 }
@@ -253,8 +217,6 @@ b {
 .wp-block-button.is-style-go > .wp-block-button__link:where(:not(:active, .has-background)) {
 	background: linear-gradient(180deg, var(--k-go-up), var(--k-go) 75%);
 }
-
-/* btn-quiet: no body until the pointer finds it. */
 
 .wp-block-button.is-style-quiet > .wp-block-button__link {
 	--btn-shadow-hover: var(--k-seam-line);
@@ -267,8 +229,6 @@ b {
 		border-color: var(--k-seam);
 	}
 }
-
-/* kbd: a small raised key, inline. */
 
 kbd {
 	display: inline-grid;
@@ -286,10 +246,6 @@ kbd {
 		0 1px 0 1px rgb(var(--k-sh) / calc(0.05 * var(--k-sh-a)));
 	vertical-align: middle;
 }
-
-/* ---------------------------------------------------------------- recessed */
-
-/* field: inputs sit in the housing. Their look is in theme.json; this is the rest. */
 
 textarea {
 	box-sizing: border-box;
@@ -342,8 +298,6 @@ input[type="search"]::-webkit-search-cancel-button {
 	mask: var(--k-clear) center / contain no-repeat;
 	cursor: pointer;
 }
-
-/* input-group: the button lives inside the recess. */
 
 .wp-block-search.wp-block-search__button-inside .wp-block-search__inside-wrapper {
 	align-items: center;
@@ -443,8 +397,6 @@ input[type="search"]::-webkit-search-cancel-button {
 	}
 }
 
-/* well: a recessed tray for a group of things. */
-
 .wp-block-group.is-style-well,
 .wp-block-column.is-style-well {
 	padding: var(--wp--preset--spacing--40);
@@ -452,8 +404,6 @@ input[type="search"]::-webkit-search-cancel-button {
 	background: var(--k-housing-down);
 	box-shadow: var(--k-recessed);
 }
-
-/* lcd: readouts for key figures. Mono, tinted, behind glass. */
 
 .wp-block-group.is-style-lcd,
 .wp-block-column.is-style-lcd {
@@ -494,8 +444,6 @@ input[type="search"]::-webkit-search-cancel-button {
 	font-weight: 600;
 }
 
-/* code */
-
 .wp-block-code {
 	overflow-x: auto;
 }
@@ -520,10 +468,6 @@ input[type="search"]::-webkit-search-cancel-button {
 	box-shadow: inset 0 0 0 1px var(--k-seam);
 }
 
-/* ------------------------------------------------------------------ planes */
-
-/* panel: a plane with its own seam. Never a drop shadow. */
-
 .wp-block-group.is-style-panel,
 .wp-block-column.is-style-panel,
 .wp-block-group.is-style-panel-featured,
@@ -535,8 +479,6 @@ input[type="search"]::-webkit-search-cancel-button {
 	box-shadow: var(--k-seam-line);
 	box-sizing: border-box;
 }
-
-/* plan[data-featured]: the recommended choice gets an ink parting line. */
 
 .wp-block-group.is-style-panel-featured,
 .wp-block-column.is-style-panel-featured {
@@ -557,8 +499,6 @@ input[type="search"]::-webkit-search-cancel-button {
 .wp-block-column:is(.is-style-panel, .is-style-panel-featured) > .wp-block-buttons:last-child {
 	margin-top: auto;
 }
-
-/* alert: a plane with a lamp, for something the reader should notice. */
 
 .wp-block-group:is(.is-style-alert, .is-style-alert-danger) {
 	position: relative;
@@ -598,8 +538,6 @@ input[type="search"]::-webkit-search-cancel-button {
 	--lamp: var(--k-lamp-danger);
 }
 
-/* seam: rules and dividers are a parting line with a lit lower lip. */
-
 .wp-block-separator {
 	height: 1px;
 	border: 0;
@@ -625,7 +563,6 @@ input[type="search"]::-webkit-search-cancel-button {
 	box-shadow: inset 1px 0 0 rgb(var(--k-hl) / calc(0.6 * var(--k-hl-a)));
 }
 
-/* The seam follows the reading direction. Its lit lip stays on the right of it: the light does not move. */
 [dir="rtl"] .wp-block-quote {
 	box-shadow: 1px 0 0 rgb(var(--k-hl) / calc(0.6 * var(--k-hl-a)));
 }
@@ -637,8 +574,6 @@ input[type="search"]::-webkit-search-cancel-button {
 .wp-block-quote cite {
 	display: block;
 }
-
-/* quotes: a row of customer quotes, parted by seams. */
 
 .wp-block-columns.is-style-seams {
 	gap: 0;
@@ -675,8 +610,6 @@ input[type="search"]::-webkit-search-cancel-button {
 	}
 }
 
-/* bays: choices side by side in one panel, parted by seams. */
-
 .wp-block-columns.is-style-bays {
 	gap: 0;
 	border: 1px solid var(--k-seam);
@@ -710,8 +643,6 @@ input[type="search"]::-webkit-search-cancel-button {
 	}
 }
 
-/* quote: the testimonial itself. */
-
 .wp-block-quote.is-style-testimonial {
 	display: flex;
 	flex: 1;
@@ -738,10 +669,6 @@ input[type="search"]::-webkit-search-cancel-button {
 	line-height: 1.35;
 	color: var(--k-ink);
 }
-
-/* ------------------------------------------------------------------ labels */
-
-/* badge: bold text behind a status lamp. */
 
 p[class*="is-style-badge"] {
 	--lamp: var(--k-ink-3);
@@ -789,8 +716,6 @@ p.is-style-badge-signal {
 .is-layout-constrained > p.is-style-tag.has-text-align-center {
 	margin-inline: auto !important;
 }
-
-/* tag: a flush molded label with a seam. */
 
 p.is-style-tag,
 .wp-block-post-terms.is-style-tags a {
@@ -852,8 +777,6 @@ p.is-style-tag a:active {
 	display: none;
 }
 
-/* engraved: small capitals pressed into the housing. */
-
 .is-style-engraved {
 	font-size: 11px;
 	font-weight: 700;
@@ -863,8 +786,6 @@ p.is-style-tag a:active {
 	color: var(--k-ink-2);
 }
 
-/* display: the tight, heavy headline. */
-
 .wp-block-heading.is-style-display,
 .wp-block-post-title.is-style-display,
 .wp-block-query-title.is-style-display {
@@ -873,16 +794,10 @@ p.is-style-tag a:active {
 	letter-spacing: -0.04em;
 }
 
-/* hint: the line under a field or a figure. */
-
 p.is-style-hint {
 	font-size: 13px;
 	color: var(--k-ink-2);
 }
-
-/* ------------------------------------------------------------------- lists */
-
-/* check-list */
 
 .wp-block-list.is-style-check-list {
 	display: grid;
@@ -909,8 +824,6 @@ p.is-style-hint {
 	background: var(--k-ink-2);
 	mask: var(--k-check) center / contain no-repeat;
 }
-
-/* timeline */
 
 .wp-block-list.is-style-timeline {
 	margin-inline: 0;
@@ -969,8 +882,6 @@ p.is-style-hint {
 	color: var(--k-ink-2);
 }
 
-/* desc-list: label and value rows, parted by seams. */
-
 .wp-block-list.is-style-desc-list {
 	margin-inline: 0;
 	padding: 0;
@@ -998,8 +909,6 @@ p.is-style-hint {
 	overflow-wrap: anywhere;
 }
 
-/* logo-strip */
-
 .wp-block-list.is-style-logo-strip {
 	display: flex;
 	flex-wrap: wrap;
@@ -1023,10 +932,6 @@ p.is-style-hint {
 		justify-content: space-between;
 	}
 }
-
-/* ------------------------------------------------------------------ tables */
-
-/* ktable */
 
 .wp-block-table {
 	overflow-x: auto;
@@ -1109,8 +1014,6 @@ p.is-style-hint {
 	text-align: start;
 }
 
-/* compare: one row label, then a column per choice. */
-
 .wp-block-table.is-style-compare table :is(th, td):not(:first-child) {
 	text-align: center;
 }
@@ -1142,8 +1045,6 @@ p.is-style-hint {
 		white-space: nowrap;
 	}
 }
-
-/* --------------------------------------------------------------- accordion */
 
 .wp-block-details {
 	margin-block: 0;
@@ -1297,10 +1198,6 @@ p.is-style-hint {
 	color: var(--k-ink-2);
 }
 
-/* -------------------------------------------------------------- navigation */
-
-/* The primary navigation is a row of quiet, small buttons that wraps. No menu button, no script. */
-
 .plastc-header .wp-block-navigation {
 	gap: 4px;
 }
@@ -1350,7 +1247,6 @@ p.is-style-hint {
 	}
 }
 
-/* The arrow that opens a submenu is its own small key, large enough to touch. */
 .wp-block-navigation .wp-block-navigation__submenu-icon.wp-block-navigation-submenu__toggle {
 	display: inline-grid;
 	place-items: center;
@@ -1398,11 +1294,6 @@ p.is-style-hint {
 	max-width: 260px;
 }
 
-/*
- * Narrow screens: the menu folds into a round key at the end of the row. On the
- * smallest ones the search field moves into the menu.
- */
-
 @media (max-width: 781px) {
 	.plastc-header .wp-block-group:has(> .wp-block-navigation) {
 		flex: 1 1 auto;
@@ -1423,8 +1314,6 @@ p.is-style-hint {
 		flex: 1 1 100%;
 	}
 }
-
-/* key: the control that opens the menu. */
 
 .wp-block-navigation__responsive-container-open {
 	width: 40px;
@@ -1474,11 +1363,6 @@ p.is-style-hint {
 	background: var(--k-housing);
 	box-shadow: var(--k-pressed);
 }
-
-/*
- * sheet: the open menu. A float part that comes in from the start edge over
- * a scrim; inside it the menu is a column of rows parted by seams.
- */
 
 .wp-block-navigation__responsive-container.disable-default-overlay.is-menu-open {
 	background-color: var(--k-scrim) !important;
@@ -1642,8 +1526,6 @@ p.is-style-hint {
 	}
 }
 
-/* Footer */
-
 .plastc-footer .wp-block-page-list,
 .plastc-footer .wp-block-latest-posts {
 	display: grid;
@@ -1682,10 +1564,6 @@ p.is-style-hint {
 	box-shadow: inset 0 1px 0 var(--k-lip), 0 1px 0 var(--k-lip);
 }
 
-/* ------------------------------------------------------------------- posts */
-
-/* post-meta: category, date, parted by a middle dot. */
-
 .wp-block-post-content > .wp-block-group:is(.alignwide, .alignfull)[style*="padding-top"] + .wp-block-group:is(.alignwide, .alignfull)[style*="padding-top"]:not(.has-background, [class*="is-style-"]) {
 	margin-block-start: 0;
 }
@@ -1705,8 +1583,6 @@ main > .plastc-page-content:not(.wp-block-post-title + *) > :first-child:not([st
 main:has(> .plastc-page-content > :last-child:not([style*="padding-bottom"], [style*="padding:"], .alignfull)) {
 	padding-block-end: var(--wp--preset--spacing--60);
 }
-
-/* byline: avatar, then who and what. */
 
 .plastc-byline {
 	gap: var(--wp--preset--spacing--30);
@@ -1730,8 +1606,6 @@ main:has(> .plastc-page-content > :last-child:not([style*="padding-bottom"], [st
 	font-weight: inherit;
 	text-decoration: none;
 }
-
-/* breadcrumbs */
 
 .wp-block-breadcrumbs {
 	font-size: 14px;
@@ -1762,8 +1636,6 @@ main:has(> .plastc-page-content > :last-child:not([style*="padding-bottom"], [st
 		text-underline-offset: 3px;
 	}
 }
-
-/* post-nav: two large keys, one for each neighbor. */
 
 .plastc-post-nav {
 	display: grid;
@@ -1878,8 +1750,6 @@ main:has(> .plastc-page-content > :last-child:not([style*="padding-bottom"], [st
 	}
 }
 
-/* A picture sits in a well, like everything else that is there to be looked at. */
-
 :is(.plastc-log, .plastc-cover) .wp-block-post-featured-image {
 	position: relative;
 	margin: 0;
@@ -1894,8 +1764,6 @@ main:has(> .plastc-page-content > :last-child:not([style*="padding-bottom"], [st
 	box-shadow: var(--k-recessed);
 	pointer-events: none;
 }
-
-/* channels: the categories, as one row of exclusive keys. */
 
 .plastc-channels {
 	gap: 2px;
@@ -1966,8 +1834,6 @@ main:has(> .plastc-page-content > :last-child:not([style*="padding-bottom"], [st
 		width: auto !important;
 	}
 }
-
-/* log: posts as rows parted by seams. The whole row is the link to its post. */
 
 .plastc-log {
 	margin-block: 0;
@@ -2056,7 +1922,6 @@ main:has(> .plastc-page-content > :last-child:not([style*="padding-bottom"], [st
 	border-radius: var(--wp--preset--border-radius--part);
 }
 
-/* Other links in the row stay above the stretched title link. */
 .plastc-log-row a:not(.wp-block-post-title a) {
 	position: relative;
 	z-index: 2;
@@ -2139,8 +2004,6 @@ main:has(> .plastc-page-content > :last-child:not([style*="padding-bottom"], [st
 	}
 }
 
-/* On the first page of the blog the newest post is a panel, with the log under it. */
-
 body:is(.home, .blog):not(.paged) main .plastc-log > li:first-child {
 	margin-block-end: var(--wp--preset--spacing--50);
 	border: 1px solid var(--k-seam);
@@ -2211,8 +2074,6 @@ body:is(.home, .blog):not(.paged) main .plastc-log > li:first-child .wp-block-po
 	}
 }
 
-/* The end of the log: how many there are, and the page keys. */
-
 .plastc-pager {
 	gap: var(--wp--preset--spacing--30) var(--wp--preset--spacing--40);
 }
@@ -2230,8 +2091,6 @@ body:is(.home, .blog):not(.paged) main .plastc-log > li:first-child .wp-block-po
 .wp-block-query:not(:has(> .plastc-log)) > .plastc-pager {
 	display: none;
 }
-
-/* cover: the front of an article. A label strip, then the title beside its picture. */
 
 .plastc-cover.wp-block-group {
 	padding: 0;
@@ -2300,8 +2159,6 @@ body:is(.home, .blog):not(.paged) main .plastc-log > li:first-child .wp-block-po
 		align-items: end;
 	}
 }
-
-/* pager: previous and next are buttons; the numbers are keys in a well, and the current page is not one. */
 
 .wp-block-query-pagination,
 .wp-block-comments-pagination {
@@ -2402,8 +2259,6 @@ body:is(.home, .blog):not(.paged) main .plastc-log > li:first-child .wp-block-po
 	color: var(--k-ink);
 }
 
-/* prose: a post's own content reads larger and looser than the interface around it. */
-
 body.single .wp-block-post-content {
 	font-size: var(--wp--preset--font-size--prose);
 	line-height: 1.7;
@@ -2446,8 +2301,6 @@ body.single .wp-block-post-content > .wp-block-separator {
 	font-weight: 600;
 }
 
-/* comments */
-
 .wp-block-comment-template {
 	display: grid;
 	gap: var(--wp--preset--spacing--40);
@@ -2488,7 +2341,6 @@ body.single .wp-block-post-content > .wp-block-separator {
 	text-decoration: none;
 }
 
-/* The name, the date and Reply sit close together: each is 24px tall to touch. */
 .wp-block-comment-author-name a,
 .wp-block-comment-date a,
 .wp-block-comment-reply-link a {
@@ -2496,8 +2348,6 @@ body.single .wp-block-post-content > .wp-block-separator {
 	align-items: center;
 	min-height: 24px;
 }
-
-/* empty: the 404 readout. */
 
 .plastc-empty .is-style-lcd {
 	display: flex;
@@ -2515,10 +2365,6 @@ body.single .wp-block-post-content > .wp-block-separator {
 	letter-spacing: 0.06em;
 }
 
-/* ---------------------------------------------------------------- patterns */
-
-/* btn-xl: the pair of buttons under a hero. */
-
 .wp-block-buttons.plastc-buttons-xl .wp-block-button__link {
 	min-height: 50px;
 	padding-inline: 23px;
@@ -2534,8 +2380,6 @@ body.single .wp-block-post-content > .wp-block-separator {
 		justify-content: flex-start;
 	}
 }
-
-/* plan-price */
 
 .plastc-price {
 	font-weight: 700;
@@ -2558,10 +2402,6 @@ body.single .wp-block-post-content > .wp-block-separator {
 .is-style-lcd .plastc-price .plastc-price-unit {
 	color: var(--k-lcd-dim);
 }
-
-/* ---------------------------------------------------------- forced colors */
-
-/* Windows High Contrast drops every shadow, so parts get real edges. */
 
 @media (forced-colors: active) {
 	input:not([type="checkbox"], [type="radio"], [type="submit"]),
@@ -2621,10 +2461,8 @@ body.single .wp-block-post-content > .wp-block-separator {
 		border: 2px solid ButtonText;
 	}
 
-	/* The lamps keep their color: it is the status, next to the word for it. */
 	p[class*="is-style-badge"]::before,
 	.wp-block-group[class*="is-style-alert"]::before {
 		forced-color-adjust: none;
 	}
 }
-

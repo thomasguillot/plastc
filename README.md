@@ -30,6 +30,17 @@ With WooCommerce active the theme brings shop templates, nine shop patterns, a c
 
 Built and tested with WooCommerce 11.4.1.
 
+## Depth
+
+Every part sits at one of four depths, as in the Plastc library:
+
+- **Plane**: the housing and every layout container. Flush, and separated by a molded seam (a hairline and a highlight lip), never by a shadow.
+- **Raised**: only parts you press, such as buttons and keys.
+- **Recessed**: only parts that hold input or output, such as fields, wells and readouts.
+- **Float**: only overlays, such as submenus.
+
+Shadows are built from a light at the top left. Colors come from the `theme.json` palette and the `--wp--custom--k--*` tokens, so the Dark style only swaps values.
+
 ## Layouts
 
 The pages are laid out like the front of a device, not like a web app. The parts are shared, so change them in one place:
