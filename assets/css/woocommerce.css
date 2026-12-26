@@ -836,7 +836,7 @@ body .plastc-module-foot .wp-block-button.wc-block-components-product-button {
 		gap: var(--wp--preset--spacing--30) var(--wp--preset--spacing--40);
 	}
 
-	.plastc-module:not(.is-compact) > .wc-block-components-product-image {
+	.plastc-module:not(.is-compact) > :is(.wc-block-components-product-image, .wp-block-woocommerce-product-image) {
 		grid-row: 1 / span 2;
 		align-self: start;
 	}
@@ -877,7 +877,7 @@ body .plastc-module-foot .wp-block-button.wc-block-components-product-button {
 	gap: var(--wp--preset--spacing--30) var(--wp--preset--spacing--40);
 }
 
-.plastc-module.is-compact > .wc-block-components-product-image {
+.plastc-module.is-compact > :is(.wc-block-components-product-image, .wp-block-woocommerce-product-image) {
 	grid-row: 1 / span 2;
 	align-self: start;
 }
