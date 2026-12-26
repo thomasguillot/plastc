@@ -51,7 +51,7 @@ The colors in the color picker are named after what they are for:
 * The ten most used categories are a row of buttons above the list, next to a search field.
 * An article opens with a wide panel: a strip with the date, the author, the reading time and the category, then the title beside the picture. If you write an excerpt, it follows the title. The text is a narrow column, and two large buttons lead to the posts before and after it.
 * On screens up to 781 pixels wide the menu becomes a round button. With WooCommerce active the header also holds the cart and account buttons, and the menu becomes a button at 1023 pixels.
-* The template "Page, no title" shows a page without its title, for a page made of patterns that have large headings of their own. The two hero patterns bring the main heading (H1) of a page: use them on the front page or with this template.
+* The template "Page, no title" shows a page without its title, for a page made of patterns that have large headings of their own. The two hero patterns and the store home page bring the main heading (H1) of a page: use them on the front page or with this template. With other patterns, set the first heading of the page to level 1.
 
 == WooCommerce ==
 
