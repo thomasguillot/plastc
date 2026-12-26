@@ -3798,9 +3798,14 @@ body .wc-block-mini-cart__footer .wc-block-mini-cart__footer-actions .wc-block-c
 	color: var(--k-button-text, var(--k-ink));
 }
 
-body .wc-block-mini-cart__footer-actions .wc-block-mini-cart__footer-cart:active {
-	background: var(--k-housing);
-	box-shadow: var(--k-pressed);
+body .wc-block-mini-cart__footer .wc-block-mini-cart__footer-actions .wc-block-components-button.wc-block-mini-cart__footer-cart.is-style-outline:is(:hover, :focus) {
+	background-color: var(--k-button-color, transparent);
+	color: var(--k-button-text, var(--k-ink));
+}
+
+body .wc-block-mini-cart__footer .wc-block-mini-cart__footer-actions .wc-block-components-button.wc-block-mini-cart__footer-cart.is-style-outline:active {
+	background: var(--k-button-color, var(--k-housing));
+	box-shadow: var(--btn-shadow-pressed, var(--k-pressed));
 }
 
 body .wc-block-mini-cart__empty-cart-wrapper {
