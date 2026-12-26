@@ -7,18 +7,6 @@
 		inset 0 1px 0 rgb(var(--k-hl) / calc(0.85 * var(--k-hl-a))),
 		0 1px 1px rgb(var(--k-sh) / calc(0.14 * var(--k-sh-a))),
 		0 2px 5px -1px rgb(var(--k-sh) / calc(0.16 * var(--k-sh-a)));
-	--k-off-line: 1px dashed color-mix(in oklab, var(--k-ink-off) 60%, transparent);
-}
-
-body :is(.wp-element-button, .wp-block-button__link, .wc-block-components-button):is(:disabled, .disabled, [aria-disabled="true"]):not([aria-busy="true"], .loading) {
-	border: var(--k-off-line);
-	background: transparent;
-	box-shadow: none;
-	color: var(--k-ink-off);
-	opacity: 1;
-	cursor: not-allowed;
-	translate: none;
-	scale: none;
 }
 
 :where(.wp-element-button, .wp-block-button__link):active {
@@ -45,7 +33,7 @@ body :is(
 	.plastc-shop-hero .wc-block-components-product-button .wp-block-button__link
 ):not(:disabled, .disabled, [aria-disabled="true"]),
 body :is(#add_payment_method, #order_review) #place_order:not(:disabled, .disabled, [aria-disabled="true"]) {
-	--btn-shadow-hover: var(--k-color-raised-hover);
+	--btn-shadow-hover: var(--k-signal-hover, var(--k-raised-hover));
 	--btn-shadow-pressed: var(--wp--custom--shadow--color-pressed);
 	background: var(--btn-face, var(--k-signal-cast, var(--k-tint))) var(--k-signal-color, var(--k-signal));
 	box-shadow: var(--btn-depth, var(--wp--custom--shadow--color-raised));
@@ -66,6 +54,7 @@ body :is(#add_payment_method, #order_review) #place_order:not(:disabled, .disabl
 
 :where(.wp-element-button, .wp-block-button__link):where(.has-background) {
 	--k-signal-cast: var(--k-shade);
+	--k-signal-hover: var(--k-color-raised-hover);
 }
 
 body .wp-element-button.loading,
@@ -116,7 +105,7 @@ body .wc-block-components-button .wc-block-components-button__text {
 
 body .wc-block-components-button:not(.is-link) {
 	min-height: 42px;
-	padding: 10px 19px;
+	padding: 10px 19.32px;
 }
 
 .plastc-header-tools {
@@ -1658,7 +1647,7 @@ body .wc-block-product-filters__open-overlay {
 	gap: 8px;
 	width: 100%;
 	min-height: 42px;
-	padding: 0 19px;
+	padding: 0 19.32px;
 	border-radius: 999px;
 	background: var(--k-cast);
 	box-shadow: var(--k-raised);

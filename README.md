@@ -88,7 +88,7 @@ The shop patterns copy their product row from `patterns/hidden-shop-row.php`, so
 
 Everything else (`style.css`, `functions.php`, `inc/`, `assets/css/`, templates, parts, and the `header`, `checkout-header`, `mini-cart`, `footer`, `navigation-overlay` and `hidden-*` patterns) is written by hand.
 
-The token values come from `plastc.css` in the Plastc library. When the library changes, update the values at the top of `bin/build-theme-json.py` and the matching recipes in `style.css`.
+The token values come from `plastc.css` in the Plastc library. When the library changes, update the values at the top of `bin/build-theme-json.py`, the matching recipes in `style.css` and the looks in `tests/plastc-buttons.json`.
 
 `accessibility.txt` says what was tested for accessibility, with which tools, and what still needs a person with a screen reader. Update it when a template, a pattern or a color changes.
 
@@ -124,7 +124,7 @@ npm run release:archive && bin/install-wordpress.sh
 npm run test:php                      # PHPUnit, without and with WooCommerce
 npm run test:theme-check              # the checks of the WordPress.org theme directory
 npm run test:blocks                   # every pattern and template opens in the editor without an invalid block
-npm run test:buttons                  # a color chosen for buttons shows on them
+npm run test:buttons                  # buttons look like plastc.css, and a color chosen for them shows
 npm run test:layout                   # long names, words and prices fit on the screen, from 320 to 1280 pixels
 ```
 

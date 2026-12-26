@@ -300,7 +300,7 @@ theme = {
                 "border": {"radius": "var(--wp--preset--border-radius--pill)", "width": "1px", "style": "solid", "color": "transparent"},
                 "color": {"background": f"var(--btn-fill, {c('housing')})", "text": c("ink")},
                 "shadow": f"var(--btn-shadow, {shadow('raised')})",
-                "spacing": {"padding": {"top": "10px", "bottom": "10px", "left": "19px", "right": "19px"}},
+                "spacing": {"padding": {"top": "10px", "bottom": "10px", "left": "19.32px", "right": "19.32px"}},
                 "typography": {"fontFamily": "inherit", "fontSize": fs("control"), "fontWeight": "700", "lineHeight": "20px", "textDecoration": "none"},
                 ":focus-visible": focus("3px"),
                 ":active": {"shadow": f"var(--btn-shadow-pressed, {shadow('pressed')})"},

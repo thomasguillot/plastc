@@ -1,7 +1,11 @@
 /**
- * Checks in a browser that a color chosen for buttons shows. The buttons of the
- * theme are opaque gradients, which would cover it, so a button with a color of
- * its own gets translucent light and shade instead, and no other button does.
+ * Checks in a browser that the buttons look the way plastc.css draws them, and
+ * that a color chosen for buttons shows. The buttons of the theme are opaque
+ * gradients, which would cover it, so a button with a color of its own gets
+ * translucent light and shade instead, and no other button does.
+ *
+ * plastc-buttons.json holds what Chromium computes for each button on a page
+ * that loads plastc.css 1.0.0. Read it again when the library changes.
  *
  * Run bin/install-wordpress.sh first.
  *
@@ -9,6 +13,8 @@
  */
 
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
 import { after, before, describe, it } from 'node:test';
 import { chromium } from 'playwright';
 import { SITE, serve, wp } from './site.mjs';
@@ -38,6 +44,8 @@ const CONTENT = [
 	button( 'plain' ),
 	button( 'signal', 'is-style-signal' ),
 	button( 'go', 'is-style-go' ),
+	button( 'quiet', 'is-style-quiet' ),
+	button( 'danger', 'is-style-danger' ),
 	button( 'own', '', { style: CHOSEN } ),
 	group( 'grouped' ),
 	group( 'colored', { style: { elements: { button: CHOSEN } } } ),
@@ -58,25 +66,122 @@ const BUTTONS = {
 };
 const ALWAYS = [ 'own', 'colored', 'colored signal' ];
 
-describe( 'A color chosen for', () => {
-	let stop, browser, page, post, shade, defaults;
+const read = ( file ) =>
+	JSON.parse(
+		fs.readFileSync( path.join( import.meta.dirname, file ), 'utf8' )
+	);
 
-	const choose = async ( styles ) => {
-		const json = JSON.stringify( {
-			version: 3,
-			isGlobalStylesUserThemeJSON: true,
-			styles,
-		} );
-		wp(
-			'eval',
-			`wp_update_post( array( 'ID' => WP_Theme_JSON_Resolver::get_user_global_styles_post_id(), 'post_content' => '${ json }' ) );`,
-			'--user=admin'
-		);
-		await page.goto( post );
-		await page.addStyleTag( {
-			content: '* { transition: none !important }',
-		} );
+let stop, browser, page, post;
+
+const choose = async ( styles, settings = {} ) => {
+	const json = JSON.stringify( {
+		version: 3,
+		isGlobalStylesUserThemeJSON: true,
+		settings,
+		styles,
+	} );
+	wp(
+		'eval',
+		`wp_update_post( wp_slash( array( 'ID' => WP_Theme_JSON_Resolver::get_user_global_styles_post_id(), 'post_content' => base64_decode( '${ Buffer.from(
+			json
+		).toString( 'base64' ) }' ) ) ) );`,
+		'--user=admin'
+	);
+	await page.goto( post );
+	await page.addStyleTag( {
+		content: '* { transition: none !important }',
+	} );
+};
+
+before( async () => {
+	stop = await serve();
+	browser = await chromium.launch();
+	page = await browser.newPage();
+	const id = wp(
+		'eval',
+		`echo wp_insert_post( wp_slash( array( 'post_title' => 'Buttons', 'post_status' => 'publish', 'comment_status' => 'open', 'post_content' => '${ CONTENT }' ) ) );`
+	);
+	post = `${ SITE }/?p=${ id }`;
+} );
+
+after( async () => {
+	await choose( {} );
+	wp( 'post', 'delete', new URL( post ).searchParams.get( 'p' ), '--force' );
+	await browser.close();
+	stop();
+} );
+
+describe( 'The buttons look like plastc.css', () => {
+	// Runs in the page. The color under a gradient does not show, so it is left out.
+	const look = ( node ) => {
+		const style = window.getComputedStyle( node );
+		const image = style.backgroundImage;
+		return Object.fromEntries( [
+			[ 'background', image === 'none' ? style.backgroundColor : image ],
+			...[
+				'color',
+				'boxShadow',
+				'border',
+				'borderRadius',
+				'outline',
+				'height',
+				'paddingLeft',
+				'paddingRight',
+				'fontSize',
+				'fontWeight',
+				'translate',
+				'scale',
+			].map( ( name ) => [ name, style[ name ] ] ),
+		] );
 	};
+	const states = {
+		rest: () => {},
+		hovered: ( element ) => element.hover(),
+		pressed: async ( element ) => {
+			await element.hover();
+			await page.mouse.down();
+		},
+		focused: ( element ) =>
+			element.evaluate( ( node ) =>
+				node.focus( { focusVisible: true } )
+			),
+		disabled: ( element ) =>
+			element.evaluate( ( node ) =>
+				node.setAttribute( 'aria-disabled', 'true' )
+			),
+	};
+	const library = read( 'plastc-buttons.json' );
+	const dark = read( '../styles/dark.json' );
+
+	for ( const [ scheme, { styles, settings } ] of Object.entries( {
+		light: {},
+		dark,
+	} ) ) {
+		it( `in the ${ scheme } style`, async () => {
+			await choose( styles ?? {}, settings );
+			for ( const [ name, looks ] of Object.entries(
+				library[ scheme ]
+			) ) {
+				const element = page.locator( `#${ name } a` );
+				for ( const [ state, enter ] of Object.entries( states ) ) {
+					await enter( element );
+					assert.deepEqual(
+						await element.evaluate( look ),
+						looks[ state ],
+						`${ name }, ${ state }`
+					);
+					await page.mouse.move( 0, 0 );
+					await page.mouse.up();
+					await element.evaluate( ( node ) => node.blur() );
+				}
+			}
+		} );
+	}
+} );
+
+describe( 'A color chosen for', () => {
+	let shade, defaults;
+
 	const looks = async ( { hover } = {} ) => {
 		const found = {};
 		for ( const [ name, selector ] of Object.entries( BUTTONS ) ) {
@@ -105,14 +210,6 @@ describe( 'A color chosen for', () => {
 	} );
 
 	before( async () => {
-		stop = await serve();
-		browser = await chromium.launch();
-		page = await browser.newPage();
-		const id = wp(
-			'eval',
-			`echo wp_insert_post( wp_slash( array( 'post_title' => 'Buttons', 'post_status' => 'publish', 'comment_status' => 'open', 'post_content' => '${ CONTENT }' ) ) );`
-		);
-		post = `${ SITE }/?p=${ id }`;
 		await choose( {} );
 		shade = await page.evaluate( () => {
 			document.body.style.backgroundImage = 'var(--k-shade)';
@@ -120,18 +217,6 @@ describe( 'A color chosen for', () => {
 		} );
 		await page.goto( post );
 		defaults = await looks();
-	} );
-
-	after( async () => {
-		await choose( {} );
-		wp(
-			'post',
-			'delete',
-			new URL( post ).searchParams.get( 'p' ),
-			'--force'
-		);
-		await browser.close();
-		stop();
 	} );
 
 	it( 'a button or the buttons of a block shows there, and nowhere else', () => {
@@ -187,6 +272,23 @@ describe( 'A color chosen for', () => {
 			assert.deepEqual( await looks(), expected( chosen ) );
 		} );
 	}
+
+	it( 'the Signal style keeps the shadow of a colored button when hovered', async () => {
+		await choose( {
+			blocks: { 'core/button': { variations: { signal: CHOSEN } } },
+		} );
+		for ( const name of [ 'signal', 'comment' ] ) {
+			const element = page.locator( BUTTONS[ name ] );
+			await element.hover();
+			assert.match(
+				await element.evaluate(
+					( node ) => window.getComputedStyle( node ).boxShadow
+				),
+				/^rgba\(255, 255, 255, 0\.34\)/,
+				name
+			);
+		}
+	} );
 
 	it( 'hovered buttons shows only while they are hovered', async () => {
 		await choose( { elements: { button: { ':hover': CHOSEN } } } );

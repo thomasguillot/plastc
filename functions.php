@@ -110,7 +110,7 @@ if ( ! function_exists( 'plastc_enqueue_button_colors' ) ) :
 		$signal = $block['variations']['signal'] ?? array();
 		$filled = plastc_is_chosen_color( $signal['color']['background'] ?? '' );
 		$body   = $filled || is_admin() ? '--k-signal-cast:var(--k-shade);' : '';
-		$body  .= $filled ? "--k-signal-color:{$signal['color']['background']};" : '';
+		$body  .= $filled ? "--k-signal-color:{$signal['color']['background']};--k-signal-hover:var(--k-color-raised-hover);" : '';
 		// A text color made for a gradient would not fit the fill of the shop's buttons.
 		$gradient = $signal['color']['gradient'] ?? $signal['background']['gradient'] ?? '';
 		if ( ( $filled || ! $gradient ) && plastc_is_chosen_color( $signal['color']['text'] ?? '' ) ) {

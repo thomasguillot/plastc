@@ -67,6 +67,7 @@ Tags: one-column, grid-layout, custom-colors, custom-logo, custom-menu, editor-s
 		inset 0 2px 3px rgb(0 0 0 / 0.22),
 		inset 0 6px 14px -6px rgb(0 0 0 / 0.25),
 		0 1px 0 rgb(var(--k-hl) / calc(0.8 * var(--k-hl-a)));
+	--k-off-line: 1px dashed color-mix(in oklab, var(--k-ink-off) 60%, transparent);
 	--k-lamp-rim: inset 0 1px 1px rgb(255 255 255 / 0.35), 0 0 0 1.5px rgb(var(--k-sh) / calc(0.12 * var(--k-sh-a)));
 	--k-tint: linear-gradient(180deg, var(--k-signal-up), var(--k-signal) 75%);
 	--k-shade: linear-gradient(180deg, rgb(255 255 255 / 0.12), transparent 65%, rgb(0 0 0 / 0.1));
@@ -185,12 +186,11 @@ b {
 
 :where(.wp-block-button.is-style-signal > .wp-block-button__link, .wp-block-post-comments-form input[type="submit"]) {
 	--btn-cast: var(--k-signal-cast, var(--k-tint));
-	--btn-shadow-hover: var(--k-color-raised-hover);
+	--btn-shadow-hover: var(--k-signal-hover, var(--k-raised-hover));
 }
 
 :where(.wp-block-button.is-style-go > .wp-block-button__link) {
 	--btn-cast: linear-gradient(180deg, var(--k-go-up), var(--k-go) 75%);
-	--btn-shadow-hover: var(--k-color-raised-hover);
 }
 
 :where(.wp-block-button.is-style-quiet > .wp-block-button__link) {
@@ -228,13 +228,24 @@ b {
 	}
 }
 
+body :is(.wp-element-button, .wp-block-button__link, .wc-block-components-button):is(:disabled, .disabled, [aria-disabled="true"]):not([aria-busy="true"], .loading) {
+	border: var(--k-off-line);
+	background: transparent;
+	box-shadow: none;
+	color: var(--k-ink-off);
+	opacity: 1;
+	cursor: not-allowed;
+	translate: none;
+	scale: none;
+}
+
 .wp-block-button.is-style-quiet > .wp-block-button__link:active {
 	--btn-fill: var(--k-housing-down);
 }
 
 @media (hover: hover) and (pointer: fine) {
 
-	.wp-block-button.is-style-quiet > .wp-block-button__link:hover:not(:active) {
+	.wp-block-button.is-style-quiet > .wp-block-button__link:hover:not(:active, :disabled, [aria-disabled="true"]) {
 		--btn-fill: var(--k-housing-up);
 		--btn-text: var(--k-ink);
 		border-color: var(--k-seam);
