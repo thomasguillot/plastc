@@ -4,7 +4,7 @@
  * Slug: plastc/hero-readout
  * Categories: plastc
  * Keywords: hero, intro, readout
- * Description: A display headline, a lead and two buttons, beside a panel that holds an LCD readout and a short table.
+ * Description: A large headline, a line of text and two buttons, beside a panel with a small LCD readout and a short table.
  *
  * @package Plastc
  * @since Plastc 1.0.0

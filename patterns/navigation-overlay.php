@@ -4,7 +4,7 @@
  * Slug: plastc/navigation-overlay
  * Categories: navigation
  * Block Types: core/template-part/navigation-overlay
- * Description: The small-screen menu as a floating panel: the site title and a close key, the menu as rows parted by seams, and a recessed search field.
+ * Description: The small-screen menu as a floating panel: the site title and a close button, the menu in rows divided by fine lines, and a search field.
  *
  * @package Plastc
  * @since Plastc 1.0.0

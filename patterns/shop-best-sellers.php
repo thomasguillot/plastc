@@ -4,7 +4,7 @@
  * Slug: plastc/shop-best-sellers
  * Categories: plastc
  * Keywords: products, popular, shop
- * Description: The four products that sell most, as rows of a rack.
+ * Description: The four products that sell most, under a heading and a link to the shop.
  *
  * @package Plastc
  * @since Plastc 1.0.0

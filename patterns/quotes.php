@@ -4,7 +4,7 @@
  * Slug: plastc/quotes
  * Categories: plastc
  * Keywords: testimonials, quotes
- * Description: Three short quotes in a row, parted by seams.
+ * Description: Three short quotes in a row, divided by fine lines.
  *
  * @package Plastc
  * @since Plastc 1.0.0

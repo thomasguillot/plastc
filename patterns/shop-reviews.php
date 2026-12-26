@@ -4,7 +4,7 @@
  * Slug: plastc/shop-reviews
  * Categories: plastc
  * Keywords: reviews, ratings, shop
- * Description: The latest product reviews, in two columns parted by seams.
+ * Description: The latest product reviews, in two columns.
  *
  * @package Plastc
  * @since Plastc 1.0.0

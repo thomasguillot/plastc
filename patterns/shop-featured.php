@@ -4,7 +4,7 @@
  * Slug: plastc/shop-featured
  * Categories: plastc
  * Keywords: products, featured, shop
- * Description: Four products marked as featured, as rows of a rack, under a heading and a link to the shop.
+ * Description: Four products marked as featured, under a heading and a link to the shop.
  *
  * @package Plastc
  * @since Plastc 1.0.0

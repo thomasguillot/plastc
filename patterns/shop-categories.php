@@ -4,7 +4,7 @@
  * Slug: plastc/shop-categories
  * Categories: plastc
  * Keywords: categories, shop
- * Description: Every product category as a key with its picture and the number of products.
+ * Description: Every product category as a button, with its picture if it has one and the number of products.
  *
  * @package Plastc
  * @since Plastc 1.0.0

@@ -44,7 +44,7 @@ def pattern(slug, title, description, body, keywords=""):
 
 
 def hero_readout():
-    return pattern("hero-readout", "Hero with a readout panel", "A display headline, a lead and two buttons, beside a panel that holds an LCD readout and a short table.", section([
+    return pattern("hero-readout", "Hero with a readout panel", "A large headline, a line of text and two buttons, beside a panel with a small LCD readout and a short table.", section([
         columns([
             column([
                 paragraph("Kiln 2 is back in service", "is-style-badge-ok"),
@@ -87,7 +87,7 @@ def row(title, text, box):
 
 
 def feature_rows():
-    return pattern("feature-rows", "Feature rows", "A display heading, then rows parted by seams: a claim on the left, a panel that shows it on the right.", section([
+    return pattern("feature-rows", "Feature rows", "A large heading, then rows divided by fine lines: a claim on the left, a panel that shows it on the right.", section([
         heading(2, "Three things, done properly.", "is-style-display", "headline", margin={"bottom": "var:preset|spacing|60"}),
         row("Every firing leaves a log", "Each stage is written down as it happens, so you know when your work went in and when it is cool enough to collect.",
             bullet_list(["<strong>Unloaded</strong>, ready to collect <em>Thu, 09:10</em>", "<strong>Cooling</strong> below 200 °C <em>Wed, 22:40</em>", "<strong>Peak reached</strong> at 1,222 °C <em>Wed, 14:05</em>", "<strong>Loaded</strong> by Hana <em>Tue, 17:30</em>"], "is-style-timeline", raw=True)),
@@ -111,7 +111,7 @@ def plan(name, who, price, unit, items, cta, featured=False):
 
 
 def plans():
-    return pattern("plans", "Plans", "Three plans as the bays of one panel, each with its price in a readout. The recommended one has a lamp and the signal button.", section([
+    return pattern("plans", "Plans", "Three plans side by side in one panel, each with its price in a readout. The recommended one has a green dot and an orange button.", section([
         heading(2, "Pay for the shelf you use", "is-style-display", "headline"),
         paragraph("Every shelf is loaded, fired and unloaded for you. Take one, or keep a kiln to yourself for the day.", color="ink-2", size="lead"),
         columns([
@@ -127,7 +127,7 @@ Y, N = "Yes", "No"
 
 
 def compare():
-    return pattern("compare", "Compare table", "A display heading over a table that sets the choices side by side.", section([
+    return pattern("compare", "Compare table", "A large heading over a table that sets the choices side by side.", section([
         heading(2, "Compare the shelves", "is-style-display", "headline"),
         paragraph("What each booking includes, side by side.", color="ink-2", size="lead"),
         group([table(["Feature", "Half shelf", "Shelf", "Whole kiln"], [
@@ -157,7 +157,7 @@ def questions():
 
 
 def quotes():
-    return pattern("quotes", "Quotes", "Three short quotes in a row, parted by seams.", group([
+    return pattern("quotes", "Quotes", "Three short quotes in a row, divided by fine lines.", group([
         columns([
             column([quote("I stopped planning my week around a kiln I could not afford. I throw, I drop off, I collect.", "Ines Marlowe, potter", "is-style-testimonial")]),
             column([quote("The log is the part I did not know I needed. When a glaze misbehaves, I can see what the kiln did.", "Tobias Reed, Studio Fenn", "is-style-testimonial")]),
@@ -281,35 +281,35 @@ SHOP = {
 
 
 def shop_hero():
-    return pattern("shop-hero", "Shop: product hero", "The best-selling product as one wide panel: the name beside its picture in a well, then a deck with the price in a readout, the stock lamp and the button.", SHOP["hero"], "product, hero, shop")
+    return pattern("shop-hero", "Shop: product hero", "The best-selling product as one wide panel: the name beside its picture, then a bar with the price, the stock and the button.", SHOP["hero"], "product, hero, shop")
 
 
 def shop_featured():
-    return pattern("shop-featured", "Shop: featured products", "Four products marked as featured, as rows of a rack, under a heading and a link to the shop.", SHOP["featured"], "products, featured, shop")
+    return pattern("shop-featured", "Shop: featured products", "Four products marked as featured, under a heading and a link to the shop.", SHOP["featured"], "products, featured, shop")
 
 
 def shop_new_arrivals():
-    return pattern("shop-new-arrivals", "Shop: new arrivals", "The four newest products, as rows of a rack.", SHOP["new"], "products, new, shop")
+    return pattern("shop-new-arrivals", "Shop: new arrivals", "The four newest products, under a heading and a link to the shop.", SHOP["new"], "products, new, shop")
 
 
 def shop_best_sellers():
-    return pattern("shop-best-sellers", "Shop: best sellers", "The four products that sell most, as rows of a rack.", SHOP["best"], "products, popular, shop")
+    return pattern("shop-best-sellers", "Shop: best sellers", "The four products that sell most, under a heading and a link to the shop.", SHOP["best"], "products, popular, shop")
 
 
 def shop_categories():
-    return pattern("shop-categories", "Shop: categories", "Every product category as a key with its picture and the number of products.", SHOP["categories"], "categories, shop")
+    return pattern("shop-categories", "Shop: categories", "Every product category as a button, with its picture if it has one and the number of products.", SHOP["categories"], "categories, shop")
 
 
 def shop_sale_band():
-    return pattern("shop-sale-band", "Shop: sale band", "A band between two seams: a signal lamp, one line about the sale and a button.", SHOP["sale"], "sale, banner, notice, shop")
+    return pattern("shop-sale-band", "Shop: sale band", "A band between two fine lines: a sale label, one line about the sale and a button to the shop.", SHOP["sale"], "sale, banner, notice, shop")
 
 
 def shop_reviews():
-    return pattern("shop-reviews", "Shop: reviews", "The latest product reviews, in two columns parted by seams.", SHOP["reviews"], "reviews, ratings, shop")
+    return pattern("shop-reviews", "Shop: reviews", "The latest product reviews, in two columns.", SHOP["reviews"], "reviews, ratings, shop")
 
 
 def shop_shipping():
-    return pattern("shop-shipping", "Shop: shipping and returns", "Three short columns parted by seams: shipping, returns and repairs.", SHOP["shipping"], "shipping, returns, shop")
+    return pattern("shop-shipping", "Shop: shipping and returns", "Three short columns divided by fine lines: shipping, returns and repairs.", SHOP["shipping"], "shipping, returns, shop")
 
 
 def shop_home():

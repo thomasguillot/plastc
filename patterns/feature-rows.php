@@ -4,7 +4,7 @@
  * Slug: plastc/feature-rows
  * Categories: plastc
  * Keywords: features, timeline, check list
- * Description: A display heading, then rows parted by seams: a claim on the left, a panel that shows it on the right.
+ * Description: A large heading, then rows divided by fine lines: a claim on the left, a panel that shows it on the right.
  *
  * @package Plastc
  * @since Plastc 1.0.0

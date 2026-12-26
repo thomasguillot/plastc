@@ -4,7 +4,7 @@
  * Slug: plastc/compare
  * Categories: plastc
  * Keywords: compare, table, pricing
- * Description: A display heading over a table that sets the choices side by side.
+ * Description: A large heading over a table that sets the choices side by side.
  *
  * @package Plastc
  * @since Plastc 1.0.0

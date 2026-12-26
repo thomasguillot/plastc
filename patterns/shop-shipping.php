@@ -4,7 +4,7 @@
  * Slug: plastc/shop-shipping
  * Categories: plastc
  * Keywords: shipping, returns, shop
- * Description: Three short columns parted by seams: shipping, returns and repairs.
+ * Description: Three short columns divided by fine lines: shipping, returns and repairs.
  *
  * @package Plastc
  * @since Plastc 1.0.0

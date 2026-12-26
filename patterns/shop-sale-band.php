@@ -4,7 +4,7 @@
  * Slug: plastc/shop-sale-band
  * Categories: plastc
  * Keywords: sale, banner, notice, shop
- * Description: A band between two seams: a signal lamp, one line about the sale and a button.
+ * Description: A band between two fine lines: a sale label, one line about the sale and a button to the shop.
  *
  * @package Plastc
  * @since Plastc 1.0.0

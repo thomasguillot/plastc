@@ -4,7 +4,7 @@
  * Slug: plastc/shop-hero
  * Categories: plastc
  * Keywords: product, hero, shop
- * Description: The best-selling product as one wide panel: the name beside its picture in a well, then a deck with the price in a readout, the stock lamp and the button.
+ * Description: The best-selling product as one wide panel: the name beside its picture, then a bar with the price, the stock and the button.
  *
  * @package Plastc
  * @since Plastc 1.0.0

@@ -4,7 +4,7 @@
  * Slug: plastc/footer
  * Categories: footer
  * Block Types: core/template-part/footer
- * Description: A seam, then the site name and tagline beside link columns under engraved headings, then a second seam and a closing line.
+ * Description: A fine line, then the site name and tagline beside columns of links, then a second fine line and the closing text.
  *
  * @package Plastc
  * @since Plastc 1.0.0

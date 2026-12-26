@@ -4,7 +4,7 @@
  * Slug: plastc/shop-new-arrivals
  * Categories: plastc
  * Keywords: products, new, shop
- * Description: The four newest products, as rows of a rack.
+ * Description: The four newest products, under a heading and a link to the shop.
  *
  * @package Plastc
  * @since Plastc 1.0.0
