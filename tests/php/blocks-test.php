@@ -103,4 +103,35 @@ class Plastc_Blocks_Test extends WP_UnitTestCase {
 
 		$this->assertSame( array(), $broken );
 	}
+
+	/**
+	 * Data for test_attributes_of_the_wrong_type_do_not_break_a_block().
+	 *
+	 * @return array[]
+	 */
+	public function data_attributes_the_theme_reads() {
+		return array(
+			'the label of a search'            => array( '<!-- wp:search {"label":%s} /-->', 'aria-label="Search"' ),
+			'the class of a block'             => array( '<!-- wp:group {"className":%s} --><div class="wp-block-group">Text</div><!-- /wp:group -->', 'Text' ),
+			'the style of a block'             => array( '<!-- wp:group {"style":%s} --><div class="wp-block-group">Text</div><!-- /wp:group -->', 'Text' ),
+			'the elements of a block'          => array( '<!-- wp:group {"style":{"elements":%s}} --><div class="wp-block-group">Text</div><!-- /wp:group -->', 'Text' ),
+			'the button of a block'            => array( '<!-- wp:group {"style":{"elements":{"button":%s}}} --><div class="wp-block-group">Text</div><!-- /wp:group -->', 'Text' ),
+			'the button color of a block'      => array( '<!-- wp:group {"style":{"elements":{"button":{"color":%s}}}} --><div class="wp-block-group">Text</div><!-- /wp:group -->', 'Text' ),
+			'the button background of a block' => array( '<!-- wp:group {"style":{"elements":{"button":{"color":{"background":%s}}}}} --><div class="wp-block-group">Text</div><!-- /wp:group -->', 'Text' ),
+		);
+	}
+
+	/**
+	 * Post content can hold any JSON, and WordPress passes it to block filters as it is.
+	 *
+	 * @dataProvider data_attributes_the_theme_reads
+	 *
+	 * @param string $markup   Block markup, with %s for the value.
+	 * @param string $expected Part of the block that has to show.
+	 */
+	public function test_attributes_of_the_wrong_type_do_not_break_a_block( $markup, $expected ) {
+		foreach ( array( '["a","b"]', '{"a":"b"}', '7', 'null' ) as $value ) {
+			$this->assertStringContainsString( $expected, do_blocks( sprintf( $markup, $value ) ), "With $value" );
+		}
+	}
 }

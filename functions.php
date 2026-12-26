@@ -321,7 +321,7 @@ if ( ! function_exists( 'plastc_name_search_landmark' ) ) :
 	 * @return string Markup with the landmark named.
 	 */
 	function plastc_name_search_landmark( $block_content, $block ) {
-		$label = isset( $block['attrs']['label'] ) ? html_entity_decode( wp_strip_all_tags( $block['attrs']['label'] ), ENT_QUOTES | ENT_HTML5, 'UTF-8' ) : '';
+		$label = isset( $block['attrs']['label'] ) && is_string( $block['attrs']['label'] ) ? html_entity_decode( wp_strip_all_tags( $block['attrs']['label'] ), ENT_QUOTES | ENT_HTML5, 'UTF-8' ) : '';
 		if ( '' === $label ) {
 			$label = __( 'Search', 'plastc' );
 		}

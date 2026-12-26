@@ -136,7 +136,7 @@ if ( ! function_exists( 'plastc_render_filter_key' ) ) :
 	 * @return string Markup with the key and the popover.
 	 */
 	function plastc_render_filter_key( $block_content, $block ) {
-		$classes = isset( $block['attrs']['className'] ) ? explode( ' ', $block['attrs']['className'] ) : array();
+		$classes = isset( $block['attrs']['className'] ) && is_string( $block['attrs']['className'] ) ? explode( ' ', $block['attrs']['className'] ) : array();
 		if ( ! in_array( 'is-style-key', $classes, true ) ) {
 			return $block_content;
 		}

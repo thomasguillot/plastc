@@ -77,4 +77,13 @@ class Plastc_Shop_Test extends WP_UnitTestCase {
 		$this->assertStringContainsString( '<dt>Orders</dt><dd>1</dd>', $dashboard );
 		$this->assertStringNotContainsString( '#' . $draft->get_order_number() . '<', $dashboard );
 	}
+
+	/**
+	 * Post content can hold any JSON, and WordPress passes it to block filters as it is.
+	 */
+	public function test_a_filter_with_a_class_of_the_wrong_type_is_left_alone() {
+		foreach ( array( array( 'a', 'b' ), array( 'a' => 'b' ), 7, null ) as $class_name ) {
+			$this->assertSame( '<div>Price</div>', plastc_render_filter_key( '<div>Price</div>', array( 'attrs' => array( 'className' => $class_name ) ) ) );
+		}
+	}
 }
