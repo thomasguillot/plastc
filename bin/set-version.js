@@ -18,40 +18,42 @@ const root = path.join( __dirname, '..' );
 /**
  * Turn semantic-release's Markdown notes into readme.txt changelog lines.
  *
+ * A breaking change is in the notes twice, under its type and on its own.
+ *
  * @param {string} notes Markdown release notes.
  * @return {string[]} One line per change, each starting with `* `.
  */
 function notesToReadmeLines( notes ) {
-	return (
-		( notes || '' )
-			.split( '\n' )
-			.map( ( line ) => line.trim() )
-			.filter( ( line ) => /^[*-]\s+/.test( line ) )
-			// The demo site and demo content do not ship with the theme.
-			.filter( ( line ) => ! /^[*-]\s+\*\*(site|demo):\*\*/.test( line ) )
-			.map( ( line ) =>
-				line
-					.replace( /^[*-]\s+/, '' )
-					// Commit and compare links: ([abc1234](https://…))
-					.replace( /\s*\(\[[0-9a-f]{7,40}\]\([^)]*\)\)/g, '' )
-					// Issue references: , closes [#12](https://…) [#13](https://…)
-					.replace(
-						/,?\s*\b(closes|references)(\s+\[[^\]]*#\d+\]\([^)]*\))+/gi,
-						''
-					)
-					// Other links: keep the text.
-					.replace( /\[([^\]]+)\]\([^)]*\)/g, '$1' )
-					// Scope: **editor:** message
-					.replace( /^\*\*[^*]+:\*\*\s*/, '' )
-					.replace( /\*\*/g, '' )
-					.trim()
-			)
-			.filter( Boolean )
-			.map(
-				( line ) =>
-					`* ${ line.charAt( 0 ).toUpperCase() }${ line.slice( 1 ) }`
-			)
-	);
+	const lines = ( notes || '' )
+		.split( '\n' )
+		.map( ( line ) => line.trim() )
+		.filter( ( line ) => /^[*-]\s+/.test( line ) )
+		// The demo site and demo content do not ship with the theme.
+		.filter( ( line ) => ! /^[*-]\s+\*\*(site|demo):\*\*/.test( line ) )
+		.map( ( line ) =>
+			line
+				.replace( /^[*-]\s+/, '' )
+				// Commit and compare links: ([abc1234](https://…))
+				.replace( /\s*\(\[[0-9a-f]{7,40}\]\([^)]*\)\)/g, '' )
+				// Issue references: , closes [#12](https://…) [#13](https://…)
+				.replace(
+					/,?\s*\b(closes|references)(\s+\[[^\]]*#\d+\]\([^)]*\))+/gi,
+					''
+				)
+				// Other links: keep the text.
+				.replace( /\[([^\]]+)\]\([^)]*\)/g, '$1' )
+				// Scope: **editor:** message
+				.replace( /^\*\*[^*]+:\*\*\s*/, '' )
+				.replace( /\*\*/g, '' )
+				.trim()
+		)
+		.filter( Boolean )
+		.map(
+			( line ) =>
+				`* ${ line.charAt( 0 ).toUpperCase() }${ line.slice( 1 ) }`
+		);
+
+	return [ ...new Set( lines ) ];
 }
 
 /**

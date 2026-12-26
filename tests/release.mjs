@@ -40,6 +40,15 @@ describe( 'notesToReadmeLines', () => {
 		);
 	} );
 
+	it( 'lists a breaking change once', () => {
+		assert.deepEqual(
+			notesToReadmeLines(
+				'### ⚠ BREAKING CHANGES\n\n* drop the Quiet style\n\n### Features\n\n* drop the Quiet style ([abc1234](https://github.com/o/r/commit/abc1234))'
+			),
+			[ '* Drop the Quiet style' ]
+		);
+	} );
+
 	it( 'leaves out changes to the demo site and demo content', () => {
 		assert.deepEqual(
 			notesToReadmeLines(
