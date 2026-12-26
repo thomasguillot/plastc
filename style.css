@@ -191,10 +191,13 @@ b {
 	min-height: 42px;
 	cursor: pointer;
 	user-select: none;
-	white-space: nowrap;
 	transition-property: box-shadow, translate, scale, background-color, color;
 	transition-duration: var(--k-press-up);
 	transition-timing-function: var(--k-ease-out);
+}
+
+:where(.wp-element-button) {
+	text-align: center;
 }
 
 .wp-element-button:where(:not(:active, .has-background, .is-style-quiet > *)),
@@ -320,6 +323,7 @@ input[type="radio"] {
 .wp-block-search .wp-block-search__button {
 	flex: none;
 	margin: 0;
+	white-space: nowrap;
 }
 
 .wp-block-search .wp-block-search__label {
