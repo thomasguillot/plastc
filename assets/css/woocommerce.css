@@ -44,14 +44,13 @@ body :is(
 	.lost_reset_password .woocommerce-Button,
 	.woocommerce-address-fields .button,
 	.woocommerce-EditAccountForm .woocommerce-Button,
-	#add_payment_method #place_order,
-	#order_review #place_order,
 	.track_order .button,
 	.woocommerce-orders-table .button.pay,
 	.order_details .button.pay,
 	.wc-block-order-confirmation-create-account-button,
 	.wc-block-product-filters__apply
-):not(:disabled, .disabled) {
+):not(:disabled, .disabled, [aria-disabled="true"]),
+body :is(#add_payment_method, #order_review) #place_order:not(:disabled, .disabled, [aria-disabled="true"]) {
 	--btn-shadow-hover: var(--k-colour-raised-hover);
 	background: var(--k-tint);
 	box-shadow: var(--wp--custom--shadow--color-raised);
@@ -69,14 +68,13 @@ body :is(
 	.lost_reset_password .woocommerce-Button,
 	.woocommerce-address-fields .button,
 	.woocommerce-EditAccountForm .woocommerce-Button,
-	#add_payment_method #place_order,
-	#order_review #place_order,
 	.track_order .button,
 	.woocommerce-orders-table .button.pay,
 	.order_details .button.pay,
 	.wc-block-order-confirmation-create-account-button,
 	.wc-block-product-filters__apply
-):not(:disabled, .disabled):active {
+):not(:disabled, .disabled, [aria-disabled="true"]):active,
+body :is(#add_payment_method, #order_review) #place_order:not(:disabled, .disabled, [aria-disabled="true"]):active {
 	background: var(--k-signal);
 	box-shadow: var(--wp--custom--shadow--color-pressed);
 }
@@ -93,15 +91,18 @@ body :is(
 		.lost_reset_password .woocommerce-Button,
 		.woocommerce-address-fields .button,
 		.woocommerce-EditAccountForm .woocommerce-Button,
-		#add_payment_method #place_order,
-		#order_review #place_order,
 		.track_order .button,
 		.woocommerce-orders-table .button.pay,
 		.order_details .button.pay,
 		.wc-block-order-confirmation-create-account-button,
 		.wc-block-product-filters__apply
-	):not(:disabled, .disabled):hover:not(:active) {
+	):not(:disabled, .disabled, [aria-disabled="true"]):hover:not(:active),
+	body :is(#add_payment_method, #order_review) #place_order:not(:disabled, .disabled, [aria-disabled="true"]):hover:not(:active) {
 		box-shadow: var(--k-colour-raised-hover);
+		opacity: 1;
+	}
+
+	body #respond.wp-block-woocommerce-product-review-form input#submit:hover {
 		opacity: 1;
 	}
 }
