@@ -197,8 +197,8 @@ b {
 	transition-timing-function: var(--k-ease-out);
 }
 
-.wp-element-button:where(:not(:active, .is-style-quiet > *)),
-.wp-block-button__link:where(:not(:active, .is-style-quiet > *)) {
+.wp-element-button:where(:not(:active, .has-background, .is-style-quiet > *)),
+.wp-block-button__link:where(:not(:active, .has-background, .is-style-quiet > *)) {
 	background: var(--k-cast);
 }
 
@@ -237,7 +237,7 @@ b {
 	--btn-shadow-hover: var(--k-colour-raised-hover);
 }
 
-.wp-block-button.is-style-signal > .wp-block-button__link:where(:not(:active)),
+.wp-block-button.is-style-signal > .wp-block-button__link:where(:not(:active, .has-background)),
 .wp-block-post-comments-form input[type="submit"]:where(:not(:active)) {
 	background: linear-gradient(180deg, var(--k-signal-up), var(--k-signal) 75%);
 }
@@ -248,7 +248,7 @@ b {
 	--btn-shadow-hover: var(--k-colour-raised-hover);
 }
 
-.wp-block-button.is-style-go > .wp-block-button__link:where(:not(:active)) {
+.wp-block-button.is-style-go > .wp-block-button__link:where(:not(:active, .has-background)) {
 	background: linear-gradient(180deg, var(--k-go-up), var(--k-go) 75%);
 }
 
