@@ -36,9 +36,9 @@ const group = ( id, attributes = {} ) =>
 		...attributes,
 	} ) } --><div class="wp-block-group is-style-well">${ button(
 		id
-	) }${ button(
-		`${ id }-signal`,
-		'is-style-signal'
+	) }${ button( `${ id }-signal`, 'is-style-signal' ) }${ button(
+		`${ id }-danger`,
+		'is-style-danger'
 	) }</div><!-- /wp:group -->`;
 const CONTENT = [
 	button( 'plain' ),
@@ -56,15 +56,18 @@ const BUTTONS = {
 	plain: '#plain a',
 	signal: '#signal a',
 	go: '#go a',
+	danger: '#danger a',
 	own: '#own a',
 	grouped: '#grouped a',
 	'grouped signal': '#grouped-signal a',
+	'grouped danger': '#grouped-danger a',
 	colored: '#colored a',
 	'colored signal': '#colored-signal a',
+	'colored danger': '#colored-danger a',
 	search: 'main .wp-block-search__button',
 	comment: '.wp-block-post-comments-form [type="submit"]',
 };
-const ALWAYS = [ 'own', 'colored', 'colored signal' ];
+const ALWAYS = [ 'own', 'colored', 'colored signal', 'colored danger' ];
 
 const read = ( file ) =>
 	JSON.parse(
@@ -256,6 +259,11 @@ describe( 'A color chosen for', () => {
 			'the Signal style',
 			{ 'core/button': { variations: { signal: CHOSEN } } },
 			[ 'signal', 'grouped signal', 'comment' ],
+		],
+		[
+			'the Danger style',
+			{ 'core/button': { variations: { danger: CHOSEN } } },
+			[ 'danger', 'grouped danger' ],
 		],
 		[
 			'the buttons in a style of Group',

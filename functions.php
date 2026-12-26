@@ -79,7 +79,7 @@ if ( ! function_exists( 'plastc_enqueue_button_colors' ) ) :
 		$styles  = wp_get_global_styles();
 		$block   = $styles['blocks']['core/button'] ?? array();
 		$every   = ':is(.wp-element-button, .wp-block-button__link)';
-		$plain   = ':not(.is-style-signal > *, .is-style-go > *, .is-style-quiet > *)';
+		$plain   = ':not(.is-style-signal > *, .is-style-go > *, .is-style-quiet > *, .is-style-danger > *)';
 		$buttons = array(
 			"$every$plain"                 => $styles['elements']['button'] ?? array(),
 			".wp-block-button__link$plain" => $block,
@@ -150,7 +150,7 @@ if ( ! function_exists( 'plastc_mark_button_color' ) ) :
 	 * Marks blocks that color the buttons inside them, such as a Group.
 	 *
 	 * A color set on the block itself applies to every button in it. One set in
-	 * Styles, for the block or its style, leaves Signal, Go and Quiet alone.
+	 * Styles, for the block or its style, leaves Signal, Go, Quiet and Danger alone.
 	 *
 	 * @since Plastc 1.0.0
 	 *

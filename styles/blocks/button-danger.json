@@ -8,6 +8,7 @@
 	],
 	"styles": {
 		"color": {
+			"background": "var(--btn-fill, var(--wp--preset--color--housing))",
 			"text": "var(--wp--preset--color--danger)"
 		}
 	}

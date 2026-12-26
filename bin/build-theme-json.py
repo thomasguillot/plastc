@@ -186,7 +186,8 @@ VARIATIONS = [
         "shadow": "none",
         ":active": {"shadow": f"var(--btn-shadow-pressed, {shadow('pressed')})"},
     }),
-    ("danger", "Danger", {"color": {"text": c("danger")}}),
+    # The fill is the one every button has. Set here too, it stays under the red text when all buttons get a color.
+    ("danger", "Danger", {"color": {"background": f"var(--btn-fill, {c('housing')})", "text": c("danger")}}),
 ]
 
 LABEL = {"fontSize": "12px", "fontWeight": "700", "lineHeight": "1.5"}
