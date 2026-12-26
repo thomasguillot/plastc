@@ -225,6 +225,17 @@ try {
 	if ( ! ( await page.locator( '.plastc-more' ).isVisible() ) ) {
 		problems.push( 'More posts is hidden on a blog with other posts' );
 	}
+	const grouped = await page.evaluate( () => {
+		const list = document.querySelector( '.plastc-more > ul' );
+		list.classList.remove( 'plastc-log' );
+		const box = document.createElement( 'div' );
+		list.replaceWith( box );
+		box.append( list );
+		return list.checkVisibility();
+	} );
+	if ( ! grouped ) {
+		problems.push( 'More posts is hidden when its list is in a Group' );
+	}
 	for ( const [ name, url ] of Object.entries( store ) ) {
 		await check( name, url );
 	}
