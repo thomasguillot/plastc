@@ -19,6 +19,26 @@
 
 <!-- wp:woocommerce/order-confirmation-summary /-->
 
+<!-- wp:woocommerce/order-confirmation-create-account -->
+<div class="wp-block-woocommerce-order-confirmation-create-account alignwide"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading"><?php /* translators: %s: Site title. */ echo esc_html( sprintf( __( 'Create an account with %s', 'plastc' ), wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ) ) ); ?></h3>
+<!-- /wp:heading -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><?php esc_html_e( 'Faster future purchases', 'plastc' ); ?></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><?php esc_html_e( 'Securely save payment info', 'plastc' ); ?></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><?php esc_html_e( 'Track orders and view shopping history', 'plastc' ); ?></li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list --></div>
+<!-- /wp:woocommerce/order-confirmation-create-account -->
+
 <!-- wp:columns {"align":"wide","className":"plastc-order","style":{"spacing":{"blockGap":{"top":"var:preset|spacing|60","left":"var:preset|spacing|70"}}}} -->
 <div class="wp-block-columns alignwide plastc-order"><!-- wp:column {"width":"46%"} -->
 <div class="wp-block-column" style="flex-basis:46%"><!-- wp:woocommerce/order-confirmation-totals-wrapper -->
