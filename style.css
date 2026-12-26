@@ -754,6 +754,10 @@ p.is-style-tag,
 	overflow-wrap: anywhere;
 }
 
+p.is-style-tag {
+	flex-shrink: 0;
+}
+
 p.is-style-tag a {
 	display: inline-flex;
 	align-items: center;
@@ -2334,8 +2338,7 @@ body.single .wp-block-post-content {
 :is(.plastc-post-nav, .plastc-channels) a,
 .plastc-byline > *,
 .wp-block-comment-author-name,
-.wp-block-details summary,
-p[class*="is-style-badge"] {
+.wp-block-details summary {
 	min-width: 0;
 	overflow-wrap: anywhere;
 }
