@@ -132,7 +132,7 @@ if ( ! function_exists( 'plastc_is_chosen_color' ) ) :
 	 * @return bool Whether someone chose the color.
 	 */
 	function plastc_is_chosen_color( $color ) {
-		return is_string( $color ) && '' !== $color && ! preg_match( '/--(?:btn|k)-/', $color );
+		return is_string( $color ) && '' !== $color && ! preg_match( '/var\(--(?:btn|k)-/', $color );
 	}
 endif;
 
@@ -155,8 +155,9 @@ if ( ! function_exists( 'plastc_mark_button_color' ) ) :
 		$node          = $styles[ $block['blockName'] ?? '' ] ?? array();
 		$color         = $block['attrs']['style']['elements']['button']['color']['background'] ?? '';
 		$class         = plastc_is_chosen_color( $color ) ? 'has-button-color' : '';
+		$class_name    = $block['attrs']['className'] ?? '';
 
-		preg_match_all( '/(?<!\S)is-style-(\S+)/', $block['attrs']['className'] ?? '', $variations );
+		preg_match_all( '/(?<!\S)is-style-(\S+)/', is_string( $class_name ) ? $class_name : '', $variations );
 		foreach ( array( $node, ...array_values( array_intersect_key( $node['variations'] ?? array(), array_flip( $variations[1] ) ) ) ) as $look ) {
 			$button = $look['blocks']['core/button']['color'] ?? $look['elements']['button']['color'] ?? array();
 			if ( ! $class && plastc_is_chosen_color( $button['background'] ?? '' ) ) {
