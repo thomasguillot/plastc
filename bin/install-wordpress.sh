@@ -1,0 +1,60 @@
+#!/usr/bin/env bash
+#
+# Installs what the tests need: WordPress with WooCommerce and Theme Check, and
+# the WordPress test library. The site runs the theme from release/, so build the
+# archive first.
+#
+# Needs WP-CLI and an empty MariaDB or MySQL database. Never point it at one that
+# is in use: the tests empty their tables.
+#
+# Usage: bin/install-wordpress.sh [folder]
+
+set -euo pipefail
+
+wp_version="7.2"
+woocommerce_version="11.4.1"
+theme_check_version="20260901"
+
+root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+target="${1:-/tmp/plastc-tests}"
+db_host="${DB_HOST:-127.0.0.1}"
+db_name="${DB_NAME:-wordpress_tests}"
+db_user="${DB_USER:-root}"
+db_password="${DB_PASSWORD:-root}"
+
+mkdir -p "$target"
+cd "$target"
+
+if [ ! -d wordpress ]; then
+	curl -fsSL "https://wordpress.org/wordpress-$wp_version.tar.gz" | tar -xz
+fi
+for plugin in "woocommerce.$woocommerce_version" "theme-check.$theme_check_version"; do
+	if [ ! -d "wordpress/wp-content/plugins/${plugin%%.*}" ]; then
+		curl -fsSL -o plugin.zip "https://downloads.wordpress.org/plugin/$plugin.zip"
+		unzip -q plugin.zip -d wordpress/wp-content/plugins
+		rm plugin.zip
+	fi
+done
+
+if [ ! -d wordpress-develop ]; then
+	git -c advice.detachedHead=false clone --quiet --depth 1 --branch "$wp_version.0" --filter=blob:none --sparse https://github.com/WordPress/wordpress-develop.git
+	git -C wordpress-develop sparse-checkout set tests/phpunit/includes tests/phpunit/data
+fi
+sed \
+	-e "s|dirname( __FILE__ ) . '/src/'|'$target/wordpress/'|" \
+	-e "s/youremptytestdbnamehere/$db_name/" \
+	-e "s/yourusernamehere/$db_user/" \
+	-e "s/yourpasswordhere/$db_password/" \
+	-e "s/localhost/$db_host/" \
+	wordpress-develop/wp-tests-config-sample.php > wordpress-develop/wp-tests-config.php
+
+ln -sfn "$root/release/plastc" "wordpress/wp-content/themes/plastc"
+
+cd wordpress
+# WooCommerce opens its setup wizard after it is activated, which would end the next command without a word.
+mkdir -p wp-content/mu-plugins
+echo "<?php add_filter( 'woocommerce_prevent_automatic_wizard_redirect', '__return_true' );" > wp-content/mu-plugins/no-setup-wizard.php
+wp config create --force --skip-check --dbhost="$db_host" --dbname="$db_name" --dbuser="$db_user" --dbpass="$db_password"
+wp core install --url="http://127.0.0.1:8889" --title="Plastc" --admin_user=admin --admin_password=password --admin_email=admin@example.test --skip-email
+wp theme activate plastc
+wp plugin activate woocommerce theme-check
