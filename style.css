@@ -175,6 +175,10 @@ b {
 	background-image: var(--btn-cast, var(--k-button-cast, var(--k-cast)));
 }
 
+:where(.has-plain-button-color) {
+	--k-rest: initial;
+}
+
 :where(.wp-block-button.is-style-signal > .wp-block-button__link, .wp-block-post-comments-form input[type="submit"]) {
 	--btn-cast: var(--k-signal-cast, var(--k-tint));
 	--btn-shadow-hover: var(--k-color-raised-hover);
@@ -193,6 +197,9 @@ b {
 
 :where(.wp-element-button, .wp-block-button__link):where(.has-background) {
 	--k-signal-cast: var(--k-shade);
+}
+
+:where(.wp-element-button, .wp-block-button__link):where(.has-background, .has-button-color *, .has-plain-button-color :not(.is-style-signal, .is-style-go, .is-style-quiet) > *) {
 	--btn-cast: var(--k-shade);
 	--btn-shadow: var(--wp--custom--shadow--color-raised);
 	--btn-shadow-hover: var(--k-color-raised-hover);

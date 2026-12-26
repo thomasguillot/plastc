@@ -132,6 +132,45 @@ if ( ! function_exists( 'plastc_is_chosen_color' ) ) :
 	}
 endif;
 
+if ( ! function_exists( 'plastc_mark_button_color' ) ) :
+	/**
+	 * Marks blocks that color the buttons inside them, such as a Group.
+	 *
+	 * A color set on the block itself applies to every button in it. One set in
+	 * Styles, for the block or its style, leaves Signal, Go and Quiet alone.
+	 *
+	 * @since Plastc 1.0.0
+	 *
+	 * @param string $block_content Markup of the block.
+	 * @param array  $block         The parsed block.
+	 * @return string Markup, with a class when the block colors its buttons.
+	 */
+	function plastc_mark_button_color( $block_content, $block ) {
+		static $styles = null;
+		$styles        = $styles ?? wp_get_global_styles( array( 'blocks' ) );
+		$node          = $styles[ $block['blockName'] ?? '' ] ?? array();
+		$color         = $block['attrs']['style']['elements']['button']['color']['background'] ?? '';
+		$class         = plastc_is_chosen_color( $color ) ? 'has-button-color' : '';
+
+		preg_match_all( '/(?<!\S)is-style-(\S+)/', $block['attrs']['className'] ?? '', $variations );
+		foreach ( array( $node, ...array_values( array_intersect_key( $node['variations'] ?? array(), array_flip( $variations[1] ) ) ) ) as $look ) {
+			$button = $look['blocks']['core/button']['color'] ?? $look['elements']['button']['color'] ?? array();
+			if ( ! $class && plastc_is_chosen_color( $button['background'] ?? '' ) ) {
+				$class = 'has-plain-button-color';
+			}
+		}
+
+		$tags = new WP_HTML_Tag_Processor( $class ? $block_content : '' );
+		if ( ! $tags->next_tag() ) {
+			return $block_content;
+		}
+
+		$tags->add_class( $class );
+		return $tags->get_updated_html();
+	}
+endif;
+add_filter( 'render_block', 'plastc_mark_button_color', 10, 2 );
+
 if ( ! function_exists( 'plastc_register_block_styles' ) ) :
 	/**
 	 * Registers the block styles, named after the parts of the Plastc library they bring.
