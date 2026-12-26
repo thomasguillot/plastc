@@ -411,6 +411,7 @@ body.woocommerce-account .woocommerce-MyAccount-navigation li.is-active a {
 
 .woocommerce-MyAccount-content {
 	display: grid;
+	grid-template-columns: minmax(0, 1fr);
 	gap: var(--wp--preset--spacing--40);
 	align-content: start;
 }

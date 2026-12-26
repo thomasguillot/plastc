@@ -1,0 +1,213 @@
+/**
+ * Checks in a browser that content of any length fits on the screen: the header
+ * stays in reach of a long site name, long words and price ranges stay in their
+ * panels, no page scrolls sideways, and a product without details shows no empty
+ * sections. The posts and the header are checked with and without WooCommerce.
+ *
+ * Run bin/install-wordpress.sh first.
+ *
+ * Usage: node tests/layout.mjs
+ */
+
+/* eslint-disable no-console -- command-line script. */
+import { chromium } from 'playwright';
+import { serve, signIn, wp } from './site.mjs';
+
+// 640 pixels is a window of 1280 at 200% zoom, 320 the same window at 400%.
+const WIDTHS = [ 320, 390, 599, 600, 640, 700, 782, 1023, 1280 ];
+const LONG_WORD = 'Rechtsschutzversicherungsgesellschaften';
+const NAMES = [
+	'Plastc',
+	'The Millfield and Lower Marlow Community Gazette and Herald',
+];
+
+const POST = `
+<!-- wp:heading --><h2 class="wp-block-heading">${ LONG_WORD }</h2><!-- /wp:heading -->
+<!-- wp:paragraph --><p>https://example.test/${ LONG_WORD.repeat( 2 ) }</p><!-- /wp:paragraph -->
+<!-- wp:details --><details class="wp-block-details"><summary>https://example.test/${ LONG_WORD.repeat(
+	2
+) }</summary></details><!-- /wp:details -->
+<!-- wp:paragraph {"className":"is-style-badge"} --><p class="is-style-badge">${ LONG_WORD }</p><!-- /wp:paragraph -->
+<!-- wp:paragraph {"className":"is-style-tag"} --><p class="is-style-tag">${ LONG_WORD }</p><!-- /wp:paragraph -->`;
+
+// Runs in WordPress. Prints the addresses to check.
+const CONTENT = `
+$word = '${ LONG_WORD }';
+$category = wp_insert_term( $word, 'category' )['term_id'];
+$urls = array();
+foreach ( array( 1, 2, 3 ) as $day ) {
+	$post = wp_insert_post( array( 'post_title' => "$word $day", 'post_status' => 'publish', 'post_date' => "2026-01-0$day 12:00:00", 'post_content' => '${ POST }', 'post_category' => array( $category ), 'tags_input' => array( $word ), 'post_author' => 1 ) );
+	$urls["Post $day"] = get_permalink( $post );
+}
+$comment = array( 'comment_post_ID' => $post, 'comment_author' => $word, 'comment_content' => $word, 'comment_approved' => 1 );
+wp_insert_comment( $comment );
+wp_insert_comment( array( 'comment_parent' => wp_insert_comment( $comment ) ) + $comment );
+$urls['Page'] = get_permalink( wp_insert_post( array( 'post_type' => 'page', 'post_title' => $word, 'post_status' => 'publish', 'post_content' => '${ POST }' ) ) );
+$urls['Archive'] = get_category_link( $category );
+$urls['Blog'] = home_url( '/' );
+echo wp_json_encode( $urls );`;
+
+const STORE = `
+$word = '${ LONG_WORD }';
+update_option( 'woocommerce_coming_soon', 'no' );
+wp_update_user( array( 'ID' => 1, 'display_name' => $word ) );
+$category = wp_insert_term( $word, 'product_cat' )['term_id'];
+$ranges = array();
+foreach ( array( 'Lamp', 'Shelf' ) as $name ) {
+	$color = new WC_Product_Attribute();
+	$color->set_name( 'Color' );
+	$color->set_options( array( 'Red', 'Blue' ) );
+	$color->set_variation( true );
+	$range = new WC_Product_Variable();
+	$range->set_name( $name );
+	$range->set_category_ids( array( $category ) );
+	$range->set_attributes( array( $color ) );
+	$range->save();
+	foreach ( array( 'Red' => '1299', 'Blue' => '2499' ) as $option => $price ) {
+		$variation = new WC_Product_Variation();
+		$variation->set_parent_id( $range->get_id() );
+		$variation->set_attributes( array( 'color' => $option ) );
+		$variation->set_regular_price( $price );
+		$variation->save();
+	}
+	WC_Product_Variable::sync( $range->get_id() );
+}
+$bare = new WC_Product_Simple();
+$bare->set_name( $word );
+$bare->set_regular_price( '5' );
+$bare->set_category_ids( array( $category ) );
+$bare->save();
+$order = wc_create_order( array( 'customer_id' => 1 ) );
+$order->add_product( $bare );
+$order->calculate_totals();
+$order->update_status( 'processing' );
+echo wp_json_encode( array(
+	'Product' => get_permalink( $bare->get_id() ),
+	'Order confirmation' => $order->get_checkout_order_received_url(),
+	'Order in the account' => $order->get_view_order_url(),
+	'Account' => wc_get_page_permalink( 'myaccount' ),
+) );`;
+
+// Deletes what the two above made.
+const CLEAN = `
+global $wpdb;
+foreach ( wc_get_orders( array( 'limit' => -1 ) ) as $order ) {
+	$order->delete( true );
+}
+foreach ( $wpdb->get_col( $wpdb->prepare( "SELECT ID FROM $wpdb->posts WHERE ID > %d", LAST ) ) as $post ) {
+	wp_delete_post( $post, true );
+}
+foreach ( get_terms( array( 'name' => '${ LONG_WORD }', 'hide_empty' => false ) ) as $term ) {
+	wp_delete_term( $term->term_id, $term->taxonomy );
+}
+wp_update_user( array( 'ID' => 1, 'display_name' => 'admin' ) );`;
+
+// Runs in the page. Names what does not fit.
+const misfits = () => {
+	const { clientWidth, scrollWidth } = document.documentElement;
+	const header = document.querySelector( 'header.wp-block-template-part' );
+	const found = [
+		'.wp-block-site-title a',
+		'.wp-block-navigation__responsive-container-open',
+		'.wp-block-page-list > li:last-child > a',
+		'.wp-block-search__input',
+		'.wc-block-customer-account__link',
+		'.wc-block-mini-cart__button',
+	].filter( ( selector ) => {
+		const element = header.querySelector( selector );
+		if ( ! element?.checkVisibility() ) {
+			return false;
+		}
+		const { left, right } = element.getBoundingClientRect();
+		return left < 0 || right > clientWidth;
+	} );
+
+	// A panel can hide or cut off what is too wide for it.
+	for ( const [ inner, outer ] of [
+		[ '.plastc-module .is-style-lcd', '.wc-block-product' ],
+		[
+			'.wc-block-order-confirmation-totals__table',
+			'.wc-block-order-confirmation-totals',
+		],
+		[ '.order_details', '.woocommerce-order-details' ],
+	] ) {
+		for ( const element of document.querySelectorAll( inner ) ) {
+			const panel = element.closest( outer );
+			if (
+				panel &&
+				element.getBoundingClientRect().right >
+					panel.getBoundingClientRect().right
+			) {
+				found.push( inner );
+			}
+		}
+	}
+
+	if ( scrollWidth > clientWidth ) {
+		found.push( `the page, ${ scrollWidth }px wide` );
+	}
+	return [ ...new Set( found ) ];
+};
+
+const problems = [];
+const stop = await serve();
+const browser = await chromium.launch();
+const title = wp( 'option', 'get', 'blogname' ).trim();
+wp( 'plugin', 'activate', 'woocommerce' );
+const last = wp(
+	'eval',
+	'global $wpdb; echo $wpdb->get_var( "SELECT MAX(ID) FROM $wpdb->posts" );'
+).trim();
+try {
+	const page = await signIn( browser );
+	const run = ( code ) =>
+		JSON.parse(
+			wp( 'eval', code, '--user=admin' ).trim().split( '\n' ).pop()
+		);
+	const check = async ( name, url ) => {
+		await page.goto( url );
+		for ( const width of WIDTHS ) {
+			await page.setViewportSize( { width, height: 800 } );
+			for ( const misfit of await page.evaluate( misfits ) ) {
+				problems.push( `${ name } at ${ width }: ${ misfit }` );
+			}
+		}
+	};
+
+	const store = run( STORE );
+	const content = run( CONTENT );
+	for ( const [ name, url ] of Object.entries( store ) ) {
+		await check( name, url );
+	}
+
+	await page.goto( store.Product );
+	for ( const heading of [ 'Description', 'Specifications' ] ) {
+		if (
+			await page
+				.getByRole( 'heading', { name: heading, exact: true } )
+				.isVisible()
+		) {
+			problems.push( `${ heading } shows without anything under it` );
+		}
+	}
+
+	for ( const state of [ 'deactivate', 'activate' ] ) {
+		wp( 'plugin', state, 'woocommerce' );
+		for ( const [ name, url ] of Object.entries( content ) ) {
+			await check( `${ name }, store ${ state }d`, url );
+		}
+		for ( const name of NAMES ) {
+			wp( 'option', 'update', 'blogname', name );
+			await check( `"${ name }", store ${ state }d`, content.Page );
+		}
+	}
+} finally {
+	await browser.close();
+	stop();
+	wp( 'option', 'update', 'blogname', title );
+	wp( 'plugin', 'activate', 'woocommerce' );
+	wp( 'eval', CLEAN.replace( 'LAST', last ), '--user=admin' );
+}
+
+console.log( problems.join( '\n' ) || 'Everything fits' );
+process.exitCode = problems.length ? 1 : 0;

@@ -121,6 +121,7 @@ npm run test:php                      # PHPUnit, without and with WooCommerce
 npm run test:theme-check              # the checks of the WordPress.org theme directory
 npm run test:blocks                   # every pattern and template opens in the editor without an invalid block
 npm run test:buttons                  # a color chosen for buttons shows on them
+npm run test:layout                   # long names, words and prices fit on the screen, from 320 to 1280 pixels
 ```
 
 `DB_HOST`, `DB_NAME`, `DB_USER` and `DB_PASSWORD` point the script at another database. The tests empty their tables, so never use one that matters. `npm test` runs all of them.
