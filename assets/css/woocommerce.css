@@ -925,6 +925,16 @@ body .plastc-module.is-compact .wc-block-components-product-image__inner-contain
 	}
 }
 
+@container (max-width: 319px) {
+	.plastc-module.is-compact > :is(.wc-block-components-product-image, .wp-block-woocommerce-product-image) {
+		grid-row: 1;
+	}
+
+	.plastc-module.is-compact .plastc-module-foot {
+		grid-column: 1 / -1;
+	}
+}
+
 body .wc-block-components-product-button {
 	align-items: stretch;
 	gap: 6px;
