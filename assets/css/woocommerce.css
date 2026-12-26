@@ -50,7 +50,8 @@ body :is(
 	.woocommerce-orders-table .button.pay,
 	.order_details .button.pay,
 	.wc-block-order-confirmation-create-account-button,
-	.wc-block-product-filters__apply
+	.wc-block-product-filters__apply,
+	.plastc-shop-hero .wc-block-components-product-button .wp-block-button__link
 ):not(:disabled, .disabled, [aria-disabled="true"]),
 body :is(#add_payment_method, #order_review) #place_order:not(:disabled, .disabled, [aria-disabled="true"]) {
 	--btn-shadow-hover: var(--k-color-raised-hover);
@@ -3604,7 +3605,7 @@ body .wc-block-mini-cart__drawer :is(.wp-block-woocommerce-mini-cart-contents, .
 	background: transparent !important;
 }
 
-body .wc-block-mini-cart__drawer .wc-block-components-button.wc-block-components-drawer__close {
+body .wc-block-mini-cart__drawer .wc-block-components-button.wc-block-components-drawer__close:is(button, :hover, :active) {
 	display: inline-grid;
 	place-items: center;
 	box-sizing: border-box;
@@ -3617,12 +3618,14 @@ body .wc-block-mini-cart__drawer .wc-block-components-button.wc-block-components
 	padding: 0 !important;
 	border: 0;
 	border-radius: 50%;
-	background: var(--k-dome) !important;
-	box-shadow: var(--k-raised);
+	background: var(--key-face, var(--k-dome)) !important;
+	box-shadow: var(--key-depth, var(--k-raised));
 	color: var(--k-ink) !important;
 	opacity: 1;
+	translate: var(--key-shift, none);
+	scale: var(--key-scale, none);
 	transition-property: box-shadow, translate, scale;
-	transition-duration: var(--k-press-up);
+	transition-duration: var(--key-time, var(--k-press-up));
 	transition-timing-function: var(--k-ease-out);
 }
 
@@ -3631,32 +3634,9 @@ body .wc-block-mini-cart__drawer .wc-block-components-button.wc-block-components
 	height: 22px;
 }
 
-@media (hover: hover) and (pointer: fine) {
-
-	body .wc-block-mini-cart__drawer .wc-block-components-button.wc-block-components-drawer__close:hover:not(:active) {
-		box-shadow: var(--k-raised-hover);
-	}
-}
-
-body .wc-block-mini-cart__drawer .wc-block-components-button.wc-block-components-drawer__close:active {
-	transition-duration: var(--k-press-down);
-	translate: 0 1px;
-	scale: 0.985;
-	background: var(--k-housing) !important;
-	box-shadow: var(--k-pressed);
-}
-
 body .wc-block-mini-cart__drawer .wc-block-components-button.wc-block-components-drawer__close:focus-visible {
 	outline: 2px solid var(--k-focus);
 	outline-offset: 3px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-
-	body .wc-block-mini-cart__drawer .wc-block-components-button.wc-block-components-drawer__close:active {
-		translate: none;
-		scale: none;
-	}
 }
 
 body .wc-block-mini-cart__drawer .wc-block-mini-cart__title {
@@ -3739,21 +3719,11 @@ body .wc-block-mini-cart__footer-actions .wc-block-components-button {
 	border: 1px solid transparent;
 }
 
-body .wc-block-mini-cart__footer .wc-block-mini-cart__footer-actions .wc-block-components-button.wc-block-mini-cart__footer-cart.is-style-outline {
+body .wc-block-mini-cart__footer .wc-block-mini-cart__footer-actions .wc-block-components-button.wc-block-mini-cart__footer-cart.is-style-outline:is(a, :hover, :focus) {
 	border: 1px solid transparent;
-	background: var(--btn-cast, var(--k-cast)) var(--k-button-color, var(--k-housing));
-	box-shadow: var(--btn-shadow, var(--k-raised));
+	background: var(--btn-face, var(--btn-cast, var(--k-cast))) var(--k-button-color, var(--k-housing));
+	box-shadow: var(--btn-depth, var(--btn-shadow, var(--k-raised)));
 	color: var(--k-button-text, var(--k-ink));
-}
-
-body .wc-block-mini-cart__footer .wc-block-mini-cart__footer-actions .wc-block-components-button.wc-block-mini-cart__footer-cart.is-style-outline:is(:hover, :focus) {
-	background-color: var(--k-button-color, var(--k-housing));
-	color: var(--k-button-text, var(--k-ink));
-}
-
-body .wc-block-mini-cart__footer .wc-block-mini-cart__footer-actions .wc-block-components-button.wc-block-mini-cart__footer-cart.is-style-outline:active {
-	background: var(--k-button-color, var(--k-housing));
-	box-shadow: var(--btn-shadow-pressed, var(--k-pressed));
 }
 
 body .wc-block-mini-cart__empty-cart-wrapper {
@@ -4916,17 +4886,8 @@ body .plastc-shop-hero .wc-block-product:has(.wp-block-post-title a:focus-visibl
 }
 
 body .plastc-shop-hero .wc-block-components-product-button .wp-block-button__link {
-	--btn-shadow-hover: var(--k-color-raised-hover);
 	min-height: 50px;
-	background: var(--k-signal-cast, var(--k-tint)) var(--k-signal-color, var(--k-signal));
-	box-shadow: var(--wp--custom--shadow--color-raised);
-	color: var(--k-signal-text, var(--k-signal-ink));
 	font-size: 16px;
-}
-
-body .plastc-shop-hero .wc-block-components-product-button .wp-block-button__link:active {
-	background: var(--k-signal-color, var(--k-signal));
-	box-shadow: var(--wp--custom--shadow--color-pressed);
 }
 
 .plastc-shop-categories .wc-block-product-categories-list {
