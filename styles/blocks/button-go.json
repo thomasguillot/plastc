@@ -11,7 +11,7 @@
 			"background": "var(--btn-fill, var(--wp--preset--color--go))",
 			"text": "var(--wp--preset--color--go-ink)"
 		},
-		"shadow": "var(--wp--custom--shadow--color-raised)",
+		"shadow": "var(--wp--custom--shadow--go-raised)",
 		":active": {
 			"shadow": "var(--wp--custom--shadow--color-pressed)"
 		}

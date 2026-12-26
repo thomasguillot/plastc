@@ -79,6 +79,8 @@ def recipes(sh, hl, edge):
                         f"0 2px 5px -1px {sh(0.14)}", f"2px 8px 18px -4px {sh(0.24)}", f"-3px -3px 8px {hl(0.7)}"],
         "colorRaised": ["inset 0 1px 0 rgb(255 255 255 / 0.24)", "inset 0 -1px 0 rgb(0 0 0 / 0.12)",
                         *cast(raised_cast, [0.2, 0.16, 0.24]), f"-3px -3px 8px {hl(0.5)}"],
+        "goRaised": ["inset 0 1px 0 rgb(255 255 255 / 0.22)", "inset 0 -1px 0 rgb(0 0 0 / 0.12)",
+                     *cast(raised_cast, [0.2, 0.16, 0.24]), f"-3px -3px 8px {hl(0.5)}"],
         "colorRaisedHover": ["inset 0 1px 0 rgb(255 255 255 / 0.34)", "inset 0 -1px 0 rgb(0 0 0 / 0.12)",
                              f"0 1px 1px {sh(0.22)}", f"0 2px 5px -1px {sh(0.18)}",
                              f"2px 8px 18px -4px {sh(0.28)}", f"-3px -3px 8px {hl(0.6)}"],
@@ -176,7 +178,7 @@ VARIATIONS = [
     ("signal", "Signal", SIGNAL),
     ("go", "Go", {
         "color": {"background": f"var(--btn-fill, {c('go')})", "text": c("go-ink")},
-        "shadow": cs("color-raised"),
+        "shadow": cs("go-raised"),
         ":active": {"shadow": cs("color-pressed")},
     }),
     ("quiet", "Quiet", {
