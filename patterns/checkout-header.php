@@ -18,6 +18,6 @@
 <!-- wp:site-title {"level":0} /--></div>
 <!-- /wp:group -->
 
-<!-- wp:woocommerce/cart-link {"cartIcon":"bag","content":"<?php esc_attr_e( 'Back to cart', 'plastc' ); ?>"} /--></div>
+<!-- wp:woocommerce/cart-link {"cartIcon":"bag","content":<?php echo serialize_block_attributes( __( 'Back to cart', 'plastc' ) ); ?>} /--></div>
 <!-- /wp:group --></div>
 <!-- /wp:group -->

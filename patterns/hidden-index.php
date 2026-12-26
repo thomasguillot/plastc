@@ -21,7 +21,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:group {"className":"plastc-log-controls","layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between"}} -->
-<div class="wp-block-group plastc-log-controls"><!-- wp:group {"tagName":"nav","className":"plastc-channels","layout":{"type":"flex","flexWrap":"wrap"},"ariaLabel":"<?php esc_attr_e( 'Categories', 'plastc' ); ?>"} -->
+<div class="wp-block-group plastc-log-controls"><!-- wp:group {"tagName":"nav","className":"plastc-channels","layout":{"type":"flex","flexWrap":"wrap"},"ariaLabel":<?php echo serialize_block_attributes( __( 'Categories', 'plastc' ) ); ?>} -->
 <nav class="wp-block-group plastc-channels" aria-label="<?php esc_attr_e( 'Categories', 'plastc' ); ?>"><!-- wp:paragraph -->
 <p><a href="<?php echo esc_url( get_post_type_archive_link( 'post' ) ); ?>" aria-current="page"><?php echo esc_html_x( 'All', 'Link to every post, first in the row of categories', 'plastc' ); ?></a></p>
 <!-- /wp:paragraph -->
@@ -29,7 +29,7 @@
 <!-- wp:categories /--></nav>
 <!-- /wp:group -->
 
-<!-- wp:search {"label":"<?php esc_attr_e( 'Search posts', 'plastc' ); ?>","showLabel":false,"placeholder":"<?php esc_attr_e( 'Search posts', 'plastc' ); ?>","width":288,"widthUnit":"px","buttonText":"<?php esc_attr_e( 'Search', 'plastc' ); ?>","buttonPosition":"button-inside"} /--></div>
+<!-- wp:search {"label":<?php echo serialize_block_attributes( __( 'Search posts', 'plastc' ) ); ?>,"showLabel":false,"placeholder":<?php echo serialize_block_attributes( __( 'Search posts', 'plastc' ) ); ?>,"width":288,"widthUnit":"px","buttonText":<?php echo serialize_block_attributes( __( 'Search', 'plastc' ) ); ?>,"buttonPosition":"button-inside"} /--></div>
 <!-- /wp:group --></div>
 <!-- /wp:group -->
 

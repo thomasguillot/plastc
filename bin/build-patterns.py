@@ -21,7 +21,8 @@ def R(s):
 
 
 def A(s):
-    return "<?php esc_attr_e( '%s', 'plastc' ); ?>" % s.replace("'", "\\'")
+    """A translated string as the whole value of a block attribute, quotes included."""
+    return "<?php echo serialize_block_attributes( __( '%s', 'plastc' ) ); ?>" % s.replace("\\", "\\\\").replace("'", "\\'")
 
 
 def com(name, attrs):
@@ -189,10 +190,10 @@ def code(text):
 
 
 def search(label, placeholder, position=None, show=True):
-    bits = ['"label":"%s"' % A(label)]
+    bits = ['"label":%s' % A(label)]
     if not show:
         bits.append('"showLabel":false')
-    bits += ['"placeholder":"%s"' % A(placeholder), '"buttonText":"%s"' % A("Search")]
+    bits += ['"placeholder":%s' % A(placeholder), '"buttonText":%s' % A("Search")]
     if position:
         bits.append('"buttonPosition":"%s"' % position)
     return "<!-- wp:search {%s} /-->" % ",".join(bits)

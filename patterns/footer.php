@@ -23,7 +23,7 @@
 <!-- /wp:column -->
 
 <!-- wp:column -->
-<div class="wp-block-column"><!-- wp:group {"tagName":"nav","style":{"spacing":{"blockGap":"var:preset|spacing|30"}},"layout":{"type":"default"},"ariaLabel":"<?php esc_attr_e( 'Pages', 'plastc' ); ?>"} -->
+<div class="wp-block-column"><!-- wp:group {"tagName":"nav","style":{"spacing":{"blockGap":"var:preset|spacing|30"}},"layout":{"type":"default"},"ariaLabel":<?php echo serialize_block_attributes( __( 'Pages', 'plastc' ) ); ?>} -->
 <nav class="wp-block-group" aria-label="<?php esc_attr_e( 'Pages', 'plastc' ); ?>"><!-- wp:heading {"level":2,"className":"is-style-engraved"} -->
 <h2 class="wp-block-heading is-style-engraved"><?php esc_html_e( 'Pages', 'plastc' ); ?></h2>
 <!-- /wp:heading -->
@@ -33,7 +33,7 @@
 <!-- /wp:column -->
 
 <!-- wp:column -->
-<div class="wp-block-column"><!-- wp:group {"tagName":"nav","style":{"spacing":{"blockGap":"var:preset|spacing|30"}},"layout":{"type":"default"},"ariaLabel":"<?php esc_attr_e( 'Latest posts', 'plastc' ); ?>"} -->
+<div class="wp-block-column"><!-- wp:group {"tagName":"nav","style":{"spacing":{"blockGap":"var:preset|spacing|30"}},"layout":{"type":"default"},"ariaLabel":<?php echo serialize_block_attributes( __( 'Latest posts', 'plastc' ) ); ?>} -->
 <nav class="wp-block-group" aria-label="<?php esc_attr_e( 'Latest posts', 'plastc' ); ?>"><!-- wp:heading {"level":2,"className":"is-style-engraved"} -->
 <h2 class="wp-block-heading is-style-engraved"><?php esc_html_e( 'Latest', 'plastc' ); ?></h2>
 <!-- /wp:heading -->

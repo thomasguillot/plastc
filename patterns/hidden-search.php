@@ -22,7 +22,7 @@
 
 <!-- wp:query-title {"type":"search","className":"is-style-display","fontSize":"headline"} /-->
 
-<!-- wp:search {"label":"<?php esc_attr_e( 'Search again', 'plastc' ); ?>","placeholder":"<?php esc_attr_e( 'Search posts', 'plastc' ); ?>","width":420,"widthUnit":"px","buttonText":"<?php esc_attr_e( 'Search', 'plastc' ); ?>","buttonPosition":"button-inside"} /--></div>
+<!-- wp:search {"label":<?php echo serialize_block_attributes( __( 'Search again', 'plastc' ) ); ?>,"placeholder":<?php echo serialize_block_attributes( __( 'Search posts', 'plastc' ) ); ?>,"width":420,"widthUnit":"px","buttonText":<?php echo serialize_block_attributes( __( 'Search', 'plastc' ) ); ?>,"buttonPosition":"button-inside"} /--></div>
 <!-- /wp:group -->
 
 <!-- wp:pattern {"slug":"plastc/hidden-post-log"} /-->

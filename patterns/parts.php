@@ -187,11 +187,11 @@
 
 <!-- wp:columns {"style":{"spacing":{"blockGap":{"top":"var:preset|spacing|40","left":"var:preset|spacing|40"}}}} -->
 <div class="wp-block-columns"><!-- wp:column -->
-<div class="wp-block-column"><!-- wp:search {"label":"<?php esc_attr_e( 'Search, button outside', 'plastc' ); ?>","placeholder":"<?php esc_attr_e( 'Type a word', 'plastc' ); ?>","buttonText":"<?php esc_attr_e( 'Search', 'plastc' ); ?>"} /--></div>
+<div class="wp-block-column"><!-- wp:search {"label":<?php echo serialize_block_attributes( __( 'Search, button outside', 'plastc' ) ); ?>,"placeholder":<?php echo serialize_block_attributes( __( 'Type a word', 'plastc' ) ); ?>,"buttonText":<?php echo serialize_block_attributes( __( 'Search', 'plastc' ) ); ?>} /--></div>
 <!-- /wp:column -->
 
 <!-- wp:column -->
-<div class="wp-block-column"><!-- wp:search {"label":"<?php esc_attr_e( 'Search, button inside', 'plastc' ); ?>","placeholder":"<?php esc_attr_e( 'Type a word', 'plastc' ); ?>","buttonText":"<?php esc_attr_e( 'Search', 'plastc' ); ?>","buttonPosition":"button-inside"} /--></div>
+<div class="wp-block-column"><!-- wp:search {"label":<?php echo serialize_block_attributes( __( 'Search, button inside', 'plastc' ) ); ?>,"placeholder":<?php echo serialize_block_attributes( __( 'Type a word', 'plastc' ) ); ?>,"buttonText":<?php echo serialize_block_attributes( __( 'Search', 'plastc' ) ); ?>,"buttonPosition":"button-inside"} /--></div>
 <!-- /wp:column --></div>
 <!-- /wp:columns -->
 

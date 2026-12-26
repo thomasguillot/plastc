@@ -11,14 +11,14 @@
  */
 
 ?>
-<!-- wp:group {"metadata":{"name":"<?php echo esc_attr_x( 'Navigation Overlay', 'Name of the navigation overlay group', 'plastc' ); ?>"},"className":"plastc-overlay","style":{"spacing":{"blockGap":"16px"}},"backgroundColor":"housing-up","textColor":"ink","layout":{"type":"default"}} -->
+<!-- wp:group {"metadata":{"name":<?php echo serialize_block_attributes( _x( 'Navigation Overlay', 'Name of the navigation overlay group', 'plastc' ) ); ?>},"className":"plastc-overlay","style":{"spacing":{"blockGap":"16px"}},"backgroundColor":"housing-up","textColor":"ink","layout":{"type":"default"}} -->
 <div class="wp-block-group plastc-overlay has-ink-color has-housing-up-background-color has-text-color has-background"><!-- wp:group {"layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"space-between"}} -->
 <div class="wp-block-group"><!-- wp:site-title {"level":0} /-->
 
 <!-- wp:navigation-overlay-close /--></div>
 <!-- /wp:group -->
 
-<!-- wp:navigation {"overlayMenu":"never","showSubmenuIcon":false,"submenuVisibility":"always","layout":{"type":"flex","orientation":"vertical"},"style":{"spacing":{"blockGap":"0"}},"ariaLabel":"<?php echo esc_attr_x( 'Menu', 'Accessible name of the navigation inside the small-screen menu', 'plastc' ); ?>"} /-->
+<!-- wp:navigation {"overlayMenu":"never","showSubmenuIcon":false,"submenuVisibility":"always","layout":{"type":"flex","orientation":"vertical"},"style":{"spacing":{"blockGap":"0"}},"ariaLabel":<?php echo serialize_block_attributes( _x( 'Menu', 'Accessible name of the navigation inside the small-screen menu', 'plastc' ) ); ?>} /-->
 
 <?php if ( class_exists( 'WooCommerce' ) ) : ?>
 <!-- wp:group {"className":"plastc-overlay-shop","layout":{"type":"default"}} -->
@@ -28,5 +28,5 @@
 <!-- /wp:group -->
 <?php endif; ?>
 
-<!-- wp:search {"label":"<?php esc_attr_e( 'Site search', 'plastc' ); ?>","showLabel":false,"placeholder":"<?php esc_attr_e( 'Search', 'plastc' ); ?>","buttonText":"<?php esc_attr_e( 'Search', 'plastc' ); ?>","buttonPosition":"button-inside"} /--></div>
+<!-- wp:search {"label":<?php echo serialize_block_attributes( __( 'Site search', 'plastc' ) ); ?>,"showLabel":false,"placeholder":<?php echo serialize_block_attributes( __( 'Search', 'plastc' ) ); ?>,"buttonText":<?php echo serialize_block_attributes( __( 'Search', 'plastc' ) ); ?>,"buttonPosition":"button-inside"} /--></div>
 <!-- /wp:group -->

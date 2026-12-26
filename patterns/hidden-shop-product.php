@@ -91,7 +91,7 @@
 <!-- /wp:group --></div>
 <!-- /wp:group -->
 
-<!-- wp:woocommerce/product-details {"align":"wide","metadata":{"name":"<?php esc_attr_e( 'Tabs added by plugins', 'plastc' ); ?>"}} -->
+<!-- wp:woocommerce/product-details {"align":"wide","metadata":{"name":<?php echo serialize_block_attributes( __( 'Tabs added by plugins', 'plastc' ) ); ?>}} -->
 <div class="wp-block-woocommerce-product-details alignwide"><!-- wp:accordion -->
 <div role="group" class="wp-block-accordion"><!-- wp:accordion-item -->
 <div class="wp-block-accordion-item"><!-- wp:accordion-heading {"level":2} -->

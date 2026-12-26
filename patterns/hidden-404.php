@@ -34,7 +34,7 @@
 <p class="has-text-align-center has-ink-2-color has-text-color has-lead-font-size"><?php esc_html_e( 'The page may have moved, or the link that brought you here is out of date. Search for it, or start again from the front.', 'plastc' ); ?></p>
 <!-- /wp:paragraph -->
 
-<!-- wp:search {"label":"<?php esc_attr_e( 'Search', 'plastc' ); ?>","showLabel":false,"placeholder":"<?php esc_attr_e( 'Search the site', 'plastc' ); ?>","buttonText":"<?php esc_attr_e( 'Search', 'plastc' ); ?>","buttonPosition":"button-inside"} /-->
+<!-- wp:search {"label":<?php echo serialize_block_attributes( __( 'Search', 'plastc' ) ); ?>,"showLabel":false,"placeholder":<?php echo serialize_block_attributes( __( 'Search the site', 'plastc' ) ); ?>,"buttonText":<?php echo serialize_block_attributes( __( 'Search', 'plastc' ) ); ?>,"buttonPosition":"button-inside"} /-->
 
 <!-- wp:buttons {"style":{"spacing":{"blockGap":"var:preset|spacing|30"}},"layout":{"type":"flex","justifyContent":"center"}} -->
 <div class="wp-block-buttons"><!-- wp:button {"className":"is-style-signal"} -->

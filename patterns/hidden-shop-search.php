@@ -26,7 +26,7 @@
 <div class="wp-block-group plastc-console-face"><!-- wp:group {"className":"plastc-console-plate","layout":{"type":"default"}} -->
 <div class="wp-block-group plastc-console-plate"><!-- wp:query-title {"type":"search","className":"is-style-display","fontSize":"headline"} /-->
 
-<!-- wp:search {"label":"<?php esc_attr_e( 'Search the shop again', 'plastc' ); ?>","placeholder":"<?php esc_attr_e( 'Search products', 'plastc' ); ?>","width":420,"widthUnit":"px","buttonText":"<?php esc_attr_e( 'Search', 'plastc' ); ?>","buttonPosition":"button-inside","query":{"post_type":"product"}} /--></div>
+<!-- wp:search {"label":<?php echo serialize_block_attributes( __( 'Search the shop again', 'plastc' ) ); ?>,"placeholder":<?php echo serialize_block_attributes( __( 'Search products', 'plastc' ) ); ?>,"width":420,"widthUnit":"px","buttonText":<?php echo serialize_block_attributes( __( 'Search', 'plastc' ) ); ?>,"buttonPosition":"button-inside","query":{"post_type":"product"}} /--></div>
 <!-- /wp:group -->
 
 <!-- wp:group {"className":"is-style-lcd plastc-console-readout","layout":{"type":"default"}} -->
