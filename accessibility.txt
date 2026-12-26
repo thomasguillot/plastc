@@ -62,8 +62,8 @@ Page layouts, tested after the catalog, the product page, the blog list and the 
 * The front page template was added after the first runs above. It was checked with axe-core at both widths in both styles, not with the full set of checks. The page layouts were not checked again with text spacing overrides, and forced colors were checked by looking at four screens only.
 * In the shop: the cart drawer, the product filters overlay on small screens and the picture viewer are WooCommerce's dialogs. Their focus handling and announcements were not tested beyond opening them.
 * No screen reader testing. Announcements, reading order and the wording of names were not checked by ear.
-* Tested in Chromium only. Forced colors was emulated, not tested on Windows High Contrast.
-* Submenus, inline or inside the small-screen menu, were not tested: the test site had none.
+* The checks above were run in Chromium only; submenus were also tested in WebKit and Firefox. Forced colors was emulated, not tested on Windows High Contrast.
+* Submenus were tested with a scripted keyboard only, in the Dark style, with one submenu inside another: inline at 1280 and 1024 wide, and inside the small-screen menu at 781, 390 and 320 wide. Inline submenus open with Enter and close with Escape, which returns the focus. In the small-screen menu they are always open and Tab goes through them. Submenus were not checked with axe-core, for contrast or in the Light style.
 * The edge of a text field is below 3:1 against the housing: between 2.0:1 and 2.6:1 in the Light style and about 1.4:1 in the Dark style. A field is also marked by its recess, its darker fill, its label and its placeholder, but a visitor who cannot see low contrast may not see where it begins. The colors are those of the Plastc library and were left as they are.
 * Two lamps are below 3:1 against the housing: the warn lamp in the Light style (1.94:1) and the signal lamp in the Dark style (2.42:1). Each sits beside a word that says the same thing.
 * Seams between planes are low-contrast by design and carry no information of their own.
