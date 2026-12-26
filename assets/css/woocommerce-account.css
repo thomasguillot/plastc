@@ -20,6 +20,10 @@ body table:is(.shop_table, .wc-block-order-confirmation-totals__table) :is(th, t
 	vertical-align: middle;
 }
 
+body table:is(.shop_table, .wc-block-order-confirmation-totals__table) td {
+	overflow-wrap: anywhere;
+}
+
 body table:is(.shop_table, .wc-block-order-confirmation-totals__table) thead th {
 	padding-block: 10px;
 	font-size: 11px;
