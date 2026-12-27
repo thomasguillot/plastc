@@ -1647,9 +1647,9 @@ button.components-button.wp-block-navigation__responsive-container-open.wp-block
 
 @media (max-width: 359px) {
 
-	.plastc-header > .wp-block-group:has(> .plastc-header-keys),
+	body .plastc-header > .wp-block-group:has(> .plastc-header-keys),
 	.plastc-header > .wp-block-group > .plastc-header-keys {
-		gap: 8px;
+		gap: 6px;
 	}
 }
 
