@@ -106,7 +106,7 @@ body .wc-block-components-button:not(.is-link) {
 	min-width: 0;
 }
 
-.plastc-header-tools > .wp-block-search {
+.plastc-header-tools > .wp-block-search:not(.is-style-icon) {
 	flex: 1 1 120px;
 	min-width: 0;
 	max-width: 220px;

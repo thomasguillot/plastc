@@ -11,7 +11,7 @@
 /* eslint-disable no-console -- command-line script. */
 import assert from 'node:assert/strict';
 import * as playwright from 'playwright';
-import { SITE, serve, wp } from './site.mjs';
+import { SITE, serve, signIn, wp } from './site.mjs';
 
 const ENGINES = process.argv.slice( 2 );
 const FIELD = '.plastc-search[open] [role="combobox"]';
@@ -65,6 +65,12 @@ $id = wp_insert_post( array( 'post_type' => 'wp_template_part', 'post_name' => '
 wp_set_object_terms( $id, 'plastc', 'wp_theme' );
 wp_set_object_terms( $id, 'header', 'wp_template_part_area' );
 echo $id;`;
+
+// The header of the first version, as the Site Editor saves it. Its field is hidden on phones.
+const FIRST_HEADER = OLD_HEADER.replace(
+	/<!-- wp:search .*? \/-->/,
+	'<!-- wp:search {"label":"Site search","buttonPosition":"no-button","metadata":{"blockVisibility":{"viewport":{"mobile":false}}}} /-->'
+);
 
 const results = ( page ) =>
 	page
@@ -281,6 +287,61 @@ const tests = {
 					wp( 'post', 'delete', id, '--force' );
 				}
 			}
+		}
+	},
+
+	async 'shows the icon picked for the field of an earlier header'( {
+		browser,
+		page,
+	} ) {
+		const id = wp( 'eval', FIRST_HEADER ).trim().split( '\n' ).pop();
+		const editor = await signIn( browser );
+		try {
+			await editor.goto(
+				`${ SITE }/wp-admin/site-editor.php?p=/wp_template_part/plastc//header&canvas=edit`
+			);
+			const block = editor
+				.frameLocator( 'iframe[name="editor-canvas"]' )
+				.locator( '[data-type="core/search"]' );
+			await block.waitFor( { state: 'attached' } );
+			await editor.evaluate( async () => {
+				const { dispatch, select } = window.wp.data;
+				const [ search ] =
+					select( 'core/block-editor' ).getBlocksByName(
+						'core/search'
+					);
+				const { className = '' } =
+					select( 'core/block-editor' ).getBlockAttributes( search );
+				await dispatch( 'core/block-editor' ).updateBlockAttributes(
+					search,
+					{ className: `${ className } is-style-icon`.trim() }
+				);
+				await dispatch( 'core/editor' ).savePost();
+				await dispatch( 'core/block-editor' ).clearSelectedBlock();
+				dispatch( 'core/editor' ).setDeviceType( 'Mobile' );
+			} );
+			await editor.waitForTimeout( 1000 );
+			const box = await block.boundingBox();
+			assert.ok( await block.isVisible(), 'in the editor' );
+			assert.ok( box.width >= 24 && box.height >= 24 );
+
+			for ( const width of [ 320, 390, 700, 1200 ] ) {
+				await page.setViewportSize( { width, height: 800 } );
+				await page.goto( SITE );
+				assert.ok( await page.isVisible( ICON ), `at ${ width }` );
+			}
+			await page.setViewportSize( { width: 390, height: 800 } );
+			await page.click(
+				'.wp-block-navigation__responsive-container-open'
+			);
+			await page.waitForSelector( '[aria-modal="true"]' );
+			assert.equal(
+				await page.isVisible( '.plastc-overlay-search' ),
+				false
+			);
+		} finally {
+			await editor.close();
+			wp( 'post', 'delete', id, '--force' );
 		}
 	},
 

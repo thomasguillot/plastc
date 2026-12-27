@@ -29,7 +29,8 @@ if ( ! function_exists( 'plastc_search_icon_attributes' ) ) :
 	 * Makes WordPress print an icon button for the Icon style, whatever button
 	 * the block is set to.
 	 *
-	 * The width belongs to the field, which the header has no room for.
+	 * The width belongs to the field, which the header has no room for. So does
+	 * the setting that hides the field of an earlier header on phones.
 	 *
 	 * @since Plastc 1.0.0
 	 *
@@ -38,6 +39,10 @@ if ( ! function_exists( 'plastc_search_icon_attributes' ) ) :
 	 */
 	function plastc_search_icon_attributes( $block ) {
 		if ( plastc_is_search_icon( $block ) ) {
+			$visibility = $block['attrs']['metadata']['blockVisibility'] ?? null;
+			if ( 'no-button' === ( $block['attrs']['buttonPosition'] ?? '' ) && array( 'viewport' => array( 'mobile' => false ) ) === $visibility ) {
+				unset( $block['attrs']['metadata']['blockVisibility'] );
+			}
 			$block['attrs']['buttonPosition'] = 'button-outside';
 			$block['attrs']['buttonUseIcon']  = true;
 			unset( $block['attrs']['width'], $block['attrs']['widthUnit'] );
@@ -115,6 +120,26 @@ if ( ! function_exists( 'plastc_enqueue_search' ) ) :
 		);
 	}
 endif;
+
+if ( ! function_exists( 'plastc_enqueue_search_editor' ) ) :
+	/**
+	 * Enqueues what the Icon style needs in the editors.
+	 *
+	 * @since Plastc 1.0.0
+	 *
+	 * @return void
+	 */
+	function plastc_enqueue_search_editor() {
+		wp_enqueue_script(
+			'plastc-search-editor',
+			get_parent_theme_file_uri( 'assets/js/search-editor.js' ),
+			array( 'wp-compose', 'wp-element', 'wp-hooks' ),
+			plastc_asset_version( 'assets/js/search-editor.js' ),
+			true
+		);
+	}
+endif;
+add_action( 'enqueue_block_editor_assets', 'plastc_enqueue_search_editor' );
 
 if ( ! function_exists( 'plastc_search_dialogs' ) ) :
 	/**
