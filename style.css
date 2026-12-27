@@ -1654,6 +1654,14 @@ button.components-button.wp-block-navigation__responsive-container-open.wp-block
 	}
 }
 
+@media (max-width: 359px) {
+
+	.plastc-header > .wp-block-group:has(> .plastc-header-tools),
+	.plastc-header > .wp-block-group > .plastc-header-tools {
+		gap: 8px;
+	}
+}
+
 header:has(.wp-block-search.is-style-icon:not([class*="wp-block-hidden-"])) .plastc-overlay-search {
 	display: none;
 }
