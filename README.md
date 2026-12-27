@@ -17,8 +17,6 @@ Needs WordPress 7.2 and PHP 8.3, or later. Upload `plastc.zip` under Appearance 
 - [Common problems](docs/guides/troubleshooting.md)
 - For developers: [how the theme is built](docs/developers/structure.md), [add a style](docs/developers/add-a-style.md) and [make a child theme](docs/developers/child-theme.md)
 
-The look comes from [Plastc](https://github.com/thomasguillot/plastc-tailwind), a CSS library.
-
 ## Demo site
 
 `demo/` seeds a fictional web studio site for trying changes and taking screenshots. See [demo/README.md](demo/README.md).

@@ -23,7 +23,7 @@ It moves to the first place, in the large panel.
 ## Show more or fewer posts on a page
 
 1. Go to **Settings**, **Reading**.
-2. Change **Blog pages show at most**.
+2. Change **Number of recent posts shown on archive pages**.
 3. Choose **Save Changes**.
 
 ## A post on its own

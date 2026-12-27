@@ -8,11 +8,11 @@ This page is for site owners.
 
 1. Go to **Appearance**, **Editor**, **Identity**.
 2. Choose **Choose logo** and pick a picture.
-3. Choose **Save**.
+3. Choose the **Review** button at the bottom of the screen, then **Save**.
 
 ## Change its size
 
-The header shows the logo 28 pixels high and as wide as its shape needs, so a square mark is small and a logo with words in it can be read. On narrow screens a very wide logo is scaled down to fit. To use another size, set its width.
+The header shows the logo 28 pixels high and as wide as its shape needs, so a square mark is small and a logo with words in it can be read. Where the screen is too narrow for it, a wide logo is drawn smaller. To use another size, set its width.
 
 1. Go to **Appearance**, **Editor**, **Patterns**.
 2. Under **All template parts**, open **Header**.

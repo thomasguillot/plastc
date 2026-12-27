@@ -21,9 +21,8 @@ There is one more that you pick yourself, **Page, no title**. See [Build a page]
 ## Change a template
 
 1. Go to **Appearance**, **Editor**, **Templates** and open the template.
-2. Click the preview to edit it.
-3. Click the part to change. If the sidebar shows **Edit pattern**, choose it to reach the blocks inside.
-4. Choose **Save**.
+2. Click the part to change. If the sidebar shows **Edit pattern**, choose it to reach the blocks inside.
+3. Choose **Save**.
 
 <!-- site: Shot name="templates-1" alt="The Templates screen listing the templates of the theme with a preview of each" -->
 
