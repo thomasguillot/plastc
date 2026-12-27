@@ -1427,6 +1427,10 @@ p.is-style-hint {
 	}
 }
 
+button.components-button.wp-block-navigation__responsive-container-open.wp-block-navigation__responsive-container-open {
+	height: 40px;
+}
+
 .wp-block-navigation__responsive-container-open svg {
 	width: 20px;
 	height: 20px;
