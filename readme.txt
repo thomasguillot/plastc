@@ -66,6 +66,8 @@ Plastc works with and without WooCommerce. With it active the theme adds:
 * Styles for the WooCommerce blocks and for My account: prices as LCD readouts, stock and order status as colored dots, quantities with a minus and a plus button, notices, forms and tables.
 * Nine patterns: product hero, featured products, new arrivals, best sellers, categories, sale band, reviews, shipping and returns, and a store home page.
 
+A menu made from the list of pages leaves out the cart, checkout and account pages, and the terms and refund policy pages. Other lists of pages leave out the first three. To show one of them in a menu, add a link to it by hand.
+
 Without WooCommerce none of these load. A header you saved in the Site Editor before installing WooCommerce does not get the two buttons by itself: reset the header, or add the Mini-Cart and Customer account blocks.
 
 Tested with WooCommerce 11.4.1. The scripts on shop pages are WooCommerce's own.
