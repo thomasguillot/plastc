@@ -12,7 +12,7 @@ The page title and a hero both show. Pick the [Page, no title](build-a-page.md#g
 
 ## My logo is tiny
 
-The header shows it 28 pixels wide. [Make it larger](logo.md#make-it-larger).
+The header shows it 28 pixels high. [Change its size](logo.md#change-its-size).
 
 ## My logo is hard to see
 

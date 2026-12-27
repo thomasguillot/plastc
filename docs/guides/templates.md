@@ -29,7 +29,7 @@ There is one more that you pick yourself, **Page, no title**. See [Build a page]
 
 The change shows everywhere the template is used. It is saved on your site, not in the theme, so an update does not touch it. An update does not improve it either.
 
-In the editor, the template of your posts shows **Posts page title** as its heading. Visitors see the name of your posts page, or **Blog**.
+In the editor, the template of your posts shows **Blog** as its heading. Visitors see the name of your posts page, or **Blog** when there is none.
 
 ## Go back to the theme's version
 

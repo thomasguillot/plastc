@@ -1,6 +1,6 @@
 # Your logo
 
-Make the logo the right size and keep it readable.
+Add a logo, change its size and keep it readable.
 
 This page is for site owners.
 
@@ -10,14 +10,14 @@ This page is for site owners.
 2. Choose **Choose logo** and pick a picture.
 3. Choose **Save**.
 
-## Make it larger
+## Change its size
 
-The header shows the logo 28 pixels wide, which suits a square mark. A logo with words in it is too small to read at that size.
+The header shows the logo 28 pixels high and as wide as its shape needs, so a square mark is small and a logo with words in it can be read. On narrow screens a very wide logo is scaled down to fit. To use another size, set its width.
 
 1. Go to **Appearance**, **Editor**, **Patterns**.
 2. Under **All template parts**, open **Header**.
 3. Click the logo.
-4. In the sidebar, set **Image width**. Around 150 suits a wide logo.
+4. In the sidebar, set **Image width**.
 5. Choose **Save**.
 
 <!-- site: Shot name="logo-1" alt="The header open in the editor with the logo selected and Image width in the sidebar" -->

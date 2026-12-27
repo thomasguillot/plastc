@@ -13,7 +13,7 @@ This page is for site owners. After it, your header and footer carry your name.
 
 <!-- site: Shot name="name-your-site-1" alt="The Identity screen with site title, tagline, logo and icon filled in, beside a preview of the site" -->
 
-If your logo has words in it, [make it larger](../guides/logo.md).
+To show the logo larger or smaller, [change its size](../guides/logo.md).
 
 ## Next
 
