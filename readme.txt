@@ -15,7 +15,7 @@ Plastc gives a blog or a WooCommerce shop the look of soft, molded plastic.
 
 The rules are few. The page is one warm, matte surface. Anything you can press is raised and goes down when you press it. Anything you type into or read a value from is set into the surface. Sections are divided by a fine molded line, never by a drop shadow. Dates, prices and counts sit in small LCD readouts.
 
-The theme is light by default and comes with a Dark style, which you choose in Appearance > Editor > Styles. There is no switch for visitors to change between light and dark. The theme loads no JavaScript of its own, and nothing moves when a visitor has asked for reduced motion.
+The theme is light by default and comes with a Dark style, which you choose in Appearance > Editor > Styles. There is no switch for visitors to change between light and dark. The only JavaScript of the theme is a small script for the search, and nothing moves when a visitor has asked for reduced motion.
 
 == Block styles ==
 
@@ -28,6 +28,7 @@ Select a block and open its Styles panel to find these. The pattern Style guide 
 * Heading: Display is large and tight, Engraved a small label in capitals. Post Title and Query Title also have Display.
 * List: Check list, Timeline, Description list, Name strip (names side by side in a row).
 * Quote: Testimonial, without the line beside it. Table: Compare, with the choices centered in columns. Post Terms: Tags, as small outlined labels.
+* Search: Icon, a round button that opens a search panel.
 
 Buttons keep their molded look in any color you choose, in Styles or on one button. A color you choose for all buttons does not change Signal, Go, Quiet and Danger, which have colors of their own. When you change the background color of buttons, check their text color too: it is in the same panel, and the theme does not adjust it for you.
 
@@ -49,6 +50,7 @@ The colors in the color picker are named after what they are for:
 
 * The posts page opens with the newest post in a large panel. The others follow as a list: the date in a readout, the category, the title, a line of text, the author and the picture. Archives and search results use the same list.
 * The header shows the logo 28 pixels high and as wide as its shape needs, so that a wide logo with words in it can be read. Where the screen is too narrow for it, a wide logo is drawn smaller. To make it another size, set the image width on the Site Logo block in the Header template part, and in Checkout Header if you have a shop.
+* The search button in the header opens a panel, also with Ctrl+K or ⌘K. It shows pages, posts and products while you type. The results come from your own site, no other service is involved. The button is the Search block with the Icon style. Pick the Default style to have a field instead.
 * The ten most used categories are a row of buttons above the list, next to a search field.
 * An article opens with a wide panel: a strip with the date, the author, the reading time and the category, then the title beside the picture. If you write an excerpt, it follows the title. The text is a narrow column, and two large buttons lead to the posts before and after it.
 * On screens up to 781 pixels wide the menu becomes a round button. With WooCommerce active the header also holds the cart and account buttons, and the menu becomes a button at 1023 pixels.
@@ -71,7 +73,7 @@ A menu made from the list of pages leaves out the cart, checkout and account pag
 
 Without WooCommerce none of these load. A header you saved in the Site Editor before installing WooCommerce does not get the two buttons by itself: reset the header, or add the Mini-Cart and Customer account blocks.
 
-Tested with WooCommerce 11.4.1. The scripts on shop pages are WooCommerce's own.
+Tested with WooCommerce 11.4.1. The other scripts on shop pages are WooCommerce's own.
 
 == Changelog ==
 
@@ -80,7 +82,8 @@ Tested with WooCommerce 11.4.1. The scripts on shop pages are WooCommerce's own.
 * Light and Dark styles, block styles, eight templates and eleven patterns.
 * WooCommerce support: seven shop templates, nine shop patterns, a cart button and an account button in the header, and styles for the shop, the cart, the checkout and My account.
 * Right-to-left support. Shadows keep their direction in right-to-left languages.
-* A small-screen menu: a round button in the header opens a panel that slides in with the menu and the search field. The Navigation Overlay template part holds it.
+* A search button in the header that opens a panel, with results while you type: pages, posts, and products with their prices.
+* A small-screen menu: a round button in the header opens a panel that slides in with the menu. The Navigation Overlay template part holds it.
 * Focus rings for links, buttons, fields and selects, which you can edit in the Styles panel.
 * Edges for forced-colors mode, where shadows are not drawn.
 * Accessibility pass: see accessibility.txt for what was tested and what was not.

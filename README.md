@@ -2,7 +2,7 @@
 
 A WordPress block theme with a soft, molded plastic look for blogs and WooCommerce shops. Buttons are raised and go down when pressed, fields and readouts are set into the page, and fine molded lines divide the sections. Light by default, with a Dark style. No build step: the folder is the theme.
 
-The look comes from [Plastc](https://github.com/thomasguillot/plastc-tailwind), a CSS library. The parts of the library that need JavaScript or have no block to sit on are left out: menus, dialogs, tabs, comboboxes, the calendar, toasts, and the light and dark switch.
+The look comes from [Plastc](https://github.com/thomasguillot/plastc-tailwind), a CSS library. The search panel in the header is its command menu. The other parts that need JavaScript or have no block to sit on are left out: menus, dialogs, tabs, comboboxes, the calendar, toasts, and the light and dark switch.
 
 ## Install
 
@@ -60,6 +60,7 @@ npm run test:php                      # PHPUnit, without and with WooCommerce
 npm run test:theme-check              # the checks of the WordPress.org theme directory
 npm run test:blocks                   # every pattern and template opens in the editor without an invalid block
 npm run test:buttons                  # buttons look like plastc.css, and a color chosen for them shows
+npm run test:search                   # the search panel; add chromium, firefox or webkit to pick browsers
 npm run test:layout                   # long names, words and prices fit on the screen, from 320 to 1280 pixels
 ```
 
