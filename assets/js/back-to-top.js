@@ -49,6 +49,10 @@ document.addEventListener( 'click', ( event ) => {
 	}
 
 	const move = () => {
+		// A listener that runs after this one can cancel the click too.
+		if ( event.defaultPrevented ) {
+			stop();
+		}
 		if ( visitor.signal.aborted ) {
 			return;
 		}

@@ -123,6 +123,8 @@ jobs:
 
       - run: npm run test:search
 
+      - run: npm run test:back-to-top
+
       - name: Upload the theme zip
         if: matrix.php == '8.3'
         # Unzips to a plastc/ folder, ready to install for testing.
