@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /**
  * Assembles the theme in release/plastc/, without what .distignore
- * lists, zips it to release/plastc.zip and lists its files.
+ * lists, zips it to release/plastc.zip and lists its files. Stops when a file
+ * that would ship is not in git.
  *
  * Usage: node bin/build-archive.js
  */
@@ -27,11 +28,6 @@ execFileSync(
 	[ '-a', '--exclude-from=.distignore', './', `${ target }/` ],
 	{ cwd: root, stdio: 'inherit' }
 );
-execFileSync( 'zip', [ '-rqX', `${ SLUG }.zip`, SLUG ], {
-	cwd: releaseDir,
-	stdio: 'inherit',
-} );
-
 const files = fs
 	.readdirSync( target, { recursive: true, withFileTypes: true } )
 	.filter( ( entry ) => entry.isFile() )
@@ -39,5 +35,29 @@ const files = fs
 		path.relative( target, path.join( entry.parentPath, entry.name ) )
 	)
 	.sort();
+
+const tracked = new Set(
+	execFileSync( 'git', [ 'ls-files', '-z' ], {
+		cwd: root,
+		encoding: 'utf8',
+	} ).split( '\0' )
+);
+const untracked = files.filter(
+	( file ) => ! tracked.has( file.split( path.sep ).join( '/' ) )
+);
+if ( untracked.length ) {
+	fs.rmSync( target, { recursive: true, force: true } );
+	console.error(
+		`Not in git, so not packed. Commit or remove:\n${ untracked.join(
+			'\n'
+		) }`
+	);
+	process.exit( 1 );
+}
+
+execFileSync( 'zip', [ '-rqX', `${ SLUG }.zip`, SLUG ], {
+	cwd: releaseDir,
+	stdio: 'inherit',
+} );
 console.log( files.join( '\n' ) );
 console.log( `Wrote ${ path.relative( root, zip ) }, ${ files.length } files` );

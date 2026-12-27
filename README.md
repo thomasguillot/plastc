@@ -118,7 +118,7 @@ npm run test:js                       # the scripts for releases and for these c
 npm run test:generated                # generated files match the scripts in bin/, and none is left over
 npm run test:schemas                  # theme.json, styles and blueprints are valid
 npm run test:contrast                 # text and focus colors, in Light and Dark
-npm run release:archive               # release/plastc.zip, with a list of its files
+npm run release:archive               # release/plastc.zip, from files in git, with a list of them
 ```
 
 The other tests need WordPress and an empty database. `bin/install-wordpress.sh` puts WordPress, WooCommerce, Theme Check and the WordPress test library in `/tmp/plastc-tests`; set `PLASTC_TESTS_DIR` to use another folder, for the script and for the tests. Run it again after changing a version at its top. The site there runs the theme from `release/`, so build the archive again after a change.

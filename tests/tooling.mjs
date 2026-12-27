@@ -75,6 +75,27 @@ describe( 'bin/check-generated.sh', () => {
 	}
 } );
 
+describe( 'bin/build-archive.js', () => {
+	it( 'packs only files that are in git', () => {
+		const copy = folder( 'archive' );
+		for ( const item of [ 'bin/build-archive.js', '.distignore' ] ) {
+			fs.cpSync( path.join( root, item ), path.join( copy, item ) );
+		}
+		fs.writeFileSync( path.join( copy, 'style.css' ), '' );
+		const run = ( command, ...args ) =>
+			spawnSync( command, args, { cwd: copy, encoding: 'utf8' } );
+		run( 'git', 'init', '--quiet' );
+		run( 'git', 'add', '.' );
+		assert.equal( run( 'node', 'bin/build-archive.js' ).status, 0 );
+
+		fs.writeFileSync( path.join( copy, 'notes.txt' ), '' );
+		const { status, stderr } = run( 'node', 'bin/build-archive.js' );
+		assert.equal( status, 1 );
+		assert.match( stderr, /notes\.txt/ );
+		assert.ok( ! fs.existsSync( path.join( copy, 'release/plastc.zip' ) ) );
+	} );
+} );
+
 describe( 'bin/install-wordpress.sh', () => {
 	// Stand-ins for the commands that download, which write down what they were asked for.
 	const commands = folder( 'commands' );
