@@ -234,6 +234,33 @@ class Plastc_Templates_Test extends WP_UnitTestCase {
 	}
 
 	/**
+	 * The editor shows the label of a source in place of the text it gives.
+	 */
+	public function test_the_editor_names_bound_text_as_visitors_see_it() {
+		$label = static function ( $source ) {
+			return WP_Block_Bindings_Registry::get_instance()->get_registered( "plastc/$source" )->label;
+		};
+		$this->go_to( get_term_link( self::factory()->category->create() ) );
+
+		$this->assertStringContainsString( '>' . $label( 'empty-log-text' ) . '</p>', do_blocks( '<!-- wp:pattern {"slug":"plastc/hidden-post-log"} /-->' ) );
+		$this->assertMatchesRegularExpression( '#<h1[^>]*>' . preg_quote( $label( 'posts-page-title' ), '#' ) . '</h1>#', do_blocks( '<!-- wp:pattern {"slug":"plastc/hidden-index"} /-->' ) );
+	}
+
+	/**
+	 * The status is the main heading of an order confirmation, so no heading under
+	 * it can be lower than level 2.
+	 *
+	 * @group shop
+	 */
+	public function test_the_order_confirmation_skips_no_heading_level() {
+		$pattern = WP_Block_Patterns_Registry::get_instance()->get_registered( 'plastc/hidden-shop-order' );
+
+		preg_match_all( '#<h([1-6])\b#', $pattern['content'], $headings );
+		$this->assertNotEmpty( $headings[1] );
+		$this->assertSame( array( '2' ), array_values( array_unique( $headings[1] ) ) );
+	}
+
+	/**
 	 * WordPress makes an excerpt from the first words of a post, and an article
 	 * would open with the same sentence twice. A list does not show the content.
 	 */
