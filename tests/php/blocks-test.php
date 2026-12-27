@@ -25,6 +25,20 @@ class Plastc_Blocks_Test extends WP_UnitTestCase {
 	}
 
 	/**
+	 * The script comes only with a footer that has a link to the top.
+	 */
+	public function test_back_to_top_brings_its_script_from_the_footer_only() {
+		$module = 'plastc-back-to-top';
+
+		plastc_enqueue_back_to_top( '<header><a href="#">Back to top</a></header>' );
+		plastc_enqueue_back_to_top( '<footer><a href="#notes">Notes</a></footer>' );
+		$this->assertStringNotContainsString( $module, get_echo( array( wp_script_modules(), 'print_enqueued_script_modules' ) ) );
+
+		plastc_enqueue_back_to_top( '<footer><p><a class="mine" href="#top">Back to top</a></p></footer>' );
+		$this->assertStringContainsString( $module, get_echo( array( wp_script_modules(), 'print_enqueued_script_modules' ) ) );
+	}
+
+	/**
 	 * Patterns escape a label before it goes into the block, so it arrives with entities in it.
 	 */
 	public function test_search_landmark_is_named_after_its_label_without_entities() {
