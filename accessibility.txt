@@ -34,7 +34,7 @@ Results:
 * One h1 per view and no skipped heading level in the templates and patterns. The front page template and the template "Page, no title" print no title, so the h1 comes from the content: the two hero patterns and the store home page pattern bring one. With other patterns, set the first heading of the page to level 1. On a page that shows its title they add a second h1, so set their heading to level 2 there. Header, main, footer, navigation and search landmarks are present, and repeated ones have distinct names.
 * No horizontal scrolling at 640 or 320 wide, except inside a table that is wider than the screen, which scrolls on its own and can be reached and scrolled with the keyboard. No clipped text with the text spacing overrides.
 * axe-core reports no target smaller than 24 by 24 CSS pixels that is not excused by its spacing.
-* With reduced motion, presses change light but do not move, and the menu fades in without sliding. Without it, a press moves a part by one pixel.
+* With reduced motion, presses change light but do not move, and the menu, the cart and the filters open at once. Only loading marks pulse. Without it, a press moves a part by one pixel.
 * In forced colors every control, panel, well, LCD and field has an edge, focus is drawn as an outline, and the colored dots beside a status keep their color.
 
 Shop screens, tested separately with WooCommerce 11.4.1 active, with axe-core 4.11.3 (the same rule tags) and headless Chromium:
@@ -99,7 +99,8 @@ WordPress provides the styles for this class to block themes. Enter `screen-read
 * Named landmarks for the two navigation regions and for every search form.
 * Text contrast of 4.5:1 or more in both styles.
 * Status is never a color alone: every colored dot sits beside a word, and the compare table says Yes and No.
-* Presses and the menu's slide only run when the visitor has not asked for reduced motion.
+* Movement only runs when the visitor has not asked for reduced motion.
+* A Back to top link in the footer. After it, the Tab key starts from the top of the page.
 * Real edges in forced-colors mode, where the shadows that normally draw them are not painted.
 * A table that is wider than the screen scrolls inside its own box, which the keyboard can reach.
 

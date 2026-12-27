@@ -375,7 +375,7 @@ body.woocommerce-account .woocommerce-MyAccount-navigation li a {
 	font-size: 14px;
 	font-weight: 700;
 	text-decoration: none;
-	transition: color 120ms ease, background-color 120ms ease;
+	transition: color var(--wp--custom--motion--hover) ease, background-color var(--wp--custom--motion--hover) ease;
 }
 
 body.woocommerce-account .woocommerce-MyAccount-navigation li a:focus-visible {

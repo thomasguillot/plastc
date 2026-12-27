@@ -71,24 +71,13 @@ body .wp-element-button.loading::after {
 	border: 2px solid currentcolor;
 	border-inline-end-color: transparent;
 	border-radius: 50%;
-	animation: plastc-spin 700ms linear infinite;
+	animation: plastc-spin var(--wp--custom--motion--spin) linear infinite;
 }
 
 @keyframes plastc-spin {
 
 	to {
 		rotate: 360deg;
-	}
-}
-
-@keyframes plastc-shimmer {
-
-	from {
-		background-position: 150% 0;
-	}
-
-	to {
-		background-position: -50% 0;
 	}
 }
 
@@ -106,6 +95,9 @@ body .wc-block-components-button .wc-block-components-button__text {
 body .wc-block-components-button:not(.is-link) {
 	min-height: 42px;
 	padding: 10px 19.32px;
+	transition-property: box-shadow, translate, scale, background-color, color;
+	transition-duration: var(--wp--custom--motion--press);
+	transition-timing-function: var(--wp--custom--motion--ease-out);
 }
 
 .plastc-header-tools {
@@ -131,7 +123,6 @@ body .wc-block-mini-cart,
 	--key-depth: var(--k-pressed);
 	--key-shift: 0 1px;
 	--key-scale: 0.985;
-	--key-time: var(--k-press-down);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -169,8 +160,8 @@ body :is(.wc-block-mini-cart__button, .wc-block-next-previous-buttons__button, .
 	cursor: pointer;
 	text-decoration: none;
 	transition-property: box-shadow, translate, scale, background-color;
-	transition-duration: var(--key-time, var(--k-press-up));
-	transition-timing-function: var(--k-ease-out);
+	transition-duration: var(--wp--custom--motion--press);
+	transition-timing-function: var(--wp--custom--motion--ease-out);
 }
 
 body .wc-block-next-previous-buttons__button:is(:disabled, [aria-disabled="true"]) {
@@ -453,7 +444,7 @@ body :is(.wc-block-product-template > .wc-block-product, .wc-block-grid__product
 	background: var(--k-housing);
 	box-shadow: var(--k-seam-line);
 	text-align: start;
-	transition: background-color 120ms ease;
+	transition: background-color var(--wp--custom--motion--hover) ease;
 }
 
 body :is(.wc-block-product, .wc-block-grid__product) > * {
@@ -1114,7 +1105,7 @@ body .plastc-filters .wc-block-product-filter--hidden {
 	font: 700 13px/1 var(--wp--preset--font-family--sans);
 	white-space: nowrap;
 	cursor: pointer;
-	transition: box-shadow var(--k-press-up) var(--k-ease-out);
+	transition: box-shadow var(--wp--custom--motion--press) var(--wp--custom--motion--ease-out);
 }
 
 .plastc-key::after {
@@ -1124,6 +1115,7 @@ body .plastc-filters .wc-block-product-filter--hidden {
 	height: 14px;
 	background: var(--k-ink-2);
 	mask: var(--k-chevron) center / contain no-repeat;
+	transition: rotate var(--wp--custom--motion--small) var(--wp--custom--motion--ease-out);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -1145,6 +1137,10 @@ body .plastc-filters .wc-block-product-filter--hidden {
 }
 
 .plastc-key-panel {
+	opacity: 0;
+	scale: 0.95;
+	transform-origin: top;
+	transition: opacity var(--wp--custom--motion--leave) var(--wp--custom--motion--ease-out), scale var(--wp--custom--motion--leave) var(--wp--custom--motion--ease-out), overlay var(--wp--custom--motion--leave) allow-discrete, display var(--wp--custom--motion--leave) allow-discrete;
 	color: var(--k-ink);
 }
 
@@ -1238,18 +1234,17 @@ body .plastc-filters .wc-block-product-filter--hidden {
 	display: none;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-
-	.plastc-key-panel:popover-open {
-		animation: plastc-pop 160ms var(--k-ease-out);
-	}
+.plastc-key-panel:popover-open {
+	opacity: 1;
+	scale: 1;
+	transition-duration: var(--wp--custom--motion--small);
 }
 
-@keyframes plastc-pop {
+@starting-style {
 
-	from {
+	.plastc-key-panel:popover-open {
 		opacity: 0;
-		translate: 0 -4px;
+		scale: 0.95;
 	}
 }
 
@@ -1439,13 +1434,6 @@ body .wc-block-product-filter-checkbox-list__show-more {
 	--check-ring: 2px solid var(--k-focus);
 }
 
-@media (prefers-reduced-motion: reduce) {
-
-	:where(input[type="checkbox"]) {
-		--check-growth: 0ms;
-	}
-}
-
 body :is(
 	.wc-block-product-filter-checkbox-list__input,
 	.wc-block-components-checkbox .wc-block-components-checkbox__input[type="checkbox"],
@@ -1496,7 +1484,7 @@ body :is(
 	clip-path: var(--k-tick);
 	opacity: var(--check-on, 0);
 	scale: calc(0.5 + 0.5 * var(--check-on, 0));
-	transition: scale var(--check-growth, 160ms) var(--k-ease-out), opacity 120ms var(--k-ease-out);
+	transition: scale var(--wp--custom--motion--press) var(--wp--custom--motion--ease-out), opacity var(--wp--custom--motion--press) var(--wp--custom--motion--ease-out);
 }
 
 body .wc-block-product-filter-price-slider__range {
@@ -1700,6 +1688,7 @@ body .wc-block-product-filters__close-overlay {
 	border: 1px solid transparent;
 	border-radius: 50%;
 	color: var(--k-ink-2);
+	transition: color var(--wp--custom--motion--hover) ease, background-color var(--wp--custom--motion--hover) ease, translate var(--wp--custom--motion--press) var(--wp--custom--motion--ease-out), scale var(--wp--custom--motion--press) var(--wp--custom--motion--ease-out);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -1766,7 +1755,7 @@ body .wc-block-product-filter-chips__item {
 	font-size: 13px;
 	font-weight: 700;
 	cursor: pointer;
-	transition: color 120ms ease, background-color 160ms var(--k-ease-out), box-shadow 160ms var(--k-ease-out);
+	transition: color var(--wp--custom--motion--hover) ease, background-color var(--wp--custom--motion--press) var(--wp--custom--motion--ease-out), box-shadow var(--wp--custom--motion--press) var(--wp--custom--motion--ease-out);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -1869,7 +1858,7 @@ body .wc-block-components-quantity-selector .wc-block-components-quantity-select
 	line-height: 1;
 	opacity: 1;
 	cursor: pointer;
-	transition: box-shadow var(--k-press-up) var(--k-ease-out);
+	transition: box-shadow var(--wp--custom--motion--press) var(--wp--custom--motion--ease-out);
 }
 
 body .wc-block-components-quantity-selector .wc-block-components-quantity-selector__button--minus {
@@ -2242,7 +2231,7 @@ body .wc-block-product-gallery-thumbnails__thumbnail {
 	border-radius: 18px;
 	background: var(--k-cast);
 	box-shadow: var(--k-raised);
-	transition: box-shadow var(--k-press-up) var(--k-ease-out);
+	transition: box-shadow var(--wp--custom--motion--press) var(--wp--custom--motion--ease-out);
 }
 
 body .wc-block-product-gallery-thumbnails__thumbnail:has([aria-selected="true"], .wc-block-product-gallery-thumbnails__thumbnail__image--is-active) {
@@ -2814,7 +2803,7 @@ body table.wc-block-cart-items .wc-block-cart-items__row .wc-block-cart-item__qu
 	background: transparent;
 	color: var(--k-ink-2);
 	cursor: pointer;
-	transition: color 120ms ease, background-color 120ms ease;
+	transition: color var(--wp--custom--motion--hover) ease, background-color var(--wp--custom--motion--hover) ease;
 }
 
 body .wc-block-cart-item__remove-link svg {
@@ -2911,8 +2900,8 @@ body .wc-block-components-checkbox label {
 
 body :is(.wc-block-components-skeleton__element, .is-loading .wc-block-components-totals-item__value, .wc-block-components-loading-mask__children .is-loading) {
 	border-radius: 8px;
-	background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--k-housing-up) 75%, transparent) 50%, transparent) 150% 0 / 200% 100% no-repeat, var(--k-housing-down);
-	animation: plastc-shimmer 1.6s linear infinite;
+	background: var(--k-housing-down);
+	animation: plastc-breathe var(--k-breath) ease-in-out infinite;
 }
 
 body .wc-block-components-skeleton__element::after {
@@ -2925,18 +2914,47 @@ body .wc-block-components-spinner {
 
 @media (prefers-reduced-motion: reduce) {
 
-	body :is(.wc-block-components-skeleton__element, .is-loading .wc-block-components-totals-item__value, .wc-block-components-loading-mask__children .is-loading) {
-		background: var(--k-housing-down);
-		animation: plastc-breathe 1.6s ease-in-out infinite;
-	}
-
 	body .wp-element-button.loading::after {
-		animation-duration: 1.6s;
+		animation: plastc-breathe var(--k-breath) ease-in-out infinite;
 	}
 }
 
 body .wc-block-components-drawer__screen-overlay {
 	background-color: var(--k-scrim);
+}
+
+body .wc-block-components-drawer__screen-overlay--with-slide-in {
+	background-color: transparent;
+	animation: none;
+	transition: none;
+}
+
+body .wc-block-components-drawer__screen-overlay--with-slide-in::before {
+	content: "";
+	position: fixed;
+	inset: 0;
+	z-index: -1;
+	background-color: var(--k-scrim);
+	animation: plastc-scrim-in var(--wp--custom--motion--large) var(--wp--custom--motion--ease-out);
+}
+
+body .wc-block-components-drawer__screen-overlay--with-slide-in .wc-block-components-drawer {
+	animation-duration: var(--wp--custom--motion--large);
+	animation-timing-function: var(--wp--custom--motion--ease-drawer);
+}
+
+body .notice-transition-enter.notice-transition-enter-active {
+	transition: max-height var(--wp--custom--motion--small) var(--wp--custom--motion--ease-out);
+}
+
+body .notice-transition-exit.notice-transition-exit-active {
+	transition: opacity var(--wp--custom--motion--leave) var(--wp--custom--motion--ease-out);
+}
+
+body .wc-block-components-drawer__screen-overlay--with-slide-out,
+body .wc-block-components-drawer__screen-overlay--with-slide-out .wc-block-components-drawer {
+	transition-duration: var(--wp--custom--motion--leave);
+	transition-timing-function: var(--wp--custom--motion--ease-out);
 }
 
 body .wc-block-components-drawer__screen-overlay .wc-block-mini-cart__drawer.wc-block-components-drawer {
@@ -2978,8 +2996,8 @@ body .wc-block-mini-cart__drawer .wc-block-components-button.wc-block-components
 	translate: var(--key-shift, none);
 	scale: var(--key-scale, none);
 	transition-property: box-shadow, translate, scale;
-	transition-duration: var(--key-time, var(--k-press-up));
-	transition-timing-function: var(--k-ease-out);
+	transition-duration: var(--wp--custom--motion--press);
+	transition-timing-function: var(--wp--custom--motion--ease-out);
 }
 
 body .wc-block-mini-cart__drawer .wc-block-components-button.wc-block-components-drawer__close svg {
@@ -3212,8 +3230,8 @@ body .plastc-shop-hero .wc-block-components-product-button .wp-block-button__lin
 	background: var(--k-cast);
 	box-shadow: var(--k-raised);
 	transition-property: box-shadow, translate, scale;
-	transition-duration: var(--k-press-up);
-	transition-timing-function: var(--k-ease-out);
+	transition-duration: var(--wp--custom--motion--press);
+	transition-timing-function: var(--wp--custom--motion--ease-out);
 }
 
 .plastc-shop-categories .wc-block-product-categories-list-item > a {
@@ -3253,7 +3271,6 @@ body .plastc-shop-hero .wc-block-components-product-button .wp-block-button__lin
 }
 
 .plastc-shop-categories .wc-block-product-categories-list-item:has(a:active) {
-	transition-duration: var(--k-press-down);
 	translate: 0 1px;
 	scale: 0.985;
 	background: var(--k-housing);

@@ -518,6 +518,30 @@ if ( ! function_exists( 'plastc_register_block_bindings' ) ) :
 endif;
 add_action( 'init', 'plastc_register_block_bindings' );
 
+if ( ! function_exists( 'plastc_enqueue_back_to_top' ) ) :
+	/**
+	 * Enqueues the script for a Back to top link, on a page whose footer has one.
+	 *
+	 * @since Plastc 1.0.0
+	 *
+	 * @param string $block_content Markup of the template part.
+	 * @return string The same markup.
+	 */
+	function plastc_enqueue_back_to_top( $block_content ) {
+		if ( preg_match( '/^\s*<footer\b.*?<a\b[^>]*\shref="#(?:top)?"/s', $block_content ) ) {
+			wp_enqueue_script_module(
+				'plastc-back-to-top',
+				get_parent_theme_file_uri( 'assets/js/back-to-top.js' ),
+				array(),
+				plastc_asset_version( 'assets/js/back-to-top.js' )
+			);
+		}
+
+		return $block_content;
+	}
+endif;
+add_filter( 'render_block_core/template-part', 'plastc_enqueue_back_to_top' );
+
 require get_parent_theme_file_path( 'inc/search.php' );
 
 if ( class_exists( 'WooCommerce' ) ) {
