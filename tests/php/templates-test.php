@@ -278,6 +278,36 @@ class Plastc_Templates_Test extends WP_UnitTestCase {
 	}
 
 	/**
+	 * With a static front page and no posts page, "All posts" would open the front page.
+	 */
+	public function test_links_to_all_posts_need_a_page_that_lists_them() {
+		$links = function () {
+			$this->go_to( home_url( '/?s=zzzz' ) );
+			$found = array();
+			foreach ( array( '404', 'archive', 'single', 'index' ) as $pattern ) {
+				$found[ $pattern ] = substr_count( do_blocks( '<!-- wp:pattern {"slug":"plastc/hidden-' . $pattern . '"} /-->' ), 'plastc-all-posts' );
+			}
+			return $found;
+		};
+		$all   = array(
+			'404'     => 1,
+			'archive' => 1,
+			'single'  => 1,
+			'index'   => 1,
+		);
+		$this->assertSame( $all, $links() );
+
+		update_option( 'show_on_front', 'page' );
+		update_option( 'page_on_front', $this->create_page( 'front' ) );
+		$this->assertSame( array_fill_keys( array_keys( $all ), 0 ), $links() );
+		$this->assertStringContainsString( '>Home</a>', do_blocks( '<!-- wp:pattern {"slug":"plastc/hidden-404"} /-->' ) );
+		$this->assertStringContainsString( 'plastc-all-posts', do_blocks( '<!-- wp:button {"className":"plastc-all-posts"} --><div class="wp-block-button plastc-all-posts"><a class="wp-block-button__link" href="https://example.test/news">News</a></div><!-- /wp:button -->' ) );
+
+		update_option( 'page_for_posts', $this->create_page( 'writing' ) );
+		$this->assertSame( $all, $links() );
+	}
+
+	/**
 	 * An old blog can have hundreds of categories, and they come before the posts.
 	 */
 	public function test_archives_link_the_ten_most_used_categories_and_mark_the_current_one() {

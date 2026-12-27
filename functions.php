@@ -378,6 +378,38 @@ if ( ! function_exists( 'plastc_hide_generated_lead' ) ) :
 endif;
 add_filter( 'render_block_core/post-excerpt', 'plastc_hide_generated_lead', 10, 3 );
 
+if ( ! function_exists( 'plastc_hide_link_to_missing_posts_page' ) ) :
+	/**
+	 * Leaves out the links to all posts when the site has no page that lists them.
+	 *
+	 * With a static front page and no posts page, the address of all posts is the
+	 * front page. The check is made here, not in the patterns, so that it also
+	 * covers templates saved in the Site Editor. A link pointed elsewhere stays.
+	 *
+	 * @since Plastc 1.0.0
+	 *
+	 * @param string $block_content Markup of the Button or Paragraph block.
+	 * @param array  $block         The parsed block.
+	 * @return string Markup, or nothing for a link that would lead to the front page.
+	 */
+	function plastc_hide_link_to_missing_posts_page( $block_content, $block ) {
+		$class_name = $block['attrs']['className'] ?? '';
+		if ( ! is_string( $class_name ) || ! in_array( 'plastc-all-posts', explode( ' ', $class_name ), true ) ) {
+			return $block_content;
+		}
+		if ( 'page' !== get_option( 'show_on_front' ) || ! get_option( 'page_on_front' ) || get_option( 'page_for_posts' ) ) {
+			return $block_content;
+		}
+
+		$tags = new WP_HTML_Tag_Processor( $block_content );
+		$href = $tags->next_tag( 'a' ) ? $tags->get_attribute( 'href' ) : null;
+
+		return is_string( $href ) && untrailingslashit( $href ) === untrailingslashit( home_url() ) ? '' : $block_content;
+	}
+endif;
+add_filter( 'render_block_core/button', 'plastc_hide_link_to_missing_posts_page', 10, 2 );
+add_filter( 'render_block_core/paragraph', 'plastc_hide_link_to_missing_posts_page', 10, 2 );
+
 if ( ! function_exists( 'plastc_mark_current_term' ) ) :
 	/**
 	 * Marks the link to the category or tag that the page shows.

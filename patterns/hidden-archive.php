@@ -26,8 +26,8 @@
 
 <!-- wp:group {"className":"plastc-log-controls","layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between"}} -->
 <div class="wp-block-group plastc-log-controls"><!-- wp:group {"tagName":"nav","className":"plastc-channels","layout":{"type":"flex","flexWrap":"wrap"},"ariaLabel":<?php echo serialize_block_attributes( __( 'Categories', 'plastc' ) ); ?>} -->
-<nav class="wp-block-group plastc-channels" aria-label="<?php esc_attr_e( 'Categories', 'plastc' ); ?>"><!-- wp:paragraph -->
-<p><a href="<?php echo esc_url( get_post_type_archive_link( 'post' ) ); ?>"><?php echo esc_html_x( 'All', 'Link to every post, first in the row of categories', 'plastc' ); ?></a></p>
+<nav class="wp-block-group plastc-channels" aria-label="<?php esc_attr_e( 'Categories', 'plastc' ); ?>"><!-- wp:paragraph {"className":"plastc-all-posts"} -->
+<p class="plastc-all-posts"><a href="<?php echo esc_url( get_post_type_archive_link( 'post' ) ); ?>"><?php echo esc_html_x( 'All', 'Link to every post, first in the row of categories', 'plastc' ); ?></a></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:terms-query {"termQuery":{"perPage":10,"taxonomy":"category","order":"desc","orderBy":"count","include":[],"hideEmpty":true,"showNested":true,"inherit":false}} -->
