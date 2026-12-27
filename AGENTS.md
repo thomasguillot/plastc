@@ -33,6 +33,16 @@ Plastc is a WordPress block theme with a soft, molded plastic look, for blogs an
 
 **Never edit a file by hand that a script writes.** The next build overwrites it. Change the script, run `npm run build`, and commit both.
 
+The scripts in `assets/js/` are written by hand and load only where something needs them:
+
+| File | What it does | Loads |
+| --- | --- | --- |
+| `search.js` | Opens the search dialog and shows results | On pages with a Search block in the style **Icon**, with `assets/css/search.css` |
+| `back-to-top.js` | Scrolls to the top | On pages whose footer has a link to `#` or `#top` |
+| `search-editor.js` | Shows the field of an earlier header as a button | In the editors only |
+
+[How the theme is built](docs/developers/structure.md) explains them.
+
 `.distignore` lists what stays out of the zip. A new file for development belongs in it. `npm run release:archive` stops when a file that would ship is not in Git, so commit or remove it first.
 
 ## Install, build and check
@@ -73,8 +83,11 @@ npm run release:archive && bin/install-wordpress.sh
 | `npm run test:blocks` | Every pattern and template opens in the editor without an invalid block |
 | `npm run test:buttons` | Buttons look like those of the library, and a color chosen for one shows |
 | `npm run test:layout` | Long names, words and prices fit, from 320 to 1280 pixels. Takes two minutes |
+| `npm run test:search` | The search dialog: what it finds, its keys, a slow connection, and the page without JavaScript |
+| `npm run test:back-to-top` | The link in the footer goes to the top, for the mouse and the keyboard |
 | `npm test` | All tests, also those above |
 
+- `test:search` and `test:back-to-top` take the names of browsers: `npm run test:search -- chromium firefox webkit`. Install them once with `npx playwright install`.
 - The tests empty the tables of that database. Never point them at one that matters.
 - For another database, set `DB_HOST` (`127.0.0.1:3307` works), `DB_NAME`, `DB_USER` and `DB_PASSWORD`.
 - Set `PLASTC_TESTS_DIR` to use another folder than `/tmp/plastc-tests`, and `PLASTC_TESTS_PORT` to use another port than 8889, for the script and for the tests.
@@ -97,6 +110,8 @@ The start says "WordPress latest", but the blueprint picks 7.2. For the shop, us
 - **Where a value goes.** What `theme.json` can say goes into `bin/build-theme-json.py`. Only the rest goes into the stylesheets.
 - **CSS.** No comments in stylesheets: the linter refuses them. Write a reason that is not obvious into [How the theme is built](docs/developers/structure.md). Use logical properties, such as `margin-inline-start`, because sites are also read from right to left.
 - **Colors.** Name a preset, such as `var(--wp--preset--color--ink)`, never a value. Then every style follows.
+- **Motion.** Everything that moves takes its time and its curve from `settings.custom.motion`, such as `var(--wp--custom--motion--hover)` and `var(--wp--custom--motion--ease-out)`. Write no time and no curve of your own. A new value goes into `MOTION` in `bin/build-theme-json.py`. [Make a child theme](docs/developers/child-theme.md) says what each is for. For people who ask for less motion nothing moves: the times are zero then, apart from `spin`. So an animation with `spin`, or a part that jumps or grows without a time, also needs a `prefers-reduced-motion` rule.
+- **JavaScript.** Only the scripts [above](#where-things-live), without a library. What they do also works without them: the search goes to the search page, and the link jumps to the top.
 - **Accessibility.** WCAG 2.2 AA. Text has a contrast of 4.5:1 in every style. Everything works with the keyboard, shows its focus, fits at 320 pixels, and keeps still for people who ask for less motion.
 - **PHP.** Every function starts with `plastc_` and is only defined if it does not exist yet, because a child theme may replace it. Escape everything that is printed, and clean everything that comes from a request.
 - **Text.** Every text that a visitor or an editor reads can be translated, with the text domain `plastc`. That includes the texts in patterns.
@@ -110,7 +125,8 @@ These names are saved in the posts and settings of sites. Add new ones, and neve
 
 - the slugs of patterns, `plastc/hero-readout`, and of templates and parts
 - the slugs of colors, sizes, typefaces and shadows
-- the names of block styles, which are classes in posts: `is-style-panel`
+- the names of block styles, which are classes in posts: `is-style-panel`, or `is-style-icon` for the search
+- the names in `settings.custom.motion`, which child themes use
 
 ## What changes together
 
@@ -133,6 +149,8 @@ In one pull request:
 - Docs say how things are now, not what changed.
 - Docs are in US English, in short and plain sentences, with labels exactly as they are on the screen. No em dashes and no praise.
 - The website is https://plastc-wp.space.fast. It shows `docs/` of the latest release, with pictures of its own. It has [a repository of its own](https://github.com/thomasguillot/plastc-site), with the scripts that take its pictures. It follows after a release, so the docs of your change go live with your change.
+- The website also writes every page as Markdown, and [llms.txt](https://plastc-wp.space.fast/llms.txt) to find them, for programs that read the docs. Its build makes them from the pages, so there is nothing to write by hand.
+- The website refuses a page in `docs/` that hides something: tag characters, marks that turn the direction of text, or a link without words. They can carry text that nobody sees in a review. Take them out. To check a page, run `npm run docs` in [the folder of the website](#take-a-picture), after `npm run sources`. It names the page and the line.
 
 ## Pictures
 
@@ -142,7 +160,7 @@ These are the same for Gunnr, Gaffr and its extensions, Base Layr, Plastc and Si
 
 - Show the product as it is on your branch, in WordPress 7.2, in US English.
 - Use light mode and the default style, unless the page is about another one.
-- One size for all: a window of 1280 x 900, and 390 x 844 for a phone, both at density 2. When something is higher than the window, make the window higher, never wider. When something is small, crop closer.
+- One size for all: a window of 1280 x 900, and 390 x 844 for a phone, both at density 2. When something is higher than the window, make the window higher. Make it wider only where the table below says so. When something is small, crop closer.
 - PNG for the editor and WP Admin. JPEG, quality 86, for public pages with photos or drawings, and PNG for the others.
 - Many pictures are older than these two rules. When you retake one, use the size and format above, whatever it had.
 - Take public pages signed out. Take the editor and WP Admin signed in, without the admin bar.
@@ -170,7 +188,8 @@ Alternative text:
 ### Pictures of Plastc
 
 - **Site:** the demo, a made-up studio in Port Halden, with the title Plastc. `demo/seed.php` makes it, and `demo/seed-shop.php` adds the shop.
-- **A page of a new site** (install, home page, first menu) shows a site without the demo, called Harbor Works.
+- **Name:** the title of the site is Plastc in every picture, also in those of a new site without the demo, such as for the install and the first menu. People see the name of the product.
+- **Logo:** `demo/media/mark.png`, a p cut into a raised cap. It is the mark of the [Plastc library](https://github.com/thomasguillot/plastc-tailwind), so do not draw it anew. `demo/media-src/mark.html` is its source here, and `demo/render-media.sh mark` renders it. It belongs to the demo, and not to the theme.
 - **Style:** Default, which is light. `light-and-dark-*` shows Dark, and `colors-*` other colors.
 - **People:** Nora Quist is signed in where the editor shows an author. A customer of the shop is Marin Holt.
 - **Shop:** only in pictures of `docs/shop/`, of shop sections, and of the header with its cart.
@@ -181,6 +200,7 @@ Alternative text:
 | A public page | 1280 x 900 | All of the width, from the top to the end of what the step is about |
 | A pattern | 1280 x 900 | The pattern. Hide the header, or its shadows reach into the picture |
 | A header | 1280 x 900 | The header |
+| A header in the Site Editor | 1440 x 900 | Everything below the top bar. In a narrower window the menu does not fit beside the settings |
 | The editor and WP Admin | 1280 x 900 | The window, or the part that the step is about |
 | A phone | 390 x 844 | The window |
 
@@ -219,7 +239,7 @@ npm run build
 - When the script still has another size or format than the rules above, change it for your picture.
 - `git restore generated` takes back the note of your branch. Without it the build fails.
 - The last line of the build has to say 0 problems.
-- npm 12 refuses packages from GitHub. Use `npm ci --allow-git=root` there.
+- The package of the website comes from GitHub. npm 12 takes it because of the `.npmrc` there.
 - The sites use port 9474. Set `PORT` for another one.
 
 ### Check a picture
