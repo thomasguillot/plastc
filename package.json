@@ -32,7 +32,7 @@
 		"test:buttons": "node --test tests/buttons.mjs",
 		"test:layout": "node tests/layout.mjs",
 		"test:search": "node tests/search.mjs",
-		"test:back-to-top": "node --test tests/back-to-top.mjs",
+		"test:back-to-top": "node tests/back-to-top.mjs",
 		"release:archive": "node bin/build-archive.js",
 		"semantic-release": "semantic-release"
 	},
