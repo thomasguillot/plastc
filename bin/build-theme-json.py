@@ -124,7 +124,7 @@ def focus(offset):
 
 
 def custom(k):
-    # Read by style.css to build every shadow recipe; see Depth in README.md.
+    # Read by style.css to build every shadow recipe; see Depth in docs/developers/structure.md.
     return {"k": {"sh": k["sh"], "hl": k["hl"], "shA": str(k["sh-a"]), "hlA": str(k["hl-a"]), "scrim": k["scrim"]}, "colorScheme": k["scheme"]}
 
 
