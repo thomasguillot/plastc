@@ -126,7 +126,7 @@ demo/render-media.sh
 demo/render-media.sh work-radio studio
 ```
 
-The first line renders every image, the second only the ones named. Set `CHROME` to the browser binary if the script does not find it. The theme shows post images at 16:10, the shape they are drawn in, so nothing is cropped.
+The first line renders every image, the second only the ones named. Set `CHROME` to the browser binary if the script does not find it. `media/mark.png` is the site logo and the site icon: a p cut into a raised cap, the mark of the Plastc library. It is 512 pixels wide and transparent, with a shadow that suits both the Light and the Dark style. The theme shows post images at 16:10, the shape they are drawn in, so nothing is cropped.
 
 The seed replaces an image in the media library when its file has changed. If an image shows something else after a change, update its alternative text in `content/site.json`, and in the page that uses it.
 
