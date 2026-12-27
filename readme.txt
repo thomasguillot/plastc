@@ -48,7 +48,7 @@ The colors in the color picker are named after what they are for:
 == Layouts ==
 
 * The posts page opens with the newest post in a large panel. The others follow as a list: the date in a readout, the category, the title, a line of text, the author and the picture. Archives and search results use the same list.
-* The header shows the logo 28 pixels high and as wide as its shape needs, so that a wide logo with words in it can be read. To make it another size, set the image width on the Site Logo block in the Header template part, and in Checkout Header if you have a shop.
+* The header shows the logo 28 pixels high and as wide as its shape needs, so that a wide logo with words in it can be read. Where the screen is too narrow for it, a wide logo is drawn smaller. To make it another size, set the image width on the Site Logo block in the Header template part, and in Checkout Header if you have a shop.
 * The ten most used categories are a row of buttons above the list, next to a search field.
 * An article opens with a wide panel: a strip with the date, the author, the reading time and the category, then the title beside the picture. If you write an excerpt, it follows the title. The text is a narrow column, and two large buttons lead to the posts before and after it.
 * On screens up to 781 pixels wide the menu becomes a round button. With WooCommerce active the header also holds the cart and account buttons, and the menu becomes a button at 1023 pixels.

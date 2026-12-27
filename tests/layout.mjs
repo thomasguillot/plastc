@@ -1,8 +1,9 @@
 /**
  * Checks in a browser that content of any length fits on the screen: the header
  * stays in reach of a long site name, long words and price ranges stay in their
- * panels, a wide or square logo stays readable, no page scrolls sideways, and headings, labels, lines and frames do
- * not show with nothing to go with them. The posts and the header are checked
+ * panels, no page scrolls sideways, and headings, labels, lines and frames do
+ * not show with nothing to go with them. A logo of any shape stays readable in
+ * the headers, on the coming soon page and in the editor. The posts and the header are checked
  * with and without WooCommerce.
  *
  * Run bin/install-wordpress.sh first.
@@ -31,19 +32,87 @@ const POST = `
 <!-- wp:paragraph {"className":"is-style-badge"} --><p class="is-style-badge">${ LONG_WORD }</p><!-- /wp:paragraph -->
 <!-- wp:paragraph {"className":"is-style-tag"} --><p class="is-style-tag">${ LONG_WORD }</p><!-- /wp:paragraph -->`;
 
-// Runs in WordPress. Prints the IDs of a wordmark and a square mark.
+// The shapes of logos people have, with their width for a height of one.
+const SHAPES = { square: 1, x3: 3, x5: 5, x6: 6, tall: 0.25 };
+const LOGO_WIDTHS = [ 320, 360, 390, 768, 1023, 1024, 1440 ];
+
+// Runs in WordPress. Prints the logos, a product and the checkout.
 const LOGOS = `
 require_once ABSPATH . 'wp-admin/includes/image.php';
-$ids = array();
-foreach ( array( 'wide' => array( 600, 150 ), 'square' => array( 400, 400 ) ) as $shape => list( $width, $height ) ) {
+$logos = array();
+$shapes = array( 'square' => array( 400, 400 ), 'x3' => array( 600, 200 ), 'x5' => array( 600, 120 ), 'x6' => array( 600, 100 ), 'tall' => array( 100, 400 ) );
+foreach ( $shapes as $shape => list( $width, $height ) ) {
 	$image = imagecreatetruecolor( $width, $height );
 	ob_start();
 	imagepng( $image );
-	$file = wp_upload_bits( "plastc-$shape.png", null, ob_get_clean() )['file'];
-	$ids[ $shape ] = wp_insert_attachment( array( 'post_mime_type' => 'image/png', 'post_title' => $shape ), $file );
-	wp_update_attachment_metadata( $ids[ $shape ], wp_generate_attachment_metadata( $ids[ $shape ], $file ) );
+	$files = array(
+		'png' => ob_get_clean(),
+		// Without a width and a height, as SVG files often come.
+		'svg' => "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 $width $height'><rect width='$width' height='$height'/></svg>",
+	);
+	foreach ( $files as $type => $bytes ) {
+		$file = wp_upload_dir()['path'] . "/plastc-$shape.$type";
+		file_put_contents( $file, $bytes );
+		$id = wp_insert_attachment( array( 'post_mime_type' => 'png' === $type ? 'image/png' : 'image/svg+xml', 'post_title' => "$shape $type" ), $file );
+		if ( 'png' === $type ) {
+			wp_update_attachment_metadata( $id, wp_generate_attachment_metadata( $id, $file ) );
+		}
+		$logos[] = array( 'id' => $id, 'shape' => $shape, 'type' => $type );
+	}
 }
-echo wp_json_encode( $ids );`;
+$product = new WC_Product_Simple();
+$product->set_name( 'Mug' );
+$product->set_regular_price( '5' );
+echo wp_json_encode( array( 'logos' => $logos, 'product' => $product->save(), 'checkout' => wc_get_checkout_url() ) );`;
+
+// Runs in the page. Measures the header, or the top of the coming soon page.
+const logoAndKeys = () => {
+	const root =
+		document.querySelector( '.plastc-coming-soon' ) ||
+		document.querySelector( 'header' );
+	const box = ( selector ) => {
+		const element = root.querySelector( selector );
+		return element?.checkVisibility()
+			? element.getBoundingClientRect()
+			: null;
+	};
+	const logo = box( '.wp-block-site-logo img' );
+	const menu = box( '.wp-block-navigation__responsive-container-open' );
+	const cart = box( '.wc-block-mini-cart__button' );
+	const login = box( '.wp-block-button__link' );
+	const { clientWidth, scrollWidth } = document.documentElement;
+	return {
+		width: logo?.width ?? 0,
+		height: logo?.height ?? 0,
+		stagger: menu && cart ? Math.abs( menu.top - cart.top ) : 0,
+		login: login?.height ?? 0,
+		overflow: scrollWidth - clientWidth,
+	};
+};
+
+// A logo is 28 pixels high. A wide one gives way on a small screen, but stays readable.
+const logoProblems = ( { shape }, named, width, found ) => {
+	const problems = [];
+	const ratio = SHAPES[ shape ];
+	const drawn = Math.min( found.height, found.width / ratio );
+	let lowest = 28;
+	if ( ratio > 1 && width < 768 ) {
+		lowest = named ? 16 : 25;
+	}
+	if ( Math.abs( found.height - 28 ) > 0.5 || drawn < lowest - 0.5 ) {
+		problems.push( `a logo of ${ found.width } by ${ found.height }` );
+	}
+	if ( width < 600 && found.stagger > 2 ) {
+		problems.push( 'the menu and cart buttons are not in one row' );
+	}
+	if ( found.login > 45 ) {
+		problems.push( 'Log in is on more than one line' );
+	}
+	if ( found.overflow > 0 ) {
+		problems.push( 'the page scrolls sideways' );
+	}
+	return problems;
+};
 
 // Runs in WordPress. Prints the addresses to check.
 const CONTENT = `
@@ -127,6 +196,7 @@ foreach ( get_terms( array( 'name' => '${ LONG_WORD }', 'hide_empty' => false ) 
 	wp_delete_term( $term->term_id, $term->taxonomy );
 }
 delete_option( 'site_logo' );
+update_option( 'woocommerce_coming_soon', 'no' );
 wp_update_user( array( 'ID' => 1, 'display_name' => 'admin' ) );`;
 
 // Runs in the page. Names what does not fit.
@@ -228,27 +298,6 @@ try {
 		}
 	};
 
-	// A logo is 28 pixels high, and keeps its shape.
-	const logos = run( LOGOS );
-	const checkLogo = async ( name, url, shape ) => {
-		await check( name, url );
-		for ( const width of WIDTHS ) {
-			await page.setViewportSize( { width, height: 800 } );
-			const box = await page
-				.locator( 'header .wp-block-site-logo img' )
-				.boundingBox();
-			const ratio = shape === 'wide' ? 4 : 1;
-			if (
-				Math.abs( box.height - 28 ) > 0.5 ||
-				Math.abs( box.width / box.height - ratio ) > 0.1
-			) {
-				problems.push(
-					`${ name } at ${ width }: a logo of ${ box.width } by ${ box.height }`
-				);
-			}
-		}
-	};
-
 	const reportIfShown = async ( selector, problem ) => {
 		if ( await page.locator( selector ).first().isVisible() ) {
 			problems.push( problem );
@@ -345,15 +394,85 @@ try {
 			wp( 'option', 'update', 'blogname', name );
 			await check( `"${ name }", store ${ state }d`, content.Page );
 		}
-		for ( const [ shape, id ] of Object.entries( logos ) ) {
-			wp( 'option', 'update', 'site_logo', String( id ) );
-			await checkLogo(
-				`${ shape } logo, store ${ state }d`,
-				content.Page,
-				shape
+	}
+
+	const { logos, product, checkout } = run( LOGOS );
+	const context = await browser.newContext();
+	const visitor = await context.newPage();
+	await visitor.route(
+		( url ) => url.origin !== SITE,
+		( route ) => route.abort()
+	);
+	await visitor.goto( `${ SITE }/?add-to-cart=${ product }` );
+	for ( const state of [ 'activate', 'deactivate' ] ) {
+		wp( 'plugin', state, 'woocommerce' );
+		const places =
+			state === 'activate'
+				? {
+						Header: [ content.Page, 'no' ],
+						Checkout: [ checkout, 'no' ],
+						'Coming soon': [ store.Shop, 'yes' ],
+					}
+				: { Header: [ content.Page, 'no' ] };
+		for ( const logo of logos ) {
+			wp( 'option', 'update', 'site_logo', String( logo.id ) );
+			for ( const [ place, [ url, comingSoon ] ] of Object.entries(
+				places
+			) ) {
+				wp( 'option', 'update', 'woocommerce_coming_soon', comingSoon );
+				// The Site Title block prints nothing for a site without a name.
+				for ( const siteName of [ 'Plastc', '' ] ) {
+					wp( 'option', 'update', 'blogname', siteName );
+					await visitor.goto( url );
+					for ( const width of LOGO_WIDTHS ) {
+						await visitor.setViewportSize( { width, height: 800 } );
+						const found = await visitor.evaluate( logoAndKeys );
+						for ( const problem of logoProblems(
+							logo,
+							siteName !== '',
+							width,
+							found
+						) ) {
+							problems.push(
+								`${ place }, ${ logo.shape } ${ logo.type } logo, ${
+									siteName ? 'with' : 'without'
+								} a name, store ${ state }d, at ${ width }: ${ problem }`
+							);
+						}
+					}
+				}
+			}
+		}
+	}
+	await context.close();
+
+	// The editor shows a logo as visitors see it, with no empty box around it.
+	wp( 'plugin', 'activate', 'woocommerce' );
+	wp( 'option', 'update', 'blogname', 'Plastc' );
+	await page.setViewportSize( { width: 1440, height: 900 } );
+	for ( const { id, shape, type } of logos.filter( ( logo ) =>
+		[ 'square', 'x5', 'tall' ].includes( logo.shape )
+	) ) {
+		wp( 'option', 'update', 'site_logo', String( id ) );
+		await page.goto(
+			`${ SITE }/wp-admin/site-editor.php?postType=wp_template_part&postId=plastc%2F%2Fheader&canvas=edit`
+		);
+		const canvas = page.frameLocator( 'iframe[name="editor-canvas"]' );
+		await canvas
+			.locator( '.wp-block-site-logo img' )
+			.evaluate( ( image ) => image.decode() );
+		const box = ( await canvas
+			.locator( '.wp-block-site-logo' )
+			.boundingBox() ) ?? { width: 0, height: 0 };
+		const width = Math.max( 28, 28 * SHAPES[ shape ] );
+		if (
+			Math.abs( box.width - width ) > 0.5 ||
+			Math.abs( box.height - 28 ) > 0.5
+		) {
+			problems.push(
+				`Editor, ${ shape } ${ type } logo: a box of ${ box.width } by ${ box.height }`
 			);
 		}
-		wp( 'option', 'delete', 'site_logo' );
 	}
 } finally {
 	await browser.close();
