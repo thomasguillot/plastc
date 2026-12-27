@@ -316,6 +316,15 @@ const tests = {
 					search,
 					{ className: `${ className } is-style-icon`.trim() }
 				);
+			} );
+			await editor.waitForFunction( () => {
+				const { getBlockAttributes, getBlocksByName } =
+					window.wp.data.select( 'core/block-editor' );
+				const [ search ] = getBlocksByName( 'core/search' );
+				return ! getBlockAttributes( search ).metadata?.blockVisibility;
+			} );
+			await editor.evaluate( async () => {
+				const { dispatch } = window.wp.data;
 				await dispatch( 'core/editor' ).savePost();
 				await dispatch( 'core/block-editor' ).clearSelectedBlock();
 				dispatch( 'core/editor' ).setDeviceType( 'Mobile' );
