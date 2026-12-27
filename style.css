@@ -145,6 +145,11 @@ a:where(:not(.wp-element-button)):active {
 	translate: 0 1px;
 }
 
+:is(.plastc-header, .plastc-coming-soon) .wp-block-site-logo.is-default-size img {
+	width: auto;
+	max-height: 28px;
+}
+
 @media (prefers-reduced-motion: reduce) {
 
 	.wp-block-site-logo a:active img {
@@ -1352,6 +1357,33 @@ p.is-style-hint {
 
 	.plastc-header .wp-block-navigation__responsive-container:not(.hidden-by-default):not(.is-menu-open) {
 		display: none;
+	}
+}
+
+@media (max-width: 1023px) {
+
+	.plastc-header .wp-block-site-logo {
+		flex: none;
+		max-width: 50%;
+	}
+
+	.plastc-header > .wp-block-group > .wp-block-group.is-layout-flex:has(> .wp-block-site-logo):has(> .wp-block-navigation) {
+		flex-wrap: wrap;
+	}
+
+	.plastc-header > .wp-block-group > .wp-block-group:has(> .wp-block-site-logo):has(> .wp-block-navigation) > .wp-block-site-logo {
+		max-width: 100%;
+	}
+
+	.plastc-header .wp-block-site-logo ~ .wp-block-site-title {
+		flex: 1 1 3rem;
+	}
+}
+
+@media (max-width: 359px) {
+
+	.plastc-header > .wp-block-group > .wp-block-group.is-layout-flex:has(> .wp-block-site-logo):has(> .wp-block-navigation) {
+		column-gap: var(--wp--preset--spacing--30);
 	}
 }
 

@@ -15,7 +15,7 @@
 <div class="wp-block-woocommerce-coming-soon plastc-coming-soon"><!-- wp:group {"tagName":"main","className":"plastc-coming-soon-page","layout":{"type":"constrained"}} -->
 <main class="wp-block-group plastc-coming-soon-page"><!-- wp:group {"align":"wide","layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"space-between"}} -->
 <div class="wp-block-group alignwide"><!-- wp:group {"layout":{"type":"flex","flexWrap":"nowrap"}} -->
-<div class="wp-block-group"><!-- wp:site-logo {"width":28} /-->
+<div class="wp-block-group"><!-- wp:site-logo /-->
 
 <!-- wp:site-title {"level":0} /--></div>
 <!-- /wp:group -->

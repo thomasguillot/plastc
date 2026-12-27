@@ -1,7 +1,7 @@
 /**
  * Checks in a browser that content of any length fits on the screen: the header
  * stays in reach of a long site name, long words and price ranges stay in their
- * panels, no page scrolls sideways, and headings, labels, lines and frames do
+ * panels, a wide or square logo stays readable, no page scrolls sideways, and headings, labels, lines and frames do
  * not show with nothing to go with them. The posts and the header are checked
  * with and without WooCommerce.
  *
@@ -30,6 +30,20 @@ const POST = `
 ) }</summary></details><!-- /wp:details -->
 <!-- wp:paragraph {"className":"is-style-badge"} --><p class="is-style-badge">${ LONG_WORD }</p><!-- /wp:paragraph -->
 <!-- wp:paragraph {"className":"is-style-tag"} --><p class="is-style-tag">${ LONG_WORD }</p><!-- /wp:paragraph -->`;
+
+// Runs in WordPress. Prints the IDs of a wordmark and a square mark.
+const LOGOS = `
+require_once ABSPATH . 'wp-admin/includes/image.php';
+$ids = array();
+foreach ( array( 'wide' => array( 600, 150 ), 'square' => array( 400, 400 ) ) as $shape => list( $width, $height ) ) {
+	$image = imagecreatetruecolor( $width, $height );
+	ob_start();
+	imagepng( $image );
+	$file = wp_upload_bits( "plastc-$shape.png", null, ob_get_clean() )['file'];
+	$ids[ $shape ] = wp_insert_attachment( array( 'post_mime_type' => 'image/png', 'post_title' => $shape ), $file );
+	wp_update_attachment_metadata( $ids[ $shape ], wp_generate_attachment_metadata( $ids[ $shape ], $file ) );
+}
+echo wp_json_encode( $ids );`;
 
 // Runs in WordPress. Prints the addresses to check.
 const CONTENT = `
@@ -112,6 +126,7 @@ foreach ( $wpdb->get_col( $wpdb->prepare( "SELECT ID FROM $wpdb->posts WHERE ID 
 foreach ( get_terms( array( 'name' => '${ LONG_WORD }', 'hide_empty' => false ) ) as $term ) {
 	wp_delete_term( $term->term_id, $term->taxonomy );
 }
+delete_option( 'site_logo' );
 wp_update_user( array( 'ID' => 1, 'display_name' => 'admin' ) );`;
 
 // Runs in the page. Names what does not fit.
@@ -213,6 +228,27 @@ try {
 		}
 	};
 
+	// A logo is 28 pixels high, and keeps its shape.
+	const logos = run( LOGOS );
+	const checkLogo = async ( name, url, shape ) => {
+		await check( name, url );
+		for ( const width of WIDTHS ) {
+			await page.setViewportSize( { width, height: 800 } );
+			const box = await page
+				.locator( 'header .wp-block-site-logo img' )
+				.boundingBox();
+			const ratio = shape === 'wide' ? 4 : 1;
+			if (
+				Math.abs( box.height - 28 ) > 0.5 ||
+				Math.abs( box.width / box.height - ratio ) > 0.1
+			) {
+				problems.push(
+					`${ name } at ${ width }: a logo of ${ box.width } by ${ box.height }`
+				);
+			}
+		}
+	};
+
 	const reportIfShown = async ( selector, problem ) => {
 		if ( await page.locator( selector ).first().isVisible() ) {
 			problems.push( problem );
@@ -309,6 +345,15 @@ try {
 			wp( 'option', 'update', 'blogname', name );
 			await check( `"${ name }", store ${ state }d`, content.Page );
 		}
+		for ( const [ shape, id ] of Object.entries( logos ) ) {
+			wp( 'option', 'update', 'site_logo', String( id ) );
+			await checkLogo(
+				`${ shape } logo, store ${ state }d`,
+				content.Page,
+				shape
+			);
+		}
+		wp( 'option', 'delete', 'site_logo' );
 	}
 } finally {
 	await browser.close();
