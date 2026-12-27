@@ -64,6 +64,7 @@ class Plastc_Blocks_Test extends WP_UnitTestCase {
 		$footer = get_echo( 'plastc_print_search_dialogs' );
 		$this->assertStringContainsString( 'id="' . $id . '" aria-label="Library"', $footer );
 		$this->assertStringContainsString( 'placeholder="Title or author"', $footer );
+		$this->assertStringContainsString( 'role="search" aria-label="Library"', $footer );
 	}
 
 	/**

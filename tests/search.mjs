@@ -27,12 +27,16 @@ foreach ( array(
 	array( 'post', 'Zephyr draft', 'draft', '' ),
 	array( 'post', 'Zephyr protected', 'publish', 'secret' ),
 	array( 'page', 'Zephyr page', 'publish', '' ),
+	array( 'page', 'Crowded page', 'publish', '', '', '2020-01-01 00:00:00' ),
 	array( 'page', 'Two searches', 'publish', '', '<!-- wp:search {"label":"Things","className":"is-style-icon","query":{"post_type":"post"}} /-->' ),
 ) as $item ) {
-	$ids[] = wp_insert_post( array( 'post_type' => $item[0], 'post_title' => $item[1], 'post_status' => $item[2], 'post_password' => $item[3], 'post_content' => $item[4] ?? '' ) );
+	$ids[] = wp_insert_post( array( 'post_type' => $item[0], 'post_title' => $item[1], 'post_status' => $item[2], 'post_password' => $item[3], 'post_content' => $item[4] ?? '', 'post_date' => $item[5] ?? '' ) );
+}
+for ( $i = 0; $i < 25; $i++ ) {
+	$ids[] = wp_insert_post( array( 'post_type' => 'post', 'post_title' => "Crowded $i", 'post_status' => 'publish' ) );
 }
 if ( class_exists( 'WooCommerce' ) ) {
-	foreach ( array( 'visible', 'search', 'catalog', 'hidden', 'protected' ) as $kind ) {
+	foreach ( array( 'visible', 'search', 'catalog', 'protected', 'hidden', 'hidden', 'hidden', 'hidden', 'hidden' ) as $kind ) {
 		$product = new WC_Product_Simple();
 		$product->set_name( "Zephyr $kind" );
 		$product->set_regular_price( 'search' === $kind ? '' : '1234.5' );
@@ -40,8 +44,21 @@ if ( class_exists( 'WooCommerce' ) ) {
 		$product->set_post_password( 'protected' === $kind ? 'secret' : '' );
 		$ids[] = $product->save();
 	}
+	$product = new WC_Product_Simple();
+	$product->set_name( 'Lamp' );
+	$product->set_description( 'A zephyr of light.' );
+	$product->set_regular_price( '20' );
+	$product->set_sale_price( '15' );
+	$ids[] = $product->save();
 }
 echo implode( ' ', $ids );`;
+
+// The header of an earlier version, saved in the Site Editor. The menu is the theme's own.
+const OLD_HEADER = `
+$id = wp_insert_post( array( 'post_type' => 'wp_template_part', 'post_name' => 'header', 'post_title' => 'Header', 'post_status' => 'publish', 'post_content' => '<!-- wp:group {"layout":{"type":"flex","flexWrap":"nowrap"}} --><div class="wp-block-group"><!-- wp:navigation {"overlay":"navigation-overlay"} /--><!-- wp:search {"label":"Site search","buttonPosition":"no-button","className":"plastc-header-search"} /--></div><!-- /wp:group -->' ) );
+wp_set_object_terms( $id, 'plastc', 'wp_theme' );
+wp_set_object_terms( $id, 'header', 'wp_template_part_area' );
+echo $id;`;
 
 const results = ( page ) =>
 	page
@@ -84,7 +101,7 @@ const pretend = async ( page, answer ) => {
 		if ( ! searchParams.has( 'search' ) ) {
 			return route.fulfill( { json: [] } );
 		}
-		if ( searchParams.get( 'subtype' ) !== 'post' ) {
+		if ( ! searchParams.get( 'rest_route' ).startsWith( '/wp/v2/' ) ) {
 			return route.fulfill( { json: [] } );
 		}
 		const words = searchParams.get( 'search' );
@@ -119,8 +136,9 @@ const tests = {
 				? [
 						[
 							'Products',
+							'Lamp $15.00 incl. VAT',
 							'Zephyr search',
-							'Zephyr visible $1,234.50',
+							'Zephyr visible $1,234.50 incl. VAT',
 						],
 					]
 				: [] ),
@@ -131,12 +149,12 @@ const tests = {
 			( count ) =>
 				document.querySelector( '[open] [role="status"]' )
 					.textContent === `Results: ${ count }`,
-			store ? 4 : 2
+			store ? 5 : 2
 		);
 	},
 
 	async 'keeps to the post type of its block'( { page, ids } ) {
-		await page.goto( `${ SITE }/?page_id=${ ids[ 5 ] }` );
+		await page.goto( `${ SITE }/?page_id=${ ids[ 6 ] }` );
 		assert.equal( await page.locator( '.plastc-search' ).count(), 2 );
 		await page.click( 'main [data-plastc-search]' );
 		await page.keyboard.type( 'zephyr' );
@@ -179,7 +197,74 @@ const tests = {
 		assert.deepEqual( await results( page ), [
 			[ 'Posts', 'About second' ],
 		] );
-		assert.equal( asked.length, 3 );
+		assert.equal( asked.length, 2 );
+	},
+
+	async 'sends one search for a word, and never two at a time'( { page } ) {
+		let running = 0;
+		let most = 0;
+		const asked = await pretend( page, async () => {
+			most = Math.max( most, ++running );
+			await new Promise( ( resolve ) => setTimeout( resolve, 1200 ) );
+			running--;
+			return [ 'One' ];
+		} );
+		await page.goto( SITE );
+		await page.click( ICON );
+		// Typed by the page itself, so that a slow machine does not look like a slow typist.
+		await page.evaluate( async ( field ) => {
+			const input = document.querySelector( field );
+			for ( const letter of 'accessibility' ) {
+				input.value += letter;
+				input.dispatchEvent( new window.InputEvent( 'input' ) );
+				await new Promise( ( resolve ) => setTimeout( resolve, 250 ) );
+			}
+		}, FIELD );
+		await page.waitForTimeout( 600 );
+		assert.deepEqual( asked, [ 'accessibility' ] );
+		await page.keyboard.type( ' audits', { delay: 450 } );
+		await page.waitForFunction(
+			() => document.querySelector( '[open] [role="status"]' ).textContent
+		);
+		assert.equal( most, 1 );
+		assert.equal( asked.at( -1 ), 'accessibility audits' );
+		assert.ok( asked.length <= 4, asked.join() );
+	},
+
+	async 'shows the one page among many posts'( { page } ) {
+		await page.goto( SITE );
+		await page.click( ICON );
+		await page.keyboard.type( 'crowded' );
+		await page.waitForSelector( '[open] [role="group"]' );
+		const [ pages, posts ] = await results( page );
+		assert.deepEqual( pages, [ 'Pages', 'Crowded page' ] );
+		assert.equal( posts.length, 5 );
+	},
+
+	async 'leaves a search at every width to every header'( { page } ) {
+		const inHeader = page.locator( `.plastc-header-search, ${ ICON }` );
+		const inMenu = page.locator( '.plastc-overlay-search' );
+		for ( const header of [ '', OLD_HEADER ] ) {
+			const id =
+				header && wp( 'eval', header ).trim().split( '\n' ).pop();
+			for ( const width of [ 390, 700 ] ) {
+				await page.setViewportSize( { width, height: 800 } );
+				await page.goto( SITE );
+				const isThere = await inHeader.isVisible();
+				await page.click(
+					'.wp-block-navigation__responsive-container-open'
+				);
+				await page.waitForSelector( '[aria-modal="true"]' );
+				assert.ok(
+					isThere || ( await inMenu.isVisible() ),
+					`${ width }, ${ header ? 'saved' : 'new' } header`
+				);
+				assert.equal( await inMenu.isVisible(), !! header );
+			}
+			if ( id ) {
+				wp( 'post', 'delete', id, '--force' );
+			}
+		}
 	},
 
 	async 'says when it finds nothing, and when it cannot look'( { page } ) {
@@ -274,6 +359,18 @@ const tests = {
 		await page.goto( SITE );
 		await page.waitForSelector( `${ ICON }[aria-haspopup="dialog"]` );
 
+		await page.evaluate( ( isCommand ) => {
+			document.dispatchEvent(
+				new window.KeyboardEvent( 'keydown', {
+					key: 'k',
+					metaKey: isCommand,
+					ctrlKey: ! isCommand,
+				} )
+			);
+		}, isMac );
+		assert.ok( await isOpen() );
+		await page.keyboard.press( 'Escape' );
+
 		await page.keyboard.press( shortcut );
 		assert.ok( await isOpen() );
 		assert.ok( await focused( '[role="combobox"]' ) );
@@ -359,6 +456,13 @@ try {
 		wp( 'plugin', store ? 'activate' : 'deactivate', 'woocommerce' );
 		if ( store ) {
 			wp( 'option', 'update', 'woocommerce_coming_soon', 'no' );
+			wp( 'option', 'update', 'woocommerce_calc_taxes', 'yes' );
+			wp(
+				'option',
+				'update',
+				'woocommerce_price_display_suffix',
+				'incl. VAT'
+			);
 		}
 		const ids = wp( 'eval', CONTENT )
 			.trim()
@@ -389,6 +493,10 @@ try {
 			}
 		} finally {
 			wp( 'post', 'delete', ...ids, '--force' );
+			if ( store ) {
+				wp( 'option', 'update', 'woocommerce_calc_taxes', 'no' );
+				wp( 'option', 'delete', 'woocommerce_price_display_suffix' );
+			}
 		}
 	}
 } finally {
