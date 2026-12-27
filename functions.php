@@ -8,14 +8,14 @@
 
 if ( ! function_exists( 'plastc_setup' ) ) :
 	/**
-	 * Loads the theme stylesheet in the editors too.
+	 * Loads the theme stylesheets in the editors too.
 	 *
 	 * @since Plastc 1.0.0
 	 *
 	 * @return void
 	 */
 	function plastc_setup() {
-		add_editor_style( 'style.css' );
+		add_editor_style( array( 'style.css', 'assets/css/search.css' ) );
 	}
 endif;
 add_action( 'after_setup_theme', 'plastc_setup' );
@@ -189,7 +189,8 @@ if ( ! function_exists( 'plastc_register_block_styles' ) ) :
 	/**
 	 * Registers the block styles, named after the parts of the Plastc library they bring.
 	 *
-	 * Their CSS is in style.css, which is loaded on the front end and in the editors.
+	 * Their CSS is in style.css, which is loaded on the front end and in the editors. The
+	 * one of the Search block is in assets/css/search.css, which loads with the block.
 	 * The button styles are not here: they are theme.json partials in styles/blocks/.
 	 *
 	 * @since Plastc 1.0.0
@@ -244,6 +245,9 @@ if ( ! function_exists( 'plastc_register_block_styles' ) ) :
 			),
 			'core/quote'       => array(
 				'testimonial' => __( 'Testimonial', 'plastc' ),
+			),
+			'core/search'      => array(
+				'icon' => __( 'Icon', 'plastc' ),
 			),
 			'core/table'       => array(
 				'compare' => __( 'Compare', 'plastc' ),
@@ -513,6 +517,32 @@ if ( ! function_exists( 'plastc_register_block_bindings' ) ) :
 	}
 endif;
 add_action( 'init', 'plastc_register_block_bindings' );
+
+if ( ! function_exists( 'plastc_enqueue_back_to_top' ) ) :
+	/**
+	 * Enqueues the script for a Back to top link, on a page whose footer has one.
+	 *
+	 * @since Plastc 1.0.0
+	 *
+	 * @param string $block_content Markup of the template part.
+	 * @return string The same markup.
+	 */
+	function plastc_enqueue_back_to_top( $block_content ) {
+		if ( preg_match( '/^\s*<footer\b.*?<a\b[^>]*\shref="#(?:top)?"/s', $block_content ) ) {
+			wp_enqueue_script_module(
+				'plastc-back-to-top',
+				get_parent_theme_file_uri( 'assets/js/back-to-top.js' ),
+				array(),
+				plastc_asset_version( 'assets/js/back-to-top.js' )
+			);
+		}
+
+		return $block_content;
+	}
+endif;
+add_filter( 'render_block_core/template-part', 'plastc_enqueue_back_to_top' );
+
+require get_parent_theme_file_path( 'inc/search.php' );
 
 if ( class_exists( 'WooCommerce' ) ) {
 	require get_parent_theme_file_path( 'inc/woocommerce.php' );

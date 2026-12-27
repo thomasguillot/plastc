@@ -58,4 +58,8 @@ A dot carries no meaning for someone who cannot see it, so say the same thing in
 | Quote | Testimonial | No line beside the quote |
 | Table | Compare | Choices centered in columns |
 
+## Search
+
+**Icon** turns a Search block into a round button that opens [a search panel](../guides/header.md#the-search).
+
 <!-- site: Shot name="block-styles-3" alt="A check list, a timeline and a description list" -->

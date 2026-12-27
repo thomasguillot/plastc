@@ -10,16 +10,17 @@ This page sums up [`accessibility.txt`](../../accessibility.txt), which has the 
 - A two pixel focus ring in every style, 10:1 or more against every surface.
 - Underlined links in text.
 - Named landmarks for both navigation regions and for every search form.
+- A search panel that works with the keyboard alone, says how many results it has, and gives the focus back to its button.
 - Text contrast of 4.5:1 or more, in the light and the dark style.
 - Status is never a color alone.
-- Presses and the menu's slide only run if the visitor has not asked for reduced motion.
+- Nothing slides, grows or scrolls by itself for visitors who ask their device for less motion. Menus, the cart and the way back to the top are there at once. Only marks that something loads still pulse.
 - Edges in forced colors mode, where shadows are not painted.
 - A table wider than the screen scrolls in its own box, which the keyboard can reach.
 
 ## Known limits
 
 - No screen reader testing.
-- The checks ran in Chromium. Submenus were also tried in WebKit and Firefox. Forced colors was emulated, not tested on Windows.
+- The checks ran in Chromium. Submenus and the search panel were also tried in WebKit and Firefox. Forced colors was emulated, not tested on Windows.
 - Not every page was checked with every method.
 - The edge of a text field is below 3:1 against the page. The field is also marked by its shadow, its fill, its label and its placeholder.
 - The amber dot in the light style and the orange dot in the dark style are below 3:1. Each sits beside a word that says the same.

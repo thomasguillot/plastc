@@ -30,11 +30,11 @@ Results:
 * Text contrast: every pair is 4.5:1 or more in both styles. The lowest are placeholder text in a field in the Light style (4.91:1), white on the Go button (5.26:1) and white on the Signal button (5.29:1).
 * Focus indicators: 10:1 or more against every surface in both styles.
 * Keyboard: the skip link is the first stop and lands on the main region in every template. Every stop has a visible indicator and none is covered. No trap, other than the open menu, which holds focus until it is closed, as a modal dialog should.
-* Small-screen menu: Enter and Space open it; it is announced as a modal dialog named "Menu"; focus moves to the first link inside; Tab cycles through the site title, the close button, the menu links, the search field and its button; Escape and the close button close it and return focus to the button that opened it.
+* Small-screen menu: Enter and Space open it; it is announced as a modal dialog named "Menu"; focus moves to the first link inside; Tab cycles through the site title, the close button and the menu links, and through a search field when the header has no search button; Escape and the close button close it and return focus to the button that opened it.
 * One h1 per view and no skipped heading level in the templates and patterns. The front page template and the template "Page, no title" print no title, so the h1 comes from the content: the two hero patterns and the store home page pattern bring one. With other patterns, set the first heading of the page to level 1. On a page that shows its title they add a second h1, so set their heading to level 2 there. Header, main, footer, navigation and search landmarks are present, and repeated ones have distinct names.
 * No horizontal scrolling at 640 or 320 wide, except inside a table that is wider than the screen, which scrolls on its own and can be reached and scrolled with the keyboard. No clipped text with the text spacing overrides.
 * axe-core reports no target smaller than 24 by 24 CSS pixels that is not excused by its spacing.
-* With reduced motion, presses change light but do not move, and the menu fades in without sliding. Without it, a press moves a part by one pixel.
+* With reduced motion, presses change light but do not move, and the menu, the cart and the filters open at once. Only loading marks pulse. Without it, a press moves a part by one pixel.
 * In forced colors every control, panel, well, LCD and field has an edge, focus is drawn as an outline, and the colored dots beside a status keep their color.
 
 Shop screens, tested separately with WooCommerce 11.4.1 active, with axe-core 4.11.3 (the same rule tags) and headless Chromium:
@@ -61,12 +61,22 @@ Later changes, tested on a WordPress 7.2 install with WooCommerce 11.4.1, with a
 
 * axe-core on the template "Page, no title", the Style guide, notices and categories patterns, posts with and without an excerpt, a product without a summary, the blog list, the catalog, and both searches without results, in both styles at 1280 and 390 wide. Two rules fail, "list" on the Navigation block without a menu and "heading-order" on the "Leave a Reply" heading of a post without comments. Both are WordPress's markup.
 
+Search panel of the header, tested with WooCommerce 11.4.1, with axe-core 4.14.1 (the same rule tags) and a scripted keyboard, driven by Playwright:
+
+* axe-core in headless Chromium on the header, and on the panel when it is empty, with results and with nothing found, in both styles at 1440 and 390 wide: 16 runs, no rule fails. axe-core could not decide the contrast of up to three texts, the size of one target and whether the empty list needs an item.
+* The keyboard in headless Chromium, Firefox and WebKit, with and without WooCommerce. The panel is a modal dialog, and focus moves to its field. The arrow keys choose a result, which the field reports with aria-activedescendant. The number of results is put in a status message once typing pauses. Escape, the close button and a click beside the panel close it, and focus returns to the search button.
+* Position, size and horizontal scrolling in the same three browsers from 320 to 1440 wide, and at 320 by 256, which is a window of 1280 by 1024 at 400% zoom.
+* Right to left in WebKit and forced colors in Firefox, by eye, with emulation.
+
 == Known Limitations ==
+
+* The search panel was not tested on a real phone. The room it leaves for an on-screen keyboard was tested with a made-up height.
+* Up to 781 pixels wide, or 1023 with a shop, the menu button is last in the header but comes earlier in the markup. The stylesheet asks the Tab key to follow the order on the screen with the CSS property reading-flow. Browsers without it reach the menu button before the account, the cart and the search.
 
 * The front page template was added after the first runs above. It was checked with axe-core at both widths in both styles, not with the full set of checks. The page layouts were not checked again with text spacing overrides, and forced colors were checked by looking at four screens only.
 * In the shop: the cart drawer, the product filters overlay on small screens and the picture viewer are WooCommerce's dialogs. Their focus handling and announcements were not tested beyond opening them.
 * No screen reader testing. Announcements, reading order and the wording of names were not checked by ear.
-* The checks above were run in Chromium only; submenus were also tested in WebKit and Firefox. Forced colors was emulated, not tested on Windows High Contrast.
+* The checks above were run in Chromium only; submenus and the search panel were also tested in WebKit and Firefox. Forced colors was emulated, not tested on Windows High Contrast.
 * Submenus were tested with a scripted keyboard only, in the Dark style, with one submenu inside another: inline at 1280 and 1024 wide, and inside the small-screen menu at 781, 390 and 320 wide. Inline submenus open with Enter and close with Escape, which returns the focus. In the small-screen menu they are always open and Tab goes through them. Submenus were not checked with axe-core, for contrast or in the Light style.
 * The edge of a text field is below 3:1 against the page background: between 2.0:1 and 2.6:1 in the Light style and about 1.4:1 in the Dark style. A field is also marked by its inner shadow, its darker fill, its label and its placeholder, but a visitor who cannot see low contrast may not see where it begins.
 * Two of the colored dots beside a status are below 3:1 against the page background: the amber one in the Light style (1.94:1) and the orange one in the Dark style (2.42:1). Each sits beside a word that says the same thing.
@@ -84,11 +94,13 @@ WordPress provides the styles for this class to block themes. Enter `screen-read
 
 * A skip link to the main content.
 * A focus ring, two pixels wide and set off from the part, in the ink color of the style: 10:1 or more against every surface.
+* The search panel is a modal dialog with a combobox and a list box. Without JavaScript its button leads to the search page.
 * Links in text are underlined.
 * Named landmarks for the two navigation regions and for every search form.
 * Text contrast of 4.5:1 or more in both styles.
 * Status is never a color alone: every colored dot sits beside a word, and the compare table says Yes and No.
-* Presses and the menu's slide only run when the visitor has not asked for reduced motion.
+* Movement only runs when the visitor has not asked for reduced motion.
+* A Back to top link in the footer. After it, the Tab key starts from the top of the page.
 * Real edges in forced-colors mode, where the shadows that normally draw them are not painted.
 * A table that is wider than the screen scrolls inside its own box, which the keyboard can reach.
 

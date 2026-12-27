@@ -12,7 +12,7 @@ This page is for writers.
 6. Next to **Excerpt**, write a sentence that sums up the post. You can leave it out.
 7. Choose **Publish**, then **Publish** again.
 
-<!-- site: Shot name="first-post-1" alt="The post editor with a title, text, a featured image and a category set in the sidebar" -->
+<!-- site: Shot name="first-post-1" alt="The post editor with a title, text, and a featured image and an excerpt in the sidebar" -->
 
 Open the post. It starts with a wide panel: the date, the author, the reading time and the category, then the title beside the picture. Your excerpt shows under the title.
 

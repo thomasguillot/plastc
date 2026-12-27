@@ -123,6 +123,21 @@ def focus(offset):
     return {"outline": {"color": c("focus"), "style": "solid", "width": "2px", "offset": offset}}
 
 
+# How long things move, by what they are for, and along which curve. The same in
+# Plastc, Base Layr and Gunnr. The stylesheets set the times to zero for visitors
+# who ask for reduced motion.
+MOTION = {
+    "press": "160ms",
+    "hover": "125ms",
+    "small": "200ms",
+    "large": "300ms",
+    "leave": "150ms",
+    "spin": "700ms",
+    "easeOut": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "easeDrawer": "cubic-bezier(0.32, 0.72, 0, 1)",
+}
+
+
 def custom(k):
     # Read by style.css to build every shadow recipe; see Depth in docs/developers/structure.md.
     return {"k": {"sh": k["sh"], "hl": k["hl"], "shA": str(k["sh-a"]), "hlA": str(k["hl-a"]), "scrim": k["scrim"]}, "colorScheme": k["scheme"]}
@@ -233,7 +248,7 @@ theme = {
             {"name": "Pill", "slug": "pill", "size": "999px"},
         ]},
         "color": {"defaultDuotone": False, "defaultGradients": False, "defaultPalette": False, "palette": palette(light)},
-        "custom": dict(custom(light), shadow=custom_shadows()),
+        "custom": dict(custom(light), motion=MOTION, shadow=custom_shadows()),
         "layout": {"contentSize": "648px", "wideSize": "1136px"},
         # The widths style.css breaks at: the menu key, then columns side by side.
         "viewport": {"mobile": "599px", "tablet": "781px"},

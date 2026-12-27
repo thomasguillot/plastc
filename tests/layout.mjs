@@ -207,7 +207,7 @@ const misfits = () => {
 		'.wp-block-site-title a',
 		'.wp-block-navigation__responsive-container-open',
 		'.wp-block-page-list > li:last-child > a',
-		'.wp-block-search__input',
+		'.wp-block-search__button',
 		'.wc-block-customer-account__link',
 		'.wc-block-mini-cart__button',
 	].filter( ( selector ) => {

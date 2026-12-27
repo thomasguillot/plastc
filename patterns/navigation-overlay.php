@@ -4,7 +4,7 @@
  * Slug: plastc/navigation-overlay
  * Categories: navigation
  * Block Types: core/template-part/navigation-overlay
- * Description: The small-screen menu as a floating panel: the site title and a close button, the menu in rows divided by fine lines, and a search field.
+ * Description: The small-screen menu as a floating panel: the site title and a close button, the menu in rows divided by fine lines, and a search field, which shows when the header has no search icon.
  *
  * @package Plastc
  * @since Plastc 1.0.0
@@ -28,5 +28,5 @@
 <!-- /wp:group -->
 <?php endif; ?>
 
-<!-- wp:search {"label":<?php echo serialize_block_attributes( __( 'Site search', 'plastc' ) ); ?>,"showLabel":false,"placeholder":<?php echo serialize_block_attributes( __( 'Search', 'plastc' ) ); ?>,"buttonText":<?php echo serialize_block_attributes( __( 'Search', 'plastc' ) ); ?>,"buttonPosition":"button-inside"} /--></div>
+<!-- wp:search {"label":<?php echo serialize_block_attributes( __( 'Site search', 'plastc' ) ); ?>,"showLabel":false,"placeholder":<?php echo serialize_block_attributes( __( 'Search', 'plastc' ) ); ?>,"buttonText":<?php echo serialize_block_attributes( __( 'Search', 'plastc' ) ); ?>,"buttonPosition":"button-inside","className":"plastc-overlay-search"} /--></div>
 <!-- /wp:group -->

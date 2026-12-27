@@ -34,6 +34,14 @@ Buttons in a new pattern have no real link yet. Select the button and set one.
 
 A color for all buttons leaves Signal, Go, Quiet and Danger as they are. See [Buttons](../styles/buttons.md).
 
+## My header has a search field, not a button
+
+You saved the header with an earlier version. [Get the button](header.md#if-your-header-has-no-button).
+
+## The search shows no results while I type
+
+The search panel asks your site through the WordPress REST API. Some security plugins close it to visitors. Allow `wp/v2/search` in the plugin, and with WooCommerce `wc/store/v1/products`. Pressing Enter works either way.
+
 ## My colors went back
 
 Choosing a style under **Browse styles** replaces the colors. Choose the style first, then [change them](../styles/colors.md).

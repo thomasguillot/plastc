@@ -70,7 +70,7 @@ These are also left out or changed:
 - Feeds, the REST API, oEmbed, RSD, shortlink and pingback links, the generator tag and prefetch rules
 - The author archive of any account with no posts
 - Comments: the form is shown, but its button is disabled
-- Search: every search opens one sample results page, `/search/`, with posts matching "site". Choose another word with `--search`. Only the first page of results is kept
+- Search: the search button and every search field open one sample results page, `/search/`, with posts matching "site". Choose another word with `--search`. Only the first page of results is kept
 - Commenters' Gravatar images are saved with the site
 
 Every page asks search engines not to index it, and `robots.txt` disallows everything. The host must serve `404.html` for missing pages.
@@ -126,7 +126,7 @@ demo/render-media.sh
 demo/render-media.sh work-radio studio
 ```
 
-The first line renders every image, the second only the ones named. Set `CHROME` to the browser binary if the script does not find it. The theme shows post images at 16:10, the shape they are drawn in, so nothing is cropped.
+The first line renders every image, the second only the ones named. Set `CHROME` to the browser binary if the script does not find it. `media/mark.png` is the site logo and the site icon: a p cut into a raised cap, the mark of the Plastc library. It is 512 pixels wide and transparent, with a shadow that suits both the Light and the Dark style. The theme shows post images at 16:10, the shape they are drawn in, so nothing is cropped.
 
 The seed replaces an image in the media library when its file has changed. If an image shows something else after a change, update its alternative text in `content/site.json`, and in the page that uses it.
 
