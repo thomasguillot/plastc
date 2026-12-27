@@ -133,7 +133,7 @@ if ( ! function_exists( 'plastc_enqueue_search_editor' ) ) :
 		wp_enqueue_script(
 			'plastc-search-editor',
 			get_parent_theme_file_uri( 'assets/js/search-editor.js' ),
-			array( 'wp-compose', 'wp-element', 'wp-hooks' ),
+			array( 'wp-compose', 'wp-data', 'wp-element', 'wp-hooks' ),
 			plastc_asset_version( 'assets/js/search-editor.js' ),
 			true
 		);
