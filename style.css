@@ -1654,6 +1654,10 @@ button.components-button.wp-block-navigation__responsive-container-open.wp-block
 	}
 }
 
+header:has(.wp-block-search.is-style-icon:not([class*="wp-block-hidden-"])) .plastc-overlay-search {
+	display: none;
+}
+
 .plastc-footer .wp-block-page-list,
 .plastc-footer .wp-block-latest-posts {
 	display: grid;

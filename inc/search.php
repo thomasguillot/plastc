@@ -216,7 +216,7 @@ if ( ! function_exists( 'plastc_print_search_dialogs' ) ) :
 			}
 			?>
 <dialog class="plastc-search" id="<?php echo esc_attr( $id ); ?>" aria-label="<?php echo esc_attr( $dialog['label'] ); ?>" data-types="<?php echo esc_attr( implode( ' ', $types ) ); ?>">
-	<form class="plastc-search-form" method="get" action="<?php echo esc_url( home_url( '/' ) ); ?>">
+	<form class="plastc-search-form" role="search" aria-label="<?php echo esc_attr( $dialog['label'] ); ?>" method="get" action="<?php echo esc_url( home_url( '/' ) ); ?>">
 		<svg class="plastc-search-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M13 5c-3.3 0-6 2.7-6 6 0 1.4.5 2.7 1.3 3.7l-3.8 3.8 1.1 1.1 3.8-3.8c1 .8 2.3 1.3 3.7 1.3 3.3 0 6-2.7 6-6S16.3 5 13 5zm0 10.5c-2.5 0-4.5-2-4.5-4.5s2-4.5 4.5-4.5 4.5 2 4.5 4.5-2 4.5-4.5 4.5z"></path></svg>
 		<input class="plastc-search-field" type="text" name="s" enterkeyhint="search" autocomplete="off" autocapitalize="none" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="<?php echo esc_attr( $id ); ?>-results" aria-label="<?php echo esc_attr( $dialog['label'] ); ?>" placeholder="<?php echo esc_attr( $dialog['placeholder'] ); ?>">
 			<?php foreach ( $dialog['query'] as $name => $value ) : ?>

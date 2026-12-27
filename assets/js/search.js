@@ -7,7 +7,9 @@ const { search, products, types, text } = JSON.parse(
 );
 
 const PER_TYPE = 4;
-const PAUSE = 200;
+const PER_REQUEST = 20;
+// Longer than the gap between two keys, so that a word sends one request and not one per letter.
+const PAUSE = 350;
 const SLOW = 300;
 const TIMEOUT = 10000;
 
@@ -28,6 +30,13 @@ const toText = ( html ) =>
 		.parseFromString( html, 'text/html' )
 		.body.textContent.trim();
 
+// One letter finds nearly everything. One character of Chinese, Japanese or Korean can be a word.
+const isShort = ( words ) =>
+	[ ...words ].length < 2 &&
+	! /[\p{Script=Han}\p{Script=Hangul}\p{Script=Hiragana}\p{Script=Katakana}]/u.test(
+		words
+	);
+
 const load = async ( address, parameters, signal ) => {
 	const url = new URL( address );
 	for ( const [ name, value ] of Object.entries( parameters ) ) {
@@ -40,39 +49,13 @@ const load = async ( address, parameters, signal ) => {
 	return response.json();
 };
 
-/**
- * Writes an amount the way the shop does.
- *
- * @param {string} amount Digits, in the smallest unit of the currency.
- * @param {Object} prices Currency settings from the Store API.
- * @return {string} The price.
- */
-const toPrice = ( amount, prices ) => {
-	const decimals = prices.currency_minor_unit;
-	const digits = String( amount ).padStart( decimals + 1, '0' );
-	const end = digits.length - decimals;
-	const whole = digits
-		.slice( 0, end )
-		.replace(
-			/\B(?=(\d{3})+$)/g,
-			() => prices.currency_thousand_separator
-		);
-	const cents = decimals
-		? prices.currency_decimal_separator + digits.slice( end )
-		: '';
-	return prices.currency_prefix + whole + cents + prices.currency_suffix;
-};
-
-const priceOf = ( { prices, price_html: html } ) => {
-	if ( ! html ) {
-		return '';
-	}
-	const range = prices.price_range;
-	return range
-		? [ range.min_amount, range.max_amount ]
-				.map( ( amount ) => toPrice( amount, prices ) )
-				.join( ' – ' )
-		: toPrice( prices.price, prices );
+// The shop formats its prices, with what a tax setting or a plugin adds to them. Only the old price of a sale is left out.
+const toPrice = ( html ) => {
+	const price = new window.DOMParser().parseFromString( html, 'text/html' );
+	price
+		.querySelectorAll( 'del, .screen-reader-text' )
+		.forEach( ( element ) => element.remove() );
+	return price.body.textContent.replace( /\s+/g, ' ' ).trim();
 };
 
 const findPosts = async ( subtypes, query, signal ) => {
@@ -82,7 +65,7 @@ const findPosts = async ( subtypes, query, signal ) => {
 			search: query,
 			type: 'post',
 			subtype: subtypes.join(),
-			per_page: subtypes.length * PER_TYPE,
+			per_page: PER_REQUEST,
 			_fields: 'id,title,url,subtype',
 		},
 		signal
@@ -95,67 +78,86 @@ const findPosts = async ( subtypes, query, signal ) => {
 	} ) );
 };
 
-// WordPress also finds products that the shop hides from its search. The shop leaves those out, and knows the prices.
-const findProducts = async ( query, signal ) => {
-	const ids = ( await findPosts( [ 'product' ], query, signal ) ).map(
-		( { id } ) => id
-	);
-	if ( ! ids.length ) {
-		return [];
-	}
+const findProducts = async ( parameters, signal ) => {
 	const found = await load(
 		products,
 		{
-			include: ids.join(),
-			orderby: 'include',
+			...parameters,
+			per_page: PER_TYPE,
 			catalog_visibility: 'search',
-			_fields: 'name,permalink,prices,price_html,is_password_protected',
+			_fields: 'id,name,permalink,price_html,is_password_protected',
 		},
 		signal
 	);
 	return found
 		.filter( ( product ) => ! product.is_password_protected )
 		.map( ( product ) => ( {
+			id: product.id,
 			title: product.name,
 			url: product.permalink,
 			type: 'product',
-			detail: priceOf( product ),
+			detail: toPrice( product.price_html ),
 		} ) );
 };
 
 /**
  * Looks for a few results of each type.
  *
- * Products, pages and posts are asked for one by one, so that many posts do not
- * push the one page out. Types of plugins share a request.
+ * One request covers everything. The shop is asked as well: it knows the prices
+ * and which products are hidden, but looks at names and SKUs only. A second
+ * request follows for what the first two leave open.
  *
- * @param {string[]}    wanted Post types.
- * @param {string}      query  What to look for.
- * @param {AbortSignal} signal Stops the requests.
- * @return {Promise<Object[]>} Results.
+ * @param {string[]}      wanted   Post types.
+ * @param {string}        query    What to look for.
+ * @param {AbortSignal}   signal   Stops the requests.
+ * @param {() => boolean} isWanted Tells whether somebody still waits for this.
+ * @return {Promise<{results: Object[], isWhole: boolean}>} Results, and whether every request was answered.
  */
-const find = async ( wanted, query, signal ) => {
-	const alone = [ 'page', 'post' ].filter( ( type ) =>
-		wanted.includes( type )
-	);
-	const others = wanted.filter(
-		( type ) =>
-			! alone.includes( type ) && ! ( products && type === 'product' )
-	);
-	const requests = [ ...alone.map( ( type ) => [ type ] ), others ]
-		.filter( ( list ) => list.length )
-		.map( ( list ) => findPosts( list, query, signal ) );
-	if ( products && wanted.includes( 'product' ) ) {
-		requests.push( findProducts( query, signal ) );
-	}
+const find = async ( wanted, query, signal, isWanted ) => {
+	let error = null;
+	const attempt = ( request ) =>
+		request.catch( ( reason ) => {
+			error = reason;
+			return [];
+		} );
+	const hasShop = products && wanted.includes( 'product' );
+	const [ posts, goods ] = await Promise.all( [
+		attempt( findPosts( wanted, query, signal ) ),
+		hasShop ? attempt( findProducts( { search: query }, signal ) ) : [],
+	] );
 
-	const answers = await Promise.allSettled( requests );
-	const found = answers.flatMap( ( { value } ) => value ?? [] );
-	const failed = answers.find( ( { status } ) => status === 'rejected' );
-	if ( failed && ! found.length ) {
-		throw failed.reason;
+	// Many posts can push the one page out of the first request.
+	const missing = wanted.filter(
+		( type ) =>
+			! [ ...posts, ...goods ].some( ( found ) => found.type === type )
+	);
+	// The shop has the last word on products that WordPress found by their description.
+	const ids = posts
+		.filter(
+			( { id, type } ) =>
+				type === 'product' && ! goods.some( ( good ) => good.id === id )
+		)
+		.map( ( { id } ) => id );
+	const requests = [];
+	if ( posts.length === PER_REQUEST && missing.length ) {
+		requests.push( findPosts( missing, query, signal ) );
 	}
-	return found;
+	if ( hasShop && ids.length && goods.length < PER_TYPE ) {
+		requests.push(
+			findProducts( { include: ids.join(), orderby: 'include' }, signal )
+		);
+	}
+	const isLeft = requests.length && ! isWanted();
+	const more = isLeft ? [] : await Promise.all( requests.map( attempt ) );
+
+	const results = [ ...goods, ...posts, ...more.flat() ].filter(
+		( result ) =>
+			! hasShop || result.type !== 'product' || 'detail' in result
+	);
+	if ( error && ! results.length ) {
+		throw error;
+	}
+	return { results, isWhole: ! error && ! isLeft };
 };
 
 const setUp = ( dialog ) => {
@@ -177,10 +179,11 @@ const setUp = ( dialog ) => {
 	const known = new Map();
 	let options = [];
 	let active = -1;
-	let current = null;
+	let awaited = '';
+	let controller = null;
 	let opener = null;
 	let failed = false;
-	let pause, slow, timeout, announcement;
+	let pause, slow, announcement;
 
 	const choose = ( index ) => {
 		options[ active ]?.setAttribute( 'aria-selected', 'false' );
@@ -196,11 +199,14 @@ const setUp = ( dialog ) => {
 	};
 
 	const stop = () => {
-		current?.abort();
-		current = null;
-		for ( const timer of [ pause, slow, timeout, announcement ] ) {
+		awaited = '';
+		for ( const timer of [ pause, slow, announcement ] ) {
 			clearTimeout( timer );
 		}
+	};
+
+	const settle = () => {
+		stop();
 		delete dialog.dataset.looking;
 	};
 
@@ -274,32 +280,50 @@ const setUp = ( dialog ) => {
 	};
 
 	const answer = ( results ) => {
+		settle();
 		const count = show( results );
 		failed = false;
 		say( count ? '' : text.none );
 		announce( count ? text.count.replace( '%d', () => count ) : text.none );
 	};
 
-	const look = async ( query ) => {
-		const controller = new AbortController();
-		current = controller;
-		slow = setTimeout( () => {
-			dialog.dataset.looking = '';
-		}, SLOW );
-		timeout = setTimeout( () => controller.abort(), TIMEOUT );
-		let results = null;
+	// WordPress finishes a search even when the browser cancels it. So the next one waits until the last one is done.
+	const look = async () => {
+		if ( controller ) {
+			return;
+		}
+		const query = awaited;
+		const own = new AbortController();
+		controller = own;
+		const timeout = setTimeout( () => own.abort(), TIMEOUT );
+		let found = null;
 		try {
-			results = await find( wanted, query, controller.signal );
+			found = await find(
+				wanted,
+				query,
+				own.signal,
+				() => query === awaited
+			);
 		} catch {}
-		if ( current !== controller ) {
+		clearTimeout( timeout );
+		if ( controller !== own ) {
 			return;
 		}
-		stop();
-		if ( results ) {
-			known.set( query, results );
-			answer( results );
+		controller = null;
+		if ( found?.isWhole ) {
+			known.set( query, found.results );
+		}
+		if ( query !== awaited ) {
+			if ( awaited ) {
+				look();
+			}
 			return;
 		}
+		if ( found ) {
+			answer( found.results );
+			return;
+		}
+		settle();
 		show( [] );
 		failed = true;
 		say( text.failed );
@@ -313,6 +337,7 @@ const setUp = ( dialog ) => {
 		choose( -1 );
 		field.setAttribute( 'aria-expanded', String( !! query ) );
 		if ( ! query ) {
+			settle();
 			say( '' );
 			list.replaceChildren();
 			options = [];
@@ -324,8 +349,8 @@ const setUp = ( dialog ) => {
 		all.href = address;
 		all.textContent = text.all.replace( '%s', () => query );
 
-		// One letter or digit finds nearly everything. One character of Chinese is a word.
-		if ( ! wanted.length || /^[\p{Script=Latin}\p{N}]$/u.test( query ) ) {
+		if ( ! wanted.length || isShort( query ) ) {
+			settle();
 			show( [] );
 			say( '' );
 		} else if ( known.has( query ) ) {
@@ -334,7 +359,13 @@ const setUp = ( dialog ) => {
 			if ( ! all.isConnected ) {
 				show( [] );
 			}
-			pause = setTimeout( look, PAUSE, query );
+			pause = setTimeout( () => {
+				awaited = query;
+				slow = setTimeout( () => {
+					dialog.dataset.looking = '';
+				}, SLOW );
+				look();
+			}, PAUSE );
 		}
 	};
 
@@ -435,7 +466,9 @@ const setUp = ( dialog ) => {
 		.addEventListener( 'click', () => dialog.close() );
 
 	dialog.addEventListener( 'close', () => {
-		stop();
+		settle();
+		controller?.abort();
+		controller = null;
 		window.visualViewport.removeEventListener( 'resize', fit );
 		// Safari does not focus a button on a click, so it has nothing to give the focus back to.
 		const { activeElement, body: page } = dialog.ownerDocument;
@@ -497,7 +530,8 @@ document.addEventListener( 'keydown', ( event ) => {
 
 	const target = event.composedPath()[ 0 ];
 	const isTyping =
-		target.isContentEditable || target.matches( 'input, textarea, select' );
+		target.isContentEditable ||
+		target.matches?.( 'input, textarea, select' );
 	const isTaken = [
 		...document.querySelectorAll( 'dialog[open], [aria-modal="true"]' ),
 	].some( ( element ) => element.checkVisibility() );
