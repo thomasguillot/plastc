@@ -20,8 +20,8 @@
 <!-- wp:woocommerce/order-confirmation-summary /-->
 
 <!-- wp:woocommerce/order-confirmation-create-account -->
-<div class="wp-block-woocommerce-order-confirmation-create-account alignwide"><!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading"><?php /* translators: %s: Site title. */ echo esc_html( sprintf( __( 'Create an account with %s', 'plastc' ), wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ) ) ); ?></h3>
+<div class="wp-block-woocommerce-order-confirmation-create-account alignwide"><!-- wp:heading {"style":{"typography":{"fontSize":"19px","letterSpacing":"-0.01em","lineHeight":"1.3"},"spacing":{"margin":{"bottom":"1em"}}}} -->
+<h2 class="wp-block-heading" style="margin-bottom:1em;font-size:19px;letter-spacing:-0.01em;line-height:1.3"><?php /* translators: %s: Site title. */ echo esc_html( sprintf( __( 'Create an account with %s', 'plastc' ), wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ) ) ); ?></h2>
 <!-- /wp:heading -->
 
 <!-- wp:list -->
