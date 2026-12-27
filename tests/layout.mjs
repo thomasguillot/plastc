@@ -449,14 +449,24 @@ try {
 	// The editor shows a logo as visitors see it, with no empty box around it.
 	wp( 'plugin', 'activate', 'woocommerce' );
 	wp( 'option', 'update', 'blogname', 'Plastc' );
+	wp( 'option', 'delete', 'site_logo' );
 	await page.setViewportSize( { width: 1440, height: 900 } );
+	const header = `${ SITE }/wp-admin/site-editor.php?postType=wp_template_part&postId=plastc%2F%2Fheader&canvas=edit`;
+	await page.goto( header );
+	const placeholder = await page
+		.frameLocator( 'iframe[name="editor-canvas"]' )
+		.locator( '.wp-block-site-logo .components-placeholder' )
+		.boundingBox();
+	if ( placeholder.height > 48.5 ) {
+		problems.push(
+			`Editor, no logo: a placeholder of ${ placeholder.width } by ${ placeholder.height }`
+		);
+	}
 	for ( const { id, shape, type } of logos.filter( ( logo ) =>
 		[ 'square', 'x5', 'tall' ].includes( logo.shape )
 	) ) {
 		wp( 'option', 'update', 'site_logo', String( id ) );
-		await page.goto(
-			`${ SITE }/wp-admin/site-editor.php?postType=wp_template_part&postId=plastc%2F%2Fheader&canvas=edit`
-		);
+		await page.goto( header );
 		const canvas = page.frameLocator( 'iframe[name="editor-canvas"]' );
 		await canvas
 			.locator( '.wp-block-site-logo img' )
