@@ -1,0 +1,20 @@
+# Small screens
+
+What phones and narrow windows show.
+
+This page is for site owners. Nothing needs setting up.
+
+- Up to 781 pixels wide, the menu becomes a round button. With WooCommerce the header holds more, so it does so at 1023 pixels.
+- The button opens a panel with the menu and a search field, and the cart and account links when there is a shop.
+- The search field leaves the header on phones.
+- Columns stack, and a wide table scrolls sideways.
+
+<!-- site: Shot name="small-screens-1" alt="A phone screen: site title and round menu button above the list of posts" -->
+
+<!-- site: Shot name="small-screens-2" alt="The open menu panel on a phone with the menu links and a search field" -->
+
+## Change the panel
+
+1. Go to **Appearance**, **Editor**, **Patterns**.
+2. Under **All template parts**, open **Navigation Overlay**.
+3. Make your change and choose **Save**.

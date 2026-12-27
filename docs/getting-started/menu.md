@@ -1,0 +1,26 @@
+# Set up your menu
+
+Choose what the header links to.
+
+This page is for site owners. Until you make your own menu, the header lists all your pages, and new pages join by themselves.
+
+1. Go to **Appearance**, **Editor**, **Navigation**. Your menu is listed with its pages.
+2. Open the **Actions** menu beside the menu's name and choose **Edit**.
+3. Click the list of pages in the preview.
+4. Choose **Detach** in the toolbar, and confirm. Each page is now a link of its own.
+
+   <!-- site: Shot name="menu-1" alt="The menu editor with the list of pages selected and Detach in the toolbar above it" -->
+
+5. Drag links to change their order. To remove one, select it, open **Options** in the toolbar and choose **Delete**.
+6. To add a link, choose **Add page** at the end of the list.
+7. Choose **Save**.
+
+<!-- site: Shot name="menu-2" alt="The header with the site title and five menu links in a chosen order, the current page marked" -->
+
+After you detach the list, new pages do not join the menu by themselves. Add them here.
+
+With WooCommerce, the cart, checkout and account pages stay out of the list of pages. The terms and refund pages stay out of the menu too. To show one, add a link to it by hand.
+
+## Next
+
+[Publish your first post](first-post.md).
