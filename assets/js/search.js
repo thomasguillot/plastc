@@ -104,8 +104,8 @@ const findProducts = async ( parameters, signal ) => {
  * Looks for a few results of each type.
  *
  * One request covers everything. The shop is asked as well: it knows the prices
- * and which products are hidden, but looks at names and SKUs only. A second
- * request follows for what the first two leave open.
+ * and which products are hidden, but looks at names and SKUs only. Others follow
+ * for what the first two leave open.
  *
  * @param {string[]}      wanted   Post types.
  * @param {string}        query    What to look for.
@@ -126,11 +126,23 @@ const find = async ( wanted, query, signal, isWanted ) => {
 		hasShop ? attempt( findProducts( { search: query }, signal ) ) : [],
 	] );
 
+	let isLeft = false;
+	const follow = ( request ) => {
+		isLeft ||= ! isWanted();
+		return isLeft ? [] : attempt( request() );
+	};
+
 	// Many posts can push the one page out of the first request.
 	const missing = wanted.filter(
 		( type ) =>
 			! [ ...posts, ...goods ].some( ( found ) => found.type === type )
 	);
+	if ( posts.length === PER_REQUEST && missing.length ) {
+		posts.push(
+			...( await follow( () => findPosts( missing, query, signal ) ) )
+		);
+	}
+
 	// The shop has the last word on products that WordPress found by their description.
 	const ids = posts
 		.filter(
@@ -138,19 +150,18 @@ const find = async ( wanted, query, signal, isWanted ) => {
 				type === 'product' && ! goods.some( ( good ) => good.id === id )
 		)
 		.map( ( { id } ) => id );
-	const requests = [];
-	if ( posts.length === PER_REQUEST && missing.length ) {
-		requests.push( findPosts( missing, query, signal ) );
-	}
 	if ( hasShop && ids.length && goods.length < PER_TYPE ) {
-		requests.push(
-			findProducts( { include: ids.join(), orderby: 'include' }, signal )
+		goods.push(
+			...( await follow( () =>
+				findProducts(
+					{ include: ids.join(), orderby: 'include' },
+					signal
+				)
+			) )
 		);
 	}
-	const isLeft = requests.length && ! isWanted();
-	const more = isLeft ? [] : await Promise.all( requests.map( attempt ) );
 
-	const results = [ ...goods, ...posts, ...more.flat() ].filter(
+	const results = [ ...goods, ...posts ].filter(
 		( result ) =>
 			! hasShop || result.type !== 'product' || 'detail' in result
 	);

@@ -50,6 +50,12 @@ if ( class_exists( 'WooCommerce' ) ) {
 	$product->set_regular_price( '20' );
 	$product->set_sale_price( '15' );
 	$ids[] = $product->save();
+	$product = new WC_Product_Simple();
+	$product->set_name( 'Lantern' );
+	$product->set_description( 'For a crowded table.' );
+	$product->set_regular_price( '30' );
+	$product->set_date_created( '2020-01-01' );
+	$ids[] = $product->save();
 }
 echo implode( ' ', $ids );`;
 
@@ -231,12 +237,20 @@ const tests = {
 		assert.ok( asked.length <= 4, asked.join() );
 	},
 
-	async 'shows the one page among many posts'( { page } ) {
+	async 'shows the one page and the one product among many posts'( {
+		page,
+		store,
+	} ) {
 		await page.goto( SITE );
 		await page.click( ICON );
 		await page.keyboard.type( 'crowded' );
 		await page.waitForSelector( '[open] [role="group"]' );
-		const [ pages, posts ] = await results( page );
+		const found = await results( page );
+		const [ pages, posts ] = found.slice( -2 );
+		assert.deepEqual(
+			found.slice( 0, -2 ),
+			store ? [ [ 'Products', 'Lantern $30.00 incl. VAT' ] ] : []
+		);
 		assert.deepEqual( pages, [ 'Pages', 'Crowded page' ] );
 		assert.equal( posts.length, 5 );
 	},
