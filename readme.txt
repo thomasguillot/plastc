@@ -15,7 +15,7 @@ Plastc gives a blog or a WooCommerce shop the look of soft, molded plastic.
 
 The rules are few. The page is one warm, matte surface. Anything you can press is raised and goes down when you press it. Anything you type into or read a value from is set into the surface. Sections are divided by a fine molded line, never by a drop shadow. Dates, prices and counts sit in small LCD readouts.
 
-The theme is light by default and comes with a Dark style, which you choose in Appearance > Editor > Styles. There is no switch for visitors to change between light and dark. The theme has two small scripts, for the search and for the Back to top link, and nothing moves when a visitor has asked for reduced motion.
+The theme is light by default and comes with a Dark style, which you choose in Appearance > Editor > Styles. There is no switch for visitors to change between light and dark. Visitors get two small scripts, for the search and for the Back to top link, and nothing moves when a visitor has asked for reduced motion.
 
 == Block styles ==
 
