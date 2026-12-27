@@ -55,7 +55,7 @@ echo implode( ' ', $ids );`;
 
 // The header of an earlier version, saved in the Site Editor. The menu is the theme's own.
 const OLD_HEADER = `
-$id = wp_insert_post( array( 'post_type' => 'wp_template_part', 'post_name' => 'header', 'post_title' => 'Header', 'post_status' => 'publish', 'post_content' => '<!-- wp:group {"layout":{"type":"flex","flexWrap":"nowrap"}} --><div class="wp-block-group"><!-- wp:navigation {"overlay":"navigation-overlay"} /--><!-- wp:search {"label":"Site search","buttonPosition":"no-button","className":"plastc-header-search"} /--></div><!-- /wp:group -->' ) );
+$id = wp_insert_post( array( 'post_type' => 'wp_template_part', 'post_name' => 'header', 'post_title' => 'Header', 'post_status' => 'publish', 'post_content' => '<!-- wp:group {"className":"plastc-header","layout":{"type":"flex","flexWrap":"nowrap"}} --><div class="wp-block-group plastc-header"><!-- wp:navigation {"overlay":"navigation-overlay"} /--><!-- wp:search {"label":"Site search","buttonPosition":"no-button","className":"plastc-header-search"} /--></div><!-- /wp:group -->' ) );
 wp_set_object_terms( $id, 'plastc', 'wp_theme' );
 wp_set_object_terms( $id, 'header', 'wp_template_part_area' );
 echo $id;`;
@@ -247,22 +247,25 @@ const tests = {
 		for ( const header of [ '', OLD_HEADER ] ) {
 			const id =
 				header && wp( 'eval', header ).trim().split( '\n' ).pop();
-			for ( const width of [ 390, 700 ] ) {
-				await page.setViewportSize( { width, height: 800 } );
-				await page.goto( SITE );
-				const isThere = await inHeader.isVisible();
-				await page.click(
-					'.wp-block-navigation__responsive-container-open'
-				);
-				await page.waitForSelector( '[aria-modal="true"]' );
-				assert.ok(
-					isThere || ( await inMenu.isVisible() ),
-					`${ width }, ${ header ? 'saved' : 'new' } header`
-				);
-				assert.equal( await inMenu.isVisible(), !! header );
-			}
-			if ( id ) {
-				wp( 'post', 'delete', id, '--force' );
+			try {
+				for ( const width of [ 390, 700 ] ) {
+					await page.setViewportSize( { width, height: 800 } );
+					await page.goto( SITE );
+					const isThere = await inHeader.isVisible();
+					await page.click(
+						'.wp-block-navigation__responsive-container-open'
+					);
+					await page.waitForSelector( '[aria-modal="true"]' );
+					assert.ok(
+						isThere || ( await inMenu.isVisible() ),
+						`${ width }, ${ header ? 'saved' : 'new' } header`
+					);
+					assert.equal( await inMenu.isVisible(), !! header );
+				}
+			} finally {
+				if ( id ) {
+					wp( 'post', 'delete', id, '--force' );
+				}
 			}
 		}
 	},
