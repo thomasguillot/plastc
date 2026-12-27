@@ -31,7 +31,7 @@ The look comes from [Plastc](https://github.com/thomasguillot/plastc-tailwind), 
 
 `bin/`, `demo/`, `docs/`, `tests/`, the settings of the tools and this file are for development; `.distignore` lists what to leave out of a release zip.
 
-`screenshot.png` (1200×900) is the picture WordPress and the WordPress.org theme directory show for the theme. It shows the theme's patterns in the default style, with the text and logo of the demo site; retake it when the design changes.
+`screenshot.png` (1200×900) is the picture WordPress and the WordPress.org theme directory show for the theme. It shows the theme's patterns with the text and logo of the demo site, signed out. The screenshot must show the name of the theme as the site title, and the theme's default style as it is right after activation. Here that is Plastc. Retake it when the design changes, with `node bin/screenshot.mjs`, and compress it losslessly.
 
 ## Development
 
