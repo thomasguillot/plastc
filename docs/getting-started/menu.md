@@ -15,7 +15,7 @@ This page is for site owners. Until you make your own menu, the header lists all
 6. To add a link, choose **Add page** at the end of the list.
 7. Choose **Save**.
 
-<!-- site: Shot name="menu-2" alt="The header with the site title and five menu links in a chosen order, the current page marked" -->
+<!-- site: Shot name="menu-2" alt="The header with the site title and six menu links in a chosen order, the current page marked" -->
 
 After you detach the list, new pages do not join the menu by themselves. Add them here.
 

@@ -7,9 +7,6 @@ This page is for shop owners. They show up under **Patterns**, **Plastc** when W
 ## Shop: store home page
 
 A whole home page: the product hero, the sale band, new arrivals, the categories, and shipping and returns.
-
-<!-- site: Shot name="shop-sections-1" alt="A whole store home page from the hero to shipping and returns" -->
-
 ## Shop: product hero
 
 Your best-selling product as one wide panel. It holds the main heading.

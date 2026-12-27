@@ -18,7 +18,7 @@ There is a button for each category, and buttons that open the price, the rating
 
 1. Go to **Appearance**, **Editor**, **Templates** and open **Product Catalog**.
 2. Click the filters and choose **Edit pattern**.
-3. Click one filter and open **Styles** in the sidebar.
+3. Click one filter. The **Block** tab of the sidebar shows its **Styles** panel.
 4. Pick **Default**. **Key** is the button.
 5. Choose **Save**.
 

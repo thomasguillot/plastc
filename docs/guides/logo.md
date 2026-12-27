@@ -17,7 +17,7 @@ The header shows the logo 28 pixels high and as wide as its shape needs, so a sq
 1. Go to **Appearance**, **Editor**, **Patterns**.
 2. Under **All template parts**, open **Header**.
 3. Click the logo.
-4. In the sidebar, set **Image width**.
+4. In the sidebar, set **Image width**. It reads 120 until you set it, whatever size the logo is shown at.
 5. Choose **Save**.
 
 <!-- site: Shot name="logo-1" alt="The header open in the editor with the logo selected and Image width in the sidebar" -->
