@@ -48,6 +48,83 @@ class Plastc_Blocks_Test extends WP_UnitTestCase {
 	}
 
 	/**
+	 * The Icon style prints a button for a dialog. Without the script the button sends an empty search.
+	 */
+	public function test_search_icon_is_a_button_that_leads_to_the_search_page() {
+		$html = do_blocks( '<!-- wp:search {"label":"Library","className":"mine is-style-icon","placeholder":"Title or author","buttonPosition":"no-button","width":220,"widthUnit":"px"} /-->' );
+
+		$this->assertSame( 'hidden', $this->attribute( $html, 'input', 'type' ) );
+		$this->assertSame( '', $this->attribute( $html, 'input', 'value' ) );
+		$this->assertSame( 'Search', $this->attribute( $html, 'button', 'aria-label' ) );
+		$this->assertStringNotContainsString( '<label', $html );
+		$this->assertStringNotContainsString( '220px', $html );
+		$this->assertTrue( wp_style_is( 'plastc-search' ) );
+
+		$id     = $this->attribute( $html, 'button', 'data-plastc-search' );
+		$footer = get_echo( 'plastc_print_search_dialogs' );
+		$this->assertStringContainsString( 'id="' . $id . '" aria-label="Library"', $footer );
+		$this->assertStringContainsString( 'placeholder="Title or author"', $footer );
+	}
+
+	/**
+	 * A header can be on a page twice, and a theme can have a second search with other words.
+	 */
+	public function test_search_icons_share_a_dialog_when_they_search_the_same() {
+		$markup = '<!-- wp:search {"label":"%s","className":"is-style-icon","query":{"post_type":"%s"}} /-->';
+		$first  = do_blocks( sprintf( $markup, 'Shared', 'page' ) );
+
+		$this->assertSame( $this->attribute( $first, 'button', 'data-plastc-search' ), $this->attribute( do_blocks( sprintf( $markup, 'Shared', 'page' ) ), 'button', 'data-plastc-search' ) );
+		$this->assertNotSame( $this->attribute( $first, 'button', 'data-plastc-search' ), $this->attribute( do_blocks( sprintf( $markup, 'Shared', 'post' ) ), 'button', 'data-plastc-search' ) );
+	}
+
+	/**
+	 * Any other Search block is as WordPress prints it.
+	 */
+	public function test_other_searches_keep_their_field() {
+		$html = do_blocks( '<!-- wp:search {"label":"Library","className":"is-style-icon-like","width":220,"widthUnit":"px"} /-->' );
+
+		$this->assertSame( 'search', $this->attribute( $html, 'input', 'type' ) );
+		$this->assertStringContainsString( '220px', $html );
+		$this->assertNull( $this->attribute( $html, 'button', 'data-plastc-search' ) );
+	}
+
+	/**
+	 * The dialog leaves out what a search of the site leaves out.
+	 */
+	public function test_search_covers_the_public_types_of_the_site() {
+		register_post_type(
+			'secret_thing',
+			array(
+				'public'              => true,
+				'show_in_rest'        => true,
+				'exclude_from_search' => true,
+			)
+		);
+		register_post_type(
+			'recipe',
+			array(
+				'public'       => true,
+				'show_in_rest' => true,
+				'label'        => 'Recipes',
+			)
+		);
+		$shop = class_exists( 'WooCommerce' ) ? array( 'product' => 'Products' ) : array();
+		$site = array(
+			'page'   => 'Pages',
+			'post'   => 'Posts',
+			'recipe' => 'Recipes',
+		);
+
+		update_option( 'woocommerce_coming_soon', 'no' );
+		$this->assertSame( $shop + $site, plastc_search_types() );
+		update_option( 'woocommerce_coming_soon', 'yes' );
+		$this->assertSame( $site, plastc_search_types() );
+
+		unregister_post_type( 'secret_thing' );
+		unregister_post_type( 'recipe' );
+	}
+
+	/**
 	 * With a search element around the form, that element is the landmark.
 	 */
 	public function test_search_element_gets_the_name_instead_of_the_form_inside() {
@@ -112,6 +189,9 @@ class Plastc_Blocks_Test extends WP_UnitTestCase {
 	public function data_attributes_the_theme_reads() {
 		return array(
 			'the label of a search'            => array( '<!-- wp:search {"label":%s} /-->', 'aria-label="Search"' ),
+			'the class of a search'            => array( '<!-- wp:search {"className":%s} /-->', 'aria-label="Search"' ),
+			'the hint of a search icon'        => array( '<!-- wp:search {"className":"is-style-icon","placeholder":%s} /-->', 'data-plastc-search' ),
+			'the query of a search icon'       => array( '<!-- wp:search {"className":"is-style-icon","query":%s} /-->', 'data-plastc-search' ),
 			'the class of a block'             => array( '<!-- wp:group {"className":%s} --><div class="wp-block-group">Text</div><!-- /wp:group -->', 'Text' ),
 			'the style of a block'             => array( '<!-- wp:group {"style":%s} --><div class="wp-block-group">Text</div><!-- /wp:group -->', 'Text' ),
 			'the elements of a block'          => array( '<!-- wp:group {"style":{"elements":%s}} --><div class="wp-block-group">Text</div><!-- /wp:group -->', 'Text' ),
