@@ -2914,6 +2914,11 @@ body .wc-block-components-spinner {
 
 @media (prefers-reduced-motion: reduce) {
 
+	body .wc-block-woocommerce-product-gallery-large-image__image,
+	body .wc-block-components-notice-banner > .wc-block-components-notice-banner__content .wc-forward {
+		transition: none;
+	}
+
 	body .wp-element-button.loading::after {
 		animation: plastc-breathe var(--k-breath) ease-in-out infinite;
 	}
