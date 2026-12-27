@@ -8,8 +8,17 @@ import path from 'node:path';
 import { execFileSync, spawn } from 'node:child_process';
 
 export const SLUG = 'plastc';
-export const PORT = 8889;
+export const PORT = Number( process.env.PLASTC_TESTS_PORT || 8889 );
 export const SITE = `http://127.0.0.1:${ PORT }`;
+
+// The tests read what WP-CLI prints, so PHP's notices go to stderr. The leading
+// separator keeps PHP's own ini folder.
+const env = {
+	...process.env,
+	PHP_INI_SCAN_DIR: `${ process.env.PHP_INI_SCAN_DIR ?? '' }${
+		path.delimiter
+	}${ path.join( import.meta.dirname, 'ini' ) }`,
+};
 
 const wordpress = path.join(
 	process.env.PLASTC_TESTS_DIR ?? `/tmp/${ SLUG }-tests`,
@@ -19,6 +28,7 @@ const wordpress = path.join(
 export const wp = ( ...args ) =>
 	execFileSync( 'wp', [ `--path=${ wordpress }`, ...args ], {
 		encoding: 'utf8',
+		env,
 		stdio: [ 'ignore', 'pipe', 'inherit' ],
 	} );
 
@@ -55,7 +65,7 @@ export async function serve( folder = wordpress, port = PORT ) {
 		[ '-S', `127.0.0.1:${ port }`, '-t', folder ],
 		{
 			detached: true,
-			env: { ...process.env, PHP_CLI_SERVER_WORKERS: '4' },
+			env: { ...env, PHP_CLI_SERVER_WORKERS: '4' },
 			stdio: 'ignore',
 		}
 	);

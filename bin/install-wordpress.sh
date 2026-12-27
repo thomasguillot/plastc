@@ -11,6 +11,7 @@
 #
 # Usage: bin/install-wordpress.sh
 # PLASTC_TESTS_DIR is the folder, for this script and for every test.
+# PLASTC_TESTS_PORT is the port of the site, 8889 unless set.
 
 set -euo pipefail
 
@@ -72,7 +73,7 @@ cd wordpress
 mkdir -p wp-content/mu-plugins
 echo "<?php add_filter( 'woocommerce_prevent_automatic_wizard_redirect', '__return_true' );" > wp-content/mu-plugins/no-setup-wizard.php
 wp config create --force --skip-check --dbhost="$db_host" --dbname="$db_name" --dbuser="$db_user" --dbpass="$db_password"
-wp core install --url="http://127.0.0.1:8889" --title="Plastc" --admin_user=admin --admin_password=password --admin_email=admin@example.test --skip-email
+wp core install --url="http://127.0.0.1:${PLASTC_TESTS_PORT:-8889}" --title="Plastc" --admin_user=admin --admin_password=password --admin_email=admin@example.test --skip-email
 wp core update-db
 wp theme activate plastc
 wp plugin activate woocommerce theme-check
