@@ -68,9 +68,13 @@ echo $id;`;
 
 // The header of the first version, as the Site Editor saves it. Its field is hidden on phones.
 const FIRST_HEADER = OLD_HEADER.replace(
-	/<!-- wp:search .*? \/-->/,
-	'<!-- wp:search {"label":"Site search","buttonPosition":"no-button","metadata":{"blockVisibility":{"viewport":{"mobile":false}}}} /-->'
+	/<!-- wp:group [\s\S]*<!-- \/wp:group -->/,
+	'<!-- wp:group {"className":"plastc-header","layout":{"type":"constrained"}} --><div class="wp-block-group plastc-header"><!-- wp:group {"align":"wide","layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between"}} --><div class="wp-block-group alignwide"><!-- wp:group {"layout":{"type":"flex","flexWrap":"wrap"}} --><div class="wp-block-group"><!-- wp:site-title {"level":0} /--><!-- wp:navigation {"overlay":"navigation-overlay"} /--></div><!-- /wp:group --><!-- wp:search {"label":"Site search","buttonPosition":"no-button","metadata":{"blockVisibility":{"viewport":{"mobile":false}}}} /--></div><!-- /wp:group --></div><!-- /wp:group -->'
 );
+
+// A Search block that WordPress draws with its smallest width in the editor.
+const WIDE_SEARCH =
+	'<!-- wp:search {"label":"Things","buttonPosition":"button-outside","className":"is-style-icon"} /-->';
 
 const results = ( page ) =>
 	page
@@ -304,6 +308,13 @@ const tests = {
 				.frameLocator( 'iframe[name="editor-canvas"]' )
 				.locator( '[data-type="core/search"]' );
 			await block.waitFor( { state: 'attached' } );
+			// The Navigation block picks its menu a moment later, which is a step of its own.
+			await editor.waitForFunction( () => {
+				const { getBlockAttributes, getBlocksByName } =
+					window.wp.data.select( 'core/block-editor' );
+				const [ menu ] = getBlocksByName( 'core/navigation' );
+				return getBlockAttributes( menu ).ref;
+			} );
 			await editor.evaluate( async () => {
 				const { dispatch, select } = window.wp.data;
 				const [ search ] =
@@ -323,6 +334,30 @@ const tests = {
 				const [ search ] = getBlocksByName( 'core/search' );
 				return ! getBlockAttributes( search ).metadata?.blockVisibility;
 			} );
+			const step = ( name ) =>
+				editor.evaluate( async ( action ) => {
+					const { dispatch, select } = window.wp.data;
+					const [ search ] =
+						select( 'core/block-editor' ).getBlocksByName(
+							'core/search'
+						);
+					await dispatch( 'core/editor' )[ action ]();
+					await new Promise( ( resolve ) =>
+						setTimeout( resolve, 300 )
+					);
+					const { className, metadata } =
+						select( 'core/block-editor' ).getBlockAttributes(
+							search
+						);
+					return [
+						className ?? '',
+						metadata?.blockVisibility?.viewport?.mobile,
+					];
+				}, name );
+			assert.deepEqual( await step( 'undo' ), [ '', false ] );
+			const [ redone, onPhones ] = await step( 'redo' );
+			assert.equal( redone, 'is-style-icon' );
+			assert.notEqual( onPhones, false );
 			await editor.evaluate( async () => {
 				const { dispatch } = window.wp.data;
 				await dispatch( 'core/editor' ).savePost();
@@ -338,6 +373,15 @@ const tests = {
 				await page.setViewportSize( { width, height: 800 } );
 				await page.goto( SITE );
 				assert.ok( await page.isVisible( ICON ), `at ${ width }` );
+				const [ title, icon ] = await Promise.all(
+					[ 'header .wp-block-site-title', ICON ].map( ( part ) =>
+						page.locator( part ).first().boundingBox()
+					)
+				);
+				assert.ok(
+					icon.y < title.y + title.height,
+					`in one row at ${ width }`
+				);
 			}
 			await page.setViewportSize( { width: 390, height: 800 } );
 			await page.click(
@@ -348,6 +392,34 @@ const tests = {
 				await page.isVisible( '.plastc-overlay-search' ),
 				false
 			);
+		} finally {
+			await editor.close();
+			wp( 'post', 'delete', id, '--force' );
+		}
+	},
+
+	async 'is a round icon in the editor, whatever block it was'( {
+		browser,
+	} ) {
+		const id = wp(
+			'post',
+			'create',
+			'--post_type=page',
+			`--post_content=${ WIDE_SEARCH }`,
+			'--porcelain'
+		).trim();
+		const editor = await signIn( browser );
+		try {
+			await editor.goto(
+				`${ SITE }/wp-admin/post.php?post=${ id }&action=edit`
+			);
+			const box = await editor
+				.frameLocator( 'iframe[name="editor-canvas"]' )
+				.locator(
+					'[data-type="core/search"] .wp-block-search__inside-wrapper'
+				)
+				.boundingBox();
+			assert.deepEqual( [ box.width, box.height ], [ 40, 40 ] );
 		} finally {
 			await editor.close();
 			wp( 'post', 'delete', id, '--force' );
