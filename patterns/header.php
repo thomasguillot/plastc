@@ -12,17 +12,15 @@
 
 ?>
 <!-- wp:group {"align":"full","className":"plastc-header","style":{"spacing":{"padding":{"top":"24px","bottom":"8px"}}},"layout":{"type":"constrained"}} -->
-<div class="wp-block-group alignfull plastc-header" style="padding-top:24px;padding-bottom:8px"><!-- wp:group {"align":"wide","style":{"spacing":{"blockGap":"var:preset|spacing|30"}},"layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between"}} -->
-<div class="wp-block-group alignwide"><!-- wp:group {"style":{"spacing":{"blockGap":{"top":"var:preset|spacing|20","left":"var:preset|spacing|50"}}},"layout":{"type":"flex","flexWrap":"wrap"}} -->
-<div class="wp-block-group"><!-- wp:site-logo /-->
+<div class="wp-block-group alignfull plastc-header" style="padding-top:24px;padding-bottom:8px"><!-- wp:group {"align":"wide","style":{"spacing":{"blockGap":{"top":"var:preset|spacing|20","left":"var:preset|spacing|50"}}},"layout":{"type":"flex","flexWrap":"wrap"}} -->
+<div class="wp-block-group alignwide"><!-- wp:site-logo /-->
 
 <!-- wp:site-title {"level":0} /-->
 
-<!-- wp:navigation {"overlay":"navigation-overlay","icon":"menu","layout":{"type":"flex","justifyContent":"left"},"style":{"spacing":{"blockGap":"var:preset|spacing|10"}},"ariaLabel":<?php echo serialize_block_attributes( _x( 'Primary', 'Accessible name of the main site navigation', 'plastc' ) ); ?>} /--></div>
-<!-- /wp:group -->
+<!-- wp:navigation {"overlay":"navigation-overlay","icon":"menu","layout":{"type":"flex","justifyContent":"left"},"style":{"spacing":{"blockGap":"var:preset|spacing|10"}},"ariaLabel":<?php echo serialize_block_attributes( _x( 'Primary', 'Accessible name of the main site navigation', 'plastc' ) ); ?>} /-->
 
-<!-- wp:group {"className":"plastc-header-tools","style":{"spacing":{"blockGap":"var:preset|spacing|30"}},"layout":{"type":"flex","flexWrap":"nowrap"}} -->
-<div class="wp-block-group plastc-header-tools">
+<!-- wp:group {"className":"plastc-header-keys","style":{"spacing":{"blockGap":"var:preset|spacing|30"}},"layout":{"type":"flex","flexWrap":"nowrap"}} -->
+<div class="wp-block-group plastc-header-keys">
 <?php if ( class_exists( 'WooCommerce' ) ) : ?>
 <!-- wp:woocommerce/customer-account {"displayStyle":"icon_only","iconStyle":"line","iconClass":"wc-block-customer-account__account-icon"} /-->
 
