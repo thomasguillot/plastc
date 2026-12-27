@@ -357,6 +357,8 @@ if ( ! function_exists( 'plastc_hide_generated_lead' ) ) :
 	 *
 	 * WordPress would make one from the first words of the content, which follows
 	 * right below. Lists of posts keep it, because they do not show the content.
+	 * A protected post has none either: WordPress puts a sentence about the
+	 * password there.
 	 *
 	 * @since Plastc 1.0.0
 	 *
@@ -369,7 +371,9 @@ if ( ! function_exists( 'plastc_hide_generated_lead' ) ) :
 		$class_name = $block['attrs']['className'] ?? '';
 		$is_lead    = is_string( $class_name ) && in_array( 'plastc-lead', explode( ' ', $class_name ), true );
 
-		return $is_lead && ! has_excerpt( $instance->context['postId'] ?? 0 ) ? '' : $block_content;
+		$post_id = $instance->context['postId'] ?? 0;
+
+		return $is_lead && ( ! has_excerpt( $post_id ) || post_password_required( $post_id ) ) ? '' : $block_content;
 	}
 endif;
 add_filter( 'render_block_core/post-excerpt', 'plastc_hide_generated_lead', 10, 3 );

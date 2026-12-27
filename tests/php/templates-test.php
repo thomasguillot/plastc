@@ -260,6 +260,14 @@ class Plastc_Templates_Test extends WP_UnitTestCase {
 		$this->assertSame( '', $lead( $plain ) );
 		$this->assertStringContainsString( 'A cold morning.', $lead( $create( 'A cold morning.' ) ) );
 
+		$protected = self::factory()->post->create(
+			array(
+				'post_excerpt'  => 'A cold morning.',
+				'post_password' => 'secret',
+			)
+		);
+		$this->assertSame( '', $lead( $protected ) );
+
 		$this->go_to( home_url( '/' ) );
 		$this->assertStringContainsString( 'The kiln was cold.', do_blocks( '<!-- wp:pattern {"slug":"plastc/hidden-post-log"} /-->' ) );
 
