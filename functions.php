@@ -498,14 +498,15 @@ if ( ! function_exists( 'plastc_register_block_bindings' ) ) :
 		register_block_bindings_source(
 			'plastc/posts-page-title',
 			array(
-				'label'              => __( 'Posts page title', 'plastc' ),
+				// The editor shows the label in place of the text, so each one reads as visitors see it.
+				'label'              => _x( 'Blog', 'Title of the posts page', 'plastc' ),
 				'get_value_callback' => 'plastc_get_posts_page_title',
 			)
 		);
 		register_block_bindings_source(
 			'plastc/empty-log-text',
 			array(
-				'label'              => __( 'Text of an empty list of posts', 'plastc' ),
+				'label'              => __( 'There are no posts here yet.', 'plastc' ),
 				'get_value_callback' => 'plastc_get_empty_log_text',
 			)
 		);
