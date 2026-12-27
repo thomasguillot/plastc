@@ -93,6 +93,8 @@ add_filter(
 
 Blocks with the same label, placeholder and query share a dialog. A block with a post type in its query searches only that type.
 
+In the header, account, cart and search are in a group with the class `plastc-header-keys`. On small screens the menu button comes after it by `order`, and `reading-flow` makes the Tab key follow in the browsers that have it. The rules for `plastc-header-tools` are for headers saved before the search was a button. The search field in the menu panel, `plastc-overlay-search`, is hidden while the header has the search button.
+
 The look follows the command menu of the library: a floating panel with a field and a list of results set into it.
 
 ## Button colors
