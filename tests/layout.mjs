@@ -1,8 +1,8 @@
 /**
  * Checks in a browser that content of any length fits on the screen: the header
  * stays in reach of a long site name, long words and price ranges stay in their
- * panels, no page scrolls sideways, and headings, lines and frames for pictures
- * do not show with nothing to go with them. The posts and the header are checked
+ * panels, no page scrolls sideways, and headings, labels, lines and frames do
+ * not show with nothing to go with them. The posts and the header are checked
  * with and without WooCommerce.
  *
  * Run bin/install-wordpress.sh first.
@@ -44,6 +44,9 @@ $comment = array( 'comment_post_ID' => $post, 'comment_author' => $word, 'commen
 wp_insert_comment( $comment );
 wp_insert_comment( array( 'comment_parent' => wp_insert_comment( $comment ) ) + $comment );
 $urls['Page'] = get_permalink( wp_insert_post( array( 'post_type' => 'page', 'post_title' => $word, 'post_status' => 'publish', 'post_content' => '${ POST }' ) ) );
+$protected = wp_insert_post( array( 'post_title' => 'Protected', 'post_status' => 'publish', 'post_password' => 'secret', 'post_date' => '2026-01-04 12:00:00' ) );
+wp_set_object_terms( $protected, array(), 'category' );
+$urls['Protected post'] = get_permalink( $protected );
 $urls['Archive'] = get_category_link( $category );
 $urls['Blog'] = home_url( '/' );
 echo wp_json_encode( $urls );`;
@@ -221,6 +224,18 @@ try {
 
 	const store = run( STORE );
 	const content = run( CONTENT );
+	await page.goto( content.Blog );
+	await reportIfShown(
+		'.plastc-log-row:has-text("Protected") .plastc-log-date',
+		'A post without a date shows an empty readout'
+	);
+	await page.goto( content[ 'Protected post' ] );
+	for ( const label of [ 'Published', 'Filed under' ] ) {
+		await reportIfShown(
+			`.plastc-label-strip > :has-text("${ label }")`,
+			`${ label } shows without anything under it`
+		);
+	}
 	await page.goto( content[ 'Post 1' ] );
 	if ( ! ( await page.locator( '.plastc-more' ).isVisible() ) ) {
 		problems.push( 'More posts is hidden on a blog with other posts' );

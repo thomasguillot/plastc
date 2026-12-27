@@ -1950,6 +1950,10 @@ main:has(> .plastc-page-content > :last-child:not([style*="padding-bottom"], [st
 	margin: 0;
 }
 
+.plastc-log-date:not(:has(*), .wp-block) {
+	visibility: hidden;
+}
+
 .plastc-log-date a {
 	font-weight: inherit;
 	text-decoration: none;
@@ -2076,6 +2080,10 @@ main:has(> .plastc-page-content > :last-child:not([style*="padding-bottom"], [st
 		min-width: 88px;
 	}
 
+	.plastc-log-row > .plastc-log-date:not(:has(*), .wp-block) {
+		display: none;
+	}
+
 	.plastc-log-entry .wp-block-post-title {
 		font-size: 21px;
 	}
@@ -2107,6 +2115,10 @@ body:is(.home, .blog):not(.paged) main .plastc-log > li:first-child .plastc-log-
 	align-items: baseline;
 	gap: 10px;
 	padding: 12px 16px;
+}
+
+body:is(.home, .blog):not(.paged) main .plastc-log > li:first-child .plastc-log-date:not(:has(*), .wp-block) {
+	display: none;
 }
 
 body:is(.home, .blog):not(.paged) main .plastc-log > li:first-child .plastc-log-entry {
@@ -2210,6 +2222,10 @@ body:is(.home, .blog):not(.paged) main .plastc-log > li:first-child .wp-block-po
 
 .plastc-label-strip > * > * {
 	margin-block: 0;
+}
+
+.plastc-label-strip > :not(.wp-block):has(> .is-style-engraved:only-child) {
+	display: none;
 }
 
 .plastc-label-strip > * > * + * {
