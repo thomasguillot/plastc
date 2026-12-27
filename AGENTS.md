@@ -142,6 +142,9 @@ These are the same for Gunnr, Gaffr and its extensions, Base Layr, Plastc and Si
 
 - Show the product as it is on your branch, in WordPress 7.2, in US English.
 - Use light mode and the default style, unless the page is about another one.
+- One size for all: a window of 1280 x 900, and 390 x 844 for a phone, both at density 2. When something is higher than the window, make the window higher, never wider. When something is small, crop closer.
+- PNG for the editor and WP Admin. JPEG, quality 86, for public pages with photos or drawings, and PNG for the others.
+- Many pictures are older than these two rules. When you retake one, use the size and format above, whatever it had.
 - Take public pages signed out. Take the editor and WP Admin signed in, without the admin bar.
 - When the admin bar has to show, the user is James Smith, with a plain blue dot (`#003da5`) as avatar. Only the listing on WordPress.org shows it, because those pictures are of a whole window.
 - When an author shows, it is one of the demo. Never your own name or face.
@@ -152,9 +155,8 @@ These are the same for Gunnr, Gaffr and its extensions, Base Layr, Plastc and Si
 - Point something out with WordPress itself: select the block, open the menu or hover over the choice. Draw no arrow, circle, number or highlight, and blur nothing.
 - Leave out the browser window, the cursor, notices, welcome guides, plugin offers and the messages at the bottom of the editor. A message shows only when the page is about it.
 - Add no border, shadow, background or rounded corner. The website adds its own frame.
-- Do not scale a picture after you took it. Change the window or the density.
+- Do not scale a picture after you took it.
 - Wait for typefaces and images, and ask for reduced motion.
-- PNG for the editor and WP Admin.
 - Retake only the pictures that your change makes untrue.
 - The page has to make sense without the picture. A picture shows no fact that the text leaves out.
 
@@ -172,15 +174,15 @@ Alternative text:
 - **Style:** Default, which is light. `light-and-dark-*` shows Dark, and `colors-*` other colors.
 - **People:** Nora Quist is signed in where the editor shows an author. A customer of the shop is Marin Holt.
 - **Shop:** only in pictures of `docs/shop/`, of shop sections, and of the header with its cart.
-- **Format:** public pages are JPEG, quality 86, because the soft shadows make a PNG very large. The editor is PNG.
+- **Format:** all public pages are JPEG, because the soft shadows are like a drawing, and a PNG of them is very large.
 
-| Shows | Window and density | Crop |
+| Shows | Window | Crop |
 | --- | --- | --- |
-| A public page | 1200 x 900, 1.75 | All of the width, from the top to the end of what the step is about |
-| A pattern | 1200 x 900, 1.5 | The pattern. Hide the header, or its shadows reach into the picture |
-| A header | 1024 x 900, 2 | The header. This is the narrowest window with the whole menu |
-| The editor and WP Admin | 1200 x 800, 2 | The window, or the part that the step is about |
-| A phone | 390 x 844, 1.5 | The window |
+| A public page | 1280 x 900 | All of the width, from the top to the end of what the step is about |
+| A pattern | 1280 x 900 | The pattern. Hide the header, or its shadows reach into the picture |
+| A header | 1280 x 900 | The header |
+| The editor and WP Admin | 1280 x 900 | The window, or the part that the step is about |
+| A phone | 390 x 844 | The window |
 
 The docs name a picture in a comment that GitHub hides, on a line of its own, below the step it belongs to and indented like that step:
 
@@ -210,7 +212,7 @@ import { chromium } from 'playwright';
 const site = 'http://127.0.0.1:9483';
 const path = '/journal/';
 const file = 'release/list-of-posts-1.jpg';
-const [ width, height, scale ] = [ 1200, 900, 1.75 ];
+const [ width, height, scale ] = [ 1280, 900, 2 ];
 const show = [ 'header', 'main .wp-block-post-template > li:nth-child(3)' ]; // What to crop to. Empty for the whole window.
 const [ edge, least ] = [ 0, 0 ]; // Room around it, and the least width of the crop.
 const pattern = ''; // A pattern to show on a page of its own, instead of the path.
@@ -301,7 +303,6 @@ For a pattern, change these. This is `page-sections-3`:
 
 ```js
 const file = 'release/page-sections-3.jpg';
-const [ width, height, scale ] = [ 1200, 900, 1.5 ];
 const show = [ '#shot' ];
 const [ edge, least ] = [ 0, 0 ];
 const pattern = 'plastc/stats';
@@ -316,7 +317,7 @@ Attach the picture to the pull request. `release/` is not in Git. A maintainer t
 2. Compare every label with the text of the page and with the alternative text.
 3. Go through the rules above, from the first to the last.
 4. Compare the size: `file release/list-of-posts-1.jpg` says how many pixels it has. The width of the window times the density is the most it can be.
-5. Put it beside its neighbors on the same page of the website. Same window, same style, same people.
+5. Put it beside its neighbors on the same page of the website. Same style, same site, same people.
 
 ### For maintainers
 
@@ -334,7 +335,7 @@ The script says which pictures it could not take. It does not see an ugly crop, 
 
 `screenshot.png` is what WordPress shows under Appearance, Themes, and on WordPress.org.
 
-- It shows the front page of the demo, signed out, 1200 x 900, density 1.
+- It shows the front page of the demo, signed out, 1200 x 900, density 1. That is the size WordPress.org asks for, and the only exception to the size above.
 - The title of the site is the name of the theme, Plastc, in the default style, as it is right after activation.
 - Take it with a script, never by hand. It needs port 9473:
 
