@@ -10,21 +10,59 @@ This page is for site owners. The header holds your logo, your site title, your 
 
 1. Go to **Appearance**, **Editor**, **Patterns**.
 2. Under **All template parts**, open **Header**.
-3. Click the block to change. To remove the search, select it, open **Options** in the toolbar and choose **Delete**.
+3. Click the block to change.
 4. Choose **Save**.
 
 The links come from your menu. See [Set up your menu](../getting-started/menu.md).
 
 ## The search
 
-The search button opens a panel over the page. Results show while the visitor types: up to four products, pages and posts each, with the price of a product. The last row leads to the search page with every result. **Ctrl+K** opens it too, or **⌘K** on a Mac.
+The search button opens a panel over the page.
 
-The button is WordPress's own Search block with the **Icon** style. Open the header as above and select it to:
+<!-- site: Shot name="header-2" alt="The search panel over a page, with two products and their prices and a post below what was typed" -->
 
-- change the hint in the field: type in the field that shows while the block is selected
-- show a field instead of the button: under **Styles**, choose **Default**. Then set **Button position** to **No button** in the settings
+Results show from the second letter on: up to four products, pages and posts each, and the price of a product. The last row leads to the search page with every result. **Ctrl+K** opens the panel too, or **⌘K** on a Mac, and **Esc** closes it.
 
-You can add the button anywhere else: add a Search block and choose the **Icon** style.
+On phones the button stays in the header, and the panel is as wide as the screen.
+
+<!-- site: Shot name="header-3" alt="The search panel on a phone, with results and a button to close it" -->
+
+### What it finds
+
+| It finds | It leaves out |
+| --- | --- |
+| Pages and posts, by their title, text and excerpt | Drafts, private posts and posts with a password |
+| Products, by name, SKU and description | Products that you hide from search, and every product while the shop says [**Coming soon**](../shop/open-your-shop.md#open-it-to-visitors) |
+| What a plugin adds, when it can be searched | Comments, categories, tags and pictures |
+
+### Change or remove the button
+
+The button is WordPress's own Search block with the **Icon** style.
+
+1. Open **Header** as above and click the search button. A field shows beside it while it is selected.
+2. To change the hint in the panel, type in that field. To remove the search, open **Options** in the toolbar and choose **Delete**.
+3. Choose **Save**.
+
+You can have the button anywhere else too: add a Search block and choose the **Icon** style.
+
+### Show a field instead
+
+1. Open **Header** and click the search button.
+2. In the sidebar, open **Styles**, the half-filled circle, and choose **Default**.
+3. Open **Settings**, the gear, and set **Button position** to **No button**.
+4. Choose **Save**.
+
+The field shows at every width. Where it does not fit beside a long menu, it moves below it. What a visitor types opens the search page, without results on the way.
+
+### If your header has no button
+
+A header that you saved with an earlier version keeps its search field.
+
+1. Open **Header**. In the sidebar, under **Design**, click **Header**.
+2. Your menu, logo and title are still there. Other blocks you added are not, so put them back.
+3. Choose **Save**.
+
+It is not enough to choose the **Icon** style for the old field. That field is hidden on phones, and so is a button made from it.
 
 ## Get the theme's header back
 
