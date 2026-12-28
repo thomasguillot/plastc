@@ -10,7 +10,7 @@ The theme must be in `wp-content/themes/plastc`. With a Docker environment, repl
 docker exec <container> sh -c "cd /var/www/html && wp eval-file wp-content/themes/plastc/demo/seed.php reset-plugins --allow-root"
 ```
 
-The seed activates the theme, so no other step is needed. It also puts [`static-export-switch.php`](static-export-switch.php) in `wp-content/mu-plugins/`, for the [static copy](#static-copy). `reset-plugins` switches off every plugin except Simple Local Avatars, and WooCommerce once the shop has been seeded; leave it out to keep your plugins. Running it again updates the same content without creating duplicates, and puts back any demo page or post edited in wp-admin.
+The seed activates the theme, so no other step is needed. It also puts two files in `wp-content/mu-plugins/`: [`static-export-switch.php`](static-export-switch.php), for the [static copy](#static-copy), and [`demo-site.php`](demo-site.php). The second shows a drawing in place of every Gravatar, so that no page of the site asks Gravatar for one. It also keeps WooCommerce from scaling images: the demo images have one size each, because scaling them is the slowest part of a start in Playground. `reset-plugins` switches off every plugin except Simple Local Avatars, and WooCommerce once the shop has been seeded; leave it out to keep your plugins. Running it again updates the same content without creating duplicates, and puts back any demo page or post edited in wp-admin.
 
 Use it on a throwaway site only. It changes the site title, reading, discussion and permalink settings, and permanently deletes the default WordPress post, pages and menu, and the Uncategorized category.
 
@@ -34,7 +34,7 @@ It changes the WooCommerce settings of the site: address, currency, shipping, pa
 npx @wp-playground/cli@latest server --blueprint=demo/blueprint-shop-local.json --mount=.:/wordpress/wp-content/themes/plastc
 ```
 
-Open the address it prints. The mount is writable, so changes made to theme files inside Playground change your checkout. A change to the steps in `../blueprint.json` needs the same change here.
+Open the address it prints. The mount is writable, so changes made to theme files inside Playground change your checkout. A change to the steps in `../blueprint.json` needs the same change here. The blueprints with the shop run `seed.php` before they install WooCommerce, which starts faster.
 
 `../blueprint-shop.json` has the same steps as `../blueprint.json` and opens on the shop. It stays because published pages link to it.
 
@@ -71,7 +71,6 @@ These are also left out or changed:
 - The author archive of any account with no posts
 - Comments: the form is shown, but its button is disabled
 - Search: the search button and every search field open one sample results page, `/search/`, with posts matching "site". Choose another word with `--search`. Only the first page of results is kept
-- Commenters' Gravatar images are saved with the site
 
 Every page asks search engines not to index it, and `robots.txt` disallows everything. The host must serve `404.html` for missing pages.
 
@@ -90,7 +89,7 @@ The seed activates it, imports the photos and assigns them. Without the plugin, 
 ## What it contains
 
 - Pages: Home (static front page), Work, Services, Pricing, Journal (posts page), About and Contact
-- 10 journal posts in 4 categories, with tags, excerpts and featured images, dated April to December 2026
+- 10 journal posts in 4 categories, with tags, excerpts and featured images, with dates that follow the day of the seed
 - 3 authors with photos, who get random passwords
 - Comments with replies on "Rebuilding a ferry timetable for people in a hurry" and "Our launch checklist, all of it"
 - One navigation menu, a site logo and site icon
@@ -117,7 +116,9 @@ With the shop:
 | `media-src/plastc-shop.css` | The square stage of the product pictures and the parts only they use |
 | `render-media.sh` | Renders `media-src/` to `media/` |
 
-In page and post markup, `{{url:name}}` and `{{id:name}}` stand for the URL and attachment ID of `media/name`. The image must be listed under `media` in `content/site.json`.
+In page and post markup, `{{url:name}}` and `{{id:name}}` stand for the URL and attachment ID of `media/name`. The image must be listed under `media` in `content/site.json`. `{{month:2}}` is the month two months after the day of the seed, `{{month:-2}}` the month two months before it, with its year, and `{{day:17}}` the date 17 days after the seed.
+
+The dates in the content files are of 2026. The seed moves those of posts, comments, products and reviews forward by whole weeks, so that the newest is recent and every weekday stays.
 
 The images are HTML and CSS rendered at 1600 x 1000, and the product pictures at 1600 x 1600. After changing a source, render the images again from the theme folder on your computer, then run the seed. Rendering needs Google Chrome or Chromium; seeding does not.
 

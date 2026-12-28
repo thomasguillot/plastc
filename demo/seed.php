@@ -80,6 +80,20 @@ function plastc_demo_avatar( $plugin, $user_id ) {
  */
 function plastc_demo_content( $path, array $media ) {
 	$content = trim( file_get_contents( __DIR__ . '/content/' . $path ) );
+	$today   = new DateTimeImmutable( 'today', wp_timezone() );
+	// {{month:2}} is the month two months from now, {{month:-2}} the one two months
+	// ago with its year, and {{day:17}} the day 17 days from now.
+	$content = preg_replace_callback(
+		'/\{\{(month|day):(-?\d+)\}\}/',
+		function ( $matches ) use ( $today ) {
+			if ( 'day' === $matches[1] ) {
+				return $today->modify( (int) $matches[2] . ' days' )->format( 'M j' );
+			}
+			$month = $today->modify( 'first day of this month' )->modify( (int) $matches[2] . ' months' );
+			return $month->format( (int) $matches[2] < 0 ? 'F Y' : 'F' );
+		},
+		$content
+	);
 	return preg_replace_callback(
 		'/\{\{(id|url):([a-z0-9-]+)\}\}/',
 		function ( $matches ) use ( $media ) {
@@ -238,7 +252,7 @@ foreach ( $site['pages'] as $page ) {
 			'post_title'     => $page['title'],
 			'post_content'   => plastc_demo_content( 'pages/' . $page['slug'] . '.html', $media ),
 			'post_author'    => $authors['nora'],
-			'post_date'      => '2026-03-02 09:00:00',
+			'post_date'      => plastc_demo_date( '2026-03-02 09:00:00' ),
 			'menu_order'     => $page['order'],
 			'comment_status' => 'closed',
 		)
@@ -260,7 +274,7 @@ foreach ( $site['posts'] as $item ) {
 			'post_content'   => plastc_demo_content( 'posts/' . $item['slug'] . '.html', $media ),
 			'post_excerpt'   => $item['excerpt'],
 			'post_author'    => $authors[ $item['author'] ],
-			'post_date'      => $item['date'],
+			'post_date'      => plastc_demo_date( $item['date'] ),
 			'post_category'  => array( $categories[ $item['category'] ] ),
 			'comment_status' => 'open',
 		)
@@ -281,13 +295,14 @@ foreach ( $site['comments'] as $comment ) {
 		)
 	);
 	$user     = isset( $comment['user'] ) ? get_userdata( $authors[ $comment['user'] ] ) : null;
+	$date     = plastc_demo_date( $comment['date'] );
 	$data     = array(
 		'comment_post_ID'      => $posts[ $comment['post'] ],
 		'comment_author'       => $comment['author'],
 		'comment_author_email' => $user ? $user->user_email : $comment['email'],
 		'comment_content'      => $comment['text'],
-		'comment_date'         => $comment['date'],
-		'comment_date_gmt'     => get_gmt_from_date( $comment['date'] ),
+		'comment_date'         => $date,
+		'comment_date_gmt'     => get_gmt_from_date( $date ),
 		'comment_parent'       => isset( $comment['parent'] ) ? $comments[ $comment['parent'] ] : 0,
 		'comment_approved'     => 1,
 		'user_id'              => $user ? $user->ID : 0,
@@ -352,9 +367,11 @@ if ( $shop_seeded ) {
 }
 plastc_demo_upsert( 'navigation:primary', $navigation + array( 'post_content' => implode( "\n", $links ) ) );
 
-// export-static.py needs this to leave out the shop or choose a style.
-if ( ! wp_mkdir_p( WPMU_PLUGIN_DIR ) || ! copy( __DIR__ . '/static-export-switch.php', WPMU_PLUGIN_DIR . '/plastc-static-export-switch.php' ) ) {
-	WP_CLI::warning( 'Could not install the static export switch in ' . WPMU_PLUGIN_DIR );
+// export-static.py needs the switch to leave out the shop or choose a style.
+foreach ( array( 'static-export-switch', 'demo-site' ) as $plugin ) {
+	if ( ! wp_mkdir_p( WPMU_PLUGIN_DIR ) || ! copy( __DIR__ . '/' . $plugin . '.php', WPMU_PLUGIN_DIR . '/plastc-' . $plugin . '.php' ) ) {
+		WP_CLI::warning( 'Could not install ' . $plugin . '.php in ' . WPMU_PLUGIN_DIR );
+	}
 }
 
 flush_rewrite_rules();

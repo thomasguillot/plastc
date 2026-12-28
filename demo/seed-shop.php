@@ -214,7 +214,7 @@ foreach ( $shop['products'] as $order => $item ) {
 	$product->set_image_id( array_shift( $images ) );
 	$product->set_gallery_image_ids( $images );
 	$product->set_featured( $item['featured'] );
-	$product->set_date_created( $item['date'] . ' 09:00:00' );
+	$product->set_date_created( plastc_demo_date( $item['date'] . ' 09:00:00' ) );
 	$product->set_menu_order( $order );
 	$product->set_reviews_allowed( true );
 	$product->set_weight( $item['weight'] );
@@ -279,6 +279,7 @@ foreach ( $shop['reviews'] as list( $slug, $reviewer, $rating, $date, $text ) ) 
 			'status'     => 'all',
 		)
 	);
+	$date     = plastc_demo_date( $date );
 	$data     = array(
 		'comment_post_ID'      => $products[ $slug ],
 		'comment_author'       => $reviewer,

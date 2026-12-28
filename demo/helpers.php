@@ -51,6 +51,22 @@ function plastc_demo_find( $key, $type ) {
 }
 
 /**
+ * Moves a date of the demo content forward by whole weeks, so that the content
+ * stays recent and every date keeps its weekday.
+ *
+ * @param string $date Date as written in the content, 'Y-m-d H:i:s'.
+ * @return string
+ */
+function plastc_demo_date( $date ) {
+	// The day after the newest date written in the content, so that nothing lands in the future.
+	$newest = new DateTimeImmutable( '2026-12-19', wp_timezone() );
+	$today  = new DateTimeImmutable( 'today', wp_timezone() );
+	$weeks  = max( 0, intdiv( (int) $newest->diff( $today )->format( '%r%a' ), 7 ) );
+
+	return ( new DateTimeImmutable( $date, wp_timezone() ) )->modify( "+{$weeks} weeks" )->format( 'Y-m-d H:i:s' );
+}
+
+/**
  * Imports a file from media/, replacing the attachment when the file has changed.
  *
  * @param string $file File name.
@@ -74,6 +90,8 @@ function plastc_demo_media( $file, $alt ) {
 	if ( ! $id ) {
 		$temp = wp_tempnam( $file );
 		copy( $source, $temp );
+		// Scaling is the slowest part of the seed in Playground, and these images are small enough to load as they are.
+		add_filter( 'intermediate_image_sizes_advanced', '__return_empty_array' );
 		$id = plastc_demo_check(
 			media_handle_sideload(
 				array(
@@ -84,6 +102,7 @@ function plastc_demo_media( $file, $alt ) {
 				pathinfo( $file, PATHINFO_FILENAME )
 			)
 		);
+		remove_filter( 'intermediate_image_sizes_advanced', '__return_empty_array' );
 		update_post_meta( $id, PLASTC_DEMO_KEY, $key );
 		update_post_meta( $id, '_plastc_demo_hash', $hash );
 	}

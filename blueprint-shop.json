@@ -35,6 +35,10 @@
 			}
 		},
 		{
+			"step": "wp-cli",
+			"command": "wp eval-file /wordpress/wp-content/themes/plastc/demo/seed.php"
+		},
+		{
 			"step": "installPlugin",
 			"pluginData": {
 				"resource": "wordpress.org/plugins",
@@ -43,10 +47,6 @@
 			"options": {
 				"activate": true
 			}
-		},
-		{
-			"step": "wp-cli",
-			"command": "wp eval-file /wordpress/wp-content/themes/plastc/demo/seed.php"
 		},
 		{
 			"step": "wp-cli",
