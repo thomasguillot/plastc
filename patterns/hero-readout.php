@@ -3,7 +3,7 @@
  * Title: Hero with a readout panel
  * Slug: plastc/hero-readout
  * Categories: plastc
- * Keywords: hero, intro, readout
+ * Keywords: hero, banner, intro, readout
  * Description: A large headline, a line of text and two buttons, beside a panel with a small LCD readout and a short table.
  *
  * @package Plastc

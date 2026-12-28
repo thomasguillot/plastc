@@ -69,14 +69,14 @@ def hero_readout():
                 ], "is-style-panel", gap="var:preset|spacing|40", pad={"top": "16px", "right": "16px", "bottom": "8px", "left": "16px"}),
             ], valign="center"),
         ], valign="center", gap="var:preset|spacing|60"),
-    ]), "hero, intro, readout")
+    ]), "hero, banner, intro, readout")
 
 
 def logo_strip():
     return pattern("logo-strip", "Client names", "A row of client names between two fine lines, under a small label.", group([
         paragraph("Studios that fire with us", "is-style-engraved", center=True),
         bullet_list(["Northlight Clay", "Studio Fenn", "Halden & Rye", "Low Tide Pottery", "Maru Works", "Atelier Ostra"], "is-style-logo-strip"),
-    ], c="plastc-seam-block", align="wide", pad={"top": "var:preset|spacing|60", "bottom": "var:preset|spacing|60"}, gap="var:preset|spacing|40"), "clients, customers, names")
+    ], c="plastc-seam-block", align="wide", pad={"top": "var:preset|spacing|60", "bottom": "var:preset|spacing|60"}, gap="var:preset|spacing|40"), "clients, customers, logos, partners, names")
 
 
 def row(title, text, box):
@@ -142,7 +142,7 @@ def compare():
 
 
 def questions():
-    return pattern("questions", "Questions", "A heading and a lead on the left, questions that open in place on the right.", section([
+    return pattern("questions", "Questions", "A heading and a short text on the left, questions that open in place on the right.", section([
         columns([
             column([heading(2, "Questions", "is-style-display", "headline"), paragraph("About clay, glazes and collecting your work. Anything else, ask at the counter.", color="ink-2", size="lead")], width="40%"),
             column([group([
@@ -163,7 +163,7 @@ def quotes():
             column([quote("The log is the part I did not know I needed. When a glaze misbehaves, I can see what the kiln did.", "Tobias Reed, Studio Fenn", "is-style-testimonial")]),
             column([quote("Our evening class fires together now. One booking, six shelves, and everyone gets a photo.", "Hana Okafor, teacher", "is-style-testimonial")]),
         ], "is-style-seams"),
-    ], align="wide", pad={"top": "var:preset|spacing|60", "bottom": "var:preset|spacing|60"}), "testimonials, quotes")
+    ], align="wide", pad={"top": "var:preset|spacing|60", "bottom": "var:preset|spacing|60"}), "testimonials, quotes, reviews")
 
 
 def stats():
@@ -186,7 +186,7 @@ def stats():
 
 
 def call_panel():
-    return pattern("call-panel", "Call to action panel", "A panel with a heading and a line on the left, and the two buttons on the right.", section([
+    return pattern("call-panel", "Call to action panel", "A panel with a heading and a line of text on the left, and two buttons on the right.", section([
         group([columns([
             column([heading(2, "Start with one shelf.", size="subhead"), paragraph("Bring a batch on Tuesday, collect it on Thursday.", color="ink-2", size="lead")], valign="center", width="60%"),
             column([buttons([button("Book a shelf", "is-style-signal"), button("Visit the studio")], c="plastc-buttons-end")], valign="center"),

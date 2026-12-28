@@ -3,7 +3,7 @@
  * Title: Quotes
  * Slug: plastc/quotes
  * Categories: plastc
- * Keywords: testimonials, quotes
+ * Keywords: testimonials, quotes, reviews
  * Description: Three short quotes in a row, divided by fine lines.
  *
  * @package Plastc

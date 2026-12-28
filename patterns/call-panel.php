@@ -4,7 +4,7 @@
  * Slug: plastc/call-panel
  * Categories: plastc
  * Keywords: cta, call to action
- * Description: A panel with a heading and a line on the left, and the two buttons on the right.
+ * Description: A panel with a heading and a line of text on the left, and two buttons on the right.
  *
  * @package Plastc
  * @since Plastc 1.0.0

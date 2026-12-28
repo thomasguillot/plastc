@@ -3,7 +3,7 @@
  * Title: Client names
  * Slug: plastc/logo-strip
  * Categories: plastc
- * Keywords: clients, customers, names
+ * Keywords: clients, customers, logos, partners, names
  * Description: A row of client names between two fine lines, under a small label.
  *
  * @package Plastc
