@@ -72,7 +72,7 @@ npx playwright install chromium
 Those need no WordPress. The others need an empty database and a site, which `bin/install-wordpress.sh` makes:
 
 ```sh
-docker run -d --name plastc-db -p 3306:3306 -e MARIADB_ROOT_PASSWORD=root -e MARIADB_DATABASE=wordpress_tests mariadb:11.8
+docker run --rm -d --name plastc-db --tmpfs /var/lib/mysql -p 3306:3306 -e MARIADB_ROOT_PASSWORD=root -e MARIADB_DATABASE=wordpress_tests mariadb:11.8
 npm run release:archive && bin/install-wordpress.sh
 ```
 
@@ -93,7 +93,7 @@ npm run release:archive && bin/install-wordpress.sh
 - Set `PLASTC_TESTS_DIR` to use another folder than `/tmp/plastc-tests`, and `PLASTC_TESTS_PORT` to use another port than 8889, for the script and for the tests.
 - The site runs the theme from `release/`. After a change, run `npm run release:archive` again before a test that uses the site.
 
-When you are done: `docker rm -f plastc-db`.
+When you are done: `docker rm -f -v plastc-db`. The database is kept in memory, so it leaves nothing behind.
 
 A site to look at, with the demo content and your checkout. It needs Node only:
 
