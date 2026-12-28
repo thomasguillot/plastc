@@ -6,7 +6,7 @@ This page is for site owners. It takes a few minutes, and you do not need to kno
 
 ## Try it first
 
-[Try Plastc in WordPress Playground](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/thomasguillot/plastc/main/blueprint.json). It opens a made-up web studio and its shop in your browser, with WooCommerce and twelve products. There is nothing to install, and it runs only in your browser.
+[Try Plastc in WordPress](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/thomasguillot/plastc/main/blueprint.json). It opens WordPress Playground, another website, with a made-up web studio and its shop. There is nothing to install.
 
 ## What you need
 
