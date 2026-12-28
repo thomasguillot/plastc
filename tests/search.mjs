@@ -438,6 +438,14 @@ const tests = {
 		await page.click( ICON );
 		await page.keyboard.type( 'nothing' );
 		await message.getByText( 'No results found.' ).waitFor();
+		assert.equal(
+			await page.locator( '[open] [role="option"]' ).count(),
+			0
+		);
+		assert.equal(
+			await page.getAttribute( FIELD, 'aria-expanded' ),
+			'false'
+		);
 		await page.fill( FIELD, 'broken' );
 		await message.getByText( 'did not load' ).waitFor();
 		assert.equal(

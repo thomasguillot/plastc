@@ -175,13 +175,13 @@ html:has(.plastc-search[data-scrollbar][open]) {
 	border-radius: var(--wp--preset--border-radius--part);
 }
 
-.plastc-search-body:has([role="option"]) {
+.plastc-search-body:has([role="option"], .plastc-search-message:not([hidden])) {
 	margin-block-end: 12px;
 	background: var(--k-housing-down);
 	box-shadow: var(--k-recessed);
 }
 
-.plastc-search-body:has([role="option"])::after {
+.plastc-search-body:has([role="option"], .plastc-search-message:not([hidden]))::after {
 	content: "";
 	position: absolute;
 	inset: 0;
@@ -343,7 +343,7 @@ html:has(.plastc-search[data-scrollbar][open]) {
 	.wp-block-search.is-style-icon .wp-block-search__button,
 	.plastc-search,
 	.plastc-search .plastc-search-field,
-	.plastc-search-body:has([role="option"]) {
+	.plastc-search-body:has([role="option"], .plastc-search-message:not([hidden])) {
 		border: 1px solid CanvasText;
 	}
 
