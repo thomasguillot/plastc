@@ -386,10 +386,10 @@ if ( ! function_exists( 'plastc_account_dashboard' ) ) :
 		if ( ! $result->orders ) {
 			printf(
 				'<div class="wp-block-group is-style-panel"><p><strong>%1$s</strong></p><p>%2$s</p></div><div class="plastc-account-keys"><a class="button wp-element-button" href="%3$s">%4$s</a></div>',
-				esc_html__( 'No orders yet', 'plastc' ),
+				esc_html__( 'No order has been made yet.', 'plastc' ),
 				esc_html__( 'Your orders and their status show up here.', 'plastc' ),
 				esc_url( wc_get_page_permalink( 'shop' ) ),
-				esc_html__( 'Go to the shop', 'plastc' )
+				esc_html__( 'Browse products', 'plastc' )
 			);
 			return;
 		}

@@ -133,7 +133,7 @@
 
 <!-- wp:woocommerce/product-collection {"queryId":2,"query":{"perPage":4,"pages":1,"offset":0,"postType":"product","order":"asc","orderBy":"title","search":"","exclude":[],"inherit":false,"taxQuery":{},"isProductCollectionBlock":true,"featured":false,"woocommerceOnSale":false,"woocommerceStockStatus":["instock","onbackorder"],"woocommerceAttributes":[],"woocommerceHandPickedProducts":[],"filterable":false,"relatedBy":{"categories":true,"tags":true}},"tagName":"div","displayLayout":{"type":"flex","columns":2,"shrinkColumns":true},"dimensions":{"widthType":"fill"},"collection":"woocommerce/product-collection/upsells","hideControls":["inherit","filterable"],"queryContextIncludes":["collection"],"align":"wide","className":"plastc-rack"} -->
 <div class="wp-block-woocommerce-product-collection alignwide plastc-rack"><!-- wp:heading -->
-<h2 class="wp-block-heading"><?php esc_html_e( 'Goes well with this', 'plastc' ); ?></h2>
+<h2 class="wp-block-heading"><?php esc_html_e( 'You may also like', 'plastc' ); ?></h2>
 <!-- /wp:heading -->
 
 <!-- wp:woocommerce/product-template -->
@@ -143,7 +143,7 @@
 
 <!-- wp:woocommerce/product-collection {"queryId":1,"query":{"perPage":4,"pages":1,"offset":0,"postType":"product","order":"asc","orderBy":"title","search":"","exclude":[],"inherit":false,"taxQuery":{},"isProductCollectionBlock":true,"featured":false,"woocommerceOnSale":false,"woocommerceStockStatus":["instock","onbackorder"],"woocommerceAttributes":[],"woocommerceHandPickedProducts":[],"filterable":false,"relatedBy":{"categories":true,"tags":true}},"tagName":"div","displayLayout":{"type":"flex","columns":2,"shrinkColumns":true},"dimensions":{"widthType":"fill"},"collection":"woocommerce/product-collection/related","hideControls":["inherit","filterable"],"queryContextIncludes":["collection"],"align":"wide","className":"plastc-rack"} -->
 <div class="wp-block-woocommerce-product-collection alignwide plastc-rack"><!-- wp:heading -->
-<h2 class="wp-block-heading"><?php esc_html_e( 'You may also like', 'plastc' ); ?></h2>
+<h2 class="wp-block-heading"><?php esc_html_e( 'Related products', 'plastc' ); ?></h2>
 <!-- /wp:heading -->
 
 <!-- wp:woocommerce/product-template -->

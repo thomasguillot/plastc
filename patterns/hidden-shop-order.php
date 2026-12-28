@@ -34,7 +34,7 @@
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
-<li><?php esc_html_e( 'Track orders and view shopping history', 'plastc' ); ?></li>
+<li><?php esc_html_e( 'Track orders & view shopping history', 'plastc' ); ?></li>
 <!-- /wp:list-item --></ul>
 <!-- /wp:list --></div>
 <!-- /wp:woocommerce/order-confirmation-create-account -->
@@ -43,7 +43,7 @@
 <div class="wp-block-columns alignwide plastc-order"><!-- wp:column {"width":"46%"} -->
 <div class="wp-block-column" style="flex-basis:46%"><!-- wp:woocommerce/order-confirmation-totals-wrapper -->
 <!-- wp:heading {"level":2} -->
-<h2 class="wp-block-heading"><?php esc_html_e( 'What you ordered', 'plastc' ); ?></h2>
+<h2 class="wp-block-heading"><?php esc_html_e( 'Order details', 'plastc' ); ?></h2>
 <!-- /wp:heading -->
 
 <!-- wp:woocommerce/order-confirmation-totals {"lock":{"remove":true}} /-->
@@ -53,7 +53,7 @@
 <!-- wp:column -->
 <div class="wp-block-column"><!-- wp:woocommerce/order-confirmation-shipping-wrapper -->
 <!-- wp:heading {"level":2} -->
-<h2 class="wp-block-heading"><?php esc_html_e( 'Shipping to', 'plastc' ); ?></h2>
+<h2 class="wp-block-heading"><?php esc_html_e( 'Shipping address', 'plastc' ); ?></h2>
 <!-- /wp:heading -->
 
 <!-- wp:woocommerce/order-confirmation-shipping-address {"lock":{"remove":true}} /-->
@@ -61,7 +61,7 @@
 
 <!-- wp:woocommerce/order-confirmation-billing-wrapper -->
 <!-- wp:heading {"level":2} -->
-<h2 class="wp-block-heading"><?php esc_html_e( 'Billing to', 'plastc' ); ?></h2>
+<h2 class="wp-block-heading"><?php esc_html_e( 'Billing address', 'plastc' ); ?></h2>
 <!-- /wp:heading -->
 
 <!-- wp:woocommerce/order-confirmation-billing-address {"lock":{"remove":true}} /-->

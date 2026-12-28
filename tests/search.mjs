@@ -437,7 +437,7 @@ const tests = {
 		await page.goto( SITE );
 		await page.click( ICON );
 		await page.keyboard.type( 'nothing' );
-		await message.getByText( 'Nothing found.' ).waitFor();
+		await message.getByText( 'No results found.' ).waitFor();
 		await page.fill( FIELD, 'broken' );
 		await message.getByText( 'did not load' ).waitFor();
 		assert.equal(

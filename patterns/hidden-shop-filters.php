@@ -75,7 +75,7 @@
 <!-- wp:woocommerce/product-filter-clear-button -->
 <!-- wp:buttons -->
 <div class="wp-block-buttons"><!-- wp:button {"className":"wc-block-product-filter-clear-button"} -->
-<div class="wp-block-button wc-block-product-filter-clear-button"><a class="wp-block-button__link wp-element-button"><?php esc_html_e( 'Clear all', 'plastc' ); ?></a></div>
+<div class="wp-block-button wc-block-product-filter-clear-button"><a class="wp-block-button__link wp-element-button"><?php esc_html_e( 'Clear filters', 'plastc' ); ?></a></div>
 <!-- /wp:button --></div>
 <!-- /wp:buttons -->
 <!-- /wp:woocommerce/product-filter-clear-button --></div>

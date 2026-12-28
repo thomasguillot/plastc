@@ -618,7 +618,7 @@ if ( ! function_exists( 'plastc_get_empty_log_text' ) ) :
 	 * @return string|null The text, or null to keep the block's own on other pages.
 	 */
 	function plastc_get_empty_log_text() {
-		return is_search() ? esc_html__( 'Nothing matched. Try other words.', 'plastc' ) : null;
+		return is_search() ? esc_html__( 'Check the spelling, or try a different word.', 'plastc' ) : null;
 	}
 endif;
 

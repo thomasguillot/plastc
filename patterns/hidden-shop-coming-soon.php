@@ -37,7 +37,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"textColor":"ink-2","fontSize":"lead"} -->
-<p class="has-ink-2-color has-text-color has-lead-font-size"><?php esc_html_e( 'Come back soon. The shelves are up and the prices are on their way.', 'plastc' ); ?></p>
+<p class="has-ink-2-color has-text-color has-lead-font-size"><?php esc_html_e( 'You will find the products and their prices here when it opens.', 'plastc' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group --></main>
 <!-- /wp:group --></div>

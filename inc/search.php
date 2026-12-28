@@ -283,7 +283,7 @@ if ( ! function_exists( 'plastc_search_script_data' ) ) :
 			'all'      => __( 'See all results for “%s”', 'plastc' ),
 			/* translators: %d: Number of search results. */
 			'count'    => __( 'Results: %d', 'plastc' ),
-			'none'     => __( 'Nothing found.', 'plastc' ),
+			'none'     => __( 'No results found.', 'plastc' ),
 			'failed'   => __( 'The suggestions did not load. Press Enter to search the site.', 'plastc' ),
 			'untitled' => __( '(no title)', 'plastc' ),
 			/* translators: 1: Name of the button, 2: Keyboard shortcut, such as Ctrl+K. */

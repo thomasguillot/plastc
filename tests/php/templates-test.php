@@ -225,11 +225,11 @@ class Plastc_Templates_Test extends WP_UnitTestCase {
 		$this->go_to( get_term_link( $category ) );
 		$archive = do_blocks( $log );
 		$this->assertStringContainsString( 'There are no posts here yet.', $archive );
-		$this->assertStringNotContainsString( 'Try other words', $archive );
+		$this->assertStringNotContainsString( 'try a different word', $archive );
 
 		$this->go_to( home_url( '/?s=zzzz' ) );
 		$search = do_blocks( $log );
-		$this->assertStringContainsString( 'Nothing matched. Try other words.', $search );
+		$this->assertStringContainsString( 'Check the spelling, or try a different word.', $search );
 		$this->assertStringNotContainsString( 'no posts here yet', $search );
 	}
 

@@ -31,7 +31,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"style":{"typography":{"textAlign":"center"}},"textColor":"ink-2","fontSize":"lead"} -->
-<p class="has-text-align-center has-ink-2-color has-text-color has-lead-font-size"><?php esc_html_e( 'The page may have moved, or the link that brought you here is out of date. Search for it, or start again from the front.', 'plastc' ); ?></p>
+<p class="has-text-align-center has-ink-2-color has-text-color has-lead-font-size"><?php esc_html_e( 'The page may have moved, or the link is out of date. Search for it, or go back to the home page.', 'plastc' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:search {"label":<?php echo serialize_block_attributes( __( 'Search', 'plastc' ) ); ?>,"showLabel":false,"placeholder":<?php echo serialize_block_attributes( __( 'Search the site', 'plastc' ) ); ?>,"buttonText":<?php echo serialize_block_attributes( __( 'Search', 'plastc' ) ); ?>,"buttonPosition":"button-inside"} /-->

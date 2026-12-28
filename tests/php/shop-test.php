@@ -142,7 +142,7 @@ class Plastc_Shop_Test extends WP_UnitTestCase {
 		wp_set_current_user( self::factory()->user->create() );
 
 		$dashboard = get_echo( 'do_action', array( 'woocommerce_account_dashboard' ) );
-		$this->assertStringContainsString( 'No orders yet', $dashboard );
+		$this->assertStringContainsString( 'No order has been made yet.', $dashboard );
 		$this->assertStringContainsString( 'is-style-panel', $dashboard );
 		$this->assertStringNotContainsString( 'is-style-alert', $dashboard );
 	}

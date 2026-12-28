@@ -30,11 +30,11 @@
 <!-- wp:woocommerce/product-collection-no-results -->
 <!-- wp:group {"className":"is-style-panel","style":{"spacing":{"blockGap":"var:preset|spacing|10"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group is-style-panel"><!-- wp:paragraph -->
-<p><strong><?php esc_html_e( 'No products here', 'plastc' ); ?></strong></p>
+<p><strong><?php esc_html_e( 'No results found', 'plastc' ); ?></strong></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p><?php echo wp_kses_post( __( 'Nothing matches. Try <a class="wc-link-clear-any-filters" href="#">clearing the filters</a> or go to the <a class="wc-link-stores-home" href="#">shop front</a>.', 'plastc' ) ); ?></p>
+<p><?php echo wp_kses_post( __( 'You can try <a class="wc-link-clear-any-filters" href="#">clearing any filters</a> or head to our <a class="wc-link-stores-home" href="#">store\'s home</a>.', 'plastc' ) ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 <!-- /wp:woocommerce/product-collection-no-results --></div>
