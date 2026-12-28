@@ -2,7 +2,7 @@
 	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
 	"meta": {
 		"title": "Plastc demo",
-		"description": "The Plastc theme with its demo site.",
+		"description": "The Plastc theme with its demo site and shop.",
 		"author": "thomasguillot"
 	},
 	"preferredVersions": {
@@ -35,8 +35,22 @@
 			}
 		},
 		{
+			"step": "installPlugin",
+			"pluginData": {
+				"resource": "wordpress.org/plugins",
+				"slug": "woocommerce"
+			},
+			"options": {
+				"activate": true
+			}
+		},
+		{
 			"step": "wp-cli",
 			"command": "wp eval-file /wordpress/wp-content/themes/plastc/demo/seed.php"
+		},
+		{
+			"step": "wp-cli",
+			"command": "wp eval-file /wordpress/wp-content/themes/plastc/demo/seed-shop.php"
 		},
 		{
 			"step": "login",

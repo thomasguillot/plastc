@@ -28,15 +28,15 @@ It changes the WooCommerce settings of the site: address, currency, shipping, pa
 
 ## Try it locally in Playground
 
-[`blueprint-local.json`](blueprint-local.json) does what `../blueprint.json` does, but uses your checkout in place of GitHub. It needs Node.js. From the repository root, run:
+[`blueprint-shop-local.json`](blueprint-shop-local.json) does what `../blueprint.json` does, with the shop, but uses your checkout in place of GitHub. [`blueprint-local.json`](blueprint-local.json) leaves out the shop, so it starts faster. It needs Node.js. From the repository root, run:
 
 ```sh
-npx @wp-playground/cli@latest server --blueprint=demo/blueprint-local.json --mount=.:/wordpress/wp-content/themes/plastc
+npx @wp-playground/cli@latest server --blueprint=demo/blueprint-shop-local.json --mount=.:/wordpress/wp-content/themes/plastc
 ```
 
 Open the address it prints. The mount is writable, so changes made to theme files inside Playground change your checkout. A change to the steps in `../blueprint.json` needs the same change here.
 
-The shop has its own blueprints, `../blueprint-shop.json` and [`blueprint-shop-local.json`](blueprint-shop-local.json), because WooCommerce and the product pictures make the start slower. Use the second one in the command above to run your checkout with the shop.
+`../blueprint-shop.json` has the same steps as `../blueprint.json` and opens on the shop. It stays because published pages link to it.
 
 ## Static copy
 

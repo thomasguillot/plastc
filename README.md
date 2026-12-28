@@ -12,7 +12,7 @@ Needs WordPress 7.2 and PHP 8.3, or later. Upload `plastc.zip` under Appearance 
 
 [The documentation](docs/README.md) is in `docs/`:
 
-- [Getting started](docs/getting-started/install.md), with links to try the theme in WordPress Playground
+- [Getting started](docs/getting-started/install.md), with a link to try the theme and its shop in WordPress Playground
 - [Patterns](docs/patterns/page-sections.md), [styles](docs/styles/light-and-dark.md) and [the shop](docs/shop/open-your-shop.md)
 - [Common problems](docs/guides/troubleshooting.md)
 - For developers: [how the theme is built](docs/developers/structure.md), [add a style](docs/developers/add-a-style.md) and [make a child theme](docs/developers/child-theme.md)
