@@ -19,7 +19,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"textColor":"ink-2"} -->
-<p class="has-ink-2-color has-text-color"><?php esc_html_e( 'Orders leave the studio within two working days, in a box you can reuse. The cost shows in the cart before you pay.', 'plastc' ); ?></p>
+<p class="has-ink-2-color has-text-color"><?php esc_html_e( 'Orders ship within two business days, in a box you can reuse. You see the cost in the cart before you pay.', 'plastc' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 

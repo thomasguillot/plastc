@@ -25,7 +25,7 @@
 <div class="wp-block-column"><!-- wp:quote {"className":"is-style-testimonial"} -->
 <blockquote class="wp-block-quote is-style-testimonial"><!-- wp:paragraph -->
 <p><?php esc_html_e( 'The log is the part I did not know I needed. When a glaze misbehaves, I can see what the kiln did.', 'plastc' ); ?></p>
-<!-- /wp:paragraph --><cite><?php esc_html_e( 'Tobias Reed, Studio Fenn', 'plastc' ); ?></cite></blockquote>
+<!-- /wp:paragraph --><cite><?php esc_html_e( 'Tobias Reed, Studio Ulvett', 'plastc' ); ?></cite></blockquote>
 <!-- /wp:quote --></div>
 <!-- /wp:column -->
 

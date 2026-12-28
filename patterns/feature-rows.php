@@ -13,7 +13,7 @@
 ?>
 <!-- wp:group {"align":"wide","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"},"blockGap":"0"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group alignwide" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)"><!-- wp:heading {"className":"is-style-display","style":{"spacing":{"margin":{"bottom":"var:preset|spacing|60"}}},"fontSize":"headline"} -->
-<h2 class="wp-block-heading is-style-display has-headline-font-size" style="margin-bottom:var(--wp--preset--spacing--60)"><?php esc_html_e( 'Three things, done properly.', 'plastc' ); ?></h2>
+<h2 class="wp-block-heading is-style-display has-headline-font-size" style="margin-bottom:var(--wp--preset--spacing--60)"><?php esc_html_e( 'What comes with a shelf', 'plastc' ); ?></h2>
 <!-- /wp:heading -->
 
 <!-- wp:group {"className":"plastc-seam-top","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"}}},"layout":{"type":"default"}} -->
@@ -56,11 +56,11 @@
 <div class="wp-block-group plastc-seam-top" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)"><!-- wp:columns {"style":{"spacing":{"blockGap":{"top":"var:preset|spacing|60","left":"var:preset|spacing|60"}}}} -->
 <div class="wp-block-columns"><!-- wp:column -->
 <div class="wp-block-column"><!-- wp:heading {"level":3,"fontSize":"subhead"} -->
-<h3 class="wp-block-heading has-subhead-font-size"><?php esc_html_e( 'A shelf comes with the work around it', 'plastc' ); ?></h3>
+<h3 class="wp-block-heading has-subhead-font-size"><?php esc_html_e( 'The price covers the whole firing', 'plastc' ); ?></h3>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"textColor":"ink-2","fontSize":"lead"} -->
-<p class="has-ink-2-color has-text-color has-lead-font-size"><?php esc_html_e( 'The price of a shelf covers what a firing needs. Nothing is added at the counter.', 'plastc' ); ?></p>
+<p class="has-ink-2-color has-text-color has-lead-font-size"><?php esc_html_e( 'Bisque or glaze, you pay the same, and nothing is added at the counter.', 'plastc' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 
@@ -96,7 +96,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"textColor":"ink-2","fontSize":"lead"} -->
-<p class="has-ink-2-color has-text-color has-lead-font-size"><?php esc_html_e( 'The booking says what will happen to your pieces, in the words you would use yourself.', 'plastc' ); ?></p>
+<p class="has-ink-2-color has-text-color has-lead-font-size"><?php esc_html_e( 'The booking shows your kiln, the program and when you can collect.', 'plastc' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 

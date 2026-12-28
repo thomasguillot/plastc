@@ -62,7 +62,7 @@ def hero_readout():
                     ], stack=False, gap="var:preset|spacing|30")], "is-style-lcd"),
                     table(["Shelf", "Maker", "State"], [
                         ["A1", "Ines Marlowe", "Glaze fired"],
-                        ["A2", "Studio Fenn", "Cooling"],
+                        ["A2", "Studio Ulvett", "Cooling"],
                         ["B1", "Tobias Reed", "Cooling"],
                         ["B2", "Free", "Open to book"],
                     ]),
@@ -75,7 +75,7 @@ def hero_readout():
 def logo_strip():
     return pattern("logo-strip", "Client names", "A row of client names between two fine lines, under a small label.", group([
         paragraph("Studios that fire with us", "is-style-engraved", center=True),
-        bullet_list(["Northlight Clay", "Studio Fenn", "Halden & Rye", "Low Tide Pottery", "Maru Works", "Atelier Ostra"], "is-style-logo-strip"),
+        bullet_list(["Corvane Clay", "Studio Ulvett", "Halden & Rye", "Osterby Pots", "Aldrose Works", "Atelier Ostra"], "is-style-logo-strip"),
     ], c="plastc-seam-block", align="wide", pad={"top": "var:preset|spacing|60", "bottom": "var:preset|spacing|60"}, gap="var:preset|spacing|40"), "clients, customers, logos, partners, names")
 
 
@@ -88,12 +88,12 @@ def row(title, text, box):
 
 def feature_rows():
     return pattern("feature-rows", "Feature rows", "A large heading, then rows divided by fine lines: a claim on the left, a panel that shows it on the right.", section([
-        heading(2, "Three things, done properly.", "is-style-display", "headline", margin={"bottom": "var:preset|spacing|60"}),
+        heading(2, "What comes with a shelf", "is-style-display", "headline", margin={"bottom": "var:preset|spacing|60"}),
         row("Every firing leaves a log", "Each stage is written down as it happens, so you know when your work went in and when it is cool enough to collect.",
             bullet_list(["<strong>Unloaded</strong>, ready to collect <em>Thu, 09:10</em>", "<strong>Cooling</strong> below 200 °C <em>Wed, 22:40</em>", "<strong>Peak reached</strong> at 1,222 °C <em>Wed, 14:05</em>", "<strong>Loaded</strong> by Hana <em>Tue, 17:30</em>"], "is-style-timeline", raw=True)),
-        row("A shelf comes with the work around it", "The price of a shelf covers what a firing needs. Nothing is added at the counter.",
+        row("The price covers the whole firing", "Bisque or glaze, you pay the same, and nothing is added at the counter.",
             bullet_list(["Kiln wash and shelf furniture", "Loading and unloading by the studio", "Cone packs on every level", "A photo of your shelf before the door closes"], "is-style-check-list")),
-        row("You know what you booked", "The booking says what will happen to your pieces, in the words you would use yourself.",
+        row("You know what you booked", "The booking shows your kiln, the program and when you can collect.",
             bullet_list(["Kiln <strong>Kiln 2, front loader</strong>", "Program <strong>Cone 6, slow cool</strong>", "Shelf <strong>B2, 40 × 40 cm</strong>", "Collect from <strong>Thursday, 09:00</strong>"], "is-style-desc-list", raw=True)),
     ], gap="0"), "features, timeline, check list")
 
@@ -129,7 +129,7 @@ Y, N = "Yes", "No"
 def compare():
     return pattern("compare", "Compare table", "A large heading over a table that sets the choices side by side.", section([
         heading(2, "Compare the shelves", "is-style-display", "headline"),
-        paragraph("What each booking includes, side by side.", color="ink-2", size="lead"),
+        paragraph("All three include loading, firing and unloading. The table shows what changes with the size.", color="ink-2", size="lead"),
         group([table(["Feature", "Half shelf", "Shelf", "Whole kiln"], [
             ["Footprint", "20 × 40 cm", "40 × 40 cm", "Six shelves"],
             ["Tallest piece", "15 cm", "25 cm", "60 cm"],
@@ -146,7 +146,7 @@ def questions():
         columns([
             column([heading(2, "Questions", "is-style-display", "headline"), paragraph("About clay, glazes and collecting your work. Anything else, ask at the counter.", color="ink-2", size="lead")], width="40%"),
             column([group([
-                details("Which clays can you fire?", "Stoneware and porcelain to cone 6, and earthenware to cone 04. Tell us the clay body when you book, so pieces that need different firings do not share a kiln."),
+                details("Which clays can you fire?", "Stoneware and porcelain up to cone 10, and earthenware to cone 04. Tell us the clay body when you book, so pieces that need different firings do not share a kiln."),
                 details("Can I bring my own glazes?", "Yes, if they are made for the cone you book. Wipe the feet clean; anything glazed underneath stays on the bench."),
                 details("What if something cracks?", "It happens, and the firing is still charged. We keep the pieces and the log, so you can see when and where it went wrong."),
                 details("How long do you keep my work?", "One or two weeks, depending on the shelf. After that it moves to the open shelf by the door."),
@@ -160,7 +160,7 @@ def quotes():
     return pattern("quotes", "Quotes", "Three short quotes in a row, divided by fine lines.", group([
         columns([
             column([quote("I stopped planning my week around a kiln I could not afford. I throw, I drop off, I collect.", "Ines Marlowe, potter", "is-style-testimonial")]),
-            column([quote("The log is the part I did not know I needed. When a glaze misbehaves, I can see what the kiln did.", "Tobias Reed, Studio Fenn", "is-style-testimonial")]),
+            column([quote("The log is the part I did not know I needed. When a glaze misbehaves, I can see what the kiln did.", "Tobias Reed, Studio Ulvett", "is-style-testimonial")]),
             column([quote("Our evening class fires together now. One booking, six shelves, and everyone gets a photo.", "Hana Okafor, teacher", "is-style-testimonial")]),
         ], "is-style-seams"),
     ], align="wide", pad={"top": "var:preset|spacing|60", "bottom": "var:preset|spacing|60"}), "testimonials, quotes, reviews")
@@ -173,8 +173,8 @@ def stats():
             columns([
                 column(lcd_cell("Firings", "38", "readout"), "is-style-lcd"),
                 column(lcd_cell("Shelves", "196", "readout"), "is-style-lcd"),
-                column(lcd_cell("Peak", "1,240 °C", "readout"), "is-style-lcd"),
-                column(lcd_cell("Losses", "0.8 %", "readout"), "is-style-lcd"),
+                column(lcd_cell("Peak", "1,285 °C", "readout"), "is-style-lcd"),
+                column(lcd_cell("Losses", "0.8%", "readout"), "is-style-lcd"),
             ], gap="var:preset|spacing|30"),
             table(["Kiln", "Program", "Firings", "Next free"], [
                 ["Kiln 1", "Bisque, cone 04", "14", "Monday"],
@@ -232,7 +232,7 @@ def shop_link(text, c=""):
 
 def shelf(title, query_id, name, **query):
     return section([
-        group([heading(2, title, size="subhead"), buttons([shop_link("See everything", "is-style-quiet")])], layout=BETWEEN),
+        group([heading(2, title, size="subhead"), buttons([shop_link("All products", "is-style-quiet")])], layout=BETWEEN),
         products(query_id, ROW, name, "plastc-rack", 2, **query),
     ], gap="var:preset|spacing|50")
 
@@ -241,7 +241,7 @@ HERO = group([
     group([
         group([
             group([
-                paragraph("Most wanted", "is-style-badge-signal"),
+                paragraph("Best seller", "is-style-badge-signal"),
                 self_closing("post-title", {"level": 1, "isLink": True, "className": "is-style-display", "__woocommerceNamespace": "woocommerce/product-title"}),
             ]),
             self_closing("post-excerpt", {"textColor": "ink-2", "fontSize": "lead", "__woocommerceNamespace": "woocommerce/product-summary"}),
@@ -257,7 +257,7 @@ HERO = group([
 
 SHOP = {
     "hero": section([products(21, HERO, "best-sellers", "plastc-shop-hero", 1, perPage=1, orderBy="popularity", order="desc")]),
-    "featured": shelf("Picked by the studio", 22, "featured", featured=True),
+    "featured": shelf("Featured products", 22, "featured", featured=True),
     "new": shelf("New arrivals", 23, "new-arrivals", orderBy="date", order="desc"),
     "best": shelf("Best sellers", 24, "best-sellers", orderBy="popularity", order="desc"),
     "categories": section([
@@ -265,7 +265,7 @@ SHOP = {
         self_closing("woocommerce/product-categories", {"hasImage": True, "isHierarchical": False, "className": "plastc-shop-categories"}),
     ], gap="var:preset|spacing|50"),
     "sale": group([group([
-        group([paragraph("Sale", "is-style-badge-signal"), paragraph("<strong>%s</strong> %s" % (translated("A few things cost less this week."), translated("When the shelf is empty, the price goes back up.")), raw=True)], layout=FLEX, gap="var:preset|spacing|40"),
+        group([paragraph("Sale", "is-style-badge-signal"), paragraph("<strong>%s</strong> %s" % (translated("A few things cost less this week."), translated("The offer ends when they are sold out.")), raw=True)], layout=FLEX, gap="var:preset|spacing|40"),
         buttons([shop_link("Go to the shop", "is-style-signal")]),
     ], layout=BETWEEN, gap="var:preset|spacing|40")], c="plastc-seam-block", align="wide", pad={"top": "var:preset|spacing|40", "bottom": "var:preset|spacing|40"}),
     "reviews": section([
@@ -273,7 +273,7 @@ SHOP = {
         '<!-- wp:woocommerce/all-reviews {"reviewsOnLoadMore":4,"reviewsOnPageLoad":4,"showLoadMore":false,"showOrderby":false,"showReviewImage":false,"className":"plastc-shop-reviews"} -->\n<div class="wp-block-woocommerce-all-reviews wc-block-all-reviews plastc-shop-reviews has-name has-date has-rating has-content has-product-name" data-image-type="reviewer" data-orderby="most-recent" data-reviews-on-page-load="4" data-reviews-on-load-more="4" data-show-load-more="false" data-show-orderby="false"></div>\n<!-- /wp:woocommerce/all-reviews -->',
     ], gap="var:preset|spacing|50"),
     "shipping": group([columns([
-        column([heading(3, "Shipping"), paragraph("Orders leave the studio within two working days, in a box you can reuse. The cost shows in the cart before you pay.", color="ink-2")]),
+        column([heading(3, "Shipping"), paragraph("Orders ship within two business days, in a box you can reuse. You see the cost in the cart before you pay.", color="ink-2")]),
         column([heading(3, "Returns"), paragraph("You have 30 days to change your mind. Send it back as it was and we refund the price you paid.", color="ink-2")]),
         column([heading(3, "Repairs"), paragraph("Every part can be replaced. Tell us what broke and we send the part, or fix it here.", color="ink-2")]),
     ], "is-style-seams")], align="wide", pad={"top": "var:preset|spacing|60", "bottom": "var:preset|spacing|60"}),
@@ -376,17 +376,17 @@ def parts():
                 column([bullet_list(["<strong>Unloaded</strong> <em>Thu, 09:10</em>", "<strong>Cooling</strong> <em>Wed, 22:40</em>", "<strong>Loaded</strong> <em>Tue, 17:30</em>"], "is-style-timeline", raw=True)]),
                 column([bullet_list(["Kiln <strong>Kiln 2</strong>", "Cone <strong>6</strong>", "Shelf <strong>B2</strong>"], "is-style-desc-list", raw=True)]),
             ], gap="var:preset|spacing|60"),
-            bullet_list(["Northlight Clay", "Studio Fenn", "Low Tide Pottery", "Maru Works"], "is-style-logo-strip"),
+            bullet_list(["Corvane Clay", "Studio Ulvett", "Osterby Pots", "Aldrose Works"], "is-style-logo-strip"),
         ]),
         part("Quotes: default, testimonial", [
             columns([
                 column([quote("A quote in running text sits beside a fine line, a little larger than the words around it.", "Default quote")]),
-                column([quote("A testimonial drops the line and lets the words carry it.", "Testimonial quote", "is-style-testimonial")]),
+                column([quote("A testimonial has heavier words and no line beside it.", "Testimonial quote", "is-style-testimonial")]),
             ], gap="var:preset|spacing|60"),
         ]),
         part("Tables: default, stripes, compare", [
-            table(["Shelf", "Maker", "State", "Collect"], [["A1", "Ines Marlowe", "Glaze fired", "Thursday"], ["A2", "Studio Fenn", "Cooling", "Friday"], ["B1", "Tobias Reed", "Cooling", "Friday"]]),
-            table(["Shelf", "Maker", "State", "Collect"], [["A1", "Ines Marlowe", "Glaze fired", "Thursday"], ["A2", "Studio Fenn", "Cooling", "Friday"], ["B1", "Tobias Reed", "Cooling", "Friday"]], "is-style-stripes"),
+            table(["Shelf", "Maker", "State", "Collect"], [["A1", "Ines Marlowe", "Glaze fired", "Thursday"], ["A2", "Studio Ulvett", "Cooling", "Friday"], ["B1", "Tobias Reed", "Cooling", "Friday"]]),
+            table(["Shelf", "Maker", "State", "Collect"], [["A1", "Ines Marlowe", "Glaze fired", "Thursday"], ["A2", "Studio Ulvett", "Cooling", "Friday"], ["B1", "Tobias Reed", "Cooling", "Friday"]], "is-style-stripes"),
             table(["Feature", "Half shelf", "Shelf", "Whole kiln"], [["Tallest piece", "15 cm", "25 cm", "60 cm"], ["Photo before firing", N, Y, Y]], "is-style-compare"),
         ]),
         part("Details, as an accordion", [

@@ -17,7 +17,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"textColor":"ink-2","fontSize":"lead"} -->
-<p class="has-ink-2-color has-text-color has-lead-font-size"><?php esc_html_e( 'What each booking includes, side by side.', 'plastc' ); ?></p>
+<p class="has-ink-2-color has-text-color has-lead-font-size"><?php esc_html_e( 'All three include loading, firing and unloading. The table shows what changes with the size.', 'plastc' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:group {"style":{"spacing":{"margin":{"top":"var:preset|spacing|60"}}},"layout":{"type":"default"}} -->

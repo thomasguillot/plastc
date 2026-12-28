@@ -18,11 +18,11 @@
 
 <!-- wp:list {"className":"is-style-logo-strip"} -->
 <ul class="wp-block-list is-style-logo-strip"><!-- wp:list-item -->
-<li><?php esc_html_e( 'Northlight Clay', 'plastc' ); ?></li>
+<li><?php esc_html_e( 'Corvane Clay', 'plastc' ); ?></li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
-<li><?php esc_html_e( 'Studio Fenn', 'plastc' ); ?></li>
+<li><?php esc_html_e( 'Studio Ulvett', 'plastc' ); ?></li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
@@ -30,11 +30,11 @@
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
-<li><?php esc_html_e( 'Low Tide Pottery', 'plastc' ); ?></li>
+<li><?php esc_html_e( 'Osterby Pots', 'plastc' ); ?></li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
-<li><?php esc_html_e( 'Maru Works', 'plastc' ); ?></li>
+<li><?php esc_html_e( 'Aldrose Works', 'plastc' ); ?></li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->

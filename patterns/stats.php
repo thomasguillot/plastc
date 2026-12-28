@@ -50,7 +50,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"fontSize":"readout"} -->
-<p class="has-readout-font-size"><?php esc_html_e( '1,240 °C', 'plastc' ); ?></p>
+<p class="has-readout-font-size"><?php esc_html_e( '1,285 °C', 'plastc' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 
@@ -60,7 +60,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"fontSize":"readout"} -->
-<p class="has-readout-font-size"><?php esc_html_e( '0.8 %', 'plastc' ); ?></p>
+<p class="has-readout-font-size"><?php esc_html_e( '0.8%', 'plastc' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column --></div>
 <!-- /wp:columns -->

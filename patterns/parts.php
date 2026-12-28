@@ -335,19 +335,19 @@
 
 <!-- wp:list {"className":"is-style-logo-strip"} -->
 <ul class="wp-block-list is-style-logo-strip"><!-- wp:list-item -->
-<li><?php esc_html_e( 'Northlight Clay', 'plastc' ); ?></li>
+<li><?php esc_html_e( 'Corvane Clay', 'plastc' ); ?></li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
-<li><?php esc_html_e( 'Studio Fenn', 'plastc' ); ?></li>
+<li><?php esc_html_e( 'Studio Ulvett', 'plastc' ); ?></li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
-<li><?php esc_html_e( 'Low Tide Pottery', 'plastc' ); ?></li>
+<li><?php esc_html_e( 'Osterby Pots', 'plastc' ); ?></li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
-<li><?php esc_html_e( 'Maru Works', 'plastc' ); ?></li>
+<li><?php esc_html_e( 'Aldrose Works', 'plastc' ); ?></li>
 <!-- /wp:list-item --></ul>
 <!-- /wp:list --></div>
 <!-- /wp:group -->
@@ -369,7 +369,7 @@
 <!-- wp:column -->
 <div class="wp-block-column"><!-- wp:quote {"className":"is-style-testimonial"} -->
 <blockquote class="wp-block-quote is-style-testimonial"><!-- wp:paragraph -->
-<p><?php esc_html_e( 'A testimonial drops the line and lets the words carry it.', 'plastc' ); ?></p>
+<p><?php esc_html_e( 'A testimonial has heavier words and no line beside it.', 'plastc' ); ?></p>
 <!-- /wp:paragraph --><cite><?php esc_html_e( 'Testimonial quote', 'plastc' ); ?></cite></blockquote>
 <!-- /wp:quote --></div>
 <!-- /wp:column --></div>
@@ -382,11 +382,11 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:table -->
-<figure class="wp-block-table"><table class="has-fixed-layout"><thead><tr><th><?php esc_html_e( 'Shelf', 'plastc' ); ?></th><th><?php esc_html_e( 'Maker', 'plastc' ); ?></th><th><?php esc_html_e( 'State', 'plastc' ); ?></th><th><?php esc_html_e( 'Collect', 'plastc' ); ?></th></tr></thead><tbody><tr><td><?php esc_html_e( 'A1', 'plastc' ); ?></td><td><?php esc_html_e( 'Ines Marlowe', 'plastc' ); ?></td><td><?php esc_html_e( 'Glaze fired', 'plastc' ); ?></td><td><?php esc_html_e( 'Thursday', 'plastc' ); ?></td></tr><tr><td><?php esc_html_e( 'A2', 'plastc' ); ?></td><td><?php esc_html_e( 'Studio Fenn', 'plastc' ); ?></td><td><?php esc_html_e( 'Cooling', 'plastc' ); ?></td><td><?php esc_html_e( 'Friday', 'plastc' ); ?></td></tr><tr><td><?php esc_html_e( 'B1', 'plastc' ); ?></td><td><?php esc_html_e( 'Tobias Reed', 'plastc' ); ?></td><td><?php esc_html_e( 'Cooling', 'plastc' ); ?></td><td><?php esc_html_e( 'Friday', 'plastc' ); ?></td></tr></tbody></table></figure>
+<figure class="wp-block-table"><table class="has-fixed-layout"><thead><tr><th><?php esc_html_e( 'Shelf', 'plastc' ); ?></th><th><?php esc_html_e( 'Maker', 'plastc' ); ?></th><th><?php esc_html_e( 'State', 'plastc' ); ?></th><th><?php esc_html_e( 'Collect', 'plastc' ); ?></th></tr></thead><tbody><tr><td><?php esc_html_e( 'A1', 'plastc' ); ?></td><td><?php esc_html_e( 'Ines Marlowe', 'plastc' ); ?></td><td><?php esc_html_e( 'Glaze fired', 'plastc' ); ?></td><td><?php esc_html_e( 'Thursday', 'plastc' ); ?></td></tr><tr><td><?php esc_html_e( 'A2', 'plastc' ); ?></td><td><?php esc_html_e( 'Studio Ulvett', 'plastc' ); ?></td><td><?php esc_html_e( 'Cooling', 'plastc' ); ?></td><td><?php esc_html_e( 'Friday', 'plastc' ); ?></td></tr><tr><td><?php esc_html_e( 'B1', 'plastc' ); ?></td><td><?php esc_html_e( 'Tobias Reed', 'plastc' ); ?></td><td><?php esc_html_e( 'Cooling', 'plastc' ); ?></td><td><?php esc_html_e( 'Friday', 'plastc' ); ?></td></tr></tbody></table></figure>
 <!-- /wp:table -->
 
 <!-- wp:table {"className":"is-style-stripes"} -->
-<figure class="wp-block-table is-style-stripes"><table class="has-fixed-layout"><thead><tr><th><?php esc_html_e( 'Shelf', 'plastc' ); ?></th><th><?php esc_html_e( 'Maker', 'plastc' ); ?></th><th><?php esc_html_e( 'State', 'plastc' ); ?></th><th><?php esc_html_e( 'Collect', 'plastc' ); ?></th></tr></thead><tbody><tr><td><?php esc_html_e( 'A1', 'plastc' ); ?></td><td><?php esc_html_e( 'Ines Marlowe', 'plastc' ); ?></td><td><?php esc_html_e( 'Glaze fired', 'plastc' ); ?></td><td><?php esc_html_e( 'Thursday', 'plastc' ); ?></td></tr><tr><td><?php esc_html_e( 'A2', 'plastc' ); ?></td><td><?php esc_html_e( 'Studio Fenn', 'plastc' ); ?></td><td><?php esc_html_e( 'Cooling', 'plastc' ); ?></td><td><?php esc_html_e( 'Friday', 'plastc' ); ?></td></tr><tr><td><?php esc_html_e( 'B1', 'plastc' ); ?></td><td><?php esc_html_e( 'Tobias Reed', 'plastc' ); ?></td><td><?php esc_html_e( 'Cooling', 'plastc' ); ?></td><td><?php esc_html_e( 'Friday', 'plastc' ); ?></td></tr></tbody></table></figure>
+<figure class="wp-block-table is-style-stripes"><table class="has-fixed-layout"><thead><tr><th><?php esc_html_e( 'Shelf', 'plastc' ); ?></th><th><?php esc_html_e( 'Maker', 'plastc' ); ?></th><th><?php esc_html_e( 'State', 'plastc' ); ?></th><th><?php esc_html_e( 'Collect', 'plastc' ); ?></th></tr></thead><tbody><tr><td><?php esc_html_e( 'A1', 'plastc' ); ?></td><td><?php esc_html_e( 'Ines Marlowe', 'plastc' ); ?></td><td><?php esc_html_e( 'Glaze fired', 'plastc' ); ?></td><td><?php esc_html_e( 'Thursday', 'plastc' ); ?></td></tr><tr><td><?php esc_html_e( 'A2', 'plastc' ); ?></td><td><?php esc_html_e( 'Studio Ulvett', 'plastc' ); ?></td><td><?php esc_html_e( 'Cooling', 'plastc' ); ?></td><td><?php esc_html_e( 'Friday', 'plastc' ); ?></td></tr><tr><td><?php esc_html_e( 'B1', 'plastc' ); ?></td><td><?php esc_html_e( 'Tobias Reed', 'plastc' ); ?></td><td><?php esc_html_e( 'Cooling', 'plastc' ); ?></td><td><?php esc_html_e( 'Friday', 'plastc' ); ?></td></tr></tbody></table></figure>
 <!-- /wp:table -->
 
 <!-- wp:table {"className":"is-style-compare"} -->

@@ -19,7 +19,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p><strong><?php esc_html_e( 'A few things cost less this week.', 'plastc' ); ?></strong> <?php esc_html_e( 'When the shelf is empty, the price goes back up.', 'plastc' ); ?></p>
+<p><strong><?php esc_html_e( 'A few things cost less this week.', 'plastc' ); ?></strong> <?php esc_html_e( 'The offer ends when they are sold out.', 'plastc' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 

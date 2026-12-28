@@ -19,7 +19,7 @@
 <div class="wp-block-group plastc-device-face"><!-- wp:group {"className":"plastc-device-name","layout":{"type":"default"}} -->
 <div class="wp-block-group plastc-device-name"><!-- wp:group {"layout":{"type":"default"}} -->
 <div class="wp-block-group"><!-- wp:paragraph {"className":"is-style-badge-signal"} -->
-<p class="is-style-badge-signal"><?php esc_html_e( 'Most wanted', 'plastc' ); ?></p>
+<p class="is-style-badge-signal"><?php esc_html_e( 'Best seller', 'plastc' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:post-title {"level":1,"isLink":true,"className":"is-style-display","__woocommerceNamespace":"woocommerce/product-title"} /--></div>
@@ -57,7 +57,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p><strong><?php esc_html_e( 'A few things cost less this week.', 'plastc' ); ?></strong> <?php esc_html_e( 'When the shelf is empty, the price goes back up.', 'plastc' ); ?></p>
+<p><strong><?php esc_html_e( 'A few things cost less this week.', 'plastc' ); ?></strong> <?php esc_html_e( 'The offer ends when they are sold out.', 'plastc' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
@@ -77,7 +77,7 @@
 
 <!-- wp:buttons -->
 <div class="wp-block-buttons"><!-- wp:button {"className":"is-style-quiet"} -->
-<div class="wp-block-button is-style-quiet"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( wc_get_page_permalink( 'shop' ) ); ?>"><?php esc_html_e( 'See everything', 'plastc' ); ?></a></div>
+<div class="wp-block-button is-style-quiet"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( wc_get_page_permalink( 'shop' ) ); ?>"><?php esc_html_e( 'All products', 'plastc' ); ?></a></div>
 <!-- /wp:button --></div>
 <!-- /wp:buttons --></div>
 <!-- /wp:group -->
@@ -123,7 +123,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"textColor":"ink-2"} -->
-<p class="has-ink-2-color has-text-color"><?php esc_html_e( 'Orders leave the studio within two working days, in a box you can reuse. The cost shows in the cart before you pay.', 'plastc' ); ?></p>
+<p class="has-ink-2-color has-text-color"><?php esc_html_e( 'Orders ship within two business days, in a box you can reuse. You see the cost in the cart before you pay.', 'plastc' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 

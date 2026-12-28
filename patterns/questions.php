@@ -27,7 +27,7 @@
 <div class="wp-block-column"><!-- wp:group {"style":{"spacing":{"blockGap":"0"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group"><!-- wp:details -->
 <details class="wp-block-details"><summary><?php esc_html_e( 'Which clays can you fire?', 'plastc' ); ?></summary><!-- wp:paragraph -->
-<p><?php esc_html_e( 'Stoneware and porcelain to cone 6, and earthenware to cone 04. Tell us the clay body when you book, so pieces that need different firings do not share a kiln.', 'plastc' ); ?></p>
+<p><?php esc_html_e( 'Stoneware and porcelain up to cone 10, and earthenware to cone 04. Tell us the clay body when you book, so pieces that need different firings do not share a kiln.', 'plastc' ); ?></p>
 <!-- /wp:paragraph --></details>
 <!-- /wp:details -->
 

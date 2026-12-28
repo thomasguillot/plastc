@@ -19,7 +19,7 @@
 <div class="wp-block-group plastc-device-face"><!-- wp:group {"className":"plastc-device-name","layout":{"type":"default"}} -->
 <div class="wp-block-group plastc-device-name"><!-- wp:group {"layout":{"type":"default"}} -->
 <div class="wp-block-group"><!-- wp:paragraph {"className":"is-style-badge-signal"} -->
-<p class="is-style-badge-signal"><?php esc_html_e( 'Most wanted', 'plastc' ); ?></p>
+<p class="is-style-badge-signal"><?php esc_html_e( 'Best seller', 'plastc' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:post-title {"level":1,"isLink":true,"className":"is-style-display","__woocommerceNamespace":"woocommerce/product-title"} /--></div>
