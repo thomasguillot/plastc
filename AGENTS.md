@@ -268,7 +268,7 @@ Keep the second one a draft until the release. Merged earlier, the website would
 
 `screenshot.png` is what WordPress shows under Appearance, Themes, and on WordPress.org.
 
-- It shows the front page of the demo, signed out, 1200 x 900, density 1. That is the size WordPress.org asks for, and the only exception to the size above.
+- It shows the front page of the demo with its shop, signed out, 1200 x 900, density 1. That is the size WordPress.org asks for, and the only exception to the size above.
 - The title of the site is the name of the theme, Plastc, in the default style, as it is right after activation.
 - Take it with a script, never by hand. It needs port 9473:
 

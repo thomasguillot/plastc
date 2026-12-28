@@ -1,6 +1,6 @@
 /**
- * Takes screenshot.png on a new WordPress Playground site with this checkout as
- * the theme. Needs `npm install` and `npx playwright install chromium`.
+ * Takes screenshot.png of the homepage of the demo with its shop, on a new
+ * WordPress Playground site with this checkout as the theme. Needs `npm install` and `npx playwright install chromium`.
  *
  * Usage: node bin/screenshot.mjs
  */
@@ -16,32 +16,15 @@ const temporary = fs.mkdtempSync( path.join( os.tmpdir(), 'plastc-shot-' ) );
 const blueprint = path.join( temporary, 'blueprint.json' );
 const theme = root;
 
-const steps = [
-	{
-		step: 'installPlugin',
-		pluginData: {
-			resource: 'wordpress.org/plugins',
-			slug: 'simple-local-avatars',
-		},
-		options: { activate: true },
-	},
-	{
-		step: 'wp-cli',
-		command:
-			'wp eval-file /wordpress/wp-content/themes/plastc/demo/seed.php',
-	},
-];
-
-fs.writeFileSync(
-	blueprint,
-	JSON.stringify( {
-		preferredVersions: { php: '8.3', wp: '7.2' },
-		steps: [
-			{ step: 'activateTheme', themeFolderName: 'plastc' },
-			...steps,
-		],
-	} )
+// Without the last step of the demo, which signs in, the page has no admin bar.
+const demo = JSON.parse(
+	fs.readFileSync(
+		path.join( root, 'demo/blueprint-shop-local.json' ),
+		'utf8'
+	)
 );
+demo.steps = demo.steps.filter( ( { step } ) => step !== 'login' );
+fs.writeFileSync( blueprint, JSON.stringify( demo ) );
 
 const server = spawn(
 	'npx',
@@ -72,6 +55,7 @@ try {
 	const browser = await chromium.launch();
 	const page = await browser.newPage( {
 		viewport: { width: 1200, height: 900 },
+		reducedMotion: 'reduce',
 	} );
 	await page.goto( 'http://127.0.0.1:9473/', { waitUntil: 'networkidle' } );
 	await page.evaluate( async () => {
