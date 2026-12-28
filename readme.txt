@@ -13,7 +13,7 @@ A theme with a soft, molded plastic look for blogs and WooCommerce shops. Button
 
 Plastc gives a blog or a WooCommerce shop the look of soft, molded plastic.
 
-The rules are few. The page is one warm, matte surface. Anything you can press is raised and goes down when you press it. Anything you type into or read a value from is set into the surface. Sections are divided by a fine molded line, never by a drop shadow. Dates, prices and counts sit in small LCD readouts.
+The whole page is one warm, matte surface. Anything you can press is raised and goes down when you press it. Anything you type into or read a value from is set into the surface. Sections are divided by a fine molded line, never by a drop shadow. Dates, prices and counts sit in small LCD readouts.
 
 The theme is light by default and comes with a Dark style, which you choose in Appearance > Editor > Styles. There is no switch for visitors to change between light and dark. Visitors get two small scripts, for the search and for the Back to top link, and nothing moves when a visitor has asked for reduced motion.
 
@@ -50,7 +50,7 @@ The colors in the color picker are named after what they are for:
 
 * The posts page opens with the newest post in a large panel. The others follow as a list: the date in a readout, the category, the title, a line of text, the author and the picture. Archives and search results use the same list.
 * The header shows the logo 28 pixels high and as wide as its shape needs, so that a wide logo with words in it can be read. Where the screen is too narrow for it, a wide logo is drawn smaller. To make it another size, set the image width on the Site Logo block in the Header template part, and in Checkout Header if you have a shop.
-* The search button in the header opens a panel, also with Ctrl+K or ⌘K. It shows pages, posts and products while you type. The results come from your own site, no other service is involved. The button is the Search block with the Icon style. Pick the Default style to have a field instead.
+* The search button in the header opens a panel, also with Ctrl+K or ⌘K. It shows pages, posts and products while you type. The results come from your own site only. The button is the Search block with the Icon style. Pick the Default style to have a field instead.
 * The ten most used categories are a row of buttons above the list, next to a search field.
 * An article opens with a wide panel: a strip with the date, the author, the reading time and the category, then the title beside the picture. If you write an excerpt, it follows the title. The text is a narrow column, and two large buttons lead to the posts before and after it.
 * On screens up to 781 pixels wide the menu becomes a round button. With WooCommerce active the header also holds the cart and account buttons, and the menu becomes a button at 1023 pixels.
