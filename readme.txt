@@ -75,6 +75,12 @@ Without WooCommerce none of these load. A header you saved in the Site Editor be
 
 Tested with WooCommerce 11.4.1. The other scripts on shop pages are WooCommerce's own.
 
+== Documentation ==
+
+How to set up the theme and change it, step by step and with pictures: https://plastc-wp.space.fast
+
+For AI assistants, a list of all the documentation pages: https://plastc-wp.space.fast/llms.txt
+
 == Changelog ==
 
 = 1.0.0 =
