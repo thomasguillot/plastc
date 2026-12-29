@@ -468,8 +468,11 @@ try {
 		wp( 'option', 'update', 'site_logo', String( id ) );
 		await page.goto( header );
 		const canvas = page.frameLocator( 'iframe[name="editor-canvas"]' );
+		// The editor moves the picture into this box once it knows its size.
 		await canvas
-			.locator( '.wp-block-site-logo img' )
+			.locator(
+				'.wp-block-site-logo .components-resizable-box__container img'
+			)
 			.evaluate( ( image ) => image.decode() );
 		const box = ( await canvas
 			.locator( '.wp-block-site-logo' )
