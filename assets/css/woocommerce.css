@@ -104,18 +104,6 @@ body .wc-block-components-button:not(.is-link):active {
 	transition-duration: var(--wp--custom--motion--press-down);
 }
 
-.plastc-header-tools {
-	flex: 1 1 228px;
-	justify-content: flex-end;
-	min-width: 0;
-}
-
-.plastc-header-tools > .wp-block-search:not(.is-style-icon) {
-	flex: 1 1 120px;
-	min-width: 0;
-	max-width: 220px;
-}
-
 body .wc-block-mini-cart,
 .plastc-header .wp-block-woocommerce-customer-account {
 	flex: none;
@@ -228,27 +216,6 @@ body .wc-block-mini-cart[style*="visibility"] {
 
 @media (max-width: 1023px) {
 
-	.plastc-header > .wp-block-group:has(> .plastc-header-tools) > .wp-block-group:has(> .wp-block-navigation) {
-		flex: 1 1 auto;
-		flex-wrap: nowrap;
-	}
-
-	.plastc-header > .wp-block-group:has(> .plastc-header-tools) .wp-block-navigation {
-		margin-inline-start: auto;
-	}
-
-	.plastc-header > .wp-block-group:has(> .plastc-header-tools) .wp-block-navigation__responsive-container-open:not(.always-shown) {
-		display: grid;
-	}
-
-	.plastc-header > .wp-block-group:has(> .plastc-header-tools) .wp-block-navigation__responsive-container:not(.hidden-by-default):not(.is-menu-open) {
-		display: none;
-	}
-
-	.plastc-header-tools {
-		flex: 0 1 auto;
-	}
-
 	.plastc-header > .wp-block-group:has(> .plastc-header-keys) {
 		flex-wrap: nowrap;
 		column-gap: var(--wp--preset--spacing--30);
@@ -271,19 +238,7 @@ body .wc-block-mini-cart[style*="visibility"] {
 
 @media (max-width: 599px) {
 
-	body:is(.woocommerce-cart, .woocommerce-checkout) .plastc-header-tools {
-		display: none;
-	}
-
-	.plastc-header > .wp-block-group:has(> .plastc-header-tools) {
-		flex-wrap: nowrap;
-	}
-
-	.plastc-header-tools {
-		flex: none;
-	}
-
-	:is(.plastc-header-keys, .plastc-header-tools) .wp-block-woocommerce-customer-account {
+	.plastc-header-keys .wp-block-woocommerce-customer-account {
 		display: none;
 	}
 }

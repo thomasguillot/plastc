@@ -39,7 +39,6 @@ The scripts in `assets/js/` are written by hand and load only where something ne
 | --- | --- | --- |
 | `search.js` | Opens the search dialog and shows results | On pages with a Search block in the style **Icon**, with `assets/css/search.css` |
 | `back-to-top.js` | Scrolls to the top | On pages whose footer has a link to `#` or `#top` |
-| `search-editor.js` | Shows the field of an earlier header as a button | In the editors only |
 
 [How the theme is built](docs/developers/structure.md) explains them.
 

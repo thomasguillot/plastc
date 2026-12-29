@@ -59,18 +59,12 @@ if ( class_exists( 'WooCommerce' ) ) {
 }
 echo implode( ' ', $ids );`;
 
-// The header of an earlier version, saved in the Site Editor. The menu is the theme's own.
-const OLD_HEADER = `
-$id = wp_insert_post( array( 'post_type' => 'wp_template_part', 'post_name' => 'header', 'post_title' => 'Header', 'post_status' => 'publish', 'post_content' => '<!-- wp:group {"className":"plastc-header","layout":{"type":"flex","flexWrap":"nowrap"}} --><div class="wp-block-group plastc-header"><!-- wp:navigation {"overlay":"navigation-overlay"} /--><!-- wp:search {"label":"Site search","buttonPosition":"no-button","className":"plastc-header-search"} /--></div><!-- /wp:group -->' ) );
+// A header saved in the Site Editor, from which the owner took the search. The menu is the theme's own.
+const HEADER_WITHOUT_SEARCH = `
+$id = wp_insert_post( array( 'post_type' => 'wp_template_part', 'post_name' => 'header', 'post_title' => 'Header', 'post_status' => 'publish', 'post_content' => '<!-- wp:group {"className":"plastc-header","layout":{"type":"flex","flexWrap":"nowrap"}} --><div class="wp-block-group plastc-header"><!-- wp:navigation {"overlay":"navigation-overlay"} /--></div><!-- /wp:group -->' ) );
 wp_set_object_terms( $id, 'plastc', 'wp_theme' );
 wp_set_object_terms( $id, 'header', 'wp_template_part_area' );
 echo $id;`;
-
-// The header of the first version, as the Site Editor saves it. Its field is hidden on phones.
-const FIRST_HEADER = OLD_HEADER.replace(
-	/<!-- wp:group [\s\S]*<!-- \/wp:group -->/,
-	'<!-- wp:group {"className":"plastc-header","layout":{"type":"constrained"}} --><div class="wp-block-group plastc-header"><!-- wp:group {"align":"wide","layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between"}} --><div class="wp-block-group alignwide"><!-- wp:group {"layout":{"type":"flex","flexWrap":"wrap"}} --><div class="wp-block-group"><!-- wp:site-title {"level":0} /--><!-- wp:navigation {"overlay":"navigation-overlay"} /--></div><!-- /wp:group --><!-- wp:search {"label":"Site search","buttonPosition":"no-button","metadata":{"blockVisibility":{"viewport":{"mobile":false}}}} /--></div><!-- /wp:group --></div><!-- /wp:group -->'
-);
 
 // A Search block that WordPress draws with its smallest width in the editor.
 const WIDE_SEARCH =
@@ -266,24 +260,19 @@ const tests = {
 	},
 
 	async 'leaves a search at every width to every header'( { page } ) {
-		const inHeader = page.locator( `.plastc-header-search, ${ ICON }` );
 		const inMenu = page.locator( '.plastc-overlay-search' );
-		for ( const header of [ '', OLD_HEADER ] ) {
+		for ( const header of [ '', HEADER_WITHOUT_SEARCH ] ) {
 			const id =
 				header && wp( 'eval', header ).trim().split( '\n' ).pop();
 			try {
 				for ( const width of [ 390, 700 ] ) {
 					await page.setViewportSize( { width, height: 800 } );
 					await page.goto( SITE );
-					const isThere = await inHeader.isVisible();
+					assert.equal( await page.isVisible( ICON ), ! header );
 					await page.click(
 						'.wp-block-navigation__responsive-container-open'
 					);
 					await page.waitForSelector( '[aria-modal="true"]' );
-					assert.ok(
-						isThere || ( await inMenu.isVisible() ),
-						`${ width }, ${ header ? 'saved' : 'new' } header`
-					);
 					assert.equal( await inMenu.isVisible(), !! header );
 				}
 			} finally {
@@ -291,110 +280,6 @@ const tests = {
 					wp( 'post', 'delete', id, '--force' );
 				}
 			}
-		}
-	},
-
-	async 'shows the icon picked for the field of an earlier header'( {
-		browser,
-		page,
-	} ) {
-		const id = wp( 'eval', FIRST_HEADER ).trim().split( '\n' ).pop();
-		const editor = await signIn( browser );
-		try {
-			await editor.goto(
-				`${ SITE }/wp-admin/site-editor.php?p=/wp_template_part/plastc//header&canvas=edit`
-			);
-			const block = editor
-				.frameLocator( 'iframe[name="editor-canvas"]' )
-				.locator( '[data-type="core/search"]' );
-			await block.waitFor( { state: 'attached' } );
-			// The Navigation block picks its menu a moment later, which is a step of its own.
-			await editor.waitForFunction( () => {
-				const { getBlockAttributes, getBlocksByName } =
-					window.wp.data.select( 'core/block-editor' );
-				const [ menu ] = getBlocksByName( 'core/navigation' );
-				return getBlockAttributes( menu ).ref;
-			} );
-			await editor.evaluate( async () => {
-				const { dispatch, select } = window.wp.data;
-				const [ search ] =
-					select( 'core/block-editor' ).getBlocksByName(
-						'core/search'
-					);
-				const { className = '' } =
-					select( 'core/block-editor' ).getBlockAttributes( search );
-				await dispatch( 'core/block-editor' ).updateBlockAttributes(
-					search,
-					{ className: `${ className } is-style-icon`.trim() }
-				);
-			} );
-			await editor.waitForFunction( () => {
-				const { getBlockAttributes, getBlocksByName } =
-					window.wp.data.select( 'core/block-editor' );
-				const [ search ] = getBlocksByName( 'core/search' );
-				return ! getBlockAttributes( search ).metadata?.blockVisibility;
-			} );
-			const step = ( name ) =>
-				editor.evaluate( async ( action ) => {
-					const { dispatch, select } = window.wp.data;
-					const [ search ] =
-						select( 'core/block-editor' ).getBlocksByName(
-							'core/search'
-						);
-					await dispatch( 'core/editor' )[ action ]();
-					await new Promise( ( resolve ) =>
-						setTimeout( resolve, 300 )
-					);
-					const { className, metadata } =
-						select( 'core/block-editor' ).getBlockAttributes(
-							search
-						);
-					return [
-						className ?? '',
-						metadata?.blockVisibility?.viewport?.mobile,
-					];
-				}, name );
-			assert.deepEqual( await step( 'undo' ), [ '', false ] );
-			const [ redone, onPhones ] = await step( 'redo' );
-			assert.equal( redone, 'is-style-icon' );
-			assert.notEqual( onPhones, false );
-			await editor.evaluate( async () => {
-				const { dispatch } = window.wp.data;
-				await dispatch( 'core/editor' ).savePost();
-				await dispatch( 'core/block-editor' ).clearSelectedBlock();
-				dispatch( 'core/editor' ).setDeviceType( 'Mobile' );
-			} );
-			await editor.waitForTimeout( 1000 );
-			const box = await block.boundingBox();
-			assert.ok( await block.isVisible(), 'in the editor' );
-			assert.ok( box.width >= 24 && box.height >= 24 );
-
-			for ( const width of [ 320, 390, 700, 1200 ] ) {
-				await page.setViewportSize( { width, height: 800 } );
-				await page.goto( SITE );
-				assert.ok( await page.isVisible( ICON ), `at ${ width }` );
-				const [ title, icon ] = await Promise.all(
-					[ 'header .wp-block-site-title', ICON ].map( ( part ) =>
-						page.locator( part ).first().boundingBox()
-					)
-				);
-				assert.ok(
-					icon.y < title.y + title.height,
-					`in one row at ${ width }`
-				);
-			}
-			await page.setViewportSize( { width: 390, height: 800 } );
-			await page.click(
-				'.wp-block-navigation__responsive-container-open'
-			);
-			await page.waitForSelector( '[aria-modal="true"]' );
-			assert.equal(
-				await page.isVisible( '.plastc-overlay-search' ),
-				false
-			);
-		} finally {
-			await editor.close();
-			wp( 'post', 'delete', id, '--force' );
 		}
 	},
 

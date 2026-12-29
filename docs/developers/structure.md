@@ -56,7 +56,6 @@ The search icon is the core Search block with the **Icon** block style, `is-styl
 | --- | --- |
 | `inc/search.php` | Turns the block into a button, and prints the dialogs in the footer of the page |
 | `assets/js/search.js` | A script module: opens the dialog, asks for results, handles the keys |
-| `assets/js/search-editor.js` | Lets the field of an earlier header, which is hidden on phones, show as a button |
 | `assets/css/search.css` | The button, the dialog, and the icon in the editor |
 
 The script and the stylesheet load only on pages with such a block. The button submits an empty search to the search page. The script takes over when it has loaded, so the icon works without it.
@@ -94,7 +93,7 @@ add_filter(
 
 Blocks with the same label, placeholder and query share a dialog. A block with a post type in its query searches only that type.
 
-In the header, account, cart and search are in a group with the class `plastc-header-keys`. On small screens the menu button comes after it by `order`, and `reading-flow` makes the Tab key follow in the browsers that have it. The rules for `plastc-header-tools` are for headers saved before the search was a button. The search field in the menu panel, `plastc-overlay-search`, is hidden while the header has the search button.
+In the header, account, cart and search are in a group with the class `plastc-header-keys`. On small screens the menu button comes after it by `order`, and `reading-flow` makes the Tab key follow in the browsers that have it. The search field in the menu panel, `plastc-overlay-search`, is hidden while the header has the search button.
 
 The look follows the command menu of the library: a floating panel with a field and a list of results set into it.
 
