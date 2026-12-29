@@ -27,7 +27,7 @@ Before a larger change, open an issue. It saves you work that may not fit.
 1. Copy the repository into a folder called `plastc`.
 2. Set up the tools and start a site with the demo: see [Install, build and check](../AGENTS.md#install-build-and-check).
 3. Make your change. Some files are written by scripts, so change those: see [How the theme is built](developers/structure.md). For a new pattern, follow [Add a pattern to the theme](developers/new-pattern.md).
-4. Run `npm run lint` and `npm test`.
+4. Run `npm run lint`, `npm run release:archive` and `npm test`, in this order.
 5. Open a pull request against `main` and fill in its template. Add pictures from before and after if people can see the change, and only from after for something new.
 
 A change to what people see changes its page in `docs/` too, in the same pull request.

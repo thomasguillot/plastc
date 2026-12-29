@@ -35,7 +35,7 @@ Needs WordPress 7.2 and PHP 8.3, or later. Upload `plastc.zip` under Appearance 
 
 [AGENTS.md](AGENTS.md) has the rules for a change and how to open a pull request.
 
-The theme has no build step of its own. The tools in this repository only check it, and none of them ship. [Install, build and check](AGENTS.md#install-build-and-check) says what they need, how to set them up and what every command does.
+The theme runs without a build step. The tools in this repository write some of its files and check it, and none of them ship. [Install, build and check](AGENTS.md#install-build-and-check) says what they need, how to set them up and what every command does.
 
 CI runs the same commands on every pull request and on `main`. The versions of WordPress, WooCommerce and Theme Check are at the top of `bin/install-wordpress.sh`.
 

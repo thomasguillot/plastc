@@ -8,7 +8,7 @@ This page is for developers who work on the theme itself. For one site, a [child
 
 Write a function in `bin/build-patterns.py` that returns `pattern()`, and add it to `PATTERNS`. Copy the pattern that is most like yours: `compare()` is a short one.
 
-- **Blocks.** Build them with the helpers in `bin/block_markup.py`, with `section()` around them. They make every text translatable. For text with HTML in it, pass `raw=True` and use `translated()` or `translated_html()` yourself.
+- **Blocks.** Build them with the helpers in `bin/block_markup.py`, with `section()` around them. They make every text translatable. For text with HTML in it, pass `raw=True`. `paragraph()` then takes the text as it is, so put `translated()` or `translated_html()` around it yourself. `bullet_list()` does that for every item.
 - **Heading.** A section without a heading is fine. When it has one, it is level 2, and what is under it uses level 3. Only a pattern that opens a page has a level 1 heading.
 - **Title, description and keywords.** The title is in sentence case, such as **Key figures**. The description is one or two sentences on what the pattern holds. Keywords are words that somebody types in the inserter, with commas between them.
 - **Slug.** The first value of `pattern()`, in small letters with hyphens. It is saved in the posts of sites, so it never changes. No helper puts anything in front of it.
@@ -29,7 +29,7 @@ WordPress caches the patterns of a theme by version. While you work on a site of
 
 ## Check it
 
-Run these, the last two with the [test site](../../AGENTS.md#install-build-and-check) and after `npm run release:archive`:
+Run these, the last two with the [test site](../../AGENTS.md#install-build-and-check) and after `git add patterns/my-pattern.php` and `npm run release:archive`, which stops at a new file that is not in Git:
 
 ```sh
 npm run lint
