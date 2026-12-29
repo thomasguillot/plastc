@@ -137,6 +137,32 @@ if ( ! function_exists( 'plastc_chooses_content' ) ) :
 	}
 endif;
 
+if ( ! function_exists( 'plastc_has_content_in_attributes' ) ) :
+	/**
+	 * Says whether a block has content that is not in its saved markup.
+	 *
+	 * A color or a gradient is none.
+	 *
+	 * @since Plastc 1.0.0
+	 *
+	 * @param array $block The parsed block.
+	 * @return bool
+	 */
+	function plastc_has_content_in_attributes( $block ) {
+		$attributes = $block['attrs'];
+		$picture    = $attributes['style']['background']['backgroundImage'] ?? '';
+		if ( is_array( $picture ) ) {
+			$picture = $picture['url'] ?? '';
+		}
+
+		return ! empty( $attributes['metadata']['bindings'] )
+			|| ! empty( $attributes['label'] )
+			|| ! empty( $attributes['title'] )
+			|| ! empty( $attributes['caption'] )
+			|| ( is_string( $picture ) && ! preg_match( '#^\s*(?:none\s*)?$|gradient\(#', $picture ) );
+	}
+endif;
+
 if ( ! function_exists( 'plastc_text_of_block' ) ) :
 	/**
 	 * Reads the text that a block has saved outside of the blocks in it.
@@ -147,7 +173,7 @@ if ( ! function_exists( 'plastc_text_of_block' ) ) :
 	 * @return string|null The text, or null when a picture or other media is there, or a text from elsewhere.
 	 */
 	function plastc_text_of_block( $block ) {
-		if ( ! empty( $block['attrs']['metadata']['bindings'] ) || preg_match( '#<(?:img|svg|picture|video|audio|iframe|embed|object|canvas|math)\b|background-image:#i', $block['innerHTML'] ) ) {
+		if ( plastc_has_content_in_attributes( $block ) || preg_match( '#<(?:img|svg|picture|video|audio|iframe|embed|object|canvas|math)\b|background-image:#i', $block['innerHTML'] ) ) {
 			return null;
 		}
 
@@ -182,7 +208,7 @@ if ( ! function_exists( 'plastc_prints_product' ) ) :
 	 * @return bool
 	 */
 	function plastc_prints_product( $block ) {
-		if ( preg_match( '#^core/(?:post-|comments?(?:-|$)|read-more$|avatar$)#', (string) $block['blockName'] ) ) {
+		if ( preg_match( '#^core/(?:post-|comments?(?:-|$)|read-more$)#', (string) $block['blockName'] ) || ( 'core/avatar' === $block['blockName'] && empty( $block['attrs']['userId'] ) ) ) {
 			return true;
 		}
 
@@ -280,11 +306,12 @@ if ( ! function_exists( 'plastc_with_blocks' ) ) :
 	 *
 	 * @param array $block        The parsed block.
 	 * @param array $inner_blocks What is now in the place of each inner block: a parsed block, or null.
-	 * @return array|null The block, or null when it is an empty box now.
+	 * @return array|null The block, or null when it is an empty box now. What is in a box of a plugin is not known, so that stays.
 	 */
 	function plastc_with_blocks( $block, $inner_blocks ) {
-		$left = array_filter( $inner_blocks );
-		if ( '' === plastc_text_of_block( $block ) && ! array_filter( $left, static fn( $inner_block ) => ! plastc_is_blank( $inner_block ) ) ) {
+		$left      = array_filter( $inner_blocks );
+		$is_plugin = $block['blockName'] && ! preg_match( '#^(?:core|woocommerce)/#', $block['blockName'] );
+		if ( ! $is_plugin && '' === plastc_text_of_block( $block ) && ! array_filter( $left, static fn( $inner_block ) => ! plastc_is_blank( $inner_block ) ) ) {
 			return null;
 		}
 

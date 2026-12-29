@@ -389,7 +389,7 @@ class Plastc_No_Shop_Test extends WP_UnitTestCase {
 		$this->assertStringContainsString( 'Our page', $this->shown( $this->synced( $product ) ) );
 
 		$itself = $this->synced( $own );
-		$id     = (int) filter_var( $itself, FILTER_SANITIZE_NUMBER_INT );
+		$id     = parse_blocks( $itself )[0]['attrs']['ref'];
 		wp_update_post(
 			array(
 				'ID'           => $id,
@@ -438,5 +438,134 @@ class Plastc_No_Shop_Test extends WP_UnitTestCase {
 		foreach ( array( $title . $inside, $inside, $title . $this->shop_block( 'product-collection', $title ), $this->synced( $title ) . $inside ) as $inner ) {
 			$this->assertSame( 1, substr_count( $this->shown( $this->shop_block( 'single-product', $inner ), 'page-no-title' ), '<h1' ) );
 		}
+	}
+
+	/**
+	 * Data for test_a_box_keeps_what_somebody_set_on_it().
+	 *
+	 * @return array[]
+	 */
+	public function data_boxes_around_a_product() {
+		$group = '<!-- wp:group {"style":{"background":%s}} --><div class="wp-block-group">%%s</div><!-- /wp:group -->';
+		$cover = '<!-- wp:cover %s --><div class="wp-block-cover">%s<div class="wp-block-cover__inner-container">%%s</div></div><!-- /wp:cover -->';
+
+		return array(
+			'a background picture'    => array( sprintf( $group, '{"backgroundImage":{"url":"https://example.com/oak.jpg","id":7,"source":"file"}}' ), 'oak.jpg' ),
+			'a picture as a text'     => array( sprintf( $group, '{"backgroundImage":"url(https://example.com/oak.jpg)"}' ), 'oak.jpg' ),
+			'a gradient'              => array( sprintf( $group, '{"gradient":"linear-gradient(red,blue)"}' ), '' ),
+			'a gradient as a picture' => array( sprintf( $group, '{"backgroundImage":"linear-gradient(red,blue)"}' ), '' ),
+			'a video of a Cover'      => array( sprintf( $cover, '{"url":"https://example.com/oak.mp4","backgroundType":"video"}', '<video class="wp-block-cover__video-background" autoplay muted loop playsinline src="https://example.com/oak.mp4"></video>' ), 'oak.mp4' ),
+			'an embed of a Cover'     => array( sprintf( $cover, '{"url":"https://example.com/oak","backgroundType":"embed-video"}', '<figure class="wp-block-embed wp-block-cover__embed-background"><div class="wp-block-embed__wrapper">https://example.com/oak</div></figure>' ), 'example.com/oak' ),
+			'a fixed picture'         => array( sprintf( $cover, '{"url":"https://example.com/oak.jpg","hasParallax":true}', '<div class="wp-block-cover__image-background has-parallax" style="background-image:url(https://example.com/oak.jpg)"></div>' ), 'oak.jpg' ),
+			'a color of a Cover'      => array( sprintf( $cover, '{"customOverlayColor":"#aa3311"}', '<span aria-hidden="true" class="wp-block-cover__background" style="background-color:#aa3311"></span>' ), '' ),
+			'a summary of Details'    => array( '<!-- wp:details --><details class="wp-block-details"><summary>Owner</summary>%s</details><!-- /wp:details -->', 'Owner' ),
+			'a menu item'             => array( '<!-- wp:navigation {"overlayMenu":"never"} --><!-- wp:navigation-submenu {"label":"Owner","url":"/visit/"} -->%s<!-- /wp:navigation-submenu --><!-- /wp:navigation -->', 'Owner' ),
+			'a box of a plugin'       => array( '<!-- wp:example/box {"words":"Owner"} --><div class="example-box">%s</div><!-- /wp:example/box -->', 'example-box' ),
+		);
+	}
+
+	/**
+	 * WordPress saves some of what a person chooses only in the attributes of a block.
+	 *
+	 * @dataProvider data_boxes_around_a_product
+	 *
+	 * @param string $box   Box, with a place for the product.
+	 * @param string $stays Markup that has to show, or nothing when the box goes.
+	 */
+	public function test_a_box_keeps_what_somebody_set_on_it( $box, $stays ) {
+		$inside  = $this->shop_block( 'single-product', sprintf( $box, '<!-- wp:post-title /-->' ) );
+		$section = '<!-- wp:group {"className":"plastc-shop-section"} --><div class="wp-block-group plastc-shop-section">' . sprintf( $box, $this->shop_block( 'single-product', '<!-- wp:post-title /-->' ) ) . '</div><!-- /wp:group -->';
+		foreach ( array( $inside, $section ) as $saved ) {
+			$html = $this->shown( $saved );
+			$this->assertStringNotContainsString( 'Our page', $html );
+			if ( $stays ) {
+				$this->assertStringContainsString( $stays, $html );
+			} else {
+				$this->assertSame( '', $html );
+			}
+		}
+	}
+
+	/**
+	 * The picture can also be on the section itself.
+	 */
+	public function test_a_section_of_the_theme_keeps_its_background_picture() {
+		$saved = str_replace( '"style":{"spacing"', '"style":{"background":{"backgroundImage":{"url":"https://example.com/oak.jpg"}},"spacing"', $this->saved_pattern( 'shop-hero' ), $count );
+		$this->assertSame( 1, $count );
+		$html = $this->shown( $saved );
+		$this->assertStringContainsString( 'oak.jpg', $html );
+		$this->assertStringNotContainsString( 'Our page', $html );
+	}
+
+	/**
+	 * Data for test_a_block_without_a_saved_text_stays().
+	 *
+	 * @return array[]
+	 */
+	public function data_blocks_without_a_text() {
+		return array(
+			'an embed'     => array( '<!-- wp:embed {"url":"https://example.com/oak","type":"rich"} --><figure class="wp-block-embed"><div class="wp-block-embed__wrapper">https://example.com/oak</div></figure><!-- /wp:embed -->', 'example.com/oak' ),
+			'a file'       => array( '<!-- wp:file {"href":"https://example.com/oak.pdf","showDownloadButton":false} --><div class="wp-block-file"><a href="https://example.com/oak.pdf"></a></div><!-- /wp:file -->', 'oak.pdf' ),
+			'social icons' => array( '<!-- wp:social-links --><ul class="wp-block-social-links"><!-- wp:social-link {"url":"https://example.com/oak","service":"chain"} /--></ul><!-- /wp:social-links -->', 'example.com/oak' ),
+			'a search'     => array( '<!-- wp:search {"label":"Owner"} /-->', 'Owner' ),
+			'a shortcode'  => array( "<!-- wp:shortcode -->\n[owner]\n<!-- /wp:shortcode -->", '[owner]' ),
+			'custom HTML'  => array( '<!-- wp:html --><hr class="owner"><!-- /wp:html -->', 'class="owner"' ),
+		);
+	}
+
+	/**
+	 * These show something, although no text of them is saved.
+	 *
+	 * @dataProvider data_blocks_without_a_text
+	 *
+	 * @param string $block Block of the owner.
+	 * @param string $stays Markup that has to show.
+	 */
+	public function test_a_block_without_a_saved_text_stays( $block, $stays ) {
+		$group = '<!-- wp:group {"className":"%1$s"} --><div class="wp-block-group %1$s">%2$s</div><!-- /wp:group -->';
+		$this->assertStringContainsString( $stays, $this->shown( $this->shop_block( 'single-product', sprintf( $group, 'box', $block . '<!-- wp:post-title /-->' ) ) ) );
+		$this->assertStringContainsString( $stays, $this->shown( sprintf( $group, 'plastc-shop-section', $block ) ) );
+	}
+
+	/**
+	 * An Avatar shows the author of the page, or a person that somebody chose.
+	 */
+	public function test_only_an_avatar_of_a_chosen_person_stays() {
+		$user   = self::factory()->user->create( array( 'display_name' => 'Owner' ) );
+		$avatar = '<!-- wp:avatar %s/-->';
+		$this->assertStringContainsString( 'wp-block-avatar', $this->shown( $this->shop_block( 'single-product', sprintf( $avatar, '{"userId":' . $user . '} ' ) ) ) );
+		$this->assertSame( '', $this->shown( $this->shop_block( 'single-product', sprintf( $avatar, '' ) ) ) );
+	}
+
+	/**
+	 * Data for test_a_synced_pattern_that_is_not_public_shows_nothing().
+	 *
+	 * @return array[]
+	 */
+	public function data_patterns_that_are_not_public() {
+		return array(
+			'a draft'          => array( array( 'post_status' => 'draft' ) ),
+			'private'          => array( array( 'post_status' => 'private' ) ),
+			'in the trash'     => array( array( 'post_status' => 'trash' ) ),
+			'with a password'  => array( array( 'post_password' => 'secret' ) ),
+			'an ordinary page' => array( array( 'post_type' => 'page' ) ),
+		);
+	}
+
+	/**
+	 * WordPress shows only a published synced pattern, and a product must not open another way to one.
+	 *
+	 * @dataProvider data_patterns_that_are_not_public
+	 *
+	 * @param array $change What is different from a synced pattern that shows.
+	 */
+	public function test_a_synced_pattern_that_is_not_public_shows_nothing( $change ) {
+		$block = $this->synced( '<!-- wp:paragraph --><p>Owner</p><!-- /wp:paragraph -->' );
+		$saved = $this->shop_block( 'single-product', $block );
+		$this->assertStringContainsString( 'Owner', $this->shown( $saved ) );
+
+		$id = wp_update_post( array( 'ID' => parse_blocks( $block )[0]['attrs']['ref'] ) + $change );
+		$this->assertGreaterThan( 0, $id );
+		$this->assertSame( '', $this->shown( $saved ) );
 	}
 }
