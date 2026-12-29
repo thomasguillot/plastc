@@ -74,13 +74,20 @@ Every pattern and the demo site, tested with WooCommerce 11.4.1, with axe-core 4
 * The rules that fail are on markup of WordPress and WooCommerce: "heading-order" on the "Leave a Reply" heading of a post without comments, "aria-prohibited-attr" on the stars of reviews and of the rating filter, and "region" on WordPress's hidden announcement text.
 * axe-core could not decide the contrast of text on gradients, beside the drawn edge of a receipt, or of a single letter. That text was measured against the rendered pixels on the demo site at 1280 and 390 wide, apart from arrows, stars, the large 404 and the button of the comment form, which were checked by eye: 5.29:1 or more, with white on the Signal button the lowest.
 
+The shop on small screens and the shop patterns, tested on WordPress 7.2 with WooCommerce 11.4.1, with axe-core 4.14.1 (the same rule tags) and headless Chromium, in both styles at 1280, 390 and 320 wide:
+
+* axe-core and horizontal scrolling on every pattern that the inserter offers, each alone on a page, and on the open small-screen menu, the search panel with a result, the filters overlay at 390 and 320 wide, the open price filter at 1280 wide and the cart drawer. The rules that fail are "aria-prohibited-attr" on the stars of reviews and of the rating filter, and "region" on WordPress's hidden announcement text. Both are on markup of WordPress and WooCommerce. axe-core could not decide the contrast of text on gradients.
+* The filters overlay at 390 and 781 wide: the filters for price, color, rating and stock show, and each changes the list of products.
+* The overlay with the keyboard at 390 wide: Enter opens it, Tab goes through every filter to the Apply and close buttons and stays inside, every stop shows its focus, and Escape closes it and returns the focus to its button.
+* Reduced motion in the catalog, a product, the cart drawer, the cart and the checkout, by reading the times of every element: nothing moves. Loading marks fade in place.
+
 == Known Limitations ==
 
 * The search panel was not tested on a real phone. The room it leaves for an on-screen keyboard was tested with a made-up height.
 * Up to 781 pixels wide, or 1023 with a shop, the menu button is last in the header but comes earlier in the markup. The stylesheet asks the Tab key to follow the order on the screen with the CSS property reading-flow. Browsers without it reach the menu button before the account, the cart and the search.
 
 * The front page template was added after the first runs above. It was checked with axe-core at both widths in both styles, not with the full set of checks. The page layouts were not checked again with text spacing overrides, and forced colors were checked by looking at four screens only.
-* In the shop: the cart drawer, the product filters overlay on small screens and the picture viewer are WooCommerce's dialogs. Their focus handling and announcements were not tested beyond opening them.
+* In the shop: the cart drawer, the product filters overlay on small screens and the picture viewer are WooCommerce's dialogs. The focus handling of the drawer and the viewer, and the announcements of all three, were not tested beyond opening them.
 * No screen reader testing. Announcements, reading order and the wording of names were not checked by ear.
 * The checks above were run in Chromium only; submenus and the search panel were also tested in WebKit and Firefox. Forced colors was emulated, not tested on Windows High Contrast.
 * Submenus were tested with a scripted keyboard only, in the Dark style, with one submenu inside another: inline at 1280 and 1024 wide, and inside the small-screen menu at 781, 390 and 320 wide. Inline submenus open with Enter and close with Escape, which returns the focus. In the small-screen menu they are always open and Tab goes through them. Submenus were not checked with axe-core, for contrast or in the Light style.
