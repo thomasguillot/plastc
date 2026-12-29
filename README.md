@@ -60,10 +60,7 @@ git push
 2. It writes the version into `style.css`, `readme.txt` and `package.json`, updates `CHANGELOG.md` and the changelog in `readme.txt`, tags the commit and attaches the theme zip to a GitHub release.
 3. The release is merged back into `main`. Once it is switched on, the deploy to WordPress.org runs as well.
 
-Pushing to `alpha` publishes a pre-release on GitHub only. It works once the `release` branch exists.
-
-For the first release, create the branch: `git push origin origin/main:refs/heads/release`. Without an earlier tag it is always 1.0.0, whatever the commits say. Its notes are the `= 1.0.0 =` entry in `readme.txt`, so edit that entry first.
-
+Pushing to `alpha` publishes a pre-release on GitHub only.
 If a release fails, re-run the workflow: the deploy and the merge into `main` run after every successful run on `release`. If the tag was pushed but the GitHub release is missing, the re-run does not create it, so create it by hand and attach the zip.
 
 ### WordPress.org
