@@ -229,4 +229,14 @@ class Plastc_Blocks_Test extends WP_UnitTestCase {
 			$this->assertStringContainsString( $expected, do_blocks( sprintf( $markup, $value ) ), "With $value" );
 		}
 	}
+
+	/**
+	 * A button of the theme is raised or quiet, and the styles of the theme cover both.
+	 */
+	public function test_buttons_have_no_outline_style() {
+		$styles = wp_list_pluck( WP_Block_Type_Registry::get_instance()->get_registered( 'core/button' )->styles, 'name' );
+
+		$this->assertContains( 'fill', $styles );
+		$this->assertNotContains( 'outline', $styles );
+	}
 }

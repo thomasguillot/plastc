@@ -312,4 +312,79 @@ class Plastc_Shop_Test extends WP_UnitTestCase {
 			$this->assertStringContainsString( 'The text in brackets is a placeholder', $patterns->get_registered( "plastc/$slug" )['description'] );
 		}
 	}
+
+	/**
+	 * A headline or a button with a placeholder makes the pattern look unfinished.
+	 */
+	public function test_brackets_are_only_in_running_text() {
+		foreach ( glob( get_theme_file_path( 'patterns/*.php' ) ) as $file ) {
+			$slug = basename( $file, '.php' );
+			preg_match_all( '#<(h[1-6]|a|button|td|th|li|cite)\b[^>]*>(?:(?!</\1>).)*\[(?:(?!</\1>).)*</\1>#s', $this->saved_pattern( $slug ), $found );
+			$this->assertSame( array(), $found[0], $slug );
+		}
+	}
+
+	/**
+	 * The product page lists both, one under the other.
+	 */
+	public function test_related_products_leave_out_the_upsells() {
+		$category = self::factory()->term->create( array( 'taxonomy' => 'product_cat' ) );
+		$in_it    = array( 'category_ids' => array( $category ) );
+		$upsell   = $this->create_product( $in_it );
+		$related  = $this->create_product( $in_it );
+		$product  = $this->create_product( $in_it + array( 'upsell_ids' => array( $upsell ) ) );
+
+		$this->assertSame( array( $related ), array_map( 'intval', array_values( wc_get_related_products( $product ) ) ) );
+		$this->assertFalse( has_action( 'woocommerce_after_single_product_summary', 'woocommerce_upsell_display' ) );
+	}
+
+	/**
+	 * WooCommerce adds both after the menu of a block theme, and the header has its
+	 * own. The panel of the small-screen menu has the second account link.
+	 */
+	public function test_the_header_has_no_second_account_link_or_cart() {
+		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals -- WordPress asks for the blocks to add with it.
+		$added = apply_filters( 'hooked_block_types', array( 'woocommerce/customer-account', 'woocommerce/mini-cart', 'core/loginout' ), 'after', 'core/navigation', get_block_template( 'plastc//header', 'wp_template_part' ) );
+		$this->assertSame( array( 'core/loginout' ), $added );
+
+		$header   = do_blocks( '<!-- wp:template-part {"slug":"header","tagName":"header"} /-->' );
+		$expected = array(
+			'wp-block-woocommerce-customer-account' => 2,
+			'wc-block-mini-cart__button'            => 1,
+		);
+		foreach ( $expected as $class_name => $times ) {
+			$tags  = new WP_HTML_Tag_Processor( $header );
+			$count = 0;
+			while ( $tags->next_tag( array( 'class_name' => $class_name ) ) ) {
+				++$count;
+			}
+			$this->assertSame( $times, $count, $class_name );
+		}
+	}
+
+	/**
+	 * They belong in the footer or at the checkout. A list in a page can show them.
+	 */
+	public function test_only_menus_leave_out_the_terms_and_refund_pages() {
+		foreach ( array( 'terms', 'refund_returns' ) as $name ) {
+			$page = self::factory()->post->create(
+				array(
+					'post_type'  => 'page',
+					'post_title' => "Policy $name",
+				)
+			);
+			update_option( "woocommerce_{$name}_page_id", $page );
+		}
+		self::factory()->post->create(
+			array(
+				'post_type'  => 'page',
+				'post_title' => 'About us',
+			)
+		);
+
+		$menu = do_blocks( '<!-- wp:navigation /-->' );
+		$this->assertStringContainsString( 'About us', $menu );
+		$this->assertStringNotContainsString( 'Policy', $menu );
+		$this->assertSame( 2, substr_count( do_blocks( '<!-- wp:page-list /-->' ), 'Policy' ) );
+	}
 }
