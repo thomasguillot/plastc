@@ -36,7 +36,7 @@ write(os.path.join(out, "styles", "harbor.json"), harbor_style)
 
 ## 3. Build and check
 
-The checks need the tools in [Development](../../README.md#development).
+The checks need the tools in [Install, build and check](../../AGENTS.md#install-build-and-check).
 
 ```sh
 npm run build

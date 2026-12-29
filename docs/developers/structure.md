@@ -143,7 +143,7 @@ WordPress counts a drag from those 120 pixels, not from the size on the screen. 
 
 ## Add a pattern
 
-Write a function in `bin/build-patterns.py` with the blocks of `bin/block_markup.py` and add it to `PATTERNS`. To write one by hand instead, start its name with `hidden-`, or add the name to the list in `bin/check-generated.sh`. After you remove or rename one, delete the old file; `npm run test:generated` names it.
+[Add a pattern to the theme](new-pattern.md) has the steps.
 
 The shop patterns copy their product row from `patterns/hidden-shop-row.php`, so run `bin/build-patterns.py` again after you edit that file.
 
@@ -151,4 +151,4 @@ The shop patterns copy their product row from `patterns/hidden-shop-row.php`, so
 
 While you work on patterns, set `WP_DEVELOPMENT_MODE` to `theme` in `wp-config.php`. Otherwise WordPress keeps the old ones in its cache.
 
-`demo/` holds a site to work on, described in [its README](../../demo/README.md). The checks are in [Development](../../README.md#development).
+`demo/` holds a site to work on, described in [its README](../../demo/README.md). [Install, build and check](../../AGENTS.md#install-build-and-check) lists the commands and tests, and the [README](../../README.md#releasing) says how releases work.

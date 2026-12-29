@@ -140,7 +140,7 @@ In one pull request:
 | --- | --- |
 | What people see or do | Its page in `docs/`, and the pictures it makes untrue |
 | Something that `llms.txt` says: the lowest versions of WordPress and PHP, the version of WordPress it is tested up to, or the title or first sentence of a page in `docs/` | Say in the pull request that `llms.txt` changes. Its other facts change in a pull request on [the website](https://github.com/thomasguillot/plastc-site): the tagline is in `family.json`, and the license, the sentence about WooCommerce, and the groups and order of the pages are in `site.config.mjs` |
-| A pattern | [Page sections](docs/patterns/page-sections.md) or [Shop sections](docs/patterns/shop-sections.md), and the lists in `readme.txt` when they name what you changed |
+| A pattern | [Page sections](docs/patterns/page-sections.md) or [Shop sections](docs/patterns/shop-sections.md), and the lists in `readme.txt` when they name what you changed. For a new one, follow [Add a pattern to the theme](docs/developers/new-pattern.md) |
 | A button or a block style | [Buttons](docs/styles/buttons.md) or [Block styles](docs/styles/block-styles.md), and `patterns/parts.php`, which shows them all |
 | A template, a pattern, a color or anything with the keyboard | `accessibility.txt`, when you have tested the change: axe-core at 1280 and 390 pixels, the keyboard, and 320 pixels, in the default style and one other. Say what you tested, with which tool, and what fails. Without a test leave the file alone, and say so in the pull request |
 | What the theme is or offers | The description in `style.css`, and `readme.txt` above its changelog |

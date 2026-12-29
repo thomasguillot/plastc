@@ -12,7 +12,7 @@ A theme with a soft, molded plastic look, for blogs and WooCommerce shops.
 
 **Shop**: [Open your shop](shop/open-your-shop.md), [The catalog](shop/catalog.md), [Product pages](shop/product-page.md), [Cart, checkout and account](shop/cart-and-checkout.md)
 
-**Developers**: [How the theme is built](developers/structure.md), [Add a style](developers/add-a-style.md), [Make a child theme](developers/child-theme.md)
+**Developers**: [How the theme is built](developers/structure.md), [Add a style](developers/add-a-style.md), [Make a child theme](developers/child-theme.md), [Add a pattern to the theme](developers/new-pattern.md)
 
 **Project**: [Contribute](CONTRIBUTING.md)
 
