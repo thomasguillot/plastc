@@ -230,7 +230,7 @@ class Plastc_No_Shop_Test extends WP_UnitTestCase {
 
 		$html = $this->shown( $before . $this->shop_block( $name, $columns ) );
 		$this->assertStringContainsString( $stays, $html );
-		$this->assertSame( 1, substr_count( $html, 'wp-block-column ' ), 'A column is empty.' );
+		$this->assertStringNotContainsString( 'wp-block-column', $html, 'One column is no column.' );
 		$this->assertSame( 1, preg_match_all( '#class="wp-block-group box#', $html ), 'A group is empty.' );
 		$this->assert_nothing_of_the_page( $html );
 
@@ -567,5 +567,78 @@ class Plastc_No_Shop_Test extends WP_UnitTestCase {
 		$id = wp_update_post( array( 'ID' => parse_blocks( $block )[0]['attrs']['ref'] ) + $change );
 		$this->assertGreaterThan( 0, $id );
 		$this->assertSame( '', $this->shown( $saved ) );
+	}
+
+	/**
+	 * The pages of a product list would be those of the posts of the site.
+	 */
+	public function test_a_product_list_brings_no_pages_of_posts() {
+		self::factory()->post->create_many( 3 );
+		update_option( 'posts_per_page', 1 );
+		$pages = '<!-- wp:query-pagination --><!-- wp:query-pagination-previous /--><!-- wp:query-pagination-numbers /--><!-- wp:query-pagination-next /--><!-- /wp:query-pagination -->';
+		$list  = $this->shop_block( 'product-collection', '<!-- wp:post-title /-->' );
+		$typed = '<!-- wp:paragraph --><p>Owner</p><!-- /wp:paragraph -->';
+		$this->go_to( home_url( '/' ) );
+		$this->assertStringContainsString( 'page-numbers', do_blocks( $pages ) );
+
+		$this->assertSame( '', trim( do_blocks( str_replace( '</div>', $pages . '</div>', $list ) ) ) );
+		$this->assertSame( 'Owner', trim( wp_strip_all_tags( do_blocks( str_replace( '</div>', $typed . $pages . '</div>', $list ) ) ) ) );
+
+		$loop = '<!-- wp:query {"queryId":1,"query":{"perPage":1,"postType":"post","inherit":false}} --><div class="wp-block-query"><!-- wp:post-template --><!-- wp:post-title /--><!-- /wp:post-template -->' . $pages . '</div><!-- /wp:query -->';
+		$this->assertStringContainsString( 'page-numbers', do_blocks( $this->shop_block( 'single-product', $loop ) ) );
+	}
+
+	/**
+	 * Data for test_the_last_column_takes_the_whole_width().
+	 *
+	 * @return array[]
+	 */
+	public function data_columns_with_a_product() {
+		return array(
+			'plain columns'             => array( '', '', '', '', '' ),
+			'a class on the columns'    => array( ',"className":"mine"', ' mine', '', '', 'mine' ),
+			'a class on the column'     => array( '', '', ',"className":"mine"', ' mine', 'mine' ),
+			'a color on the column'     => array( '', '', ',"backgroundColor":"well"', ' has-well-background-color has-background', 'has-well-background-color' ),
+			'a picture on the columns'  => array( ',"style":{"background":{"backgroundImage":{"url":"https://example.com/oak.jpg"}}}', '', '', '', 'oak.jpg' ),
+			'an anchor on the columns'  => array( '', '" id="mine', '', '', 'id="mine"' ),
+			'the wide width on columns' => array( ',"align":"wide"', ' alignwide', '', '', 'alignwide' ),
+		);
+	}
+
+	/**
+	 * Beside a product that is gone, words would stand next to an empty half.
+	 *
+	 * @dataProvider data_columns_with_a_product
+	 *
+	 * @param string $columns_set   More attributes of the columns.
+	 * @param string $columns_class More classes of the columns.
+	 * @param string $column_set    More attributes of the column.
+	 * @param string $column_class  More classes of the column.
+	 * @param string $stays         What a person gave to one of them, or nothing.
+	 */
+	public function test_the_last_column_takes_the_whole_width( $columns_set, $columns_class, $column_set, $column_class, $stays ) {
+		$column  = '<!-- wp:column {"width":"%1$s"%2$s} --><div class="wp-block-column%3$s" style="padding-top:1px;flex-basis:%1$s">%4$s</div><!-- /wp:column -->';
+		$typed   = '<!-- wp:heading --><h2 class="wp-block-heading">Owner</h2><!-- /wp:heading --><!-- wp:paragraph --><p>More</p><!-- /wp:paragraph -->';
+		$columns = '<!-- wp:columns {"verticalAlignment":"center"' . $columns_set . '} --><div class="wp-block-columns are-vertically-aligned-center' . $columns_class . '">%s</div><!-- /wp:columns -->';
+		$mine    = sprintf( $column, '40%', $column_set, $column_class, $typed );
+		$product = sprintf( $column, '60%', '', '', '<!-- wp:post-title /-->' );
+		foreach ( array( $product . $mine, $mine . $product, $product . $mine . $product ) as $inside ) {
+			$html = $this->shown( $this->shop_block( 'single-product', sprintf( $columns, $inside ) ) );
+			$this->assertStringContainsString( 'Owner', $html );
+			$this->assertStringContainsString( 'More', $html );
+			$this->assertStringNotContainsString( 'flex-basis', $html );
+			if ( $stays ) {
+				$this->assertStringContainsString( $stays, $html );
+				$this->assertSame( 1, preg_match_all( '#class="wp-block-column[ "]#', $html ) );
+				$this->assertStringContainsString( 'padding-top:1px', $html );
+			} else {
+				$this->assertStringNotContainsString( 'wp-block-column', $html );
+			}
+		}
+
+		$two = $this->shown( $this->shop_block( 'single-product', sprintf( $columns, $mine . $product . $mine ) ) );
+		$this->assertSame( 2, substr_count( $two, 'flex-basis:40%' ) );
+		$one = $this->shown( $this->shop_block( 'single-product', sprintf( $columns, $mine ) ) );
+		$this->assertStringContainsString( 'flex-basis:40%', $one );
 	}
 }

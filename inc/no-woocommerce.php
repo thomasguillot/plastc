@@ -208,7 +208,7 @@ if ( ! function_exists( 'plastc_prints_product' ) ) :
 	 * @return bool
 	 */
 	function plastc_prints_product( $block ) {
-		if ( preg_match( '#^core/(?:post-|comments?(?:-|$)|read-more$)#', (string) $block['blockName'] ) || ( 'core/avatar' === $block['blockName'] && empty( $block['attrs']['userId'] ) ) ) {
+		if ( preg_match( '#^core/(?:post-|query-|comments?(?:-|$)|read-more$)#', (string) $block['blockName'] ) || ( 'core/avatar' === $block['blockName'] && empty( $block['attrs']['userId'] ) ) ) {
 			return true;
 		}
 
@@ -325,7 +325,49 @@ if ( ! function_exists( 'plastc_with_blocks' ) ) :
 		$block['innerBlocks']  = array_values( $left );
 		$block['innerContent'] = $content;
 
-		return $block;
+		return 'core/columns' === $block['blockName'] && 1 === count( $left ) && count( $inner_blocks ) > 1 ? plastc_with_one_column( $block ) : $block;
+	}
+endif;
+
+if ( ! function_exists( 'plastc_with_one_column' ) ) :
+	/**
+	 * Gives the last column of some the whole width.
+	 *
+	 * Its blocks take the place of the columns, unless somebody gave one of the two
+	 * boxes a look of its own.
+	 *
+	 * @since Plastc 1.0.0
+	 *
+	 * @param array $columns The parsed Columns block, with one column in it.
+	 * @return array The block, or a block without a name around those of the column.
+	 */
+	function plastc_with_one_column( $columns ) {
+		$column = $columns['innerBlocks'][0];
+		$set    = array_diff_key( $columns['attrs'] + $column['attrs'], array_flip( array( 'isStackedOnMobile', 'verticalAlignment', 'width' ) ) );
+		if ( ! $set && $column['innerBlocks'] && ! preg_match( '#\sid=#', $columns['innerHTML'] . $column['innerHTML'] ) && '' === plastc_text_of_block( $columns ) . plastc_text_of_block( $column ) ) {
+			return array(
+				'blockName'    => null,
+				'attrs'        => array(),
+				'innerBlocks'  => $column['innerBlocks'],
+				'innerHTML'    => '',
+				'innerContent' => array_fill( 0, count( $column['innerBlocks'] ), null ),
+			);
+		}
+
+		unset( $column['attrs']['width'] );
+		$box = new WP_HTML_Tag_Processor( (string) ( $column['innerContent'][0] ?? '' ) );
+		if ( $box->next_tag() ) {
+			$style = trim( preg_replace( '#flex-basis:[^;]*;?#', '', (string) $box->get_attribute( 'style' ) ) );
+			if ( $style ) {
+				$box->set_attribute( 'style', $style );
+			} else {
+				$box->remove_attribute( 'style' );
+			}
+			$column['innerContent'][0] = $box->get_updated_html();
+		}
+		$columns['innerBlocks'][0] = $column;
+
+		return $columns;
 	}
 endif;
 
