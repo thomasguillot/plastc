@@ -542,72 +542,30 @@ if ( ! function_exists( 'plastc_enqueue_back_to_top' ) ) :
 endif;
 add_filter( 'render_block_core/template-part', 'plastc_enqueue_back_to_top' );
 
+if ( ! function_exists( 'plastc_block_has_class' ) ) :
+	/**
+	 * Says whether a block has a class of its own.
+	 *
+	 * @since Plastc 1.0.0
+	 *
+	 * @param array  $block      The parsed block.
+	 * @param string $class_name Class.
+	 * @return bool
+	 */
+	function plastc_block_has_class( $block, $class_name ) {
+		$classes = $block['attrs']['className'] ?? '';
+
+		return is_string( $classes ) && in_array( $class_name, explode( ' ', $classes ), true );
+	}
+endif;
+
 require get_parent_theme_file_path( 'inc/search.php' );
 
 if ( class_exists( 'WooCommerce' ) ) {
 	require get_parent_theme_file_path( 'inc/woocommerce.php' );
 } else {
-	add_action( 'init', 'plastc_unregister_shop_patterns', 11 );
-	add_filter( 'get_block_templates', 'plastc_hide_shop_templates' );
+	require get_parent_theme_file_path( 'inc/no-woocommerce.php' );
 }
-
-if ( ! function_exists( 'plastc_unregister_shop_patterns' ) ) :
-	/**
-	 * Drops the shop patterns when WooCommerce is not active.
-	 *
-	 * WordPress registers every file in patterns/, and these are made of
-	 * blocks that only WooCommerce provides.
-	 *
-	 * @since Plastc 1.0.0
-	 *
-	 * @return void
-	 */
-	function plastc_unregister_shop_patterns() {
-		// The registry is not read here: listing it runs the PHP of every pattern, and these call WooCommerce.
-		foreach ( wp_get_theme( get_template() )->get_block_patterns() as $pattern ) {
-			if ( preg_match( '#^plastc/(?:shop-|hidden-shop-|mini-cart$|checkout-header$)#', $pattern['slug'] ) ) {
-				unregister_block_pattern( $pattern['slug'] );
-			}
-		}
-	}
-endif;
-
-if ( ! function_exists( 'plastc_hide_shop_templates' ) ) :
-	/**
-	 * Hides the theme's shop templates and parts when WooCommerce is not active.
-	 *
-	 * Without this, an ordinary page with the slug "cart" would pick the
-	 * page-cart template and show nothing. Templates edited by the site owner
-	 * are kept.
-	 *
-	 * @since Plastc 1.0.0
-	 *
-	 * @param WP_Block_Template[] $templates Templates or template parts found.
-	 * @return WP_Block_Template[] The list without the shop ones.
-	 */
-	function plastc_hide_shop_templates( $templates ) {
-		$shop = array(
-			'archive-product',
-			'product-search-results',
-			'single-product',
-			'page-cart',
-			'page-checkout',
-			'order-confirmation',
-			'coming-soon',
-			'mini-cart',
-			'checkout-header',
-		);
-
-		return array_values(
-			array_filter(
-				$templates,
-				static function ( $template ) use ( $shop ) {
-					return 'theme' !== $template->source || ! in_array( $template->slug, $shop, true );
-				}
-			)
-		);
-	}
-endif;
 
 if ( ! function_exists( 'plastc_get_empty_log_text' ) ) :
 	/**
