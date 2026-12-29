@@ -14,7 +14,7 @@
 
 /* eslint-disable no-console -- command-line script. */
 import { chromium } from 'playwright';
-import { SITE, serve, signIn, wp } from './site.mjs';
+import { SITE, borrow, serve, signIn, wp } from './site.mjs';
 
 // 640 pixels is a window of 1280 at 200% zoom, 320 the same window at 400%.
 const WIDTHS = [ 320, 390, 599, 600, 640, 700, 768, 782, 1023, 1024, 1280 ];
@@ -184,22 +184,6 @@ echo wp_json_encode( array(
 	'Shop' => wc_get_page_permalink( 'shop' ),
 ) );`;
 
-// Deletes what the two above made.
-const CLEAN = `
-global $wpdb;
-foreach ( wc_get_orders( array( 'limit' => -1 ) ) as $order ) {
-	$order->delete( true );
-}
-foreach ( $wpdb->get_col( $wpdb->prepare( "SELECT ID FROM $wpdb->posts WHERE ID > %d", LAST ) ) as $post ) {
-	wp_delete_post( $post, true );
-}
-foreach ( get_terms( array( 'name' => '${ LONG_WORD }', 'hide_empty' => false ) ) as $term ) {
-	wp_delete_term( $term->term_id, $term->taxonomy );
-}
-delete_option( 'site_logo' );
-update_option( 'woocommerce_coming_soon', 'no' );
-wp_update_user( array( 'ID' => 1, 'display_name' => 'admin' ) );`;
-
 // Runs in the page. Names what does not fit.
 const misfits = () => {
 	const { clientWidth, scrollWidth } = document.documentElement;
@@ -271,14 +255,13 @@ const misfits = () => {
 
 const problems = [];
 const stop = await serve();
-const browser = await chromium.launch();
-const title = wp( 'option', 'get', 'blogname' ).trim();
-wp( 'plugin', 'activate', 'woocommerce' );
-const last = wp(
-	'eval',
-	'global $wpdb; echo $wpdb->get_var( "SELECT MAX(ID) FROM $wpdb->posts" );'
-).trim();
+const giveBack = borrow();
+let browser;
 try {
+	browser = await chromium.launch( {
+		handleSIGINT: false,
+		handleSIGTERM: false,
+	} );
 	const page = await signIn( browser );
 	// Pictures of commenters come from another site, which can keep a page waiting.
 	await page.route(
@@ -548,11 +531,9 @@ try {
 		}
 	}
 } finally {
-	await browser.close();
+	await browser?.close();
+	giveBack();
 	stop();
-	wp( 'option', 'update', 'blogname', title );
-	wp( 'plugin', 'activate', 'woocommerce' );
-	wp( 'eval', CLEAN.replace( 'LAST', last ), '--user=admin' );
 }
 
 console.log( problems.join( '\n' ) || 'Everything fits' );

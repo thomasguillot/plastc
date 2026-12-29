@@ -11,7 +11,7 @@
 /* eslint-disable no-console -- command-line script. */
 import assert from 'node:assert/strict';
 import * as playwright from 'playwright';
-import { SITE, serve, signIn, wp } from './site.mjs';
+import { SITE, borrow, serve, signIn, wp } from './site.mjs';
 
 const ENGINES = process.argv.slice( 2 );
 const FIELD = '.plastc-search[open] [role="combobox"]';
@@ -618,6 +618,7 @@ const tests = {
 };
 
 const stop = await serve();
+const giveBack = borrow();
 try {
 	for ( const store of [ false, true ] ) {
 		wp( 'plugin', store ? 'activate' : 'deactivate', 'woocommerce' );
@@ -638,7 +639,10 @@ try {
 			.split( ' ' );
 		try {
 			for ( const engine of ENGINES.length ? ENGINES : [ 'chromium' ] ) {
-				const browser = await playwright[ engine ].launch();
+				const browser = await playwright[ engine ].launch( {
+					handleSIGINT: false,
+					handleSIGTERM: false,
+				} );
 				for ( const [ name, test ] of Object.entries( tests ) ) {
 					const page = await browser.newPage();
 					const label = `${ engine }, ${ store ? 'with' : 'without' } a store: ${ name }`;
@@ -660,12 +664,9 @@ try {
 			}
 		} finally {
 			wp( 'post', 'delete', ...ids, '--force' );
-			if ( store ) {
-				wp( 'option', 'update', 'woocommerce_calc_taxes', 'no' );
-				wp( 'option', 'delete', 'woocommerce_price_display_suffix' );
-			}
 		}
 	}
 } finally {
+	giveBack();
 	stop();
 }
