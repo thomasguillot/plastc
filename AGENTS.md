@@ -93,7 +93,7 @@ npm run release:archive && bin/install-wordpress.sh
 - For another database, set `DB_HOST` (`127.0.0.1:3307` works), `DB_NAME`, `DB_USER` and `DB_PASSWORD`.
 - Set `PLASTC_TESTS_DIR` to use another folder than `/tmp/plastc-tests`, and `PLASTC_TESTS_PORT` to use another port than 8889, for the script and for the tests.
 - The site runs the theme from `release/`. After a change, run `npm run release:archive` again before a test that uses the site.
-- The others, such as `hidden-404`, need the address of a page that shows them, such as `/missing/`. The checkout and its header show only with something in the cart: add a product to the test site, and use `/checkout/?add-to-cart=12` with its ID. The test clicks only the menu button, so open the cart drawer (`mini-cart`) and check it by hand.
+- `test:axe` leaves out the patterns that the inserter does not offer, such as `hidden-404`. They need the address of a page that shows them, such as `/missing/`. The checkout and its header show only with something in the cart: add a product to the test site, and use `/checkout/?add-to-cart=12` with its ID. The test clicks only the menu button, so open the cart drawer (`mini-cart`) and check it by hand.
 - `test:axe` has to see an address signed out, because the admin bar has reports of its own. The Playground site below signs you in, so use the test site, with an address that starts with `/`.
 - When `test:axe` was killed, such as with `kill -9`, stop the PHP server that it left on the port and run it once more. It puts the site back in order for the other tests.
 

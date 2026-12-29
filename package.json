@@ -29,7 +29,7 @@
 		"test:php": "composer test && WITH_WOOCOMMERCE=1 composer test",
 		"test:theme-check": "wp --path=\"${PLASTC_TESTS_DIR:-/tmp/plastc-tests}/wordpress\" theme-check run plastc",
 		"test:blocks": "node tests/blocks.mjs",
-		"test:buttons": "node --test tests/buttons.mjs",
+		"test:buttons": "node tests/buttons.mjs",
 		"test:layout": "node tests/layout.mjs",
 		"test:search": "node tests/search.mjs",
 		"test:back-to-top": "node tests/back-to-top.mjs",

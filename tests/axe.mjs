@@ -378,24 +378,22 @@ try {
 			.pop();
 
 	// Pages of their own can be checked side by side.
-	const queue = [
-		...addresses.map( ( url ) => ( {
-			name: url,
-			url: url.startsWith( '/' ) ? `${ SITE }${ url }` : url,
-		} ) ),
-		...patterns
-			.filter( ( pattern ) => ! partOf( pattern ) )
-			.map( ( pattern ) => {
-				const [ , url ] = JSON.parse(
-					lastLine( wp( 'eval', page( pattern.name ) ) )
-				);
-				return {
-					name: pattern.name,
-					url,
-					closed: ! OPENERS.includes( pattern.name ),
-				};
-			} ),
-	];
+	const queue = addresses.map( ( url ) => ( {
+		name: url,
+		url: url.startsWith( '/' ) ? `${ SITE }${ url }` : url,
+	} ) );
+	for ( const pattern of patterns.filter( ( each ) => ! partOf( each ) ) ) {
+		// WP-CLI blocks the script, so this is when Ctrl+C can get through.
+		await new Promise( setImmediate );
+		const [ , url ] = JSON.parse(
+			lastLine( wp( 'eval', page( pattern.name ) ) )
+		);
+		queue.push( {
+			name: pattern.name,
+			url,
+			closed: ! OPENERS.includes( pattern.name ),
+		} );
+	}
 	const results = new Array( queue.length );
 	let next = 0;
 	await Promise.all(
