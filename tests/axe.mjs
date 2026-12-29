@@ -4,20 +4,21 @@
  *
  * A pattern is put alone on a page of its own, between the header and the footer.
  * A header, a footer or the small-screen menu takes the place of the part it is
- * made for. An address is opened as it is. Without a name, every pattern that the
- * inserter offers is checked. What the script adds to the site, it removes again.
+ * made for. An address is opened as it is. The parts in STATES are opened first.
+ * Without a name, every pattern that the inserter offers and every part is checked.
+ * What the script adds to the site, it removes again.
  *
  * Run bin/install-wordpress.sh first. It needs no other setup, and nothing for an
  * address of another site.
  *
- * Usage: node tests/axe.mjs [pattern or address...]
- * Such as: node tests/axe.mjs stats shop-reviews /sample-page/
+ * Usage: node tests/axe.mjs [pattern, part or address...]
+ * Such as: node tests/axe.mjs stats shop-reviews cart-drawer /sample-page/
  */
 
 /* eslint-disable no-console -- command-line script. */
 import { createRequire } from 'node:module';
 import { chromium } from 'playwright';
-import { SITE, SLUG, serve, wp } from './site.mjs';
+import { SHOP, SITE, SLUG, borrow, serve, wp } from './site.mjs';
 import { properties, read } from './styles.mjs';
 
 const AXE = createRequire( import.meta.url ).resolve( 'axe-core' );
@@ -70,53 +71,6 @@ const EXPECTED = [
 	},
 ];
 
-// Removes what an earlier run left behind. The mark is in the slug or the title,
-// which are saved with the post itself, so half a post is found too.
-const CLEAN = `
-global $wpdb;
-foreach ( $wpdb->get_col( "SELECT ID FROM $wpdb->posts WHERE post_name LIKE 'axe-test-%' OR post_title LIKE 'axe-test-%'" ) as $id ) {
-	wp_delete_post( $id, true );
-}
-if ( taxonomy_exists( 'product_cat' ) ) {
-	$category = get_term_by( 'slug', 'axe-test', 'product_cat' );
-	if ( $category ) {
-		wp_delete_term( $category->term_id, 'product_cat' );
-	}
-}
-$wpdb->delete( $wpdb->terms, array( 'slug' => 'axe-test' ) );
-$links = get_option( 'plastc_axe_permalinks' );
-if ( false !== $links ) {
-	update_option( 'permalink_structure', $links );
-	delete_option( 'rewrite_rules' );
-	delete_option( 'plastc_axe_permalinks' );
-}
-$soon = get_option( 'plastc_axe_coming_soon' );
-if ( false !== $soon ) {
-	update_option( 'woocommerce_coming_soon', $soon );
-	delete_option( 'plastc_axe_coming_soon' );
-}`;
-
-// A menu, and products for the shop patterns: without them their sections show nothing.
-const SETUP = `${ CLEAN }
-$link = '<!-- wp:navigation-link {"label":"%s","url":"#","kind":"custom"} /-->';
-wp_insert_post( wp_slash( array( 'post_type' => 'wp_navigation', 'post_status' => 'publish', 'post_name' => 'axe-test-menu', 'post_title' => 'Menu', 'post_content' => sprintf( $link, 'Work' ) . sprintf( $link, 'Contact' ) ) ) );
-// With plain permalinks, an address such as /sample-page/ opens the front page.
-update_option( 'plastc_axe_permalinks', get_option( 'permalink_structure' ) );
-update_option( 'permalink_structure', '/%postname%/' );
-delete_option( 'rewrite_rules' );
-update_option( 'plastc_axe_coming_soon', get_option( 'woocommerce_coming_soon', 'no' ) );
-update_option( 'woocommerce_coming_soon', 'no' );
-$category = wp_insert_term( 'Tableware', 'product_cat', array( 'slug' => 'axe-test' ) );
-foreach ( array( 'Mug', 'Low bowl', 'Bud vase', 'Oil jug' ) as $i => $name ) {
-	$product = new WC_Product_Simple();
-	$product->set_props( array( 'name' => $name, 'slug' => "axe-test-$i", 'regular_price' => 32, 'sale_price' => 0 === $i ? 24 : '', 'featured' => 0 === $i, 'category_ids' => is_wp_error( $category ) ? array() : array( $category['term_id'] ) ) );
-	$id = $product->save();
-	if ( 0 === $i ) {
-		wp_insert_comment( array( 'comment_post_ID' => $id, 'comment_author' => 'A customer', 'comment_content' => 'Keeps tea warm.', 'comment_type' => 'review', 'comment_approved' => 1, 'comment_meta' => array( 'rating' => 5 ) ) );
-		WC_Comments::clear_transients( $id );
-	}
-}`;
-
 const LIST = `
 $list = array();
 foreach ( WP_Block_Patterns_Registry::get_instance()->get_all_registered() as $pattern ) {
@@ -131,31 +85,97 @@ const lastLine = ( output ) => output.trim().split( '\n' ).pop();
 
 const page = ( name ) => `
 $content = WP_Block_Patterns_Registry::get_instance()->get_registered( '${ SLUG }/${ name }' )['content'];
-$id = wp_insert_post( wp_slash( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_name' => 'axe-test-${ name }', 'post_title' => '${ name }', 'post_content' => $content, 'meta_input' => array( '_wp_page_template' => 'page-no-title' ) ) ) );
+$id = wp_insert_post( wp_slash( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_name' => 'pattern-${ name }', 'post_title' => '${ name }', 'post_content' => $content, 'meta_input' => array( '_wp_page_template' => 'page-no-title' ) ) ) );
 echo wp_json_encode( array( $id, get_permalink( $id ) ) );`;
 
 const part = ( name, area ) => `
 $content = WP_Block_Patterns_Registry::get_instance()->get_registered( '${ SLUG }/${ name }' )['content'];
-$id = wp_insert_post( wp_slash( array( 'post_type' => 'wp_template_part', 'post_status' => 'publish', 'post_name' => '${ area }', 'post_title' => 'axe-test-${ area }', 'post_content' => $content ) ) );
+$id = wp_insert_post( wp_slash( array( 'post_type' => 'wp_template_part', 'post_status' => 'publish', 'post_name' => '${ area }', 'post_title' => '${ area }', 'post_content' => $content ) ) );
 wp_set_object_terms( $id, '${ SLUG }', 'wp_theme' );
 wp_set_object_terms( $id, '${ area }', 'wp_template_part_area' );
 echo wp_json_encode( array( $id, home_url( '/' ) ) );`;
 
 const isAddress = ( name ) => name.startsWith( '/' ) || name.includes( '://' );
 
+const MENU = 'header .wp-block-navigation__responsive-container-open';
+
+// The parts that show only after a click. open() says whether the part exists at this width.
+const STATES = {
+	'open-menu': {
+		path: '/',
+		open: async ( tab ) => {
+			if ( ! ( await tab.locator( MENU ).isVisible() ) ) {
+				return false;
+			}
+			await tab.click( MENU );
+			await tab.waitForSelector( '[aria-modal="true"]' );
+			return true;
+		},
+	},
+	'search-panel': {
+		path: '/',
+		open: async ( tab ) => {
+			await tab.click( 'header [data-plastc-search]' );
+			await tab.keyboard.type( 'mug' );
+			await tab.waitForSelector( '[open] [role="option"]' );
+			return true;
+		},
+	},
+	filters: {
+		path: '/shop/',
+		open: async ( tab, width ) => {
+			if ( width > 781 ) {
+				return false;
+			}
+			await tab
+				.getByRole( 'button', { name: 'Filter products' } )
+				.click();
+			await tab.waitForSelector( '.is-overlay-opened' );
+			return true;
+		},
+	},
+	'open-filter': {
+		path: '/shop/',
+		open: async ( tab, width ) => {
+			if ( width <= 781 ) {
+				return false;
+			}
+			await tab.locator( '.plastc-key', { hasText: 'Price' } ).click();
+			await tab.waitForSelector( '.plastc-key-panel:popover-open' );
+			return true;
+		},
+	},
+	'cart-drawer': {
+		path: '/shop/',
+		open: async ( tab ) => {
+			const add = tab
+				.locator( '.wc-block-components-product-button__button' )
+				.first();
+			await add.click();
+			await add.getByText( '1 in cart' ).waitFor();
+			await tab.click( '.wc-block-mini-cart__button' );
+			await tab.waitForSelector(
+				'.wc-block-mini-cart__drawer .wc-block-cart-items'
+			);
+			return true;
+		},
+	},
+};
+
 /**
  * Checks one address at every width and in both styles.
  *
- * @param {Object}  browser Browser.
- * @param {string}  url     Address.
- * @param {boolean} menu    Whether to open the small-screen menu first.
+ * @param {Object}                                           browser Browser.
+ * @param {string}                                           url     Address.
+ * @param {(tab: Object, width: number) => Promise<boolean>} open    Gets the page and the width. Opens a part of the page, or returns false when there is none.
  * @return {Promise<Object>} The status of the page, what is wrong, each with the
  *                           places it was found, how many elements each rule could
  *                           not decide, and why the check stopped early, if it did.
  */
-async function audit( browser, url, menu ) {
+async function audit( browser, url, open = async () => true ) {
 	const found = new Map();
-	const open = new Map();
+	const undecided = new Map();
+	let checked = 0;
 	let status;
 	let failed;
 	const add = ( key, place, nodes = [] ) => {
@@ -182,12 +202,11 @@ async function audit( browser, url, menu ) {
 		}
 		await tab.evaluate( () => window.document.fonts.ready );
 		await tab.waitForLoadState( 'networkidle' );
-		const button = tab.locator(
-			'header .wp-block-navigation__responsive-container-open'
-		);
-		if ( menu && ( await button.isVisible() ) ) {
-			await button.click();
+		if ( ! ( await open( tab, width ) ) ) {
+			await tab.close();
+			return;
 		}
+		checked++;
 		await tab.addScriptTag( { path: AXE } );
 
 		for ( const [ scheme, values ] of Object.entries( SCHEMES ) ) {
@@ -235,9 +254,9 @@ async function audit( browser, url, menu ) {
 				add( `${ id }: ${ help }`, place, nodes );
 			}
 			for ( const { id, targets } of incomplete ) {
-				open.set(
+				undecided.set(
 					id,
-					new Set( [ ...( open.get( id ) ?? [] ), ...targets ] )
+					new Set( [ ...( undecided.get( id ) ?? [] ), ...targets ] )
 				);
 			}
 			if ( sideways > 0 ) {
@@ -253,22 +272,26 @@ async function audit( browser, url, menu ) {
 	} catch ( error ) {
 		failed = error.message.split( '\n' )[ 0 ];
 	}
-	return { status, failed, found, open };
+	if ( ! checked && ! failed ) {
+		failed = 'the part opens at no width.';
+	}
+	return { status, failed, found, undecided, checked };
 }
 
 /**
  * Says what was found, and returns how many reports are not expected.
  *
- * @param {string}  name          Pattern or address.
- * @param {Object}  result        Result of audit().
- * @param {number}  result.status Status of the page.
- * @param {string}  result.failed Why the check stopped early.
- * @param {Map}     result.found  What is wrong.
- * @param {Map}     result.open   What could not be decided.
- * @param {boolean} closed        Whether it is a pattern that does not open a page.
+ * @param {string}  name             Pattern or address.
+ * @param {Object}  result           Result of audit().
+ * @param {number}  result.status    Status of the page.
+ * @param {string}  result.failed    Why the check stopped early.
+ * @param {Map}     result.found     What is wrong.
+ * @param {Map}     result.undecided What could not be decided.
+ * @param {number}  result.checked   Number of widths.
+ * @param {boolean} closed           Whether it is a pattern that does not open a page.
  * @return {number} Reports that are not expected.
  */
-function print( name, { status, failed, found, open }, closed ) {
+function print( name, { status, failed, found, undecided, checked }, closed ) {
 	let count = 0;
 	const lines = [];
 	if ( failed ) {
@@ -293,7 +316,7 @@ function print( name, { status, failed, found, open }, closed ) {
 		}
 		count++;
 		const where =
-			places.size === WIDTHS.length * Object.keys( SCHEMES ).length
+			places.size === checked * Object.keys( SCHEMES ).length
 				? 'everywhere'
 				: [ ...places ].join( ', ' );
 		lines.push( `  ${ key } (${ where })` );
@@ -303,7 +326,7 @@ function print( name, { status, failed, found, open }, closed ) {
 				.map( ( target ) => `    ${ target }` )
 		);
 	}
-	for ( const [ rule, targets ] of open ) {
+	for ( const [ rule, targets ] of undecided ) {
 		const unit = targets.size === 1 ? 'element' : 'elements';
 		lines.push( `  not decided, ${ rule }: ${ targets.size } ${ unit }` );
 	}
@@ -314,10 +337,14 @@ function print( name, { status, failed, found, open }, closed ) {
 
 const args = process.argv.slice( 2 );
 const addresses = args.filter( isAddress );
-let names = args.filter( ( name ) => ! isAddress( name ) );
+const states = args.length
+	? args.filter( ( name ) => STATES[ name ] )
+	: Object.keys( STATES );
+let names = args.filter( ( name ) => ! isAddress( name ) && ! STATES[ name ] );
 const local =
 	! args.length ||
 	names.length ||
+	states.length ||
 	addresses.some(
 		( url ) => url.startsWith( '/' ) || url.startsWith( SITE )
 	);
@@ -325,15 +352,7 @@ const local =
 const started = Date.now();
 let stop;
 let browser;
-let added = false;
-const remove = () => {
-	if ( added ) {
-		added = false;
-		wp( 'eval', CLEAN );
-	}
-};
-// Also runs when Ctrl+C ends the script, which skips the finally block below.
-process.once( 'exit', remove );
+let giveBack;
 let reports = 0;
 try {
 	if ( local ) {
@@ -363,8 +382,8 @@ try {
 		);
 	}
 	if ( local ) {
-		added = true;
-		wp( 'eval', SETUP );
+		giveBack = borrow();
+		wp( 'eval', SHOP, '--user=admin' );
 	}
 	// Playwright would end the script itself, before the server is stopped.
 	browser = await chromium.launch( {
@@ -382,6 +401,10 @@ try {
 		name: url,
 		url: url.startsWith( '/' ) ? `${ SITE }${ url }` : url,
 	} ) );
+	for ( const name of states ) {
+		const { path, open } = STATES[ name ];
+		queue.push( { name, url: `${ SITE }${ path }`, open } );
+	}
 	for ( const pattern of patterns.filter( ( each ) => ! partOf( each ) ) ) {
 		// WP-CLI blocks the script, so this is when Ctrl+C can get through.
 		await new Promise( setImmediate );
@@ -400,7 +423,11 @@ try {
 		Array.from( { length: PAGES_AT_ONCE }, async () => {
 			while ( next < queue.length ) {
 				const index = next++;
-				results[ index ] = await audit( browser, queue[ index ].url );
+				results[ index ] = await audit(
+					browser,
+					queue[ index ].url,
+					queue[ index ].open
+				);
 			}
 		} )
 	);
@@ -418,6 +445,8 @@ try {
 			browser,
 			url,
 			area === 'navigation-overlay'
+				? STATES[ 'open-menu' ].open
+				: undefined
 		);
 		wp( 'post', 'delete', String( id ), '--force' );
 		reports += print( pattern.name, result, true );
@@ -431,6 +460,6 @@ try {
 	process.exitCode = reports ? 1 : 0;
 } finally {
 	await browser?.close();
-	remove();
+	giveBack?.();
 	stop?.();
 }

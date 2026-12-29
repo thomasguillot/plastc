@@ -86,7 +86,7 @@ npm run release:archive && bin/install-wordpress.sh
 | `npm run test:shop` | The shop on a small screen: every filter shows and can be used, and what moves takes its times from the theme |
 | `npm run test:search` | The search dialog: what it finds, its keys, a slow connection, and the page without JavaScript |
 | `npm run test:back-to-top` | The link in the footer goes to the top, for the mouse and the keyboard |
-| `npm run test:axe` | axe-core and sideways scrolling on every pattern that the inserter offers, in light and in dark, at 1280, 390 and 320 pixels. `npm run test:axe -- stats /sample-page/` takes patterns and addresses |
+| `npm run test:axe` | axe-core and sideways scrolling on every pattern that the inserter offers, in light and in dark, at 1280, 390 and 320 pixels, and on the open menu, search panel, filters and cart drawer. `npm run test:axe -- stats cart-drawer /sample-page/` takes patterns, parts and addresses |
 | `npm test` | All tests, also those above |
 
 - `test:search` and `test:back-to-top` take the names of browsers: `npm run test:search -- chromium firefox webkit`. Install them once with `npx playwright install`.
@@ -94,9 +94,9 @@ npm run release:archive && bin/install-wordpress.sh
 - For another database, set `DB_HOST` (`127.0.0.1:3307` works), `DB_NAME`, `DB_USER` and `DB_PASSWORD`.
 - Set `PLASTC_TESTS_DIR` to use another folder than `/tmp/plastc-tests`, and `PLASTC_TESTS_PORT` to use another port than 8889, for the script and for the tests.
 - The site runs the theme from `release/`. After a change, run `npm run release:archive` again before a test that uses the site.
-- `test:axe` leaves out the patterns that the inserter does not offer, such as `hidden-404`. They need the address of a page that shows them, such as `/missing/`. The checkout and its header show only with something in the cart: add a product to the test site, and use `/checkout/?add-to-cart=12` with its ID. The test clicks only the menu button, so open the cart drawer (`mini-cart`) and check it by hand.
+- `test:axe` leaves out the patterns that the inserter does not offer, such as `hidden-404`. They need the address of a page that shows them, such as `/missing/`. The checkout and its header show only with something in the cart: add a product to the test site, and use `/checkout/?add-to-cart=12` with its ID. `STATES` in `tests/axe.mjs` lists the parts that it opens: `open-menu`, `search-panel`, `filters`, `open-filter` and `cart-drawer`.
 - `test:axe` has to see an address signed out, because the admin bar has reports of its own. The Playground site below signs you in, so use the test site, with an address that starts with `/`.
-- When `test:axe` was killed, such as with `kill -9`, stop the PHP server that it left on the port and run it once more. It puts the site back in order for the other tests.
+- `test:layout`, `test:shop`, `test:search` and `test:axe` put the site back as it was, also after Ctrl+C. When one was killed, such as with `kill -9`, stop the PHP server that it left on the port. The next of these tests cleans up first.
 
 With PHP 8.6, WP-CLI 2.12 prints `Deprecated` notices about files in `wp-cli.phar`. They are its own, so look for the results between them.
 
