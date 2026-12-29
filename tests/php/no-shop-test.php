@@ -117,6 +117,7 @@ class Plastc_No_Shop_Test extends WP_UnitTestCase {
 			'another button'        => array( 'shop-new-arrivals', '#All products#', 'Owner', array(), array( 'New arrivals', 'Our page' ) ),
 			'a picture for a list'  => array( 'shop-featured', '#<!-- wp:woocommerce/product-collection.*<!-- /wp:woocommerce/product-collection -->#s', '<!-- wp:image --><figure class="wp-block-image"><img src="oak.jpg" alt="Owner"/></figure><!-- /wp:image -->', array(), array( 'Our page' ) ),
 			'text outside a block'  => array( 'shop-reviews', '#</div>\s*<!-- /wp:group -->\s*$#', '<p>Owner</p>$0', array(), array( 'What people say' ) ),
+			'a picture as a badge'  => array( 'shop-hero', '#In the shop#', '<img src="oak.jpg" alt="Owner"/>', array(), array( 'Our page', 'Price' ) ),
 			'a text after the hero' => array( 'shop-hero', '#</div>\s*<!-- /wp:group -->\s*$#', $own . '$0', array(), array( 'Our page', 'In the shop' ) ),
 		);
 	}
@@ -162,5 +163,126 @@ class Plastc_No_Shop_Test extends WP_UnitTestCase {
 			$this->assertSame( 'New arrivals', trim( wp_strip_all_tags( $this->shown( $saved ) ) ) );
 		}
 		$this->assertSame( '', $this->shown( $list[0] ) );
+	}
+
+	/**
+	 * Put blocks into a list of products or a product.
+	 *
+	 * @param string $name  Name of the block, without woocommerce/.
+	 * @param string $inner Blocks.
+	 * @return string
+	 */
+	private function shop_block( $name, $inner ) {
+		if ( 'product-collection' === $name ) {
+			$inner = "<!-- wp:woocommerce/product-template -->\n$inner\n<!-- /wp:woocommerce/product-template -->";
+		}
+
+		return "<!-- wp:woocommerce/$name --><div class=\"wp-block-woocommerce-$name\">$inner</div><!-- /wp:woocommerce/$name -->";
+	}
+
+	/**
+	 * Data for tests of what somebody typed in a list.
+	 *
+	 * @return array[]
+	 */
+	public function data_typed_blocks() {
+		$typed = array(
+			'a paragraph'            => array( '<!-- wp:paragraph --><p>Owner</p><!-- /wp:paragraph -->', 'Owner</p>' ),
+			'a heading'              => array( '<!-- wp:heading --><h2 class="wp-block-heading">Owner</h2><!-- /wp:heading -->', 'Owner</h2>' ),
+			'a list'                 => array( '<!-- wp:list --><ul class="wp-block-list"><!-- wp:list-item --><li>Owner</li><!-- /wp:list-item --></ul><!-- /wp:list -->', '<li>Owner</li>' ),
+			'a picture'              => array( '<!-- wp:image --><figure class="wp-block-image"><img src="oak.jpg" alt="Oak"/></figure><!-- /wp:image -->', 'oak.jpg' ),
+			'a button'               => array( '<!-- wp:buttons --><div class="wp-block-buttons"><!-- wp:button --><div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="/visit/">Owner</a></div><!-- /wp:button --></div><!-- /wp:buttons -->', 'href="/visit/"' ),
+			'a picture in a text'    => array( '<!-- wp:paragraph --><p><img class="wp-image-7" src="oak.jpg" alt=""/></p><!-- /wp:paragraph -->', 'oak.jpg' ),
+			'a picture in a heading' => array( '<!-- wp:heading --><h2 class="wp-block-heading"><img src="oak.jpg" alt="Oak"/></h2><!-- /wp:heading -->', 'oak.jpg' ),
+			'a picture in a button'  => array( '<!-- wp:buttons --><div class="wp-block-buttons"><!-- wp:button --><div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="/visit/"><img src="oak.jpg" alt="Oak"/></a></div><!-- /wp:button --></div><!-- /wp:buttons -->', 'oak.jpg' ),
+			'a quote'                => array( '<!-- wp:quote --><blockquote class="wp-block-quote"><!-- wp:paragraph --><p>Owner</p><!-- /wp:paragraph --></blockquote><!-- /wp:quote -->', 'Owner</p>' ),
+		);
+		$cases = array();
+		foreach ( array( 'single-product', 'product-collection' ) as $block ) {
+			foreach ( $typed as $name => $case ) {
+				$cases[ "$name in $block" ] = array( $block, ...$case );
+			}
+		}
+
+		return $cases;
+	}
+
+	/**
+	 * What the site owner typed beside a product is theirs, on any page.
+	 *
+	 * @dataProvider data_typed_blocks
+	 *
+	 * @param string $name  Name of the block, without woocommerce/.
+	 * @param string $typed Block of the owner.
+	 * @param string $stays Markup that has to show.
+	 */
+	public function test_what_somebody_typed_in_a_list_stays( $name, $typed, $stays ) {
+		$product = '<!-- wp:post-title {"level":3,"isLink":true} /--><!-- wp:post-excerpt /--><!-- wp:post-featured-image /--><!-- wp:post-terms {"term":"category"} /--><!-- wp:post-date /--><!-- wp:woocommerce/product-price /--><!-- wp:paragraph --><p>Price</p><!-- /wp:paragraph --><!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"core/post-data","args":{"field":"date"}}}}} --><p>A bound text</p><!-- /wp:paragraph -->';
+		$group   = '<!-- wp:group {"className":"box"} --><div class="wp-block-group box">%s</div><!-- /wp:group -->';
+		$column  = '<!-- wp:column --><div class="wp-block-column">%s</div><!-- /wp:column -->';
+		$columns = '<!-- wp:columns --><div class="wp-block-columns">' . sprintf( $column, sprintf( $group, $product ) . '<!-- wp:separator --><hr class="wp-block-separator"/><!-- /wp:separator -->' ) . sprintf( $column, sprintf( $group, $product . $typed ) ) . '</div><!-- /wp:columns -->';
+		$before  = '<!-- wp:paragraph --><p>Before</p><!-- /wp:paragraph -->';
+
+		$html = $this->shown( $before . $this->shop_block( $name, $product . $typed ) );
+		$this->assertStringContainsString( 'Before', $html );
+		$this->assertStringContainsString( $stays, $html );
+		$this->assert_nothing_of_the_page( $html );
+
+		$html = $this->shown( $before . $this->shop_block( $name, $columns ) );
+		$this->assertStringContainsString( $stays, $html );
+		$this->assertSame( 1, substr_count( $html, 'wp-block-column ' ), 'A column is empty.' );
+		$this->assertSame( 1, preg_match_all( '#class="wp-block-group box#', $html ), 'A group is empty.' );
+		$this->assert_nothing_of_the_page( $html );
+
+		$this->assertSame( 'Before', trim( wp_strip_all_tags( $this->shown( $before . $this->shop_block( $name, sprintf( $group, $product ) ) ) ) ) );
+		$this->assertSame( '', $this->shown( $this->shop_block( $name, sprintf( $group, $product ) ) ) );
+
+		$html = $this->shown( $this->shop_block( $name, '<!-- wp:post-title {"level":1} /-->' . $typed ), 'page-no-title' );
+		$this->assertSame( 1, substr_count( $html, '<h1' ) );
+		$this->assertStringContainsString( $stays, $html );
+	}
+
+	/**
+	 * A Cover is a box with a picture of its own, or with the one of the product.
+	 */
+	public function test_a_cover_in_a_product_keeps_only_a_picture_of_its_own() {
+		$cover = '<!-- wp:cover %s --><div class="wp-block-cover">%s<div class="wp-block-cover__inner-container"><!-- wp:post-title /--></div></div><!-- /wp:cover -->';
+		$html  = $this->shown( $this->shop_block( 'single-product', sprintf( $cover, '{"url":"oak.jpg"}', '<img class="wp-block-cover__image-background" src="oak.jpg" alt=""/>' ) ) );
+		$this->assertStringContainsString( 'oak.jpg', $html );
+		$this->assertStringNotContainsString( 'Our page', $html );
+
+		$this->assertSame( '', $this->shown( $this->shop_block( 'single-product', sprintf( $cover, '{"useFeaturedImage":true}', '<span aria-hidden="true" class="wp-block-cover__background"></span>' ) ) ) );
+	}
+
+	/**
+	 * Check that no block printed the page in the place of a product.
+	 *
+	 * @param string $html Markup.
+	 */
+	private function assert_nothing_of_the_page( $html ) {
+		foreach ( array( 'Our page', 'wp-block-post-', 'Price', '<hr', 'bound', gmdate( 'Y' ) ) as $words ) {
+			$this->assertStringNotContainsString( $words, $html );
+		}
+	}
+
+	/**
+	 * A Query Loop shows posts, with or without a shop, also inside a product.
+	 */
+	public function test_a_query_loop_of_posts_stays_as_it_is() {
+		self::factory()->post->create( array( 'post_title' => 'A cold kiln' ) );
+		$loop = '<!-- wp:query {"queryId":1,"query":{"perPage":3,"postType":"post","inherit":false}} --><div class="wp-block-query"><!-- wp:post-template --><!-- wp:post-title {"isLink":true} /--><!-- wp:group --><div class="wp-block-group"><!-- wp:post-date /--><!-- wp:paragraph --><p>Price</p><!-- /wp:paragraph --></div><!-- /wp:group --><!-- /wp:post-template --></div><!-- /wp:query -->';
+
+		$show  = function ( $content ) {
+			return preg_replace( array( '#-\d+(?=[" ])|wp-container-\S+#', '#\s+#' ), array( '', ' ' ), $this->shown( $content ) );
+		};
+		$alone = $show( $loop );
+		$this->assertStringContainsString( 'A cold kiln', $alone );
+		$this->assertStringContainsString( 'wp-block-post-date', $alone );
+		$this->assertStringContainsString( 'Price', $alone );
+
+		remove_filter( 'render_block_data', 'plastc_hide_shop_content' );
+		$this->assertSame( $show( $loop ), $alone );
+		add_filter( 'render_block_data', 'plastc_hide_shop_content' );
+		$this->assertStringContainsString( $alone, $show( $this->shop_block( 'single-product', $loop ) ) );
 	}
 }

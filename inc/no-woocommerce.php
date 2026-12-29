@@ -79,6 +79,8 @@ if ( ! function_exists( 'plastc_shop_words' ) ) :
 	function plastc_shop_words() {
 		$words = array(
 			'All products'                                => __( 'All products', 'plastc' ),
+			'In the shop'                                 => __( 'In the shop', 'plastc' ),
+			'Price'                                       => __( 'Price', 'plastc' ),
 			'Featured products'                           => __( 'Featured products', 'plastc' ),
 			'New arrivals'                                => __( 'New arrivals', 'plastc' ),
 			'Best sellers'                                => __( 'Best sellers', 'plastc' ),
@@ -134,6 +136,47 @@ if ( ! function_exists( 'plastc_has_shop_list' ) ) :
 	}
 endif;
 
+if ( ! function_exists( 'plastc_prints_product' ) ) :
+	/**
+	 * Says whether a block in a list shows something of the product.
+	 *
+	 * Without WooCommerce it shows the same of the page.
+	 *
+	 * @since Plastc 1.0.0
+	 *
+	 * @param array $block The parsed block.
+	 * @return bool
+	 */
+	function plastc_prints_product( $block ) {
+		if ( preg_match( '#^(?:woocommerce/(?!product-template$)|core/(?:post-|comments?(?:-|$)|read-more$|avatar$))#', (string) $block['blockName'] ) ) {
+			return true;
+		}
+
+		$bindings = $block['attrs']['metadata']['bindings'] ?? array();
+		foreach ( is_array( $bindings ) ? $bindings : array() as $binding ) {
+			if ( 'core/pattern-overrides' !== ( $binding['source'] ?? '' ) ) {
+				return true;
+			}
+		}
+
+		return false;
+	}
+endif;
+
+if ( ! function_exists( 'plastc_has_picture' ) ) :
+	/**
+	 * Says whether markup shows something that is not text.
+	 *
+	 * @since Plastc 1.0.0
+	 *
+	 * @param string $html Markup.
+	 * @return bool
+	 */
+	function plastc_has_picture( $html ) {
+		return 1 === preg_match( '#<(?:img|svg|picture|video|audio|iframe|embed|object|canvas|math)\b|background-image:#i', $html );
+	}
+endif;
+
 if ( ! function_exists( 'plastc_is_shop_word' ) ) :
 	/**
 	 * Says whether a block is a text of a shop pattern that nobody changed.
@@ -145,6 +188,9 @@ if ( ! function_exists( 'plastc_is_shop_word' ) ) :
 	 */
 	function plastc_is_shop_word( $block ) {
 		if ( ! in_array( $block['blockName'], array( 'core/heading', 'core/paragraph', 'core/button' ), true ) ) {
+			return false;
+		}
+		if ( plastc_has_picture( $block['innerHTML'] ) ) {
 			return false;
 		}
 		$text = html_entity_decode( wp_strip_all_tags( $block['innerHTML'] ), ENT_QUOTES | ENT_HTML5, 'UTF-8' );
@@ -186,21 +232,48 @@ endif;
 
 if ( ! function_exists( 'plastc_without_shop' ) ) :
 	/**
-	 * Takes the lists of the shop out of a block, and what the theme says about them.
+	 * Takes the shop out of a block, and what the theme says about it.
 	 *
 	 * A text of the theme stays beside one of the site owner, such as the heading
 	 * over their terms. It goes in a section with a list, and a button to the shop
-	 * always goes.
+	 * always goes. Of a list, what the site owner put into it stays.
 	 *
 	 * @since Plastc 1.0.0
 	 *
 	 * @param array $block    The parsed block.
 	 * @param bool  $has_list Whether the section around it has a list.
+	 * @param bool  $in_list  Whether the block is in a list.
 	 * @return array|null The block, or null when nothing of the site owner is in it.
 	 */
-	function plastc_without_shop( $block, $has_list ) {
-		if ( plastc_is_shop_list( $block ) ) {
-			$heading = plastc_main_heading_of_list( $block );
+	function plastc_without_shop( $block, $has_list, $in_list = false ) {
+		$is_list = plastc_is_shop_list( $block );
+		if ( ! $is_list && ( plastc_is_shop_word( $block ) || ( $in_list && plastc_prints_product( $block ) ) ) ) {
+			return null;
+		}
+		if ( $in_list ) {
+			// A Cover would show the picture of the page.
+			unset( $block['attrs']['useFeaturedImage'] );
+		}
+		// These choose their own posts or terms, so what is in them is not about a product.
+		if ( ! $is_list && ( ! $block['innerBlocks'] || in_array( $block['blockName'], array( 'core/query', 'core/terms-query' ), true ) ) ) {
+			$is_box = in_array( $block['blockName'], array( 'core/group', 'core/columns', 'core/column', 'core/buttons', 'woocommerce/product-template' ), true );
+			return $is_box && '' === trim( wp_strip_all_tags( $block['innerHTML'] ) ) && ! plastc_has_picture( $block['innerHTML'] ) ? null : $block;
+		}
+
+		$heading = $is_list ? plastc_main_heading_of_list( $block ) : null;
+		$content = array();
+		$kept    = array();
+		$is_left = '' !== trim( wp_strip_all_tags( $block['innerHTML'] ) ) || plastc_has_picture( $block['innerHTML'] );
+		$inner   = array_map(
+			static function ( $inner_block ) use ( $has_list, $in_list, $is_list ) {
+				return plastc_without_shop( $inner_block, $has_list, $in_list || $is_list );
+			},
+			$block['innerBlocks']
+		);
+		foreach ( array_filter( $inner ) as $inner_block ) {
+			$is_left = $is_left || ! in_array( $inner_block['blockName'], array( 'core/separator', 'core/spacer' ), true );
+		}
+		if ( ! $is_left ) {
 			if ( ! $heading ) {
 				return null;
 			}
@@ -208,38 +281,29 @@ if ( ! function_exists( 'plastc_without_shop' ) ) :
 			$block['innerContent'] = array( null );
 			return $block;
 		}
-		if ( ! in_array( $block['blockName'], array( 'core/group', 'core/columns', 'core/column', 'core/buttons' ), true ) ) {
-			return plastc_is_shop_word( $block ) ? null : $block;
-		}
 
-		$kept     = array_map(
-			static function ( $inner_block ) use ( $has_list ) {
-				return plastc_without_shop( $inner_block, $has_list );
-			},
-			$block['innerBlocks']
-		);
-		$has_html = '' !== trim( preg_replace( '#</?(?:div|section|article|aside|main|header|footer)\b[^>]*>#', '', $block['innerHTML'] ) );
-		if ( ! array_filter( $kept ) && ! $has_html ) {
-			return null;
-		}
-
-		$content = array();
-		$index   = 0;
+		$index = 0;
 		foreach ( $block['innerContent'] as $chunk ) {
 			if ( is_string( $chunk ) ) {
 				$content[] = $chunk;
 				continue;
 			}
-			$inner_block = $block['innerBlocks'][ $index ];
-			if ( ! $kept[ $index ] && ! $has_list && in_array( $inner_block['blockName'], array( 'core/heading', 'core/paragraph' ), true ) ) {
-				$kept[ $index ] = $inner_block;
+			$source      = $block['innerBlocks'][ $index ];
+			$inner_block = $inner[ $index ];
+			if ( ! $inner_block && ! $has_list && in_array( $source['blockName'], array( 'core/heading', 'core/paragraph' ), true ) ) {
+				$inner_block = $source;
 			}
-			if ( $kept[ $index ] ) {
+			if ( $inner_block ) {
+				$kept[]    = $inner_block;
 				$content[] = null;
 			}
 			++$index;
 		}
-		$block['innerBlocks']  = array_values( array_filter( $kept ) );
+		if ( $heading ) {
+			array_unshift( $kept, $heading );
+			array_splice( $content, is_string( $content[0] ) ? 1 : 0, 0, array( null ) );
+		}
+		$block['innerBlocks']  = $kept;
 		$block['innerContent'] = $content;
 
 		return $block;
@@ -251,8 +315,8 @@ if ( ! function_exists( 'plastc_hide_shop_content' ) ) :
 	 * Leaves the shop out of saved pages.
 	 *
 	 * Without WooCommerce, WordPress prints what is inside a list once, with the
-	 * page in the place of the product: its title under "New arrivals". A list
-	 * goes wherever it is, and the words around it in the sections of the theme.
+	 * page in the place of the product: its title under "New arrivals". That goes
+	 * wherever the list is, and the words around it in the sections of the theme.
 	 *
 	 * @since Plastc 1.0.0
 	 *
