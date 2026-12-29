@@ -47,7 +47,7 @@ The scripts in `assets/js/` are written by hand and load only where something ne
 
 ## Install, build and check
 
-Needs Node 22.22 or later (CI has the version in `.nvmrc`), PHP 8.3 or later with Composer, Python 3.10 or later, ShellCheck, WP-CLI, rsync and zip.
+Needs Node 22.23 or later (CI uses the version in `.nvmrc`), PHP 8.3 or later with Composer, Python 3.10 or later, ShellCheck, WP-CLI, rsync and zip.
 
 Keep the checkout in a folder called `plastc`. WordPress and the PHP tests use the name of the folder.
 

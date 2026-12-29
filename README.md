@@ -33,7 +33,7 @@ Needs WordPress 7.2 and PHP 8.3, or later. Upload `plastc.zip` under Appearance 
 
 ## Development
 
-The tools below check the theme, and none of them ship. They need Node 26, PHP 8.3 or later with Composer, Python 3.10 or later, ShellCheck, WP-CLI and rsync.
+The tools below check the theme, and none of them ship. They need Node 22.23 or later, PHP 8.3 or later with Composer, Python 3.10 or later, ShellCheck, WP-CLI and rsync.
 
 ```sh
 npm install
