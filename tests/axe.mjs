@@ -150,13 +150,14 @@ const isAddress = ( name ) => name.startsWith( '/' ) || name.includes( '://' );
  * @param {string}  url     Address.
  * @param {boolean} menu    Whether to open the small-screen menu first.
  * @return {Promise<Object>} The status of the page, what is wrong, each with the
- *                           places it was found, and how many elements each rule
- *                           could not decide.
+ *                           places it was found, how many elements each rule could
+ *                           not decide, and why the check stopped early, if it did.
  */
 async function audit( browser, url, menu ) {
 	const found = new Map();
 	const open = new Map();
 	let status;
+	let failed;
 	const add = ( key, place, nodes = [] ) => {
 		const report = found.get( key ) ?? {
 			places: new Set(),
@@ -169,7 +170,7 @@ async function audit( browser, url, menu ) {
 		found.set( key, report );
 	};
 
-	for ( const width of WIDTHS ) {
+	const visit = async ( width ) => {
 		const tab = await browser.newPage( {
 			viewport: { width, height: width > 600 ? 900 : 844 },
 			reducedMotion: 'reduce',
@@ -244,8 +245,15 @@ async function audit( browser, url, menu ) {
 			}
 		}
 		await tab.close();
+	};
+	try {
+		for ( const width of WIDTHS ) {
+			await visit( width );
+		}
+	} catch ( error ) {
+		failed = error.message.split( '\n' )[ 0 ];
 	}
-	return { status, found, open };
+	return { status, failed, found, open };
 }
 
 /**
@@ -254,14 +262,19 @@ async function audit( browser, url, menu ) {
  * @param {string}  name          Pattern or address.
  * @param {Object}  result        Result of audit().
  * @param {number}  result.status Status of the page.
+ * @param {string}  result.failed Why the check stopped early.
  * @param {Map}     result.found  What is wrong.
  * @param {Map}     result.open   What could not be decided.
  * @param {boolean} closed        Whether it is a pattern that does not open a page.
  * @return {number} Reports that are not expected.
  */
-function print( name, { status, found, open }, closed ) {
+function print( name, { status, failed, found, open }, closed ) {
 	let count = 0;
 	const lines = [];
+	if ( failed ) {
+		count++;
+		lines.push( `  not checked to the end: ${ failed }` );
+	}
 	for ( const [ key, { places, nodes } ] of found ) {
 		const expected = EXPECTED.find(
 			( item ) =>
@@ -294,7 +307,7 @@ function print( name, { status, found, open }, closed ) {
 		const unit = targets.size === 1 ? 'element' : 'elements';
 		lines.push( `  not decided, ${ rule }: ${ targets.size } ${ unit }` );
 	}
-	const title = status === 200 ? name : `${ name } (${ status })`;
+	const title = ! status || status === 200 ? name : `${ name } (${ status })`;
 	console.log( [ `${ title }: ${ count || 'ok' }`, ...lines ].join( '\n' ) );
 	return count;
 }
