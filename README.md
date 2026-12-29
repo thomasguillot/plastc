@@ -15,7 +15,7 @@ Needs WordPress 7.2 and PHP 8.3, or later. Upload `plastc.zip` under Appearance 
 - [Getting started](docs/getting-started/install.md), with a link to try the theme and its shop in WordPress Playground
 - [Patterns](docs/patterns/page-sections.md), [styles](docs/styles/light-and-dark.md) and [the shop](docs/shop/open-your-shop.md)
 - [Common problems](docs/guides/troubleshooting.md)
-- For developers: [how the theme is built](docs/developers/structure.md), [add a style](docs/developers/add-a-style.md) and [make a child theme](docs/developers/child-theme.md)
+- For developers: [how the theme is built](docs/developers/structure.md), [add a style](docs/developers/add-a-style.md), [make a child theme](docs/developers/child-theme.md) and [add a pattern to the theme](docs/developers/new-pattern.md)
 
 ## Demo site
 
@@ -33,39 +33,9 @@ Needs WordPress 7.2 and PHP 8.3, or later. Upload `plastc.zip` under Appearance 
 
 ## Development
 
-The tools below check the theme, and none of them ship. They need Node 22.23 or later, PHP 8.3 or later with Composer, Python 3.10 or later, ShellCheck, WP-CLI and rsync.
+[AGENTS.md](AGENTS.md) has the rules for a change and how to open a pull request.
 
-```sh
-npm install
-composer install
-pip install -r requirements-dev.txt   # Ruff
-npx playwright install chromium
-
-npm run build                         # write the generated files again
-npm run lint                          # CSS, JavaScript, PHP, Python and shell scripts
-npm run test:js                       # the scripts for releases and for these checks
-npm run test:generated                # generated files match the scripts in bin/, and none is left over
-npm run test:schemas                  # theme.json, styles and blueprints are valid
-npm run test:contrast                 # text and focus colors, in Light and Dark
-npm run release:archive               # release/plastc.zip, from files in git, with a list of them
-```
-
-The other tests need WordPress and an empty database. `bin/install-wordpress.sh` puts WordPress, WooCommerce, Theme Check and the WordPress test library in `/tmp/plastc-tests`; set `PLASTC_TESTS_DIR` to use another folder, for the script and for the tests. The site is on port 8889; set `PLASTC_TESTS_PORT` to use another, for both. Run it again after changing a version at its top. The site there runs the theme from `release/`, so build the archive again after a change.
-
-```sh
-docker run --rm -d --name plastc-db --tmpfs /var/lib/mysql -p 3306:3306 -e MARIADB_ROOT_PASSWORD=root -e MARIADB_DATABASE=wordpress_tests mariadb:11.8
-npm run release:archive && bin/install-wordpress.sh
-
-npm run test:php                      # PHPUnit, without and with WooCommerce
-npm run test:theme-check              # the checks of the WordPress.org theme directory
-npm run test:blocks                   # every pattern and template opens in the editor without an invalid block
-npm run test:buttons                  # buttons look like plastc.css, and a color chosen for them shows
-npm run test:search                   # the search panel; add chromium, firefox or webkit to pick browsers
-npm run test:back-to-top              # the link in the footer scrolls to the top; add browsers in the same way
-npm run test:layout                   # long names, words and prices fit on the screen, from 320 to 1280 pixels, and a logo saves the width it is dragged to in the editor
-```
-
-`DB_HOST`, `DB_NAME`, `DB_USER` and `DB_PASSWORD` point the script at another database. The tests empty their tables, so never use one that matters. `npm test` runs all of them.
+The theme has no build step of its own. The tools in this repository only check it, and none of them ship. [Install, build and check](AGENTS.md#install-build-and-check) says what they need, how to set them up and what every command does.
 
 CI runs the same commands on every pull request and on `main`. The versions of WordPress, WooCommerce and Theme Check are at the top of `bin/install-wordpress.sh`.
 
@@ -86,7 +56,7 @@ git merge origin/main
 git push
 ```
 
-1. [semantic-release](https://semantic-release.gitbook.io/) picks the version from the commit messages since the last tag: `fix:` is a patch, `feat:` a minor, and `feat!:` or a `BREAKING CHANGE:` footer a major. Commits scoped `demo` or `site` do not ship with the theme, so they release nothing and stay out of the changelog in `readme.txt`. Commits follow [Conventional Commits](https://www.conventionalcommits.org/).
+1. [semantic-release](https://semantic-release.gitbook.io/) picks the version from the commit messages since the last tag: `fix:` is a patch, `feat:` a minor, and `feat!:` a major. Commits scoped `demo` or `site` do not ship with the theme, so they release nothing and stay out of the changelog in `readme.txt`. Commits follow [Conventional Commits](https://www.conventionalcommits.org/).
 2. It writes the version into `style.css`, `readme.txt` and `package.json`, updates `CHANGELOG.md` and the changelog in `readme.txt`, tags the commit and attaches the theme zip to a GitHub release.
 3. The release is merged back into `main`. Once it is switched on, the deploy to WordPress.org runs as well.
 

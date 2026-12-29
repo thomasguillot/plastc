@@ -1,6 +1,6 @@
 # Instructions for contributors and their tools
 
-Read this before you change Plastc, also when a coding agent does the work. [Contribute](docs/CONTRIBUTING.md) is the short version for people. The [README](README.md) has the tools and the releases in depth, and [How the theme is built](docs/developers/structure.md) the code.
+Read this before you change Plastc, also when a coding agent does the work. [Contribute](docs/CONTRIBUTING.md) is the short version for people. The [README](README.md) has the releases and the exceptions to the coding standards, and [How the theme is built](docs/developers/structure.md) the code.
 
 ## What it is
 
@@ -53,7 +53,7 @@ Keep the checkout in a folder called `plastc`. WordPress and the PHP tests use t
 
 ```sh
 npm ci && composer install
-python3 -m venv ~/.venvs/plastc && . ~/.venvs/plastc/bin/activate   # a place for Ruff
+python3 -m venv .venv && . .venv/bin/activate   # a place for Ruff, which Git ignores
 pip install -r requirements-dev.txt
 npx playwright install chromium
 ```
@@ -95,6 +95,8 @@ npm run release:archive && bin/install-wordpress.sh
 - The site runs the theme from `release/`. After a change, run `npm run release:archive` again before a test that uses the site.
 - When `test:axe` was killed, such as with `kill -9`, stop the PHP server that it left on the port and run it once more. It puts the site back in order for the other tests.
 
+With PHP 8.6, WP-CLI 2.12 prints `Deprecated` notices about files in `wp-cli.phar`. They are its own, so look for the results between them.
+
 When you are done: `docker rm -f -v plastc-db`. The database is kept in memory, so it leaves nothing behind.
 
 A site to look at, with the demo content and your checkout. It needs Node only:
@@ -103,7 +105,7 @@ A site to look at, with the demo content and your checkout. It needs Node only:
 npx @wp-playground/cli@latest server --port=9483 --blueprint=demo/blueprint-local.json --mount=.:/wordpress/wp-content/themes/plastc
 ```
 
-The start says "WordPress latest", but the blueprint picks 7.2. For the shop, use `--blueprint=demo/blueprint-shop-local.json`. Changes to files show after a reload. For patterns, start it again. Look at the change at 320, 390, 782 and 1280 pixels, in light and in dark.
+The start says "WordPress latest", but the blueprint picks 7.2. For the shop, use `--blueprint=demo/blueprint-shop-local.json`. The dashboard is at `/wp-admin/`. When it asks, sign in as `admin` with the password `password`. Changes to files show after a reload. For patterns, start it again. Look at the change at 320, 390, 782 and 1280 pixels, in light and in dark.
 
 ## Rules for a change
 
@@ -142,13 +144,14 @@ In one pull request:
 | Something that `llms.txt` says: the lowest versions of WordPress and PHP, the version of WordPress it is tested up to, or the title or first sentence of a page in `docs/` | Say in the pull request that `llms.txt` changes. Its other facts change in a pull request on [the website](https://github.com/thomasguillot/plastc-site): the tagline is in `family.json`, and the license, the sentence about WooCommerce, and the groups and order of the pages are in `site.config.mjs` |
 | A pattern | [Page sections](docs/patterns/page-sections.md) or [Shop sections](docs/patterns/shop-sections.md), and the lists in `readme.txt` when they name what you changed. For a new one, follow [Add a pattern to the theme](docs/developers/new-pattern.md) |
 | A button or a block style | [Buttons](docs/styles/buttons.md) or [Block styles](docs/styles/block-styles.md), and `patterns/parts.php`, which shows them all |
-| A template, a pattern, a color or anything with the keyboard | `accessibility.txt`, when you have tested the change: axe-core at 1280 and 390 pixels, the keyboard, and 320 pixels, in the default style and one other. Say what you tested, with which tool, and what fails. Without a test leave the file alone, and say so in the pull request |
+| A template, a pattern, a color or anything with the keyboard | `accessibility.txt`, when you have tested the change: `npm run test:axe`, and the keyboard by hand. A template needs the address of a page that uses it, such as `npm run test:axe -- /sample-page/`. Say what you tested, with which tool, and what fails. Without a test leave the file alone, and say so in the pull request |
 | What the theme is or offers | The description in `style.css`, and `readme.txt` above its changelog |
 | The steps in a blueprint | The same steps in the others: `blueprint*.json` and `demo/` |
 | The markup of a pattern | Its copies in `demo/`. Search there for a class or a word of the pattern. Change their markup, and keep their own text |
 | A typeface, picture or library | Its credit and license in `readme.txt` |
 | The look of the front page | `screenshot.png`, see [below](#the-screenshot-of-the-theme) |
-| A tool or a command | `README.md`, and this file |
+| A page in `docs/` that is new | The list in [its README](docs/README.md). The page also needs an entry in `site.config.mjs` on [the website](https://github.com/thomasguillot/plastc-site), so say so in the pull request |
+| A tool or a command | This file |
 
 - Every fact has one home. Link to it instead of writing it again.
 - Docs say how things are now, not what changed.
@@ -221,7 +224,7 @@ The docs name a picture in a comment that GitHub hides, on a line of its own, be
 
 ### Take a picture
 
-The scripts are in [the repository of the website](https://github.com/thomasguillot/plastc-site). They start a throwaway WordPress with your change, take the picture and stop it. Needs Node 22.23 or later, and no account.
+The scripts are in [the repository of the website](https://github.com/thomasguillot/plastc-site). They start a throwaway WordPress with your change, take the picture and stop it. They need no account.
 
 Commit your change first, because the scripts read a commit and not your files. Then, in the folder of this repository:
 
@@ -293,15 +296,17 @@ No picture of Plastc is taken by hand. WordPress.org shows no other picture of a
 | --- | --- |
 | `fix:`, `perf:` | A patch |
 | `feat:` | A minor version |
-| `feat!:`, or `BREAKING CHANGE:` in the footer | A major version |
+| `feat!:` | A major version |
 | `docs:`, `test:`, `refactor:`, `style:`, `build:`, `ci:`, `chore:` | Nothing |
 | Any type with the scope `demo` or `site` | Nothing |
 
+- A commit has a subject line only, without a body or trailers.
 - The subject has at most 72 characters, starts with a small letter and has no period at the end.
 - The subject of a `fix` or `feat` is a line in the public changelog. Write it for the people who use the theme: what they notice, not what you did.
 - One change in one commit, with its tests and docs.
-- Open the pull request against `main`. Say what changes for people, and list what you did not test. The branch can have any name.
-- When people can see the change, attach a picture from before and one from after to the pull request. The one from before is in `images/` on the website, or comes from the same script with `main` as the branch.
+- Before you open the pull request, run `npm run lint` and `npm test`. CI runs both, and `npm test` runs no linter.
+- Open the pull request against `main` and fill in [its template](.github/PULL_REQUEST_TEMPLATE.md), also when you open it from the command line. The branch can have any name.
+- When people can see the change, attach a picture from before and one from after to the pull request. For something new, attach only the one from after. The one from before is in `images/` on the website, or comes from the same script with `main` as the branch.
 
 [Releasing](README.md#releasing) is for the maintainers.
 
