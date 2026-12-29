@@ -129,7 +129,8 @@ The start says "WordPress latest", but the blueprint picks 7.2. For the shop, us
 - **The library.** A value that comes from the library changes there first.
 - **Buttons.** The buttons follow the library. Never change them here on their own.
 - **Search.** In the header, the search is an icon after the account and the cart. It opens a panel with results.
-- **The shop.** `inc/woocommerce.php` runs only with WooCommerce. Try every change with it and without it.
+- **The shop.** It is made for modern versions of WooCommerce, 11.4 or later. `inc/woocommerce.php` runs only with WooCommerce, and `inc/no-woocommerce.php` only without it. Try every change in both.
+- **Claims.** A site can publish a pattern as it is. Brackets are only for words that would bind the site: shipping, returns, refunds, repairs, how to cancel, and ways to reach somebody, such as an address or opening hours. Keep them short, such as `You have [number] days to change your mind`, and never put them in a headline or a button. Headlines, names, quotes, figures and prices are good sample text, and the description of the pattern says to replace them. What a shop pattern says about a sale or about sales shows only while it is true. A pattern has to look finished in the inserter.
 
 These names are saved in the posts and settings of sites. Add new ones, and never rename or remove an old one:
 
@@ -137,6 +138,7 @@ These names are saved in the posts and settings of sites. Add new ones, and neve
 - the slugs of colors, sizes, typefaces and shadows
 - the names of block styles, which are classes in posts: `is-style-panel`, or `is-style-icon` for the search
 - the names in `settings.custom.motion`, which child themes use
+- classes that PHP reads, such as `plastc-shop-section`
 
 ## What changes together
 

@@ -58,7 +58,7 @@ The colors in the color picker are named after what they are for:
 
 == WooCommerce ==
 
-Plastc works with and without WooCommerce. With it active the theme adds:
+Plastc works with and without WooCommerce. The shop needs WooCommerce 11.4 or later. With it active the theme adds:
 
 * Templates: product catalog (also used for categories, tags, brands and attributes), product search results, single product, cart, checkout, order confirmation and coming soon, plus the Mini-Cart and Checkout Header parts.
 * A cart button with a count and an account button in the header, and both in the small-screen menu.
@@ -67,11 +67,11 @@ Plastc works with and without WooCommerce. With it active the theme adds:
 * A product page as one panel: the name, the picture and its thumbnails, then a bar with the price, the options and the button. The description, the specifications, the reviews and the related products follow.
 * An order summary that looks like a printed receipt, in the cart, the checkout and the order confirmation.
 * Styles for the WooCommerce blocks and for My account: prices as LCD readouts, stock and order status as colored dots, quantities with a minus and a plus button, notices, forms and tables.
-* Nine patterns: product hero, featured products, new arrivals, best sellers, categories, sale band, reviews, shipping and returns, and a store home page.
+* Nine patterns: product hero, featured products, new arrivals, best sellers, categories, sale band, reviews, shipping and returns, and a store home page. The sale band shows only while something is on sale, and the best sellers once something is sold. Text in brackets is a placeholder: put your own terms there before you publish.
 
 A menu made from the list of pages leaves out the cart, checkout and account pages, and the terms and refund policy pages. Other lists of pages leave out the first three. To show one of them in a menu, add a link to it by hand.
 
-Without WooCommerce none of these load. A header you saved in the Site Editor before installing WooCommerce does not get the two buttons by itself: reset the header, or add the Mini-Cart and Customer account blocks.
+Without WooCommerce none of these load, and shop sections on saved pages do not show, apart from words you typed yourself. A header you saved in the Site Editor before installing WooCommerce does not get the two buttons by itself: reset the header, or add the Mini-Cart and Customer account blocks.
 
 Tested with WooCommerce 11.4.1. The other scripts on shop pages are WooCommerce's own.
 

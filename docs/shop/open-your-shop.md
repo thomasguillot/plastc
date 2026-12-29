@@ -38,6 +38,6 @@ Do one of these:
 
 <!-- site: Shot name="open-your-shop-1" alt="A store home page with a product hero, a sale band and new arrivals" -->
 
-If you switch WooCommerce off, the shop patterns, templates and buttons go with it.
+If you switch WooCommerce off, the shop patterns, templates and buttons go with it. The shop sections on your pages do not show then, apart from words that you typed yourself. Switch it on again, and they are back.
 
-Plastc is built and tested with WooCommerce 11.4.1.
+Plastc needs WooCommerce 11.4 or later. It is tested with 11.4.1.

@@ -29,7 +29,7 @@ Everything else is written by hand: `style.css`, `functions.php`, `inc/`, `asset
 - **The blocks on a page:** the pattern behind its template. A template is one line that points to a `hidden-*` pattern.
 - **Something `theme.json` cannot express:** `style.css`. The gradients, hover and press of buttons are there.
 - **Block styles:** `plastc_register_block_styles()` in `functions.php`, with their CSS in `style.css`, and in `assets/css/search.css` for the Search block. The button styles are `theme.json` partials.
-- **The shop:** `inc/woocommerce.php`, loaded only with WooCommerce. Without it, `functions.php` drops the shop patterns and hides the shop templates, so a page named Cart stays an ordinary page.
+- **The shop:** `inc/woocommerce.php`, loaded only with WooCommerce. Without it, `inc/no-woocommerce.php` drops the shop patterns, hides the shop templates, so a page named Cart stays an ordinary page, and leaves the shop out of saved pages.
 
 ## Where the look comes from
 
@@ -138,6 +138,9 @@ WordPress counts a drag from those 120 pixels, not from the size on the screen. 
 - In `patterns/hidden-shop-product.php` the gallery thumbnails come before the large picture, and the stylesheet places them after it. Keep that order: WooCommerce 11.4 moves the focus from the thumbnails to the picture on Tab, and in the other order the keyboard cannot leave the gallery.
 - WooCommerce scrolls the gallery by the width of the whole picture area, so show one picture at a time there.
 - The accordion after the specifications is empty on purpose. WooCommerce adds the tabs of other plugins to it, and the stylesheet hides it when there are none.
+- PHP reads classes of the shop patterns. `inc/woocommerce.php` leaves out `plastc-shop-sale` while nothing is on sale, and `plastc-shop-best-sellers` until something is sold. A section in which the site owner put another block always shows.
+- Without WooCommerce, WordPress prints what is inside a list of products once, with the title of the page as the name. So `inc/no-woocommerce.php` leaves out every such list. In a `plastc-shop-section` it also leaves out the texts of the theme, and keeps what the site owner typed. It knows the texts from `plastc_shop_words()`, because the patterns call WooCommerce. When you change a text in a shop pattern, add the new one there and keep the old one: pages have it saved.
+- WooCommerce opens the filters on small screens and swaps the label of the cart button with times of its own. The stylesheets replace them with those of the theme. The label waits for the end of its animation and misses it when that takes no time. So with less motion it keeps the time of WooCommerce, and changes in one step.
 - Related products leave out the upsells, which have their own list. See `plastc_related_products_without_upsells()`.
 
 ## Add a pattern
