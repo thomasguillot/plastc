@@ -70,9 +70,11 @@ const EXPECTED = [
 	},
 ];
 
-// Removes what an earlier run left behind.
+// Removes what an earlier run left behind. The mark is in the slug or the title,
+// which are saved with the post itself, so half a post is found too.
 const CLEAN = `
-foreach ( get_posts( array( 'post_type' => array( 'page', 'wp_template_part', 'wp_navigation', 'product' ), 'post_status' => 'any', 'meta_key' => '_plastc_axe', 'numberposts' => -1, 'fields' => 'ids' ) ) as $id ) {
+global $wpdb;
+foreach ( $wpdb->get_col( "SELECT ID FROM $wpdb->posts WHERE post_name LIKE 'axe-test-%' OR post_title LIKE 'axe-test-%'" ) as $id ) {
 	wp_delete_post( $id, true );
 }
 if ( taxonomy_exists( 'product_cat' ) ) {
@@ -81,6 +83,7 @@ if ( taxonomy_exists( 'product_cat' ) ) {
 		wp_delete_term( $category->term_id, 'product_cat' );
 	}
 }
+$wpdb->delete( $wpdb->terms, array( 'slug' => 'axe-test' ) );
 $links = get_option( 'plastc_axe_permalinks' );
 if ( false !== $links ) {
 	update_option( 'permalink_structure', $links );
@@ -95,9 +98,8 @@ if ( false !== $soon ) {
 
 // A menu, and products for the shop patterns: without them their sections show nothing.
 const SETUP = `${ CLEAN }
-$mark = array( '_plastc_axe' => 1 );
 $link = '<!-- wp:navigation-link {"label":"%s","url":"#","kind":"custom"} /-->';
-wp_insert_post( wp_slash( array( 'post_type' => 'wp_navigation', 'post_status' => 'publish', 'post_title' => 'Menu', 'post_content' => sprintf( $link, 'Work' ) . sprintf( $link, 'Contact' ), 'meta_input' => $mark ) ) );
+wp_insert_post( wp_slash( array( 'post_type' => 'wp_navigation', 'post_status' => 'publish', 'post_name' => 'axe-test-menu', 'post_title' => 'Menu', 'post_content' => sprintf( $link, 'Work' ) . sprintf( $link, 'Contact' ) ) ) );
 // With plain permalinks, an address such as /sample-page/ opens the front page.
 update_option( 'plastc_axe_permalinks', get_option( 'permalink_structure' ) );
 update_option( 'permalink_structure', '/%postname%/' );
@@ -107,8 +109,7 @@ update_option( 'woocommerce_coming_soon', 'no' );
 $category = wp_insert_term( 'Tableware', 'product_cat', array( 'slug' => 'axe-test' ) );
 foreach ( array( 'Mug', 'Low bowl', 'Bud vase', 'Oil jug' ) as $i => $name ) {
 	$product = new WC_Product_Simple();
-	$product->set_props( array( 'name' => $name, 'regular_price' => 32, 'sale_price' => 0 === $i ? 24 : '', 'featured' => 0 === $i, 'category_ids' => is_wp_error( $category ) ? array() : array( $category['term_id'] ) ) );
-	$product->add_meta_data( '_plastc_axe', 1 );
+	$product->set_props( array( 'name' => $name, 'slug' => "axe-test-$i", 'regular_price' => 32, 'sale_price' => 0 === $i ? 24 : '', 'featured' => 0 === $i, 'category_ids' => is_wp_error( $category ) ? array() : array( $category['term_id'] ) ) );
 	$id = $product->save();
 	if ( 0 === $i ) {
 		wp_insert_comment( array( 'comment_post_ID' => $id, 'comment_author' => 'A customer', 'comment_content' => 'Keeps tea warm.', 'comment_type' => 'review', 'comment_approved' => 1, 'comment_meta' => array( 'rating' => 5 ) ) );
@@ -130,12 +131,12 @@ const lastLine = ( output ) => output.trim().split( '\n' ).pop();
 
 const page = ( name ) => `
 $content = WP_Block_Patterns_Registry::get_instance()->get_registered( '${ SLUG }/${ name }' )['content'];
-$id = wp_insert_post( wp_slash( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => '${ name }', 'post_content' => $content, 'meta_input' => array( '_plastc_axe' => 1, '_wp_page_template' => 'page-no-title' ) ) ) );
+$id = wp_insert_post( wp_slash( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_name' => 'axe-test-${ name }', 'post_title' => '${ name }', 'post_content' => $content, 'meta_input' => array( '_wp_page_template' => 'page-no-title' ) ) ) );
 echo wp_json_encode( array( $id, get_permalink( $id ) ) );`;
 
 const part = ( name, area ) => `
 $content = WP_Block_Patterns_Registry::get_instance()->get_registered( '${ SLUG }/${ name }' )['content'];
-$id = wp_insert_post( wp_slash( array( 'post_type' => 'wp_template_part', 'post_status' => 'publish', 'post_name' => '${ area }', 'post_title' => '${ area }', 'post_content' => $content, 'meta_input' => array( '_plastc_axe' => 1 ) ) ) );
+$id = wp_insert_post( wp_slash( array( 'post_type' => 'wp_template_part', 'post_status' => 'publish', 'post_name' => '${ area }', 'post_title' => 'axe-test-${ area }', 'post_content' => $content ) ) );
 wp_set_object_terms( $id, '${ SLUG }', 'wp_theme' );
 wp_set_object_terms( $id, '${ area }', 'wp_template_part_area' );
 echo wp_json_encode( array( $id, home_url( '/' ) ) );`;
