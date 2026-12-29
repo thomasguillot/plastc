@@ -137,7 +137,7 @@ In one pull request:
 | When you change | Also change |
 | --- | --- |
 | What people see or do | Its page in `docs/`, and the pictures it makes untrue |
-| Something that `llms.txt` says: the lowest versions of WordPress and PHP, the version of WordPress it is tested up to, or the title or first sentence of a page in `docs/` | Say in the pull request that `llms.txt` changes. The website makes the file when it is built after the release, from `style.css` and the pages, so never edit it. Its other facts are in [the repository of the website](https://github.com/thomasguillot/plastc-site), and change there in a pull request of their own: the tagline in `family.json`, and what else is needed, the license and the group and order of the pages in `site.config.mjs` |
+| Something that `llms.txt` says: the lowest versions of WordPress and PHP, the version of WordPress it is tested up to, or the title or first sentence of a page in `docs/` | Say in the pull request that `llms.txt` changes. Its other facts change in a pull request on [the website](https://github.com/thomasguillot/plastc-site): the tagline is in `family.json`, and the license, the sentence about WooCommerce, and the groups and order of the pages are in `site.config.mjs` |
 | A pattern | [Page sections](docs/patterns/page-sections.md) or [Shop sections](docs/patterns/shop-sections.md), and the lists in `readme.txt` when they name what you changed |
 | A button or a block style | [Buttons](docs/styles/buttons.md) or [Block styles](docs/styles/block-styles.md), and `patterns/parts.php`, which shows them all |
 | A template, a pattern, a color or anything with the keyboard | `accessibility.txt`, when you have tested the change: axe-core at 1280 and 390 pixels, the keyboard, and 320 pixels, in the default style and one other. Say what you tested, with which tool, and what fails. Without a test leave the file alone, and say so in the pull request |
@@ -152,7 +152,7 @@ In one pull request:
 - Docs say how things are now, not what changed.
 - Docs are in US English, in short and plain sentences, with labels exactly as they are on the screen. No em dashes and no praise.
 - The website is https://plastc-wp.space.fast. It shows `docs/` of the latest release, with pictures of its own. It has [a repository of its own](https://github.com/thomasguillot/plastc-site), with the scripts that take its pictures. It follows after a release, so the docs of your change go live with your change.
-- The website also writes every page as Markdown, and [llms.txt](https://plastc-wp.space.fast/llms.txt) to find them, for programs that read the docs. Its build makes them from the pages and the settings of the website, so there is nothing to write by hand.
+- The website also writes every page as Markdown, and [llms.txt](https://plastc-wp.space.fast/llms.txt) to find them, for programs that read the docs. Its build makes them after a release, from the pages, `style.css` and the settings of the website, so never edit them.
 - The website refuses a page in `docs/` that hides something: tag characters, marks that turn the direction of text, or a link without words. They can carry text that nobody sees in a review. Take them out. To check a page, run `npm run docs` in [the folder of the website](#take-a-picture), after `npm run sources`. It names the page and the line.
 
 ## Pictures
