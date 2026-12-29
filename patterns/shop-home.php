@@ -4,22 +4,22 @@
  * Slug: plastc/shop-home
  * Categories: plastc
  * Keywords: home, store, page, shop
- * Description: A whole home page for a store: the hero, a sale band, new arrivals, the categories, and shipping and returns.
+ * Description: A whole home page for a store: the hero, a band while something is on sale, new arrivals, the categories, and shipping and returns. The text in brackets is a placeholder: put your own terms there before you publish.
  *
  * @package Plastc
  * @since Plastc 1.0.0
  */
 
 ?>
-<!-- wp:group {"align":"wide","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"}}},"layout":{"type":"default"}} -->
-<div class="wp-block-group alignwide" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)"><!-- wp:woocommerce/product-collection {"queryId":21,"query":{"perPage":1,"pages":1,"offset":0,"postType":"product","order":"desc","orderBy":"popularity","search":"","exclude":[],"inherit":false,"taxQuery":{},"isProductCollectionBlock":true,"featured":false,"woocommerceOnSale":false,"woocommerceStockStatus":["instock","onbackorder"],"woocommerceAttributes":[],"woocommerceHandPickedProducts":[],"filterable":false},"tagName":"div","displayLayout":{"type":"flex","columns":1,"shrinkColumns":true},"dimensions":{"widthType":"fill"},"collection":"woocommerce/product-collection/best-sellers","hideControls":["inherit"],"queryContextIncludes":["collection"],"className":"plastc-shop-hero"} -->
+<!-- wp:group {"align":"wide","className":"plastc-shop-section","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"}}},"layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide plastc-shop-section" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)"><!-- wp:woocommerce/product-collection {"queryId":21,"query":{"perPage":1,"pages":1,"offset":0,"postType":"product","order":"desc","orderBy":"popularity","search":"","exclude":[],"inherit":false,"taxQuery":{},"isProductCollectionBlock":true,"featured":false,"woocommerceOnSale":false,"woocommerceStockStatus":["instock","onbackorder"],"woocommerceAttributes":[],"woocommerceHandPickedProducts":[],"filterable":false},"tagName":"div","displayLayout":{"type":"flex","columns":1,"shrinkColumns":true},"dimensions":{"widthType":"fill"},"collection":"woocommerce/product-collection/best-sellers","hideControls":["inherit"],"queryContextIncludes":["collection"],"className":"plastc-shop-hero"} -->
 <div class="wp-block-woocommerce-product-collection plastc-shop-hero"><!-- wp:woocommerce/product-template -->
 <!-- wp:group {"className":"is-style-panel plastc-device","layout":{"type":"default"}} -->
 <div class="wp-block-group is-style-panel plastc-device"><!-- wp:group {"className":"plastc-device-face","layout":{"type":"default"}} -->
 <div class="wp-block-group plastc-device-face"><!-- wp:group {"className":"plastc-device-name","layout":{"type":"default"}} -->
 <div class="wp-block-group plastc-device-name"><!-- wp:group {"layout":{"type":"default"}} -->
 <div class="wp-block-group"><!-- wp:paragraph {"className":"is-style-badge-signal"} -->
-<p class="is-style-badge-signal"><?php esc_html_e( 'Best seller', 'plastc' ); ?></p>
+<p class="is-style-badge-signal"><?php esc_html_e( 'In the shop', 'plastc' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:post-title {"level":1,"isLink":true,"className":"is-style-display","__woocommerceNamespace":"woocommerce/product-title"} /--></div>
@@ -49,15 +49,15 @@
 <!-- /wp:woocommerce/product-collection --></div>
 <!-- /wp:group -->
 
-<!-- wp:group {"align":"wide","className":"plastc-seam-block","style":{"spacing":{"padding":{"top":"var:preset|spacing|40","bottom":"var:preset|spacing|40"}}},"layout":{"type":"default"}} -->
-<div class="wp-block-group alignwide plastc-seam-block" style="padding-top:var(--wp--preset--spacing--40);padding-bottom:var(--wp--preset--spacing--40)"><!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|40"}},"layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between"}} -->
+<!-- wp:group {"align":"wide","className":"plastc-shop-section plastc-shop-sale plastc-seam-block","style":{"spacing":{"padding":{"top":"var:preset|spacing|40","bottom":"var:preset|spacing|40"}}},"layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide plastc-shop-section plastc-shop-sale plastc-seam-block" style="padding-top:var(--wp--preset--spacing--40);padding-bottom:var(--wp--preset--spacing--40)"><!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|40"}},"layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between"}} -->
 <div class="wp-block-group"><!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|40"}},"layout":{"type":"flex","flexWrap":"wrap"}} -->
 <div class="wp-block-group"><!-- wp:paragraph {"className":"is-style-badge-signal"} -->
 <p class="is-style-badge-signal"><?php esc_html_e( 'Sale', 'plastc' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p><strong><?php esc_html_e( 'A few things cost less this week.', 'plastc' ); ?></strong> <?php esc_html_e( 'The offer ends when they are sold out.', 'plastc' ); ?></p>
+<p><strong><?php esc_html_e( 'Some prices are down.', 'plastc' ); ?></strong> <?php esc_html_e( 'The price you see is already the lower one.', 'plastc' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
@@ -69,8 +69,8 @@
 <!-- /wp:group --></div>
 <!-- /wp:group -->
 
-<!-- wp:group {"align":"wide","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"},"blockGap":"var:preset|spacing|50"}},"layout":{"type":"default"}} -->
-<div class="wp-block-group alignwide" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)"><!-- wp:group {"layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between"}} -->
+<!-- wp:group {"align":"wide","className":"plastc-shop-section","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"},"blockGap":"var:preset|spacing|50"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide plastc-shop-section" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)"><!-- wp:group {"layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between"}} -->
 <div class="wp-block-group"><!-- wp:heading {"fontSize":"subhead"} -->
 <h2 class="wp-block-heading has-subhead-font-size"><?php esc_html_e( 'New arrivals', 'plastc' ); ?></h2>
 <!-- /wp:heading -->
@@ -107,23 +107,23 @@
 <!-- /wp:woocommerce/product-collection --></div>
 <!-- /wp:group -->
 
-<!-- wp:group {"align":"wide","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"},"blockGap":"var:preset|spacing|50"}},"layout":{"type":"default"}} -->
-<div class="wp-block-group alignwide" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)"><!-- wp:heading {"fontSize":"subhead"} -->
+<!-- wp:group {"align":"wide","className":"plastc-shop-section","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"},"blockGap":"var:preset|spacing|50"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide plastc-shop-section" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)"><!-- wp:heading {"fontSize":"subhead"} -->
 <h2 class="wp-block-heading has-subhead-font-size"><?php esc_html_e( 'Browse by category', 'plastc' ); ?></h2>
 <!-- /wp:heading -->
 
 <!-- wp:woocommerce/product-categories {"hasImage":true,"isHierarchical":false,"className":"plastc-shop-categories"} /--></div>
 <!-- /wp:group -->
 
-<!-- wp:group {"align":"wide","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"}}},"layout":{"type":"default"}} -->
-<div class="wp-block-group alignwide" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)"><!-- wp:columns {"className":"is-style-seams"} -->
+<!-- wp:group {"align":"wide","className":"plastc-shop-section","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"}}},"layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide plastc-shop-section" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)"><!-- wp:columns {"className":"is-style-seams"} -->
 <div class="wp-block-columns is-style-seams"><!-- wp:column -->
 <div class="wp-block-column"><!-- wp:heading {"level":3} -->
 <h3 class="wp-block-heading"><?php esc_html_e( 'Shipping', 'plastc' ); ?></h3>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"textColor":"ink-2"} -->
-<p class="has-ink-2-color has-text-color"><?php esc_html_e( 'Orders ship within two business days, in a box you can reuse. You see the cost in the cart before you pay.', 'plastc' ); ?></p>
+<p class="has-ink-2-color has-text-color"><?php esc_html_e( 'Orders ship within [number] days. You see the cost in the cart before you pay.', 'plastc' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 
@@ -133,7 +133,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"textColor":"ink-2"} -->
-<p class="has-ink-2-color has-text-color"><?php esc_html_e( 'You have 30 days to change your mind. Send it back as it was and we refund the price you paid.', 'plastc' ); ?></p>
+<p class="has-ink-2-color has-text-color"><?php esc_html_e( 'You have [number] days to change your mind. Send it back as it was and we refund [amount].', 'plastc' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 
@@ -143,7 +143,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"textColor":"ink-2"} -->
-<p class="has-ink-2-color has-text-color"><?php esc_html_e( 'Every part can be replaced. Tell us what broke and we send the part, or fix it here.', 'plastc' ); ?></p>
+<p class="has-ink-2-color has-text-color"><?php esc_html_e( 'Tell us what broke and we [repair it or send the part].', 'plastc' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column --></div>
 <!-- /wp:columns --></div>

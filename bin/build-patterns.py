@@ -230,18 +230,23 @@ def shop_link(text, class_name=""):
     return button(text, class_name, href="<?php echo esc_url( wc_get_page_permalink( 'shop' ) ); ?>")
 
 
-def shelf(title, query_id, name, **query):
-    return section([
+def shop_section(blocks, class_name="", **options):
+    """A section that inc/no-woocommerce.php leaves out of a saved page without WooCommerce."""
+    return section(blocks, class_names("plastc-shop-section", class_name), **options)
+
+
+def shelf(title, query_id, name, class_name="", **query):
+    return shop_section([
         group([heading(2, title, size="subhead"), buttons([shop_link("All products", "is-style-quiet")])], layout=BETWEEN),
         products(query_id, ROW, name, "plastc-rack", 2, **query),
-    ], gap="var:preset|spacing|50")
+    ], class_name, gap="var:preset|spacing|50")
 
 
 HERO = group([
     group([
         group([
             group([
-                paragraph("Best seller", "is-style-badge-signal"),
+                paragraph("In the shop", "is-style-badge-signal"),
                 self_closing("post-title", {"level": 1, "isLink": True, "className": "is-style-display", "__woocommerceNamespace": "woocommerce/product-title"}),
             ]),
             self_closing("post-excerpt", {"textColor": "ink-2", "fontSize": "lead", "__woocommerceNamespace": "woocommerce/product-summary"}),
@@ -256,32 +261,33 @@ HERO = group([
 ], "is-style-panel plastc-device")
 
 SHOP = {
-    "hero": section([products(21, HERO, "best-sellers", "plastc-shop-hero", 1, perPage=1, orderBy="popularity", order="desc")]),
+    "hero": shop_section([products(21, HERO, "best-sellers", "plastc-shop-hero", 1, perPage=1, orderBy="popularity", order="desc")]),
     "featured": shelf("Featured products", 22, "featured", featured=True),
     "new": shelf("New arrivals", 23, "new-arrivals", orderBy="date", order="desc"),
-    "best": shelf("Best sellers", 24, "best-sellers", orderBy="popularity", order="desc"),
-    "categories": section([
+    "best": shelf("Best sellers", 24, "best-sellers", "plastc-shop-best-sellers", orderBy="popularity", order="desc"),
+    "categories": shop_section([
         heading(2, "Browse by category", size="subhead"),
         self_closing("woocommerce/product-categories", {"hasImage": True, "isHierarchical": False, "className": "plastc-shop-categories"}),
     ], gap="var:preset|spacing|50"),
-    "sale": group([group([
-        group([paragraph("Sale", "is-style-badge-signal"), paragraph("<strong>%s</strong> %s" % (translated("A few things cost less this week."), translated("The offer ends when they are sold out.")), raw=True)], layout=FLEX, gap="var:preset|spacing|40"),
+    "sale": shop_section([group([
+        group([paragraph("Sale", "is-style-badge-signal"), paragraph("<strong>%s</strong> %s" % (translated("Some prices are down."), translated("The price you see is already the lower one.")), raw=True)], layout=FLEX, gap="var:preset|spacing|40"),
         buttons([shop_link("Go to the shop", "is-style-signal")]),
-    ], layout=BETWEEN, gap="var:preset|spacing|40")], class_name="plastc-seam-block", align="wide", padding={"top": "var:preset|spacing|40", "bottom": "var:preset|spacing|40"}),
-    "reviews": section([
+    ], layout=BETWEEN, gap="var:preset|spacing|40")], "plastc-shop-sale plastc-seam-block", padding="var:preset|spacing|40"),
+    "reviews": shop_section([
         heading(2, "What people say", size="subhead"),
         '<!-- wp:woocommerce/all-reviews {"reviewsOnLoadMore":4,"reviewsOnPageLoad":4,"showLoadMore":false,"showOrderby":false,"showReviewImage":false,"className":"plastc-shop-reviews"} -->\n<div class="wp-block-woocommerce-all-reviews wc-block-all-reviews plastc-shop-reviews has-name has-date has-rating has-content has-product-name" data-image-type="reviewer" data-orderby="most-recent" data-reviews-on-page-load="4" data-reviews-on-load-more="4" data-show-load-more="false" data-show-orderby="false"></div>\n<!-- /wp:woocommerce/all-reviews -->',
     ], gap="var:preset|spacing|50"),
-    "shipping": group([columns([
-        column([heading(3, "Shipping"), paragraph("Orders ship within two business days, in a box you can reuse. You see the cost in the cart before you pay.", color="ink-2")]),
-        column([heading(3, "Returns"), paragraph("You have 30 days to change your mind. Send it back as it was and we refund the price you paid.", color="ink-2")]),
-        column([heading(3, "Repairs"), paragraph("Every part can be replaced. Tell us what broke and we send the part, or fix it here.", color="ink-2")]),
-    ], "is-style-seams")], align="wide", padding={"top": "var:preset|spacing|60", "bottom": "var:preset|spacing|60"}),
+    # What would bind a shop is in brackets, so that nobody publishes it by accident.
+    "shipping": shop_section([columns([
+        column([heading(3, "Shipping"), paragraph("Orders ship within [number] days. You see the cost in the cart before you pay.", color="ink-2")]),
+        column([heading(3, "Returns"), paragraph("You have [number] days to change your mind. Send it back as it was and we refund [amount].", color="ink-2")]),
+        column([heading(3, "Repairs"), paragraph("Tell us what broke and we [repair it or send the part].", color="ink-2")]),
+    ], "is-style-seams")]),
 }
 
 
 def shop_hero():
-    return pattern("shop-hero", "Shop: product hero", "The best-selling product as one wide panel: the name beside its picture, then a bar with the price, the stock and the button.", SHOP["hero"], "product, hero, shop")
+    return pattern("shop-hero", "Shop: product hero", "One product as a wide panel, the one that sells most: the name beside its picture, then a bar with the price, the stock and the button.", SHOP["hero"], "product, hero, shop")
 
 
 def shop_featured():
@@ -293,7 +299,7 @@ def shop_new_arrivals():
 
 
 def shop_best_sellers():
-    return pattern("shop-best-sellers", "Shop: best sellers", "The four products that sell most, under a heading and a link to the shop.", SHOP["best"], "products, popular, shop")
+    return pattern("shop-best-sellers", "Shop: best sellers", "The four products that sell most, under a heading and a link to the shop. Shows once something is sold.", SHOP["best"], "products, popular, shop")
 
 
 def shop_categories():
@@ -301,7 +307,7 @@ def shop_categories():
 
 
 def shop_sale_band():
-    return pattern("shop-sale-band", "Shop: sale band", "A band between two fine lines: a sale label, one line about the sale and a button to the shop.", SHOP["sale"], "sale, banner, notice, shop")
+    return pattern("shop-sale-band", "Shop: sale band", "A band between two fine lines: a sale label, one line about the sale and a button to the shop. Shows only while something is on sale.", SHOP["sale"], "sale, banner, notice, shop")
 
 
 def shop_reviews():
@@ -309,12 +315,12 @@ def shop_reviews():
 
 
 def shop_shipping():
-    return pattern("shop-shipping", "Shop: shipping and returns", "Three short columns divided by fine lines: shipping, returns and repairs.", SHOP["shipping"], "shipping, returns, shop")
+    return pattern("shop-shipping", "Shop: shipping and returns", "Three short columns divided by fine lines: shipping, returns and repairs. The text in brackets is a placeholder: put your own terms there before you publish.", SHOP["shipping"], "shipping, returns, shop")
 
 
 def shop_home():
-    return pattern("shop-home", "Shop: store home page", "A whole home page for a store: the hero, a sale band, new arrivals, the categories, and shipping and returns.",
-          "\n\n".join(SHOP[k] for k in ("hero", "sale", "new", "categories", "shipping")), "home, store, page, shop")
+    return pattern("shop-home", "Shop: store home page", "A whole home page for a store: the hero, a band while something is on sale, new arrivals, the categories, and shipping and returns. The text in brackets is a placeholder: put your own terms there before you publish.",
+          "\n\n".join(SHOP[name] for name in ("hero", "sale", "new", "categories", "shipping")), "home, store, page, shop")
 
 
 def part(title, inner):

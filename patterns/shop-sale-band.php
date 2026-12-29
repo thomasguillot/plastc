@@ -4,22 +4,22 @@
  * Slug: plastc/shop-sale-band
  * Categories: plastc
  * Keywords: sale, banner, notice, shop
- * Description: A band between two fine lines: a sale label, one line about the sale and a button to the shop.
+ * Description: A band between two fine lines: a sale label, one line about the sale and a button to the shop. Shows only while something is on sale.
  *
  * @package Plastc
  * @since Plastc 1.0.0
  */
 
 ?>
-<!-- wp:group {"align":"wide","className":"plastc-seam-block","style":{"spacing":{"padding":{"top":"var:preset|spacing|40","bottom":"var:preset|spacing|40"}}},"layout":{"type":"default"}} -->
-<div class="wp-block-group alignwide plastc-seam-block" style="padding-top:var(--wp--preset--spacing--40);padding-bottom:var(--wp--preset--spacing--40)"><!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|40"}},"layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between"}} -->
+<!-- wp:group {"align":"wide","className":"plastc-shop-section plastc-shop-sale plastc-seam-block","style":{"spacing":{"padding":{"top":"var:preset|spacing|40","bottom":"var:preset|spacing|40"}}},"layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide plastc-shop-section plastc-shop-sale plastc-seam-block" style="padding-top:var(--wp--preset--spacing--40);padding-bottom:var(--wp--preset--spacing--40)"><!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|40"}},"layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between"}} -->
 <div class="wp-block-group"><!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|40"}},"layout":{"type":"flex","flexWrap":"wrap"}} -->
 <div class="wp-block-group"><!-- wp:paragraph {"className":"is-style-badge-signal"} -->
 <p class="is-style-badge-signal"><?php esc_html_e( 'Sale', 'plastc' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p><strong><?php esc_html_e( 'A few things cost less this week.', 'plastc' ); ?></strong> <?php esc_html_e( 'The offer ends when they are sold out.', 'plastc' ); ?></p>
+<p><strong><?php esc_html_e( 'Some prices are down.', 'plastc' ); ?></strong> <?php esc_html_e( 'The price you see is already the lower one.', 'plastc' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 

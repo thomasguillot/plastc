@@ -4,15 +4,15 @@
  * Slug: plastc/shop-best-sellers
  * Categories: plastc
  * Keywords: products, popular, shop
- * Description: The four products that sell most, under a heading and a link to the shop.
+ * Description: The four products that sell most, under a heading and a link to the shop. Shows once something is sold.
  *
  * @package Plastc
  * @since Plastc 1.0.0
  */
 
 ?>
-<!-- wp:group {"align":"wide","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"},"blockGap":"var:preset|spacing|50"}},"layout":{"type":"default"}} -->
-<div class="wp-block-group alignwide" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)"><!-- wp:group {"layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between"}} -->
+<!-- wp:group {"align":"wide","className":"plastc-shop-section plastc-shop-best-sellers","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"},"blockGap":"var:preset|spacing|50"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide plastc-shop-section plastc-shop-best-sellers" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)"><!-- wp:group {"layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between"}} -->
 <div class="wp-block-group"><!-- wp:heading {"fontSize":"subhead"} -->
 <h2 class="wp-block-heading has-subhead-font-size"><?php esc_html_e( 'Best sellers', 'plastc' ); ?></h2>
 <!-- /wp:heading -->
