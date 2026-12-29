@@ -61,6 +61,7 @@ git push
 3. The release is merged back into `main`. Once it is switched on, the deploy to WordPress.org runs as well.
 
 Pushing to `alpha` publishes a pre-release on GitHub only.
+
 If a release fails, re-run the workflow: the deploy and the merge into `main` run after every successful run on `release`. If the tag was pushed but the GitHub release is missing, the re-run does not create it, so create it by hand and attach the zip.
 
 ### WordPress.org

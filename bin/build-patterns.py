@@ -203,8 +203,8 @@ def notice():
     ], padding="var:preset|spacing|60"), "alert, notice, banner")
 
 
-# These use WooCommerce blocks. functions.php drops every plastc/shop-* pattern
-# when WooCommerce is not active.
+# These use WooCommerce blocks. inc/no-woocommerce.php drops every plastc/shop-*
+# pattern when WooCommerce is not active.
 
 
 # The product row is written once, in the pattern the product template uses.
