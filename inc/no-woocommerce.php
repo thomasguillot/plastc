@@ -306,10 +306,11 @@ if ( ! function_exists( 'plastc_with_blocks' ) ) :
 	 *
 	 * @param array $block        The parsed block.
 	 * @param array $inner_blocks What is now in the place of each inner block: a parsed block, or null.
+	 * @param bool  $is_changed   Whether something was taken off the block itself.
 	 * @return array|null The block, or null when it is an empty box now. What is in a box of a plugin is not known, so that stays.
 	 */
-	function plastc_with_blocks( $block, $inner_blocks ) {
-		if ( $inner_blocks && $inner_blocks === $block['innerBlocks'] ) {
+	function plastc_with_blocks( $block, $inner_blocks, $is_changed = false ) {
+		if ( ! $is_changed && $inner_blocks && $inner_blocks === $block['innerBlocks'] ) {
 			return $block;
 		}
 
@@ -463,11 +464,12 @@ if ( ! function_exists( 'plastc_without_shop' ) ) :
 			$block   = plastc_open_pattern( $block );
 			$heading = plastc_main_heading_of_list( $block );
 		}
-		if ( $in_list ) {
+		$had_picture = $in_list && ! empty( $block['attrs']['useFeaturedImage'] );
+		if ( $had_picture ) {
 			// A Cover would show the picture of the page.
 			unset( $block['attrs']['useFeaturedImage'] );
 		}
-		$is_box = $block['innerBlocks'] || null === $block['blockName'] || str_starts_with( $block['blockName'], 'woocommerce/' );
+		$is_box = $had_picture || $block['innerBlocks'] || null === $block['blockName'] || str_starts_with( $block['blockName'], 'woocommerce/' );
 		if ( ! $is_box ) {
 			return $block;
 		}
@@ -478,7 +480,7 @@ if ( ! function_exists( 'plastc_without_shop' ) ) :
 			$has_typed    = '' !== plastc_text_of_block( $block ) || plastc_has_typed( array_filter( $inner_blocks ), $words );
 			$inner_blocks = array_map( static fn( $inner_block ) => $inner_block ? plastc_without_shop_words( $inner_block, $words, $has_typed ) : null, $inner_blocks );
 		}
-		$rest = plastc_with_blocks( $block, $inner_blocks );
+		$rest = plastc_with_blocks( $block, $inner_blocks, $had_picture );
 		if ( ! $heading ) {
 			return $rest;
 		}

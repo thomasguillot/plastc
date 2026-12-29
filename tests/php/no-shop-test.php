@@ -669,4 +669,19 @@ class Plastc_No_Shop_Test extends WP_UnitTestCase {
 			$this->assertSame( '', $this->shown( $this->shop_block( 'single-product', sprintf( $group, 'box', $empty . $product ) ) ) );
 		}
 	}
+
+	/**
+	 * A Cover without the picture of the product and without words is an empty gray box.
+	 */
+	public function test_a_cover_with_only_the_picture_of_the_product_goes() {
+		$cover = '<!-- wp:cover {"useFeaturedImage":true,"dimRatio":50} --><div class="wp-block-cover"><span aria-hidden="true" class="wp-block-cover__background has-background-dim"></span><div class="wp-block-cover__inner-container">%s</div></div><!-- /wp:cover -->';
+		$text  = '<!-- wp:paragraph --><p>%s</p><!-- /wp:paragraph -->';
+		foreach ( array( sprintf( $text, '' ), '' ) as $inside ) {
+			$this->assertSame( '', $this->shown( $this->shop_block( 'single-product', '<!-- wp:post-title /-->' . sprintf( $cover, $inside ) ) ) );
+		}
+
+		$html = $this->shown( $this->shop_block( 'single-product', '<!-- wp:post-title /-->' . sprintf( $cover, sprintf( $text, 'Owner' ) ) ) );
+		$this->assertStringContainsString( 'wp-block-cover', $html );
+		$this->assertStringContainsString( 'Owner', $html );
+	}
 }
