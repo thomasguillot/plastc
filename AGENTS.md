@@ -119,6 +119,8 @@ The start says "WordPress latest", but the blueprint picks 7.2. For the shop, us
 - **Comments.** Only where a line needs a reason that the code does not show.
 - **Depth.** Use the shadows and gradients that are there. [How the theme is built](docs/developers/structure.md) names the depths.
 - **The library.** A value that comes from the library changes there first.
+- **Buttons.** The buttons follow the library. Never change them here on their own.
+- **Search.** In the header, the search is an icon after the account and the cart. It opens a panel with results.
 - **The shop.** `inc/woocommerce.php` runs only with WooCommerce. Try every change with it and without it.
 
 These names are saved in the posts and settings of sites. Add new ones, and never rename or remove an old one:
