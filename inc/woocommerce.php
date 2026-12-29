@@ -416,3 +416,120 @@ if ( ! function_exists( 'plastc_account_dashboard' ) ) :
 	}
 endif;
 add_action( 'woocommerce_account_dashboard', 'plastc_account_dashboard' );
+
+if ( ! function_exists( 'plastc_shop_section_parts' ) ) :
+	/**
+	 * Lists the blocks in a section, apart from the ones that only arrange others.
+	 *
+	 * A product collection goes by the name of its collection. HTML outside a
+	 * block is a part of its own.
+	 *
+	 * @since Plastc 1.0.0
+	 *
+	 * @param array[] $blocks Parsed blocks.
+	 * @return string[] Names, one for each block.
+	 */
+	function plastc_shop_section_parts( $blocks ) {
+		$parts = array();
+		foreach ( $blocks as $block ) {
+			if ( in_array( $block['blockName'], array( 'core/group', 'core/columns', 'core/column', 'core/buttons' ), true ) ) {
+				$parts = array_merge( $parts, plastc_shop_section_parts( $block['innerBlocks'] ) );
+			} elseif ( null !== $block['blockName'] || '' !== trim( $block['innerHTML'] ) ) {
+				$collection = 'woocommerce/product-collection' === $block['blockName'] ? $block['attrs']['collection'] ?? '' : '';
+				$parts[]    = $collection && is_string( $collection ) ? $collection : (string) $block['blockName'];
+			}
+		}
+
+		return $parts;
+	}
+endif;
+
+if ( ! function_exists( 'plastc_shop_has_product' ) ) :
+	/**
+	 * Says whether the catalog has a product in stock that is on sale, or that was ever sold.
+	 *
+	 * @since Plastc 1.0.0
+	 *
+	 * @param string $state "sale" or "sold".
+	 * @return bool
+	 */
+	function plastc_shop_has_product( $state ) {
+		$query = array(
+			'post_type'      => 'product',
+			'post_status'    => 'publish',
+			'has_password'   => false,
+			'posts_per_page' => 1,
+			'fields'         => 'ids',
+			'no_found_rows'  => true,
+			'meta_query'     => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
+				array(
+					'key'   => '_stock_status',
+					'value' => array( 'instock', 'onbackorder' ),
+				),
+			),
+			'tax_query'      => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query
+				array(
+					'taxonomy' => 'product_visibility',
+					'field'    => 'name',
+					'terms'    => 'exclude-from-catalog',
+					'operator' => 'NOT IN',
+				),
+			),
+		);
+		if ( 'sale' === $state ) {
+			// An empty list would find every product.
+			$query['post__in'] = array_merge( array( 0 ), wc_get_product_ids_on_sale() );
+		} else {
+			$query['meta_query'][] = array(
+				'key'     => 'total_sales',
+				'value'   => 0,
+				'compare' => '>',
+				'type'    => 'NUMERIC',
+			);
+		}
+
+		return ( new WP_Query( $query ) )->have_posts();
+	}
+endif;
+
+if ( ! function_exists( 'plastc_hide_untrue_shop_section' ) ) :
+	/**
+	 * Leaves out the sale band while nothing is on sale, and the best sellers until something is sold.
+	 *
+	 * A section in which the site owner put something else always shows. Changed
+	 * texts do not count, because they are about the sale too.
+	 *
+	 * @since Plastc 1.0.0
+	 *
+	 * @param string $block_content Markup of the Group block.
+	 * @param array  $block         The parsed block.
+	 * @return string The markup, or nothing.
+	 */
+	function plastc_hide_untrue_shop_section( $block_content, $block ) {
+		if ( plastc_block_has_class( $block, 'plastc-shop-sale' ) ) {
+			$state = 'sale';
+			$parts = array(
+				'core/paragraph' => 2,
+				'core/button'    => 1,
+			);
+		} elseif ( plastc_block_has_class( $block, 'plastc-shop-best-sellers' ) ) {
+			$state = 'sold';
+			$parts = array(
+				'core/heading' => 1,
+				'core/button'  => 1,
+				'woocommerce/product-collection/best-sellers' => 1,
+			);
+		} else {
+			return $block_content;
+		}
+
+		foreach ( array_count_values( plastc_shop_section_parts( array( $block ) ) ) as $name => $count ) {
+			if ( $count > ( $parts[ $name ] ?? 0 ) ) {
+				return $block_content;
+			}
+		}
+
+		return plastc_shop_has_product( $state ) ? $block_content : '';
+	}
+endif;
+add_filter( 'render_block_core/group', 'plastc_hide_untrue_shop_section', 10, 2 );

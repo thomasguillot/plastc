@@ -2,14 +2,15 @@
 
 The nine patterns for a shop, and what decides what they show.
 
-This page is for shop owners. They show up under **Patterns**, **Plastc** when WooCommerce is active, and fill themselves from your products. Read their sample words before you publish, above all about shipping, returns and repairs.
+This page is for shop owners. They show up under **Patterns**, **Plastc** when WooCommerce is active, and fill themselves from your products. Text in brackets is a placeholder: put your own terms there before you publish.
 
 ## Shop: store home page
 
-A whole home page: the product hero, the sale band, new arrivals, the categories, and shipping and returns.
+A whole home page: the product hero, the sale band, new arrivals, the categories, and shipping and returns. [Put the shop on the front](../shop/open-your-shop.md#put-the-shop-on-the-front) shows it.
+
 ## Shop: product hero
 
-Your best-selling product as one wide panel. It holds the main heading.
+One product as a wide panel: the one that sells most. It holds the main heading.
 
 <!-- site: Shot name="shop-sections-2" alt="One product as a wide panel: name, picture, price and button" -->
 
@@ -21,7 +22,7 @@ The four newest products.
 
 ## Shop: best sellers
 
-The four products that sell most.
+The four products that sell most. It shows once something is sold.
 
 <!-- site: Shot name="shop-sections-4" alt="Four products under the heading Best sellers" -->
 
@@ -39,7 +40,7 @@ A button for each product category, with its picture if it has one and the numbe
 
 ## Shop: sale band
 
-One line about a sale and a button to the shop.
+One line about a sale and a button to the shop. Visitors see it only while something is on sale, also when you change its words. The editor always shows it.
 
 <!-- site: Shot name="shop-sections-7" alt="A band with a sale label, one line and a button" -->
 
@@ -51,6 +52,6 @@ The latest product reviews, in two columns. It needs reviews.
 
 ## Shop: shipping and returns
 
-Three short columns: shipping, returns and repairs. Put your own terms in them.
+Three short columns: shipping, returns and repairs. They hold placeholders in brackets, such as `[number]` for the days to return something. Put your own terms in their place.
 
-<!-- site: Shot name="shop-sections-9" alt="Three columns for shipping, returns and repairs" -->
+<!-- site: Shot name="shop-sections-9" alt="Three columns for shipping, returns and repairs, with placeholders in brackets" -->

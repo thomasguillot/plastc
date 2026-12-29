@@ -214,4 +214,102 @@ class Plastc_Shop_Test extends WP_UnitTestCase {
 			$this->assertSame( '<div>Price</div>', plastc_render_filter_key( '<div>Price</div>', array( 'attrs' => array( 'className' => $class_name ) ) ) );
 		}
 	}
+
+	/**
+	 * Create a product.
+	 *
+	 * @param array $props Properties besides the name and the price.
+	 * @return int Product ID.
+	 */
+	private function create_product( $props = array() ) {
+		$product = new WC_Product_Simple();
+		$product->set_props(
+			$props + array(
+				'name'          => 'Lamp',
+				'regular_price' => 32,
+			)
+		);
+		$product->save();
+		delete_transient( 'wc_products_onsale' );
+
+		return $product->get_id();
+	}
+
+	/**
+	 * Read the markup a pattern has when it is inserted.
+	 *
+	 * @param string $slug Slug of the pattern, without the name of the theme.
+	 * @return string
+	 */
+	private function saved_pattern( $slug ) {
+		ob_start();
+		include get_theme_file_path( "patterns/$slug.php" );
+		return ob_get_clean();
+	}
+
+	/**
+	 * Data for test_a_section_waits_until_it_is_true().
+	 *
+	 * @return array[]
+	 */
+	public function data_sections_and_what_makes_them_true() {
+		return array(
+			'the sale band'    => array( 'shop-sale-band', 'Some prices are down.', array( 'sale_price' => 20 ) ),
+			'the best sellers' => array( 'shop-best-sellers', 'Best sellers', array( 'total_sales' => 3 ) ),
+		);
+	}
+
+	/**
+	 * A band about a sale that does not exist, or best sellers that nobody bought, is
+	 * a claim the shop did not make.
+	 *
+	 * @dataProvider data_sections_and_what_makes_them_true
+	 *
+	 * @param string $slug  Slug of the pattern, without the name of the theme.
+	 * @param string $words Words of the section.
+	 * @param array  $props What the product needs.
+	 */
+	public function test_a_section_waits_until_it_is_true( $slug, $words, $props ) {
+		$saved = $this->saved_pattern( $slug );
+		$this->create_product();
+		$this->create_product( $props + array( 'catalog_visibility' => 'hidden' ) );
+		$this->create_product( $props + array( 'stock_status' => 'outofstock' ) );
+		$this->assertSame( '', trim( do_blocks( $saved ) ) );
+		$this->assertStringNotContainsString( $words, do_blocks( $this->saved_pattern( 'shop-home' ) ) );
+
+		$own = '<!-- wp:list --><ul class="wp-block-list"><!-- wp:list-item --><li>Owner</li><!-- /wp:list-item --></ul><!-- /wp:list -->';
+		$this->assertStringContainsString( 'Owner', do_blocks( preg_replace( '#</div>\s*<!-- /wp:group -->\s*$#', $own . '$0', $saved ) ) );
+
+		$this->create_product( $props );
+		$this->assertStringContainsString( $words, do_blocks( $saved ) );
+	}
+
+	/**
+	 * The home page has the band too, and its hero shows a product before the first sale.
+	 */
+	public function test_the_store_home_page_claims_nothing_the_shop_did_not_do() {
+		$this->create_product();
+		$home = do_blocks( $this->saved_pattern( 'shop-home' ) );
+		$this->assertStringContainsString( 'Lamp', $home );
+		$this->assertStringNotContainsStringIgnoringCase( 'best seller', $home );
+		$this->assertStringNotContainsString( 'prices are down', $home );
+
+		$this->create_product( array( 'sale_price' => 20 ) );
+		$this->assertStringContainsString( 'Some prices are down.', do_blocks( $this->saved_pattern( 'shop-home' ) ) );
+	}
+
+	/**
+	 * A shop that publishes the pattern as it is must not promise anything.
+	 */
+	public function test_terms_are_placeholders_in_brackets() {
+		$patterns = WP_Block_Patterns_Registry::get_instance();
+		foreach ( array( 'shop-shipping', 'shop-home' ) as $slug ) {
+			preg_match_all( '#<p class="has-ink-2-color[^>]*>([^<]*)</p>#', $this->saved_pattern( $slug ), $terms );
+			$this->assertCount( 3, $terms[1] );
+			foreach ( $terms[1] as $term ) {
+				$this->assertMatchesRegularExpression( '/\[.+\]/', $term );
+			}
+			$this->assertStringContainsString( 'The text in brackets is a placeholder', $patterns->get_registered( "plastc/$slug" )['description'] );
+		}
+	}
 }
