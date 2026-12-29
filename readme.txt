@@ -22,7 +22,7 @@ The theme is light by default and comes with a Dark style, which you choose in A
 Select a block and open its Styles panel to find these. The pattern Style guide shows most of them on one page.
 
 * Button: the default (the editor calls it Fill) is a raised neutral button. Signal is orange, for the one main action on a page. Go is green, for confirming. Quiet has no plate, for secondary links. Danger has red text, for deleting.
-* Group and Column: Panel is an outlined box, Panel featured the same box with a stronger outline, Well a recessed tray, LCD a green readout. Group also has Alert, a box with a green dot for good news, and Alert danger, with a red dot for problems.
+* Group and Column: Panel is an outlined box, "Panel, featured" the same box with a stronger outline, Well a recessed tray, LCD a green readout. Group also has Alert, a box with a green dot for good news, and "Alert, danger", with a red dot for problems.
 * Columns: Seams draws a fine line between the columns. Bays also frames them as one panel.
 * Paragraph: Badge is a small label with a colored dot (gray, green, amber, red or orange). Tag is a small outlined label. Engraved is a small label in capitals. Hint is a small note under something.
 * Heading: Display is large and tight, Engraved a small label in capitals. Post Title and Query Title also have Display.
@@ -121,6 +121,16 @@ Geist and Geist Mono fonts
 Copyright 2024 The Geist Project Authors (https://github.com/vercel/geist-font)
 License: SIL Open Font License, Version 1.1 (see assets/fonts/geist/OFL.txt and assets/fonts/geist-mono/OFL.txt)
 Source: https://www.npmjs.com/package/@fontsource-variable/geist and https://www.npmjs.com/package/@fontsource-variable/geist-mono (version 5.3.1)
+
+Two icons from Lucide, in style.css: "chevron-down" and "x"
+Copyright (c) 2026 Lucide Icons and Contributors. Both come from Feather, Copyright (c) 2013-present Cole Bemis
+License: ISC License, and MIT License for what comes from Feather
+Source: https://github.com/lucide-icons/lucide
+
+Two icons from the WordPress icons package (@wordpress/icons), in inc/search.php and assets/css/search.css: "search" and "close"
+Copyright 2016-2026 by the contributors
+License: GNU General Public License, version 2 or later
+Source: https://github.com/WordPress/gutenberg/tree/trunk/packages/icons
 
 The file structure follows Ipsum, the WordPress 7.2 default theme
 Copyright 2026 WordPress.org and contributors
