@@ -82,6 +82,8 @@ async function check( { slug, store } ) {
 const stop = await serve();
 const browser = await chromium.launch();
 try {
+	// WordPress caches the patterns of a theme by its version, which a new pattern does not change.
+	wp( 'eval', 'wp_get_theme()->delete_pattern_cache();' );
 	const page = await signIn( browser );
 
 	for ( const store of [ false, true ] ) {
