@@ -177,6 +177,10 @@ a:where(:not(.wp-element-button)):active {
 	min-height: 0 !important;
 }
 
+:is(.plastc-header, .plastc-coming-soon) .wp-block-site-logo.is-default-size .components-resizable-box__handle {
+	display: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
 
 	.wp-block-site-logo a:active img {

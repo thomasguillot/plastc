@@ -62,7 +62,7 @@ npm run test:blocks                   # every pattern and template opens in the 
 npm run test:buttons                  # buttons look like plastc.css, and a color chosen for them shows
 npm run test:search                   # the search panel; add chromium, firefox or webkit to pick browsers
 npm run test:back-to-top              # the link in the footer scrolls to the top; add browsers in the same way
-npm run test:layout                   # long names, words and prices fit on the screen, from 320 to 1280 pixels
+npm run test:layout                   # long names, words and prices fit on the screen, from 320 to 1280 pixels, and a logo saves the width it is dragged to in the editor
 ```
 
 `DB_HOST`, `DB_NAME`, `DB_USER` and `DB_PASSWORD` point the script at another database. The tests empty their tables, so never use one that matters. `npm test` runs all of them.

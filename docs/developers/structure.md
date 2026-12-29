@@ -124,6 +124,12 @@ The parts of the layouts are shared, so change them in one place:
 
 An article and a product show a lead under the title only if they have an excerpt. `plastc_hide_generated_lead()` looks for the class `plastc-lead` on the Excerpt block. The newest post becomes a large panel with CSS alone: every post in the log has the same markup.
 
+## The logo
+
+Without a width, the logo is 28 pixels high in the header, in the checkout header and on the coming soon page. The editor puts it in a box to resize it by, 120 pixels wide with a height to match. The rule for `components-resizable-box__container` lets that box follow the picture. The size of the box is an inline style, so the rule needs `!important`.
+
+WordPress counts a drag from those 120 pixels, not from the size on the screen. The handles of the box are therefore hidden until **Image width** has set a width. From then on the box has that size.
+
 ## The shop
 
 - Type, colors and borders of the shop blocks are in `SHOP` in `bin/build-theme-json.py`. Shadows, states, layout and the pages WooCommerce prints without blocks are in `assets/css/`: `woocommerce.css` loads on every page, `woocommerce-checkout.css` on the cart, checkout and order confirmation, and `woocommerce-account.css` on those, My account and order tracking.

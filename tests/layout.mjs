@@ -3,8 +3,9 @@
  * stays in reach of a long site name, long words and price ranges stay in their
  * panels, no page scrolls sideways, and headings, labels, lines and frames do
  * not show with nothing to go with them. A logo of any shape stays readable in
- * the headers, on the coming soon page and in the editor. The posts and the header are checked
- * with and without WooCommerce.
+ * the headers, on the coming soon page and in the editor, where a drag saves the
+ * width on the screen. The posts and the header are checked with and without
+ * WooCommerce.
  *
  * Run bin/install-wordpress.sh first.
  *
@@ -451,8 +452,46 @@ try {
 	wp( 'option', 'update', 'blogname', 'Plastc' );
 	wp( 'option', 'delete', 'site_logo' );
 	await page.setViewportSize( { width: 1440, height: 900 } );
-	const header = `${ SITE }/wp-admin/site-editor.php?postType=wp_template_part&postId=plastc%2F%2Fheader&canvas=edit`;
-	await page.goto( header );
+	const editPart = ( part ) =>
+		page.goto(
+			`${ SITE }/wp-admin/site-editor.php?postType=wp_template_part&postId=plastc%2F%2F${ part }&canvas=edit`
+		);
+	const logoBlock = page
+		.frameLocator( 'iframe[name="editor-canvas"]' )
+		.locator( '.wp-block-site-logo' );
+	const logoBox = logoBlock.locator( '.components-resizable-box__container' );
+	const dragLogo = async () => {
+		await logoBox.click();
+		const { x, y, width, height } = await logoBox.boundingBox();
+		await page.mouse.move( x + width, y + height / 2 );
+		await page.mouse.down();
+		await page.mouse.move( x + width + 20, y + height / 2, { steps: 4 } );
+		await page.mouse.up();
+		return page.evaluate( () => {
+			const { getBlocksByName, getBlockAttributes } =
+				window.wp.data.select( 'core/block-editor' );
+			const [ logo ] = getBlocksByName( 'core/site-logo' );
+			return getBlockAttributes( logo ).width;
+		} );
+	};
+	// On a new site a welcome guide covers the editor.
+	await page.goto( `${ SITE }/wp-admin/site-editor.php` );
+	await page.waitForFunction( () =>
+		window.wp?.data?.select( 'core/preferences' )
+	);
+	await page.evaluate( () => {
+		for ( const guide of [
+			'welcomeGuide',
+			'welcomeGuideStyles',
+			'welcomeGuidePage',
+			'welcomeGuideTemplate',
+		] ) {
+			window.wp.data
+				.dispatch( 'core/preferences' )
+				.set( 'core/edit-site', guide, false );
+		}
+	} );
+	await editPart( 'header' );
 	const placeholder = await page
 		.frameLocator( 'iframe[name="editor-canvas"]' )
 		.locator( '.wp-block-site-logo .components-placeholder' )
@@ -466,25 +505,46 @@ try {
 		[ 'square', 'x5', 'tall' ].includes( logo.shape )
 	) ) {
 		wp( 'option', 'update', 'site_logo', String( id ) );
-		await page.goto( header );
-		const canvas = page.frameLocator( 'iframe[name="editor-canvas"]' );
-		// The editor moves the picture into this box once it knows its size.
-		await canvas
-			.locator(
-				'.wp-block-site-logo .components-resizable-box__container img'
-			)
-			.evaluate( ( image ) => image.decode() );
-		const box = ( await canvas
-			.locator( '.wp-block-site-logo' )
-			.boundingBox() ) ?? { width: 0, height: 0 };
-		const width = Math.max( 28, 28 * SHAPES[ shape ] );
-		if (
-			Math.abs( box.width - width ) > 0.5 ||
-			Math.abs( box.height - 28 ) > 0.5
-		) {
-			problems.push(
-				`Editor, ${ shape } ${ type } logo: a box of ${ box.width } by ${ box.height }`
-			);
+		for ( const part of [ 'header', 'checkout-header' ] ) {
+			const name = `Editor, ${ part }, ${ shape } ${ type } logo`;
+			await editPart( part );
+			// The editor moves the picture into this box once it knows its size.
+			await logoBox
+				.locator( 'img' )
+				.evaluate( ( image ) => image.decode() );
+			const box = await logoBlock.boundingBox();
+			const width = Math.max( 28, 28 * SHAPES[ shape ] );
+			if (
+				Math.abs( box.width - width ) > 0.5 ||
+				Math.abs( box.height - 28 ) > 0.5
+			) {
+				problems.push(
+					`${ name }: a box of ${ box.width } by ${ box.height }`
+				);
+			}
+			if ( shape === 'tall' ) {
+				continue;
+			}
+			// Without a width there is nothing to drag: WordPress would count from 120 pixels, whatever the logo measures.
+			const unset = await dragLogo();
+			if ( unset ) {
+				problems.push(
+					`${ name }: a drag without a width set saves ${ unset }`
+				);
+				continue;
+			}
+			await logoBox.click();
+			const field = page.getByRole( 'spinbutton', {
+				name: 'Image width',
+			} );
+			await field.fill( '160' );
+			await field.press( 'Enter' );
+			const saved = await dragLogo();
+			if ( saved !== 180 ) {
+				problems.push(
+					`${ name }: a drag from 160 to 180 saves ${ saved }`
+				);
+			}
 		}
 	}
 } finally {

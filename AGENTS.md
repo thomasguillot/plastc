@@ -82,7 +82,7 @@ npm run release:archive && bin/install-wordpress.sh
 | `npm run test:theme-check` | The rules of the WordPress.org theme directory |
 | `npm run test:blocks` | Every pattern and template opens in the editor without an invalid block |
 | `npm run test:buttons` | Buttons look like those of the library, and a color chosen for one shows |
-| `npm run test:layout` | Long names, words and prices fit, from 320 to 1280 pixels. Takes two minutes |
+| `npm run test:layout` | Long names, words and prices fit, from 320 to 1280 pixels, and a logo saves the width it is dragged to in the editor. Takes two minutes |
 | `npm run test:search` | The search dialog: what it finds, its keys, a slow connection, and the page without JavaScript |
 | `npm run test:back-to-top` | The link in the footer goes to the top, for the mouse and the keyboard |
 | `npm test` | All tests, also those above |
