@@ -641,4 +641,32 @@ class Plastc_No_Shop_Test extends WP_UnitTestCase {
 		$one = $this->shown( $this->shop_block( 'single-product', sprintf( $columns, $mine ) ) );
 		$this->assertStringContainsString( 'flex-basis:40%', $one );
 	}
+
+	/**
+	 * Columns without a product have the layout that somebody gave them.
+	 */
+	public function test_columns_without_a_product_stay_as_they_are() {
+		$column  = '<!-- wp:column {"width":"%1$s"} --><div class="wp-block-column" style="flex-basis:%1$s">%2$s</div><!-- /wp:column -->';
+		$typed   = sprintf( $column, '40%', '<!-- wp:paragraph --><p>Owner</p><!-- /wp:paragraph -->' );
+		$group   = '<!-- wp:group {"className":"%1$s"} --><div class="wp-block-group %1$s">%2$s</div><!-- /wp:group -->';
+		$product = '<!-- wp:post-title /-->';
+		$show    = function ( $content ) {
+			return preg_replace( '#(wp-container-[a-z-]+-layout-)\S+?(?=[ "])#', '$1', $this->shown( $content ) );
+		};
+		foreach ( array( '<!-- wp:spacer --><div style="height:100px" aria-hidden="true" class="wp-block-spacer"></div><!-- /wp:spacer -->', '<!-- wp:separator --><hr class="wp-block-separator has-alpha-channel-opacity"/><!-- /wp:separator -->' ) as $space ) {
+			$columns = '<!-- wp:columns --><div class="wp-block-columns">' . $typed . sprintf( $column, '60%', $space ) . '</div><!-- /wp:columns -->';
+			foreach ( array( $this->shop_block( 'single-product', $columns ), sprintf( $group, 'plastc-shop-section', $columns ) ) as $saved ) {
+				$html = $show( $saved );
+				$this->assertStringContainsString( 'flex-basis:60%', $html );
+
+				remove_filter( 'render_block_data', 'plastc_hide_shop_content' );
+				$this->assertSame( $show( $saved ), $html );
+				add_filter( 'render_block_data', 'plastc_hide_shop_content' );
+			}
+			$this->assertStringContainsString( 'flex-basis:60%', $this->shown( $this->shop_block( 'single-product', $columns . $product ) ) );
+
+			$empty = str_replace( '<p>Owner</p>', '<p></p>', $columns );
+			$this->assertSame( '', $this->shown( $this->shop_block( 'single-product', sprintf( $group, 'box', $empty . $product ) ) ) );
+		}
+	}
 }

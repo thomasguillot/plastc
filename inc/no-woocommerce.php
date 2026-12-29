@@ -192,7 +192,7 @@ if ( ! function_exists( 'plastc_is_blank' ) ) :
 	 */
 	function plastc_is_blank( $block ) {
 		return in_array( $block['blockName'], array( 'core/separator', 'core/spacer' ), true )
-			|| ( in_array( $block['blockName'], array( 'core/heading', 'core/paragraph', 'core/button', 'core/buttons', 'core/group', 'core/columns', 'core/column' ), true ) && ! $block['innerBlocks'] && '' === plastc_text_of_block( $block ) );
+			|| ( in_array( $block['blockName'], array( 'core/heading', 'core/paragraph', 'core/button', 'core/buttons', 'core/group', 'core/columns', 'core/column' ), true ) && '' === plastc_text_of_block( $block ) && ! array_filter( $block['innerBlocks'], static fn( $inner_block ) => ! plastc_is_blank( $inner_block ) ) );
 	}
 endif;
 
@@ -309,6 +309,10 @@ if ( ! function_exists( 'plastc_with_blocks' ) ) :
 	 * @return array|null The block, or null when it is an empty box now. What is in a box of a plugin is not known, so that stays.
 	 */
 	function plastc_with_blocks( $block, $inner_blocks ) {
+		if ( $inner_blocks && $inner_blocks === $block['innerBlocks'] ) {
+			return $block;
+		}
+
 		$left      = array_filter( $inner_blocks );
 		$is_plugin = $block['blockName'] && ! preg_match( '#^(?:core|woocommerce)/#', $block['blockName'] );
 		if ( ! $is_plugin && '' === plastc_text_of_block( $block ) && ! array_filter( $left, static fn( $inner_block ) => ! plastc_is_blank( $inner_block ) ) ) {
