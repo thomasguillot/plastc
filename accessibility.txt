@@ -48,7 +48,7 @@ Shop screens, tested separately with WooCommerce 11.4.1 active, with axe-core 4.
 
 Page layouts, tested after the catalog, the product page, the blog list and the single post were laid out again, on the demo site with WooCommerce 11.4.1, with axe-core and headless Chromium:
 
-* axe-core on the catalog, a product category, two products, product search results, the blog list, a post, a category archive, search results, three pages and the 404 page, in both styles at 1280 and 390 wide. One WCAG rule fails, "aria-prohibited-attr", on the stars of the rating filter while its popover is open: that markup is WooCommerce's. The best-practice rule "heading-order" fails on one page of the demo content, not in a template.
+* axe-core on the catalog, a product category, two products, product search results, the blog list, a post, a category archive, search results, three pages and the 404 page, in both styles at 1280 and 390 wide. One WCAG rule fails, "aria-prohibited-attr", on the stars of the rating filter while its popover is open: that markup is WooCommerce's. The best-practice rule "heading-order" failed on one page of the demo content, not in a template. That page has been corrected.
 * The product filters with the keyboard. Each category is a checkbox drawn as a button. The other buttons open a native popover: Enter opens it, the browser reports it as expanded, Tab goes to the first control inside, and Escape closes it and returns the focus to the button. The focus stays where it was after a filter is applied. The chosen filters are listed with a remove button each and a Clear filters button.
 * Removing a filter from that list, or clearing all of them, takes the focused button off the page, and the focus goes back to the start of the page. That is how WooCommerce's blocks work.
 * Filtering by category, price, color, power, rating and stock; sorting; the next page of products; the filters overlay at 390 wide; choosing a variation, adding it to the cart and placing an order.
@@ -67,6 +67,12 @@ Search panel of the header, tested with WooCommerce 11.4.1, with axe-core 4.14.1
 * The keyboard in headless Chromium, Firefox and WebKit, with and without WooCommerce. The panel is a modal dialog, and focus moves to its field. The arrow keys choose a result, which the field reports with aria-activedescendant. The number of results is put in a status message once typing pauses. Escape, the close button and a click beside the panel close it, and focus returns to the search button.
 * Position, size and horizontal scrolling in the same three browsers from 320 to 1440 wide, and at 320 by 256, which is a window of 1280 by 1024 at 400% zoom.
 * Right to left in WebKit and forced colors in Firefox, by eye, with emulation.
+
+Every pattern and the demo site, tested with WooCommerce 11.4.1, with axe-core 4.14.1 (the same rule tags) and headless Chromium, in both styles at 1280, 390 and 320 wide:
+
+* axe-core and horizontal scrolling on every pattern that the inserter offers, each alone on a page, and on 26 addresses of the demo site: pages, posts, archives, both searches with and without results, the 404 page, the catalog, two products, the cart, the checkout, an order confirmation, the login and the coming soon page. Then on the open small-screen menu, the search panel with results, the cart drawer, an open filter and open questions. Nothing scrolls sideways.
+* The rules that fail are on markup of WordPress and WooCommerce: "heading-order" on the "Leave a Reply" heading of a post without comments, "aria-prohibited-attr" on the stars of reviews and of the rating filter, and "region" on WordPress's hidden announcement text.
+* axe-core could not decide the contrast of text on gradients, beside the drawn edge of a receipt, or of a single letter. That text was measured against the rendered pixels on the demo site at 1280 and 390 wide, apart from arrows, stars, the large 404 and the button of the comment form, which were checked by eye: 5.29:1 or more, with white on the Signal button the lowest.
 
 == Known Limitations ==
 
