@@ -7,51 +7,54 @@ options, so they cannot drift apart.
 import json
 
 
-def translated(s):
-    return "<?php esc_html_e( '%s', 'plastc' ); ?>" % s.replace("\\", "\\\\").replace("'", "\\'")
+def php_string(text):
+    return "'%s'" % text.replace("\\", "\\\\").replace("'", "\\'")
 
 
-def translated_html(s):
+def translated(text):
+    return "<?php esc_html_e( %s, 'plastc' ); ?>" % php_string(text)
+
+
+def translated_html(text):
     """A translatable string that holds inline HTML (strong, em)."""
-    return "<?php echo wp_kses_post( __( '%s', 'plastc' ) ); ?>" % s.replace("\\", "\\\\").replace("'", "\\'")
+    return "<?php echo wp_kses_post( __( %s, 'plastc' ) ); ?>" % php_string(text)
 
 
-def translated_attribute(s):
+def translated_attribute(text):
     """A translated string as the whole value of a block attribute, quotes included."""
-    return "<?php echo serialize_block_attributes( __( '%s', 'plastc' ) ); ?>" % s.replace("\\", "\\\\").replace("'", "\\'")
+    return "<?php echo serialize_block_attributes( __( %s, 'plastc' ) ); ?>" % php_string(text)
 
 
-def opening(name, attrs):
-    return "<!-- wp:%s%s -->" % (name, " " + json.dumps(attrs, separators=(",", ":"), ensure_ascii=False) if attrs else "")
+def opening(name, attributes):
+    return "<!-- wp:%s%s -->" % (name, " " + json.dumps(attributes, separators=(",", ":"), ensure_ascii=False) if attributes else "")
 
 
-def self_closing(name, attrs):
-    return "<!-- wp:%s %s /-->" % (name, json.dumps(attrs, separators=(",", ":"), ensure_ascii=False))
+def self_closing(name, attributes):
+    return "<!-- wp:%s %s /-->" % (name, json.dumps(attributes, separators=(",", ":"), ensure_ascii=False))
 
 
-def class_names(*parts):
-    return " ".join(x for x in parts if x)
+def class_names(*names):
+    return " ".join(name for name in names if name)
 
 
-def css_value(v):
-    if v.startswith("var:preset|"):
-        return "var(--wp--" + v[4:].replace("|", "--") + ")"
-    return v
+def css_value(value):
+    """The value for a style attribute: a preset is written differently there."""
+    return "var(--wp--" + value[4:].replace("|", "--") + ")" if value.startswith("var:preset|") else value
 
 
-def spacing_style(attrs, pad=None, margin=None, gap=None):
-    """pad / margin: dict of side -> value. Returns the inline style string."""
-    sp, css = {}, []
+def spacing_style(attributes, padding=None, margin=None, gap=None):
+    """Adds the spaces to the attributes, and returns the inline style. Padding and margin have a value for each side."""
+    spaces, css = {}, []
     if margin:
-        sp["margin"] = margin
-        css += ["margin-%s:%s" % (k, css_value(v)) for k, v in margin.items()]
-    if pad:
-        sp["padding"] = pad
-        css += ["padding-%s:%s" % (k, css_value(v)) for k, v in pad.items()]
+        spaces["margin"] = margin
+        css += ["margin-%s:%s" % (side, css_value(value)) for side, value in margin.items()]
+    if padding:
+        spaces["padding"] = padding
+        css += ["padding-%s:%s" % (side, css_value(value)) for side, value in padding.items()]
     if gap is not None:
-        sp["blockGap"] = gap
-    if sp:
-        attrs.setdefault("style", {})["spacing"] = sp
+        spaces["blockGap"] = gap
+    if spaces:
+        attributes.setdefault("style", {})["spacing"] = spaces
     return ";".join(css)
 
 
@@ -59,122 +62,115 @@ def style_attribute(css):
     return ' style="%s"' % css if css else ""
 
 
-def paragraph(text, c="", color=None, size=None, center=False, raw=False, margin=None):
-    a, k = {}, []
-    if c:
-        a["className"] = c
-    css = spacing_style(a, margin=margin)
+def paragraph(text, class_name="", color=None, size=None, center=False, raw=False):
+    attributes, classes = {}, []
+    if class_name:
+        attributes["className"] = class_name
     if center:
-        a.setdefault("style", {})["typography"] = {"textAlign": "center"}
-        k.append("has-text-align-center")
-    k.append(c)
+        attributes["style"] = {"typography": {"textAlign": "center"}}
+        classes.append("has-text-align-center")
+    classes.append(class_name)
     if color:
-        a["textColor"] = color
-        k += ["has-%s-color" % color, "has-text-color"]
+        attributes["textColor"] = color
+        classes += ["has-%s-color" % color, "has-text-color"]
     if size:
-        a["fontSize"] = size
-        k.append("has-%s-font-size" % size)
-    k = class_names(*k)
-    return "%s\n<p%s%s>%s</p>\n<!-- /wp:paragraph -->" % (opening("paragraph", a), ' class="%s"' % k if k else "", style_attribute(css), text if raw else translated(text))
+        attributes["fontSize"] = size
+        classes.append("has-%s-font-size" % size)
+    classes = class_names(*classes)
+    return "%s\n<p%s>%s</p>\n<!-- /wp:paragraph -->" % (opening("paragraph", attributes), ' class="%s"' % classes if classes else "", text if raw else translated(text))
 
 
-def heading(level, text, c="", size=None, center=False, margin=None):
-    a, k = {}, ["wp-block-heading"]
+def heading(level, text, class_name="", size=None, margin=None):
+    attributes, classes = {}, ["wp-block-heading", class_name]
     if level != 2:
-        a["level"] = level
-    if c:
-        a["className"] = c
-    css = spacing_style(a, margin=margin)
-    if center:
-        a.setdefault("style", {})["typography"] = {"textAlign": "center"}
-        k.append("has-text-align-center")
-    k.append(c)
+        attributes["level"] = level
+    if class_name:
+        attributes["className"] = class_name
+    css = spacing_style(attributes, margin=margin)
     if size:
-        a["fontSize"] = size
-        k.append("has-%s-font-size" % size)
-    return "%s\n<h%d class=\"%s\"%s>%s</h%d>\n<!-- /wp:heading -->" % (opening("heading", a), level, class_names(*k), style_attribute(css), translated(text), level)
+        attributes["fontSize"] = size
+        classes.append("has-%s-font-size" % size)
+    return "%s\n<h%d class=\"%s\"%s>%s</h%d>\n<!-- /wp:heading -->" % (opening("heading", attributes), level, class_names(*classes), style_attribute(css), translated(text), level)
 
 
-def group(inner, c="", layout=None, align=None, pad=None, margin=None, gap=None):
-    a = {}
+def group(blocks, class_name="", layout=None, align=None, padding=None, margin=None, gap=None):
+    attributes = {}
     if align:
-        a["align"] = align
-    if c:
-        a["className"] = c
-    css = spacing_style(a, pad=pad, margin=margin, gap=gap)
-    a["layout"] = layout or {"type": "default"}
-    k = class_names("wp-block-group", "align" + align if align else "", c)
-    return "%s\n<div class=\"%s\"%s>%s</div>\n<!-- /wp:group -->" % (opening("group", a), k, style_attribute(css), "\n\n".join(inner))
+        attributes["align"] = align
+    if class_name:
+        attributes["className"] = class_name
+    css = spacing_style(attributes, padding=padding, margin=margin, gap=gap)
+    attributes["layout"] = layout or {"type": "default"}
+    classes = class_names("wp-block-group", "align" + align if align else "", class_name)
+    return "%s\n<div class=\"%s\"%s>%s</div>\n<!-- /wp:group -->" % (opening("group", attributes), classes, style_attribute(css), "\n\n".join(blocks))
 
 
 FLEX = {"type": "flex", "flexWrap": "wrap"}
 BETWEEN = {"type": "flex", "flexWrap": "wrap", "justifyContent": "space-between"}
 
 
-def column(inner, c="", width=None, valign=None):
-    a = {}
-    if valign:
-        a["verticalAlignment"] = valign
+def column(blocks, class_name="", width=None, vertical_align=None):
+    attributes = {}
+    if vertical_align:
+        attributes["verticalAlignment"] = vertical_align
     if width:
-        a["width"] = width
-    if c:
-        a["className"] = c
-    k = class_names("wp-block-column", "is-vertically-aligned-" + valign if valign else "", c)
-    return "%s\n<div class=\"%s\"%s>%s</div>\n<!-- /wp:column -->" % (opening("column", a), k, style_attribute("flex-basis:" + width if width else ""), "\n\n".join(inner))
+        attributes["width"] = width
+    if class_name:
+        attributes["className"] = class_name
+    classes = class_names("wp-block-column", "is-vertically-aligned-" + vertical_align if vertical_align else "", class_name)
+    return "%s\n<div class=\"%s\"%s>%s</div>\n<!-- /wp:column -->" % (opening("column", attributes), classes, style_attribute("flex-basis:" + width if width else ""), "\n\n".join(blocks))
 
 
-def columns(cols, c="", align=None, valign=None, gap=None, stack=True, margin=None):
-    a = {}
-    if valign:
-        a["verticalAlignment"] = valign
-    if not stack:
-        a["isStackedOnMobile"] = False
-    if align:
-        a["align"] = align
-    if c:
-        a["className"] = c
-    css = spacing_style(a, margin=margin, gap={"top": gap, "left": gap} if gap else None)
-    k = class_names("wp-block-columns", "align" + align if align else "", "are-vertically-aligned-" + valign if valign else "", "" if stack else "is-not-stacked-on-mobile", c)
-    return "%s\n<div class=\"%s\"%s>%s</div>\n<!-- /wp:columns -->" % (opening("columns", a), k, style_attribute(css), "\n\n".join(cols))
+def columns(blocks, class_name="", vertical_align=None, gap=None, stacked=True, margin=None):
+    attributes = {}
+    if vertical_align:
+        attributes["verticalAlignment"] = vertical_align
+    if not stacked:
+        attributes["isStackedOnMobile"] = False
+    if class_name:
+        attributes["className"] = class_name
+    css = spacing_style(attributes, margin=margin, gap={"top": gap, "left": gap} if gap else None)
+    classes = class_names("wp-block-columns", "are-vertically-aligned-" + vertical_align if vertical_align else "", "" if stacked else "is-not-stacked-on-mobile", class_name)
+    return "%s\n<div class=\"%s\"%s>%s</div>\n<!-- /wp:columns -->" % (opening("columns", attributes), classes, style_attribute(css), "\n\n".join(blocks))
 
 
-def button(text, c="", full=False):
-    a = {}
+def button(text, class_name="", full=False, href="#"):
+    attributes = {}
     if full:
-        a["style"] = {"dimensions": {"width": "100%"}}
-    if c:
-        a["className"] = c
-    k = class_names("wp-block-button", c)
-    return "%s\n<div class=\"%s\"><a class=\"wp-block-button__link wp-element-button\" href=\"#\">%s</a></div>\n<!-- /wp:button -->" % (opening("button", a), k, translated(text))
+        attributes["style"] = {"dimensions": {"width": "100%"}}
+    if class_name:
+        attributes["className"] = class_name
+    return '%s\n<div class="%s"><a class="wp-block-button__link wp-element-button" href="%s">%s</a></div>\n<!-- /wp:button -->' % (
+        opening("button", attributes), class_names("wp-block-button", class_name), href, translated(text))
 
 
-def buttons(items, c="", center=False, margin=None):
-    a = {}
-    if c:
-        a["className"] = c
-    css = spacing_style(a, margin=margin)
-    if center:
-        a["layout"] = {"type": "flex", "justifyContent": "center"}
-    return "%s\n<div class=\"%s\"%s>%s</div>\n<!-- /wp:buttons -->" % (opening("buttons", a), class_names("wp-block-buttons", c), style_attribute(css), "\n\n".join(items))
+def buttons(items, class_name="", margin=None):
+    attributes = {"className": class_name} if class_name else {}
+    css = spacing_style(attributes, margin=margin)
+    return "%s\n<div class=\"%s\"%s>%s</div>\n<!-- /wp:buttons -->" % (opening("buttons", attributes), class_names("wp-block-buttons", class_name), style_attribute(css), "\n\n".join(items))
 
 
-def bullet_list(items, c="", raw=False):
-    a = {"className": c} if c else {}
-    lis = "\n\n".join("<!-- wp:list-item -->\n<li>%s</li>\n<!-- /wp:list-item -->" % (translated_html(i) if raw else translated(i)) for i in items)
-    return "%s\n<ul class=\"%s\">%s</ul>\n<!-- /wp:list -->" % (opening("list", a), class_names("wp-block-list", c), lis)
+def bullet_list(items, class_name="", raw=False):
+    attributes = {"className": class_name} if class_name else {}
+    blocks = "\n\n".join("<!-- wp:list-item -->\n<li>%s</li>\n<!-- /wp:list-item -->" % (translated_html(item) if raw else translated(item)) for item in items)
+    return "%s\n<ul class=\"%s\">%s</ul>\n<!-- /wp:list -->" % (opening("list", attributes), class_names("wp-block-list", class_name), blocks)
 
 
-def table(head, rows, c="", foot=None):
-    a = {"className": c} if c else {}
-    th = "<thead><tr>%s</tr></thead>" % "".join("<th>%s</th>" % (translated(x) if x else "") for x in head)
-    tb = "<tbody>%s</tbody>" % "".join("<tr>%s</tr>" % "".join("<td>%s</td>" % translated(x) for x in r) for r in rows)
-    tf = "<tfoot><tr>%s</tr></tfoot>" % "".join("<td>%s</td>" % (translated(x) if x else "") for x in foot) if foot else ""
-    return "%s\n<figure class=\"%s\"><table class=\"has-fixed-layout\">%s%s%s</table></figure>\n<!-- /wp:table -->" % (opening("table", a), class_names("wp-block-table", c), th, tb, tf)
+def table(head, rows, class_name="", foot=None):
+    def cells(tag, texts):
+        return "<tr>%s</tr>" % "".join("<%s>%s</%s>" % (tag, translated(text) if text else "", tag) for text in texts)
+
+    attributes = {"className": class_name} if class_name else {}
+    head_html = "<thead>%s</thead>" % cells("th", head)
+    body_html = "<tbody>%s</tbody>" % "".join(cells("td", row) for row in rows)
+    foot_html = "<tfoot>%s</tfoot>" % cells("td", foot) if foot else ""
+    return "%s\n<figure class=\"%s\"><table class=\"has-fixed-layout\">%s%s%s</table></figure>\n<!-- /wp:table -->" % (
+        opening("table", attributes), class_names("wp-block-table", class_name), head_html, body_html, foot_html)
 
 
-def quote(text, cite, c=""):
-    a = {"className": c} if c else {}
-    return "%s\n<blockquote class=\"%s\">%s<cite>%s</cite></blockquote>\n<!-- /wp:quote -->" % (opening("quote", a), class_names("wp-block-quote", c), paragraph(text), translated(cite))
+def quote(text, cite, class_name=""):
+    attributes = {"className": class_name} if class_name else {}
+    return "%s\n<blockquote class=\"%s\">%s<cite>%s</cite></blockquote>\n<!-- /wp:quote -->" % (opening("quote", attributes), class_names("wp-block-quote", class_name), paragraph(text), translated(cite))
 
 
 def details(summary, text):
@@ -189,19 +185,17 @@ def code(text):
     return "<!-- wp:code -->\n<pre class=\"wp-block-code\"><code>%s</code></pre>\n<!-- /wp:code -->" % text
 
 
-def search(label, placeholder, position=None, show=True):
-    bits = ['"label":%s' % translated_attribute(label)]
-    if not show:
-        bits.append('"showLabel":false')
-    bits += ['"placeholder":%s' % translated_attribute(placeholder), '"buttonText":%s' % translated_attribute("Search")]
+def search(label, placeholder, position=None):
+    values = {"label": label, "placeholder": placeholder, "buttonText": "Search"}
+    attributes = ['"%s":%s' % (name, translated_attribute(text)) for name, text in values.items()]
     if position:
-        bits.append('"buttonPosition":"%s"' % position)
-    return "<!-- wp:search {%s} /-->" % ",".join(bits)
+        attributes.append('"buttonPosition":"%s"' % position)
+    return "<!-- wp:search {%s} /-->" % ",".join(attributes)
 
 
 def lcd_cell(label, value, size=None):
     return [paragraph(label, "is-style-engraved"), paragraph(value, size=size)]
 
 
-def section(inner, pad="var:preset|spacing|60", c="", gap=None):
-    return group(inner, c=c, align="wide", pad={"top": pad, "bottom": pad}, gap=gap)
+def section(blocks, class_name="", padding="var:preset|spacing|60", gap=None):
+    return group(blocks, class_name, align="wide", padding={"top": padding, "bottom": padding}, gap=gap)

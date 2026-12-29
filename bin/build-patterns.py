@@ -50,25 +50,25 @@ def hero_readout():
                 paragraph("Kiln 2 is back in service", "is-style-badge-ok"),
                 heading(1, "Fire your work without owning a kiln.", "is-style-display", "display"),
                 paragraph("Book a shelf, drop your pieces off, and follow the firing from wherever you are. We load, fire and unload.", color="ink-2", size="lead"),
-                buttons([button("Book a shelf", "is-style-signal"), button("See the schedule")], c="plastc-buttons-xl", margin={"top": "var:preset|spacing|60"}),
+                buttons([button("Book a shelf", "is-style-signal"), button("See the schedule")], class_name="plastc-buttons-xl", margin={"top": "var:preset|spacing|60"}),
                 paragraph("No membership. You pay for the shelf you use.", "is-style-hint"),
-            ], width="54%", valign="center"),
+            ], width="54%", vertical_align="center"),
             column([
                 group([
                     group([columns([
                         column(lcd_cell("Kiln 2", "Cone 6")),
                         column(lcd_cell("Now", "1,184 °C")),
                         column(lcd_cell("Opens", "Thu 09:00")),
-                    ], stack=False, gap="var:preset|spacing|30")], "is-style-lcd"),
+                    ], stacked=False, gap="var:preset|spacing|30")], "is-style-lcd"),
                     table(["Shelf", "Maker", "State"], [
                         ["A1", "Ines Marlowe", "Glaze fired"],
                         ["A2", "Studio Ulvett", "Cooling"],
                         ["B1", "Tobias Reed", "Cooling"],
                         ["B2", "Free", "Open to book"],
                     ]),
-                ], "is-style-panel", gap="var:preset|spacing|40", pad={"top": "16px", "right": "16px", "bottom": "8px", "left": "16px"}),
-            ], valign="center"),
-        ], valign="center", gap="var:preset|spacing|60"),
+                ], "is-style-panel", gap="var:preset|spacing|40", padding={"top": "16px", "right": "16px", "bottom": "8px", "left": "16px"}),
+            ], vertical_align="center"),
+        ], vertical_align="center", gap="var:preset|spacing|60"),
     ]), "hero, banner, intro, readout")
 
 
@@ -76,14 +76,14 @@ def logo_strip():
     return pattern("logo-strip", "Client names", "A row of client names between two fine lines, under a small label.", group([
         paragraph("Studios that fire with us", "is-style-engraved", center=True),
         bullet_list(["Corvane Clay", "Studio Ulvett", "Halden & Rye", "Osterby Pots", "Aldrose Works", "Atelier Ostra"], "is-style-logo-strip"),
-    ], c="plastc-seam-block", align="wide", pad={"top": "var:preset|spacing|60", "bottom": "var:preset|spacing|60"}, gap="var:preset|spacing|40"), "clients, customers, logos, partners, names")
+    ], class_name="plastc-seam-block", align="wide", padding={"top": "var:preset|spacing|60", "bottom": "var:preset|spacing|60"}, gap="var:preset|spacing|40"), "clients, customers, logos, partners, names")
 
 
 def row(title, text, box):
     return group([columns([
         column([heading(3, title, size="subhead"), paragraph(text, color="ink-2", size="lead")]),
         column([group([box], "is-style-panel")]),
-    ], gap="var:preset|spacing|60")], c="plastc-seam-top", pad={"top": "var:preset|spacing|60", "bottom": "var:preset|spacing|60"})
+    ], gap="var:preset|spacing|60")], class_name="plastc-seam-top", padding={"top": "var:preset|spacing|60", "bottom": "var:preset|spacing|60"})
 
 
 def feature_rows():
@@ -163,7 +163,7 @@ def quotes():
             column([quote("The log is the part I did not know I needed. When a glaze misbehaves, I can see what the kiln did.", "Tobias Reed, Studio Ulvett", "is-style-testimonial")]),
             column([quote("Our evening class fires together now. One booking, six shelves, and everyone gets a photo.", "Hana Okafor, teacher", "is-style-testimonial")]),
         ], "is-style-seams"),
-    ], align="wide", pad={"top": "var:preset|spacing|60", "bottom": "var:preset|spacing|60"}), "testimonials, quotes, reviews")
+    ], align="wide", padding={"top": "var:preset|spacing|60", "bottom": "var:preset|spacing|60"}), "testimonials, quotes, reviews")
 
 
 def stats():
@@ -188,9 +188,9 @@ def stats():
 def call_panel():
     return pattern("call-panel", "Call to action panel", "A panel with a heading and a line of text on the left, and two buttons on the right.", section([
         group([columns([
-            column([heading(2, "Start with one shelf.", size="subhead"), paragraph("Bring a batch on Tuesday, collect it on Thursday.", color="ink-2", size="lead")], valign="center", width="60%"),
-            column([buttons([button("Book a shelf", "is-style-signal"), button("Visit the studio")], c="plastc-buttons-end")], valign="center"),
-        ], valign="center", gap="var:preset|spacing|40")], "is-style-panel"),
+            column([heading(2, "Start with one shelf.", size="subhead"), paragraph("Bring a batch on Tuesday, collect it on Thursday.", color="ink-2", size="lead")], vertical_align="center", width="60%"),
+            column([buttons([button("Book a shelf", "is-style-signal"), button("Visit the studio")], class_name="plastc-buttons-end")], vertical_align="center"),
+        ], vertical_align="center", gap="var:preset|spacing|40")], "is-style-panel"),
     ]), "cta, call to action")
 
 
@@ -200,7 +200,7 @@ def notice():
             group([paragraph("<strong>%s</strong>" % translated("Kiln 2 is back in service"), raw=True), paragraph("You can book its shelves again from Thursday.")], "is-style-alert"),
             group([paragraph("<strong>%s</strong>" % translated("Kiln 3 stopped during its last firing"), raw=True), paragraph("The pieces are safe. We will fire them again this week, at no charge.")], "is-style-alert-danger"),
         ], gap="var:preset|spacing|40", layout={"type": "constrained"}),
-    ], pad="var:preset|spacing|60"), "alert, notice, banner")
+    ], padding="var:preset|spacing|60"), "alert, notice, banner")
 
 
 # These use WooCommerce blocks. functions.php drops every plastc/shop-* pattern
@@ -212,22 +212,22 @@ with open(os.path.join(FOLDER, "hidden-shop-row.php")) as f:
     ROW = f.read().split("?>\n", 1)[1].strip()
 
 
-def products(query_id, inner, name="product-catalog", c="", columns_=2, **query):
-    q = {"perPage": 4, "pages": 1, "offset": 0, "postType": "product", "order": "asc", "orderBy": "title", "search": "", "exclude": [],
+def products(query_id, inner, name="product-catalog", class_name="", per_row=2, **query):
+    parameters = {"perPage": 4, "pages": 1, "offset": 0, "postType": "product", "order": "asc", "orderBy": "title", "search": "", "exclude": [],
          "inherit": False, "taxQuery": {}, "isProductCollectionBlock": True, "featured": False, "woocommerceOnSale": False,
          "woocommerceStockStatus": ["instock", "onbackorder"], "woocommerceAttributes": [], "woocommerceHandPickedProducts": [], "filterable": False}
-    q.update(query)
-    a = {"queryId": query_id, "query": q, "tagName": "div", "displayLayout": {"type": "flex", "columns": columns_, "shrinkColumns": True},
+    parameters.update(query)
+    attributes = {"queryId": query_id, "query": parameters, "tagName": "div", "displayLayout": {"type": "flex", "columns": per_row, "shrinkColumns": True},
          "dimensions": {"widthType": "fill"}, "collection": "woocommerce/product-collection/" + name, "hideControls": ["inherit"],
          "queryContextIncludes": ["collection"]}
-    if c:
-        a["className"] = c
+    if class_name:
+        attributes["className"] = class_name
     return '%s\n<div class="%s"><!-- wp:woocommerce/product-template -->\n%s\n<!-- /wp:woocommerce/product-template --></div>\n<!-- /wp:woocommerce/product-collection -->' % (
-        opening("woocommerce/product-collection", a), class_names("wp-block-woocommerce-product-collection", c), inner)
+        opening("woocommerce/product-collection", attributes), class_names("wp-block-woocommerce-product-collection", class_name), inner)
 
 
-def shop_link(text, c=""):
-    return button(text, c).replace('href="#"', 'href="<?php echo esc_url( wc_get_page_permalink( \'shop\' ) ); ?>"')
+def shop_link(text, class_name=""):
+    return button(text, class_name, href="<?php echo esc_url( wc_get_page_permalink( 'shop' ) ); ?>")
 
 
 def shelf(title, query_id, name, **query):
@@ -267,7 +267,7 @@ SHOP = {
     "sale": group([group([
         group([paragraph("Sale", "is-style-badge-signal"), paragraph("<strong>%s</strong> %s" % (translated("A few things cost less this week."), translated("The offer ends when they are sold out.")), raw=True)], layout=FLEX, gap="var:preset|spacing|40"),
         buttons([shop_link("Go to the shop", "is-style-signal")]),
-    ], layout=BETWEEN, gap="var:preset|spacing|40")], c="plastc-seam-block", align="wide", pad={"top": "var:preset|spacing|40", "bottom": "var:preset|spacing|40"}),
+    ], layout=BETWEEN, gap="var:preset|spacing|40")], class_name="plastc-seam-block", align="wide", padding={"top": "var:preset|spacing|40", "bottom": "var:preset|spacing|40"}),
     "reviews": section([
         heading(2, "What people say", size="subhead"),
         '<!-- wp:woocommerce/all-reviews {"reviewsOnLoadMore":4,"reviewsOnPageLoad":4,"showLoadMore":false,"showOrderby":false,"showReviewImage":false,"className":"plastc-shop-reviews"} -->\n<div class="wp-block-woocommerce-all-reviews wc-block-all-reviews plastc-shop-reviews has-name has-date has-rating has-content has-product-name" data-image-type="reviewer" data-orderby="most-recent" data-reviews-on-page-load="4" data-reviews-on-load-more="4" data-show-load-more="false" data-show-orderby="false"></div>\n<!-- /wp:woocommerce/all-reviews -->',
@@ -276,7 +276,7 @@ SHOP = {
         column([heading(3, "Shipping"), paragraph("Orders ship within two business days, in a box you can reuse. You see the cost in the cart before you pay.", color="ink-2")]),
         column([heading(3, "Returns"), paragraph("You have 30 days to change your mind. Send it back as it was and we refund the price you paid.", color="ink-2")]),
         column([heading(3, "Repairs"), paragraph("Every part can be replaced. Tell us what broke and we send the part, or fix it here.", color="ink-2")]),
-    ], "is-style-seams")], align="wide", pad={"top": "var:preset|spacing|60", "bottom": "var:preset|spacing|60"}),
+    ], "is-style-seams")], align="wide", padding={"top": "var:preset|spacing|60", "bottom": "var:preset|spacing|60"}),
 }
 
 
@@ -318,7 +318,7 @@ def shop_home():
 
 
 def part(title, inner):
-    return group([paragraph(title, "is-style-engraved")] + inner, c="plastc-seam-top", pad={"top": "var:preset|spacing|60", "bottom": "var:preset|spacing|60"}, gap="var:preset|spacing|40")
+    return group([paragraph(title, "is-style-engraved")] + inner, class_name="plastc-seam-top", padding={"top": "var:preset|spacing|60", "bottom": "var:preset|spacing|60"}, gap="var:preset|spacing|40")
 
 
 def parts():
