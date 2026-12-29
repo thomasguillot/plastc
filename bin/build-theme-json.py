@@ -124,10 +124,11 @@ def focus(offset):
 
 
 # How long things move, by what they are for, and along which curve. The same in
-# Plastc, Base Layr and Gunnr. The stylesheets set the times to zero for visitors
+# Plastc, Base Layr and Gunnr, apart from pressDown. The stylesheets set the times to zero for visitors
 # who ask for reduced motion.
 MOTION = {
     "press": "160ms",
+    "pressDown": "80ms",
     "hover": "125ms",
     "small": "200ms",
     "large": "300ms",

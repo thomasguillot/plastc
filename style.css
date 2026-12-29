@@ -77,6 +77,7 @@ Tags: one-column, custom-colors, custom-logo, custom-menu, editor-style, feature
 
 	html:root {
 		--wp--custom--motion--press: 0ms;
+		--wp--custom--motion--press-down: 0ms;
 		--wp--custom--motion--hover: 0ms;
 		--wp--custom--motion--small: 0ms;
 		--wp--custom--motion--large: 0ms;
@@ -242,6 +243,7 @@ b {
 .wp-block-button__link:active {
 	translate: 0 1px;
 	scale: 0.985;
+	transition-duration: var(--wp--custom--motion--press-down);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1286,6 +1288,7 @@ p.is-style-hint {
 	background: var(--k-housing-down);
 	color: var(--k-ink);
 	box-shadow: var(--k-pressed);
+	transition-duration: var(--wp--custom--motion--press-down);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1469,6 +1472,7 @@ button.components-button.wp-block-navigation__responsive-container-open.wp-block
 	scale: 0.985;
 	background: var(--k-housing);
 	box-shadow: var(--k-pressed);
+	transition-duration: var(--wp--custom--motion--press-down);
 }
 
 .wp-block-navigation__responsive-container.disable-default-overlay.is-menu-open {
@@ -1532,6 +1536,7 @@ button.components-button.wp-block-navigation__responsive-container-open.wp-block
 	background: var(--k-housing-down);
 	color: var(--k-ink);
 	box-shadow: var(--k-pressed);
+	transition-duration: var(--wp--custom--motion--press-down);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1857,6 +1862,7 @@ main:has(> .plastc-page-content > :last-child:not([style*="padding-bottom"], [st
 	scale: 0.995;
 	background: var(--k-housing);
 	box-shadow: var(--k-pressed);
+	transition-duration: var(--wp--custom--motion--press-down);
 }
 
 .plastc-post-nav a:active {
@@ -2363,6 +2369,7 @@ body:is(.home, .blog):not(.paged) main .plastc-log > li:first-child .wp-block-po
 	scale: 0.985;
 	background: var(--k-housing);
 	box-shadow: var(--k-pressed);
+	transition-duration: var(--wp--custom--motion--press-down);
 }
 
 @media (prefers-reduced-motion: reduce) {

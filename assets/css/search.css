@@ -153,6 +153,7 @@ html:has(.plastc-search[data-scrollbar][open]) {
 	background: var(--k-housing-down);
 	box-shadow: var(--k-pressed);
 	color: var(--k-ink);
+	transition-duration: var(--wp--custom--motion--press-down);
 }
 
 .plastc-search-close:focus-visible {

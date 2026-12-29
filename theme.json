@@ -191,6 +191,7 @@
 			"colorScheme": "light",
 			"motion": {
 				"press": "160ms",
+				"pressDown": "80ms",
 				"hover": "125ms",
 				"small": "200ms",
 				"large": "300ms",

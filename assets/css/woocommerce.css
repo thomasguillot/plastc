@@ -100,6 +100,10 @@ body .wc-block-components-button:not(.is-link) {
 	transition-timing-function: var(--wp--custom--motion--ease-out);
 }
 
+body .wc-block-components-button:not(.is-link):active {
+	transition-duration: var(--wp--custom--motion--press-down);
+}
+
 .plastc-header-tools {
 	flex: 1 1 228px;
 	justify-content: flex-end;
@@ -162,6 +166,10 @@ body :is(.wc-block-mini-cart__button, .wc-block-next-previous-buttons__button, .
 	transition-property: box-shadow, translate, scale, background-color;
 	transition-duration: var(--wp--custom--motion--press);
 	transition-timing-function: var(--wp--custom--motion--ease-out);
+}
+
+body :is(.wc-block-mini-cart__button, .wc-block-next-previous-buttons__button, .plastc-header .wc-block-customer-account__link):active {
+	transition-duration: var(--wp--custom--motion--press-down);
 }
 
 body .wc-block-next-previous-buttons__button:is(:disabled, [aria-disabled="true"]) {
@@ -1132,6 +1140,10 @@ body .plastc-filters .wc-block-product-filter--hidden {
 	box-shadow: var(--k-latched);
 }
 
+.plastc-key:active {
+	transition-duration: var(--wp--custom--motion--press-down);
+}
+
 .plastc-key:has(+ :popover-open)::after {
 	rotate: 180deg;
 }
@@ -1339,6 +1351,10 @@ body .plastc-filters .wc-block-product-filter--hidden {
 .plastc-filters .wc-block-product-filter-chips__item:active {
 	background: var(--k-well);
 	box-shadow: var(--k-latched);
+}
+
+.plastc-filters .wc-block-product-filter-chips__item:active {
+	transition-duration: var(--wp--custom--motion--press-down);
 }
 
 .plastc-filters .wc-block-product-filter-chips__item:focus-visible {
@@ -1708,6 +1724,7 @@ body .wc-block-product-filters__close-overlay:active {
 	background: var(--k-housing-down);
 	box-shadow: var(--k-pressed);
 	color: var(--k-ink);
+	transition-duration: var(--wp--custom--motion--press-down);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1880,6 +1897,7 @@ body .wc-block-components-quantity-selector .wc-block-components-quantity-select
 body .wc-block-components-quantity-selector .wc-block-components-quantity-selector__button:not(:disabled):active {
 	background: var(--k-housing);
 	box-shadow: var(--k-pressed);
+	transition-duration: var(--wp--custom--motion--press-down);
 }
 
 body .wc-block-components-quantity-selector .wc-block-components-quantity-selector__button:disabled {
@@ -3005,6 +3023,10 @@ body .wc-block-mini-cart__drawer .wc-block-components-button.wc-block-components
 	transition-timing-function: var(--wp--custom--motion--ease-out);
 }
 
+body .wc-block-mini-cart__drawer .wc-block-components-button.wc-block-components-drawer__close:active {
+	transition-duration: var(--wp--custom--motion--press-down);
+}
+
 body .wc-block-mini-cart__drawer .wc-block-components-button.wc-block-components-drawer__close svg {
 	width: 22px;
 	height: 22px;
@@ -3280,6 +3302,7 @@ body .plastc-shop-hero .wc-block-components-product-button .wp-block-button__lin
 	scale: 0.985;
 	background: var(--k-housing);
 	box-shadow: var(--k-pressed);
+	transition-duration: var(--wp--custom--motion--press-down);
 }
 
 @media (prefers-reduced-motion: reduce) {
