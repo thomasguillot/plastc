@@ -85,6 +85,7 @@ npm run release:archive && bin/install-wordpress.sh
 | `npm run test:layout` | Long names, words and prices fit, from 320 to 1280 pixels, and a logo saves the width it is dragged to in the editor. Takes two minutes |
 | `npm run test:search` | The search dialog: what it finds, its keys, a slow connection, and the page without JavaScript |
 | `npm run test:back-to-top` | The link in the footer goes to the top, for the mouse and the keyboard |
+| `npm run test:axe` | axe-core and sideways scrolling on every pattern, in light and in dark, at 1280, 390 and 320 pixels. `npm run test:axe -- stats /sample-page/` takes patterns and addresses |
 | `npm test` | All tests, also those above |
 
 - `test:search` and `test:back-to-top` take the names of browsers: `npm run test:search -- chromium firefox webkit`. Install them once with `npx playwright install`.
@@ -92,6 +93,7 @@ npm run release:archive && bin/install-wordpress.sh
 - For another database, set `DB_HOST` (`127.0.0.1:3307` works), `DB_NAME`, `DB_USER` and `DB_PASSWORD`.
 - Set `PLASTC_TESTS_DIR` to use another folder than `/tmp/plastc-tests`, and `PLASTC_TESTS_PORT` to use another port than 8889, for the script and for the tests.
 - The site runs the theme from `release/`. After a change, run `npm run release:archive` again before a test that uses the site.
+- When `test:axe` was killed, such as with `kill -9`, stop the PHP server that it left on the port and run it once more. It puts the site back in order for the other tests.
 
 When you are done: `docker rm -f -v plastc-db`. The database is kept in memory, so it leaves nothing behind.
 

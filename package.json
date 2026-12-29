@@ -21,7 +21,7 @@
 		"lint:php": "composer lint",
 		"lint:py": "ruff check bin demo",
 		"lint:sh": "shellcheck bin/*.sh demo/*.sh .github/scripts/*.sh",
-		"test": "npm run test:js && npm run test:generated && npm run test:schemas && npm run test:contrast && npm run test:php && npm run test:theme-check && npm run test:blocks && npm run test:buttons && npm run test:layout && npm run test:search && npm run test:back-to-top",
+		"test": "npm run test:js && npm run test:generated && npm run test:schemas && npm run test:contrast && npm run test:php && npm run test:theme-check && npm run test:blocks && npm run test:buttons && npm run test:layout && npm run test:search && npm run test:back-to-top && npm run test:axe",
 		"test:js": "node --test tests/release.mjs tests/tooling.mjs",
 		"test:generated": "bin/check-generated.sh",
 		"test:schemas": "node tests/schemas.mjs",
@@ -33,6 +33,7 @@
 		"test:layout": "node tests/layout.mjs",
 		"test:search": "node tests/search.mjs",
 		"test:back-to-top": "node tests/back-to-top.mjs",
+		"test:axe": "node tests/axe.mjs",
 		"release:archive": "node bin/build-archive.js",
 		"semantic-release": "semantic-release"
 	},
@@ -44,6 +45,7 @@
 		"@semantic-release/release-notes-generator": "^15.0.1",
 		"@wordpress/scripts": "^38.0.1",
 		"ajv": "^8.20.0",
+		"axe-core": "^4.14.1",
 		"conventional-changelog-conventionalcommits": "^10.4.3",
 		"playwright": "^1.66.1",
 		"semantic-release": "^26.0.3"

@@ -80,7 +80,7 @@ export async function serve( folder = wordpress, port = PORT ) {
 		}
 	};
 	process.once( 'exit', stop );
-	for ( const signal of [ 'SIGINT', 'SIGTERM' ] ) {
+	for ( const signal of [ 'SIGINT', 'SIGTERM', 'SIGHUP' ] ) {
 		process.once( signal, () => process.exit( 1 ) );
 	}
 

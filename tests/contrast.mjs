@@ -11,6 +11,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { chromium } from 'playwright';
+import { properties, read } from './styles.mjs';
 
 const preset = ( slug ) => `var(--wp--preset--color--${ slug })`;
 
@@ -51,8 +52,6 @@ const SURFACES = [
 ];
 
 const root = path.join( import.meta.dirname, '..' );
-const read = ( file ) =>
-	JSON.parse( fs.readFileSync( path.join( root, file ), 'utf8' ) );
 const list = ( dir ) =>
 	fs
 		.readdirSync( path.join( root, 'styles', dir ), {
@@ -61,30 +60,10 @@ const list = ( dir ) =>
 		.filter( ( entry ) => entry.isFile() )
 		.map( ( entry ) => path.join( 'styles', dir, entry.name ) );
 
-// Names a value of settings.custom the way WordPress does: inputBorder becomes input-border.
-const kebab = ( key ) =>
-	key.replace( /([a-z0-9])([A-Z])/g, '$1-$2' ).toLowerCase();
-
-// Turns settings.custom into a flat list of custom properties.
-function flatten( values, prefix = '--wp--custom' ) {
-	return Object.entries( values ).flatMap( ( [ key, value ] ) => {
-		const name = `${ prefix }--${ kebab( key ) }`;
-		return typeof value === 'object'
-			? flatten( value, name )
-			: [ `${ name }:${ value }` ];
-	} );
-}
-
-// The custom properties WordPress prints for the color settings of a file.
-function properties( { settings = {} } ) {
-	const palette = settings.color?.palette ?? [];
-	return [
-		...palette.map(
-			( { slug, color } ) => `--wp--preset--color--${ slug }:${ color }`
-		),
-		...flatten( settings.custom ?? {} ),
-	].join( ';' );
-}
+const declarations = ( style ) =>
+	properties( style )
+		.map( ( pair ) => pair.join( ':' ) )
+		.join( ';' );
 
 // Every pair of a text and a background color that a node sets, hover and pressed included.
 function ownPairs( name, node ) {
@@ -212,8 +191,8 @@ let failed = 0;
 for ( const file of [ 'theme.json', ...list( '' ) ] ) {
 	const style = read( file );
 	const results = await page.evaluate( measure, {
-		base: properties( theme ),
-		style: properties( style ),
+		base: declarations( theme ),
+		style: declarations( style ),
 		scheme: style.settings.custom.colorScheme,
 		surfaces,
 		pairs,
