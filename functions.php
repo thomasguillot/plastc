@@ -311,7 +311,7 @@ if ( ! function_exists( 'plastc_register_pattern_categories' ) ) :
 			'plastc',
 			array(
 				'label'       => _x( 'Plastc', 'Block pattern category', 'plastc' ),
-				'description' => __( 'Page sections with the molded plastic look of the theme.', 'plastc' ),
+				'description' => __( 'Page sections with the molded plastic look of the theme. Replace the sample texts with your own.', 'plastc' ),
 			)
 		);
 	}

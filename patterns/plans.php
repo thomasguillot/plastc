@@ -4,7 +4,7 @@
  * Slug: plastc/plans
  * Categories: plastc
  * Keywords: pricing, plans, price
- * Description: Three plans side by side in one panel, each with its price in a readout. The recommended one has a green dot and an orange button.
+ * Description: Three plans side by side in one panel, each with its price in a readout. The recommended one has a green dot and an orange button. The prices and terms are made up: replace them with your own.
  *
  * @package Plastc
  * @since Plastc 1.0.0

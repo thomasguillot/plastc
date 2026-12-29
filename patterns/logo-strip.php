@@ -4,7 +4,7 @@
  * Slug: plastc/logo-strip
  * Categories: plastc
  * Keywords: clients, customers, logos, partners, names
- * Description: A row of client names between two fine lines, under a small label.
+ * Description: A row of client names between two fine lines, under a small label. The names are made up: replace them with your own.
  *
  * @package Plastc
  * @since Plastc 1.0.0

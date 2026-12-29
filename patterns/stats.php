@@ -4,7 +4,7 @@
  * Slug: plastc/stats
  * Categories: plastc
  * Keywords: stats, numbers, readout, dashboard
- * Description: A panel of key figures in LCD readouts, with the table they summarize.
+ * Description: A panel of key figures in LCD readouts, with the table they summarize. The figures are made up: replace them with your own.
  *
  * @package Plastc
  * @since Plastc 1.0.0

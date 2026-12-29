@@ -36,15 +36,15 @@ from block_markup import (
 FOLDER = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "patterns")
 
 
-def pattern(slug, title, description, body, keywords=""):
-    """Returns the name of a pattern's file and what goes in it."""
-    head = "<?php\n/**\n * Title: %s\n * Slug: plastc/%s\n * Categories: plastc\n%s * Description: %s\n *\n * @package Plastc\n * @since Plastc 1.0.0\n */\n\n?>\n" % (
-        title, slug, " * Keywords: %s\n" % keywords if keywords else "", description)
+def pattern(slug, title, description, body, keywords="", since="1.0.0"):
+    """Returns the name of a pattern's file and what goes in it. Since is the first version of the theme with the pattern."""
+    head = "<?php\n/**\n * Title: %s\n * Slug: plastc/%s\n * Categories: plastc\n%s * Description: %s\n *\n * @package Plastc\n * @since Plastc %s\n */\n\n?>\n" % (
+        title, slug, " * Keywords: %s\n" % keywords if keywords else "", description, since)
     return slug + ".php", head + body + "\n"
 
 
 def hero_readout():
-    return pattern("hero-readout", "Hero with a readout panel", "A large headline, a line of text and two buttons, beside a panel with a small LCD readout and a short table.", section([
+    return pattern("hero-readout", "Hero with a readout panel", "A large headline, a line of text and two buttons, beside a panel with a small LCD readout and a short table. The news and the readings are made up: replace them with your own.", section([
         columns([
             column([
                 paragraph("Kiln 2 is back in service", "is-style-badge-ok"),
@@ -73,7 +73,7 @@ def hero_readout():
 
 
 def logo_strip():
-    return pattern("logo-strip", "Client names", "A row of client names between two fine lines, under a small label.", group([
+    return pattern("logo-strip", "Client names", "A row of client names between two fine lines, under a small label. The names are made up: replace them with your own.", group([
         paragraph("Studios that fire with us", "is-style-engraved", center=True),
         bullet_list(["Corvane Clay", "Studio Ulvett", "Halden & Rye", "Osterby Pots", "Aldrose Works", "Atelier Ostra"], "is-style-logo-strip"),
     ], class_name="plastc-seam-block", align="wide", padding={"top": "var:preset|spacing|60", "bottom": "var:preset|spacing|60"}, gap="var:preset|spacing|40"), "clients, customers, logos, partners, names")
@@ -87,7 +87,7 @@ def row(title, text, box):
 
 
 def feature_rows():
-    return pattern("feature-rows", "Feature rows", "A large heading, then rows divided by fine lines: a claim on the left, a panel that shows it on the right.", section([
+    return pattern("feature-rows", "Feature rows", "A large heading, then rows divided by fine lines: a claim on the left, a panel that shows it on the right. The claims are made up: replace them with your own.", section([
         heading(2, "What comes with a shelf", "is-style-display", "headline", margin={"bottom": "var:preset|spacing|60"}),
         row("Every firing leaves a log", "Each stage is written down as it happens, so you know when your work went in and when it is cool enough to collect.",
             bullet_list(["<strong>Unloaded</strong>, ready to collect <em>Thu, 09:10</em>", "<strong>Cooling</strong> below 200 °C <em>Wed, 22:40</em>", "<strong>Peak reached</strong> at 1,222 °C <em>Wed, 14:05</em>", "<strong>Loaded</strong> by Hana <em>Tue, 17:30</em>"], "is-style-timeline", raw=True)),
@@ -111,7 +111,7 @@ def plan(name, who, price, unit, items, cta, featured=False):
 
 
 def plans():
-    return pattern("plans", "Plans", "Three plans side by side in one panel, each with its price in a readout. The recommended one has a green dot and an orange button.", section([
+    return pattern("plans", "Plans", "Three plans side by side in one panel, each with its price in a readout. The recommended one has a green dot and an orange button. The prices and terms are made up: replace them with your own.", section([
         heading(2, "Pay for the shelf you use", "is-style-display", "headline"),
         paragraph("Every shelf is loaded, fired and unloaded for you. Take one, or keep a kiln to yourself for the day.", color="ink-2", size="lead"),
         columns([
@@ -127,7 +127,7 @@ Y, N = "Yes", "No"
 
 
 def compare():
-    return pattern("compare", "Compare table", "A large heading over a table that sets the choices side by side.", section([
+    return pattern("compare", "Compare table", "A large heading over a table that sets the choices side by side. What is in the table is made up: replace it with your own.", section([
         heading(2, "Compare the shelves", "is-style-display", "headline"),
         paragraph("All three include loading, firing and unloading. The table shows what changes with the size.", color="ink-2", size="lead"),
         group([table(["Feature", "Half shelf", "Shelf", "Whole kiln"], [
@@ -142,7 +142,7 @@ def compare():
 
 
 def questions():
-    return pattern("questions", "Questions", "A heading and a short text on the left, questions that open in place on the right.", section([
+    return pattern("questions", "Questions", "A heading and a short text on the left, questions that open in place on the right. The answers are made up: replace them with your own.", section([
         columns([
             column([heading(2, "Questions", "is-style-display", "headline"), paragraph("About clay, glazes and collecting your work. Anything else, ask at the counter.", color="ink-2", size="lead")], width="40%"),
             column([group([
@@ -157,7 +157,7 @@ def questions():
 
 
 def quotes():
-    return pattern("quotes", "Quotes", "Three short quotes in a row, divided by fine lines.", group([
+    return pattern("quotes", "Quotes", "Three short quotes in a row, divided by fine lines. The quotes and the people are made up: replace them with your own.", group([
         columns([
             column([quote("I stopped planning my week around a kiln I could not afford. I throw, I drop off, I collect.", "Ines Marlowe, potter", "is-style-testimonial")]),
             column([quote("The log is the part I did not know I needed. When a glaze misbehaves, I can see what the kiln did.", "Tobias Reed, Studio Ulvett", "is-style-testimonial")]),
@@ -167,7 +167,7 @@ def quotes():
 
 
 def stats():
-    return pattern("stats", "Key figures", "A panel of key figures in LCD readouts, with the table they summarize.", section([
+    return pattern("stats", "Key figures", "A panel of key figures in LCD readouts, with the table they summarize. The figures are made up: replace them with your own.", section([
         group([
             group([heading(2, "This month in the kiln room", size="lead"), paragraph("All kilns running", "is-style-badge-ok")], layout=BETWEEN),
             columns([
@@ -186,7 +186,7 @@ def stats():
 
 
 def call_panel():
-    return pattern("call-panel", "Call to action panel", "A panel with a heading and a line of text on the left, and two buttons on the right.", section([
+    return pattern("call-panel", "Call to action panel", "A panel with a heading and a line of text on the left, and two buttons on the right. The offer is made up: replace it with your own.", section([
         group([columns([
             column([heading(2, "Start with one shelf.", size="subhead"), paragraph("Bring a batch on Tuesday, collect it on Thursday.", color="ink-2", size="lead")], vertical_align="center", width="60%"),
             column([buttons([button("Book a shelf", "is-style-signal"), button("Visit the studio")], class_name="plastc-buttons-end")], vertical_align="center"),
@@ -195,7 +195,7 @@ def call_panel():
 
 
 def notice():
-    return pattern("notice", "Notices", "Two alerts: good news, and something that went wrong.", section([
+    return pattern("notice", "Notices", "Two alerts: good news, and something that went wrong. The news is made up: replace it with your own.", section([
         group([
             group([paragraph("<strong>%s</strong>" % translated("Kiln 2 is back in service"), raw=True), paragraph("You can book its shelves again from Thursday.")], "is-style-alert"),
             group([paragraph("<strong>%s</strong>" % translated("Kiln 3 stopped during its last firing"), raw=True), paragraph("The pieces are safe. We will fire them again this week, at no charge.")], "is-style-alert-danger"),

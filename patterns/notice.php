@@ -4,7 +4,7 @@
  * Slug: plastc/notice
  * Categories: plastc
  * Keywords: alert, notice, banner
- * Description: Two alerts: good news, and something that went wrong.
+ * Description: Two alerts: good news, and something that went wrong. The news is made up: replace it with your own.
  *
  * @package Plastc
  * @since Plastc 1.0.0

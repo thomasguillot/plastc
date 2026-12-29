@@ -4,7 +4,7 @@
  * Slug: plastc/questions
  * Categories: plastc
  * Keywords: faq, questions, accordion
- * Description: A heading and a short text on the left, questions that open in place on the right.
+ * Description: A heading and a short text on the left, questions that open in place on the right. The answers are made up: replace them with your own.
  *
  * @package Plastc
  * @since Plastc 1.0.0

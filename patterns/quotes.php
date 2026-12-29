@@ -4,7 +4,7 @@
  * Slug: plastc/quotes
  * Categories: plastc
  * Keywords: testimonials, quotes, reviews
- * Description: Three short quotes in a row, divided by fine lines.
+ * Description: Three short quotes in a row, divided by fine lines. The quotes and the people are made up: replace them with your own.
  *
  * @package Plastc
  * @since Plastc 1.0.0

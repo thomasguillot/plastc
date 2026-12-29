@@ -2,7 +2,7 @@
 
 The patterns for a home page or a landing page, and what each one is for.
 
-This page is for editors. Find them in the block inserter under **Patterns**, **Plastc**, and see [Build a page](../guides/build-a-page.md) for how to use them. Their sample text is about a made-up pottery studio.
+This page is for editors. Find them in the block inserter under **Patterns**, **Plastc**, and see [Build a page](../guides/build-a-page.md) for how to use them. Their sample text is about a made-up pottery studio: replace its claims, prices, quotes, names and figures before you publish.
 
 ## Hero with a readout panel
 
