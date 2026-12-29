@@ -122,3 +122,117 @@ export async function signIn( browser ) {
 	await page.waitForURL( /wp-admin/ );
 	return page;
 }
+
+// What the tests change besides content.
+const OPTIONS = [
+	'blogname',
+	'permalink_structure',
+	'site_logo',
+	'woocommerce_attribute_lookup_direct_updates',
+	'woocommerce_calc_taxes',
+	'woocommerce_coming_soon',
+	'woocommerce_price_display_suffix',
+];
+
+// Notes where the content of the site ends, in the database, so that a later run
+// can also clean up after one that was killed.
+const NOTE = `
+global $wpdb;
+$options = array();
+foreach ( array( '${ OPTIONS.join( "', '" ) }' ) as $name ) {
+	$options[ $name ] = get_option( $name, null );
+}
+update_option( 'plastc_tests_before', array(
+	'post'      => (int) $wpdb->get_var( "SELECT MAX(ID) FROM $wpdb->posts" ),
+	'term'      => (int) $wpdb->get_var( "SELECT MAX(term_id) FROM $wpdb->terms" ),
+	'attribute' => (int) $wpdb->get_var( "SELECT MAX(attribute_id) FROM {$wpdb->prefix}woocommerce_attribute_taxonomies" ),
+	'name'      => get_userdata( 1 )->display_name,
+	'options'   => $options,
+) );`;
+
+const RESTORE = `
+global $wpdb;
+$before = get_option( 'plastc_tests_before' );
+if ( $before ) {
+	foreach ( wc_get_orders( array( 'limit' => -1 ) ) as $order ) {
+		$order->delete( true );
+	}
+	foreach ( $wpdb->get_col( $wpdb->prepare( "SELECT ID FROM $wpdb->posts WHERE ID > %d", $before['post'] ) ) as $id ) {
+		wp_delete_post( $id, true );
+	}
+	foreach ( $wpdb->get_results( $wpdb->prepare( "SELECT term_id, taxonomy FROM $wpdb->term_taxonomy WHERE term_id > %d", $before['term'] ) ) as $term ) {
+		wp_delete_term( $term->term_id, $term->taxonomy );
+	}
+	foreach ( wc_get_attribute_taxonomies() as $attribute ) {
+		if ( $attribute->attribute_id > $before['attribute'] ) {
+			wc_delete_attribute( $attribute->attribute_id );
+		}
+	}
+	wp_update_user( array( 'ID' => 1, 'display_name' => $before['name'] ) );
+	foreach ( $before['options'] as $name => $value ) {
+		if ( null === $value ) {
+			delete_option( $name );
+		} else {
+			update_option( $name, $value );
+		}
+	}
+	delete_option( 'rewrite_rules' );
+	delete_option( 'plastc_tests_before' );
+	wc_delete_product_transients();
+}`;
+
+/**
+ * Lets a test add content and change settings, and puts the site back as it was
+ * when the returned function is called or the script ends, also with Ctrl+C.
+ * WooCommerce is active before and after.
+ *
+ * @return {() => void} Puts the site back.
+ */
+export function borrow() {
+	const restore = () => {
+		wp( 'plugin', 'activate', 'woocommerce', '--quiet' );
+		wp( 'eval', RESTORE, '--user=admin' );
+	};
+	restore();
+	wp( 'eval', NOTE );
+
+	let borrowed = true;
+	const giveBack = () => {
+		if ( borrowed ) {
+			borrowed = false;
+			restore();
+		}
+	};
+	process.once( 'exit', giveBack );
+	return giveBack;
+}
+
+// A menu, and products that give every pattern and every filter of the shop something to show.
+export const SHOP = `
+$link = '<!-- wp:navigation-link {"label":"%s","url":"#","kind":"custom"} /-->';
+wp_insert_post( wp_slash( array( 'post_type' => 'wp_navigation', 'post_status' => 'publish', 'post_title' => 'Menu', 'post_content' => sprintf( $link, 'Work' ) . sprintf( $link, 'Contact' ) ) ) );
+// With plain permalinks, an address such as /sample-page/ opens the front page.
+update_option( 'permalink_structure', '/%postname%/' );
+delete_option( 'rewrite_rules' );
+update_option( 'woocommerce_coming_soon', 'no' );
+// Otherwise the filter by color stays empty until a scheduled task has run.
+update_option( 'woocommerce_attribute_lookup_direct_updates', 'yes' );
+$color = wc_create_attribute( array( 'name' => 'Color', 'slug' => 'color' ) );
+register_taxonomy( 'pa_color', 'product' );
+$colors = array( wp_insert_term( 'Moss', 'pa_color' )['term_id'], wp_insert_term( 'Rust', 'pa_color' )['term_id'] );
+$category = wp_insert_term( 'Tableware', 'product_cat' )['term_id'];
+foreach ( array( 'Mug', 'Low bowl', 'Bud vase', 'Oil jug' ) as $i => $name ) {
+	$attribute = new WC_Product_Attribute();
+	$attribute->set_id( $color );
+	$attribute->set_name( 'pa_color' );
+	$attribute->set_options( array( $colors[ $i % 2 ] ) );
+	$attribute->set_visible( true );
+	$product = new WC_Product_Simple();
+	$product->set_props( array( 'name' => $name, 'regular_price' => 32 + 10 * $i, 'sale_price' => 0 === $i ? 24 : '', 'featured' => 0 === $i, 'total_sales' => 1 === $i ? 3 : 0, 'stock_status' => 3 === $i ? 'outofstock' : 'instock', 'category_ids' => array( $category ), 'attributes' => array( $attribute ) ) );
+	$id = $product->save();
+	if ( 0 === $i ) {
+		wp_insert_comment( array( 'comment_post_ID' => $id, 'comment_author' => 'A customer', 'comment_content' => 'Keeps tea warm.', 'comment_type' => 'review', 'comment_approved' => 1, 'comment_meta' => array( 'rating' => 5 ) ) );
+		WC_Comments::clear_transients( $id );
+	}
+}
+wc_delete_product_transients();`;

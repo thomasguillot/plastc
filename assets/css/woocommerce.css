@@ -1292,6 +1292,9 @@ body .plastc-filters .wc-block-product-filter--hidden {
 
 	.plastc-key-panel[popover] {
 		display: block;
+		opacity: 1;
+		scale: none;
+		transition: none;
 		position: static;
 		width: auto;
 		margin: 0;
