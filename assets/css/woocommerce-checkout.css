@@ -391,6 +391,26 @@ body :is(.wc-block-components-text-input, .wc-block-components-form .wc-block-co
 	font-weight: 500;
 	line-height: 20px;
 	color: var(--k-ink-3);
+	transition-duration: var(--wp--custom--motion--small);
+	transition-timing-function: var(--wp--custom--motion--ease-out);
+}
+
+body .wc-block-components-address-address-wrapper.is-animated :is(.wc-block-components-address-card-wrapper, .wc-block-components-address-form-wrapper) {
+	transition-duration: var(--wp--custom--motion--large);
+	transition-timing-function: var(--wp--custom--motion--ease-out);
+}
+
+body .wc-block-components-password-strength .wc-block-components-password-strength__meter::-webkit-meter-optimum-value,
+body .wc-block-components-password-strength .wc-block-components-password-strength__meter::-webkit-meter-suboptimum-value,
+body .wc-block-components-password-strength .wc-block-components-password-strength__meter::-webkit-meter-even-less-good-value {
+	transition-duration: var(--wp--custom--motion--small);
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	body .wc-block-components-password-strength .wc-block-components-password-strength__meter::-moz-meter-bar {
+		transition: none !important;
+	}
 }
 
 body .wc-block-components-text-input.is-active label,
