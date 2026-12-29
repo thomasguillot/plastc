@@ -57,6 +57,8 @@ pip install -r requirements-dev.txt
 npx playwright install chromium
 ```
 
+In a new shell, run `. .venv/bin/activate` again. Without it, `npm run lint` does not find Ruff.
+
 | Command | What it does |
 | --- | --- |
 | `npm run build` | Writes the generated files again. Needs Python only |
@@ -107,11 +109,11 @@ A site to look at, with the demo content and your checkout. It needs Node only:
 npx @wp-playground/cli@latest server --port=9483 --blueprint=demo/blueprint-local.json --mount=.:/wordpress/wp-content/themes/plastc
 ```
 
-The start says "WordPress latest", but the blueprint picks 7.2. For the shop, use `--blueprint=demo/blueprint-shop-local.json`. The dashboard is at `/wp-admin/`. When it asks, sign in as `admin` with the password `password`. Changes to files show after a reload. For patterns, start it again. Look at the change at 320, 390, 782 and 1280 pixels, in light and in dark.
+The start says "WordPress latest", but the blueprint picks 7.2. For the shop, use `--blueprint=demo/blueprint-shop-local.json`. The dashboard is at `/wp-admin/`. When it asks, sign in as `admin` with the password `password`. Changes to files show after a reload. For patterns, start it again. Look at the change at 320, 390, 782 and 1280 pixels, in light and in dark, and [from right to left](docs/developers/new-pattern.md#see-it).
 
 ## Rules for a change
 
-- **Versions.** WordPress 7.2 and PHP 8.3 are the lowest. Newer functions need a check that they exist.
+- **Versions.** WordPress 7.2 and PHP 8.3 are the lowest, and WooCommerce 11.4 for the shop. Newer functions need a check that they exist. Write no fallback for an older version.
 - **Blocks.** Patterns and templates use blocks of WordPress only, and of WooCommerce in the shop. The theme never needs a plugin.
 - **Where a value goes.** What `theme.json` can say goes into `bin/build-theme-json.py`. Only the rest goes into the stylesheets.
 - **CSS.** No comments in stylesheets: the linter refuses them. Write a reason that is not obvious into [How the theme is built](docs/developers/structure.md). Use logical properties, such as `margin-inline-start`, because sites are also read from right to left.
