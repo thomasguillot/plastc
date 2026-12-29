@@ -110,14 +110,14 @@ class Plastc_No_Shop_Test extends WP_UnitTestCase {
 		$own = '<!-- wp:paragraph --><p>Owner</p><!-- /wp:paragraph -->';
 
 		return array(
-			'their own terms'       => array( 'shop-shipping', '#Orders ship within[^<]*#', 'Owner', array( 'Shipping' ), array( 'Returns', '[number]' ) ),
+			'their own terms'       => array( 'shop-shipping', '#Orders ship within[^<]*#', 'Owner', array( 'Shipping', 'Returns' ), array() ),
 			'another heading'       => array( 'shop-best-sellers', '#Best sellers#', 'Owner', array(), array( 'All products', 'Our page' ) ),
-			'a text beside a list'  => array( 'shop-categories', '#(?=<!-- wp:woocommerce/product-categories)#', $own, array(), array( 'Browse' ) ),
+			'a text beside a list'  => array( 'shop-categories', '#(?=<!-- wp:woocommerce/product-categories)#', $own, array( 'Browse' ), array() ),
 			'their own sale'        => array( 'shop-sale-band', '#<strong>.*?</strong>.*?(?=</p>)#', 'Owner', array( 'Sale' ), array( 'Go to the shop' ) ),
-			'another button'        => array( 'shop-new-arrivals', '#All products#', 'Owner', array(), array( 'New arrivals', 'Our page' ) ),
+			'another button'        => array( 'shop-new-arrivals', '#All products#', 'Owner', array( 'New arrivals' ), array( 'Our page' ) ),
 			'a picture for a list'  => array( 'shop-featured', '#<!-- wp:woocommerce/product-collection.*<!-- /wp:woocommerce/product-collection -->#s', '<!-- wp:image --><figure class="wp-block-image"><img src="oak.jpg" alt="Owner"/></figure><!-- /wp:image -->', array(), array( 'Our page' ) ),
-			'text outside a block'  => array( 'shop-reviews', '#</div>\s*<!-- /wp:group -->\s*$#', '<p>Owner</p>$0', array(), array( 'What people say' ) ),
-			'a picture as a badge'  => array( 'shop-hero', '#In the shop#', '<img src="oak.jpg" alt="Owner"/>', array(), array( 'Our page', 'Price' ) ),
+			'text outside a block'  => array( 'shop-reviews', '#</div>\s*<!-- /wp:group -->\s*$#', '<p>Owner</p>$0', array( 'What people say' ), array() ),
+			'a picture as a badge'  => array( 'shop-hero', '#In the shop#', '<img src="oak.jpg" alt="Owner"/>', array( 'Price' ), array( 'Our page' ) ),
 			'a text after the hero' => array( 'shop-hero', '#</div>\s*<!-- /wp:group -->\s*$#', $own . '$0', array(), array( 'Our page', 'In the shop' ) ),
 		);
 	}
@@ -217,7 +217,7 @@ class Plastc_No_Shop_Test extends WP_UnitTestCase {
 	 * @param string $stays Markup that has to show.
 	 */
 	public function test_what_somebody_typed_in_a_list_stays( $name, $typed, $stays ) {
-		$product = '<!-- wp:post-title {"level":3,"isLink":true} /--><!-- wp:post-excerpt /--><!-- wp:post-featured-image /--><!-- wp:post-terms {"term":"category"} /--><!-- wp:post-date /--><!-- wp:woocommerce/product-price /--><!-- wp:paragraph --><p>Price</p><!-- /wp:paragraph --><!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"core/post-data","args":{"field":"date"}}}}} --><p>A bound text</p><!-- /wp:paragraph -->';
+		$product = '<!-- wp:post-title {"level":3,"isLink":true} /--><!-- wp:post-excerpt /--><!-- wp:post-featured-image /--><!-- wp:post-terms {"term":"category"} /--><!-- wp:post-date /--><!-- wp:woocommerce/product-price /--><!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"core/post-data","args":{"field":"date"}}}}} --><p>A bound text</p><!-- /wp:paragraph -->';
 		$group   = '<!-- wp:group {"className":"box"} --><div class="wp-block-group box">%s</div><!-- /wp:group -->';
 		$column  = '<!-- wp:column --><div class="wp-block-column">%s</div><!-- /wp:column -->';
 		$columns = '<!-- wp:columns --><div class="wp-block-columns">' . sprintf( $column, sprintf( $group, $product ) . '<!-- wp:separator --><hr class="wp-block-separator"/><!-- /wp:separator -->' ) . sprintf( $column, sprintf( $group, $product . $typed ) ) . '</div><!-- /wp:columns -->';
@@ -260,7 +260,7 @@ class Plastc_No_Shop_Test extends WP_UnitTestCase {
 	 * @param string $html Markup.
 	 */
 	private function assert_nothing_of_the_page( $html ) {
-		foreach ( array( 'Our page', 'wp-block-post-', 'Price', '<hr', 'bound', gmdate( 'Y' ) ) as $words ) {
+		foreach ( array( 'Our page', 'wp-block-post-', '<hr', 'bound', gmdate( 'Y' ) ) as $words ) {
 			$this->assertStringNotContainsString( $words, $html );
 		}
 	}
@@ -284,5 +284,159 @@ class Plastc_No_Shop_Test extends WP_UnitTestCase {
 		$this->assertSame( $show( $loop ), $alone );
 		add_filter( 'render_block_data', 'plastc_hide_shop_content' );
 		$this->assertStringContainsString( $alone, $show( $this->shop_block( 'single-product', $loop ) ) );
+
+		$first = str_replace( '"isLink":true', '"isLink":true,"level":1', $loop );
+		$this->assertStringNotContainsString( 'Our page', $this->shown( $this->shop_block( 'single-product', $first ), 'page-no-title' ) );
+	}
+
+	/**
+	 * On a page of their own, somebody can write what the theme writes too.
+	 */
+	public function test_texts_of_the_theme_stay_outside_of_its_sections() {
+		$texts = array( 'Shipping', 'Returns', 'Repairs', 'Sale', 'New arrivals', 'All products', 'In the shop', 'Price' );
+		$typed = '';
+		foreach ( $texts as $text ) {
+			$typed .= "<!-- wp:heading --><h2 class=\"wp-block-heading\">$text</h2><!-- /wp:heading -->";
+		}
+		foreach ( array( 'single-product', 'product-collection' ) as $name ) {
+			$this->assertSame( implode( '', $texts ), $this->text( $this->shop_block( $name, $typed . '<!-- wp:post-title /-->' ) ) );
+		}
+	}
+
+	/**
+	 * The hero can stand on a page without the section around it.
+	 */
+	public function test_the_product_card_of_the_theme_goes_without_its_section() {
+		preg_match( '#<!-- wp:woocommerce/product-collection.*<!-- /wp:woocommerce/product-collection -->#s', $this->saved_pattern( 'shop-hero' ), $hero );
+		$this->assertSame( '', $this->shown( $hero[0] ) );
+		$this->assertSame( 'ShippingPrice', $this->text( str_replace( 'In the shop', 'Shipping', $hero[0] ) ) );
+	}
+
+	/**
+	 * Show a page without its markup.
+	 *
+	 * @param string $content  Content.
+	 * @param string $template Template of the page.
+	 * @return string
+	 */
+	private function text( $content, $template = '' ) {
+		return preg_replace( '#\s*\n\s*#', '', wp_strip_all_tags( $this->shown( $content, $template ) ) );
+	}
+
+	/**
+	 * These hold blocks of WordPress, and so what somebody put beside the product.
+	 */
+	public function test_words_in_blocks_of_the_shop_stay() {
+		$own = '<!-- wp:group --><div class="wp-block-group"><!-- wp:paragraph --><p>Owner</p><!-- /wp:paragraph --></div><!-- /wp:group --><!-- wp:post-title /-->';
+		foreach ( array( 'product-image', 'product-meta', 'add-to-cart-with-options', 'product-gallery-large-image' ) as $name ) {
+			$box = "<!-- wp:woocommerce/$name --><div class=\"box\">%s<!-- wp:woocommerce/product-sku /--></div><!-- /wp:woocommerce/$name -->";
+			$this->assertSame( 'Owner', $this->text( $this->shop_block( 'single-product', sprintf( $box, $own ) ) ), $name );
+			$this->assertSame( '', $this->shown( $this->shop_block( 'single-product', sprintf( $box, '' ) ) ), $name );
+		}
+
+		$this->assertSame( '', $this->shown( '<!-- wp:woocommerce/product-collection --><div class="wp-block-woocommerce-product-collection"><!-- wp:woocommerce/product-collection-no-results -->' . $own . '<!-- /wp:woocommerce/product-collection-no-results --></div><!-- /wp:woocommerce/product-collection -->' ) );
+	}
+
+	/**
+	 * Create a synced pattern.
+	 *
+	 * @param string $content Content.
+	 * @return string The block that shows it.
+	 */
+	private function synced( $content ) {
+		$id = self::factory()->post->create(
+			array(
+				'post_type'    => 'wp_block',
+				'post_content' => wp_slash( $content ),
+			)
+		);
+
+		return '<!-- wp:block {"ref":' . $id . '} /-->';
+	}
+
+	/**
+	 * A pattern in a product shows the page too, and holds words of somebody.
+	 */
+	public function test_patterns_in_a_product_lose_only_the_product() {
+		$own     = '<!-- wp:paragraph --><p>Owner</p><!-- /wp:paragraph -->';
+		$product = '<!-- wp:group --><div class="wp-block-group"><!-- wp:post-title /--><!-- wp:woocommerce/product-price /--></div><!-- /wp:group -->';
+		$show    = function ( $inner ) {
+			return $this->shown( $this->shop_block( 'single-product', $inner ) );
+		};
+		register_block_pattern(
+			'plastc-test/card',
+			array(
+				'title'   => 'Card',
+				'content' => $own . $product,
+			)
+		);
+		register_block_pattern(
+			'plastc-test/product',
+			array(
+				'title'   => 'Product',
+				'content' => $product,
+			)
+		);
+		$registered = '<!-- wp:pattern {"slug":"plastc-test/%s"} /-->';
+		foreach ( array( $this->synced( $own . $product ), $this->synced( $this->synced( $own . $product ) ), sprintf( $registered, 'card' ), $this->synced( sprintf( $registered, 'card' ) ) ) as $pattern ) {
+			$html = $show( $pattern );
+			$this->assertSame( 'Owner', trim( wp_strip_all_tags( $html ) ) );
+			$this->assertStringNotContainsString( 'wp-block-group', $html );
+		}
+		foreach ( array( $this->synced( $product ), sprintf( $registered, 'product' ), '<!-- wp:block {"ref":999999} /-->', '<!-- wp:pattern {"slug":"plastc-test/none"} /-->' ) as $pattern ) {
+			$this->assertSame( '', $show( '<!-- wp:group --><div class="wp-block-group">' . $pattern . '</div><!-- /wp:group -->' ) );
+		}
+		$this->assertStringContainsString( 'Our page', $this->shown( $this->synced( $product ) ) );
+
+		$itself = $this->synced( $own );
+		$id     = (int) filter_var( $itself, FILTER_SANITIZE_NUMBER_INT );
+		wp_update_post(
+			array(
+				'ID'           => $id,
+				'post_content' => wp_slash( $own . $itself ),
+			)
+		);
+		$this->assertSame( 'Owner', trim( wp_strip_all_tags( $show( $itself ) ) ) );
+
+		unregister_block_pattern( 'plastc-test/card' );
+		unregister_block_pattern( 'plastc-test/product' );
+	}
+
+	/**
+	 * What is saved in a block with a bound text is not what it shows.
+	 */
+	public function test_a_bound_text_is_not_judged_by_what_is_saved() {
+		$pattern = $this->synced( '<!-- wp:paragraph {"metadata":{"name":"Line","bindings":{"__default":{"source":"core/pattern-overrides"}}}} --><p>Price</p><!-- /wp:paragraph --><!-- wp:post-title /-->' );
+		$changed = str_replace( '} /-->', ',"content":{"Line":{"content":"Owner"}}} /-->', $pattern );
+		$this->assertSame( 'Owner', $this->text( $this->shop_block( 'single-product', $changed ) ) );
+		$this->assertSame( 'Owner', $this->text( $this->shop_block( 'single-product', '<!-- wp:group {"className":"plastc-device"} --><div class="wp-block-group plastc-device">' . $changed . '</div><!-- /wp:group -->' ) ) );
+
+		register_block_bindings_source(
+			'plastc-test/words',
+			array(
+				'label'              => 'Words',
+				'get_value_callback' => static function () {
+					return 'Owner';
+				},
+			)
+		);
+		$bound = '<!-- wp:heading {"metadata":{"bindings":{"content":{"source":"%s","args":{"key":"x"}}}}} --><h2 class="wp-block-heading">Shipping</h2><!-- /wp:heading -->';
+		$mine  = sprintf( $bound, 'plastc-test/words' );
+		$this->assertSame( 'Owner', $this->text( $this->shop_block( 'single-product', $mine ) ) );
+		$this->assertSame( 'Owner', $this->text( '<!-- wp:group {"className":"plastc-shop-section"} --><div class="wp-block-group plastc-shop-section">' . $mine . '</div><!-- /wp:group -->' ) );
+		$this->assertSame( '', $this->shown( $this->shop_block( 'single-product', sprintf( $bound, 'core/post-meta' ) ) ) );
+		unregister_block_bindings_source( 'plastc-test/words' );
+	}
+
+	/**
+	 * A product can hold a list of related ones.
+	 */
+	public function test_a_list_in_a_list_brings_no_second_main_heading() {
+		$title  = '<!-- wp:post-title {"level":1} /-->';
+		$typed  = '<!-- wp:paragraph --><p>Owner</p><!-- /wp:paragraph -->';
+		$inside = $this->shop_block( 'product-collection', $title . $typed );
+		foreach ( array( $title . $inside, $inside, $title . $this->shop_block( 'product-collection', $title ), $this->synced( $title ) . $inside ) as $inner ) {
+			$this->assertSame( 1, substr_count( $this->shown( $this->shop_block( 'single-product', $inner ), 'page-no-title' ), '<h1' ) );
+		}
 	}
 }

@@ -71,7 +71,7 @@ Plastc works with and without WooCommerce. The shop needs WooCommerce 11.4 or la
 
 A menu made from the list of pages leaves out the cart, checkout and account pages, and the terms and refund policy pages. Other lists of pages leave out the first three. To show one of them in a menu, add a link to it by hand.
 
-Without WooCommerce none of these load, and shop sections on saved pages do not show, apart from words you typed yourself. A header you saved in the Site Editor before installing WooCommerce does not get the two buttons by itself: reset the header, or add the Mini-Cart and Customer account blocks.
+Without WooCommerce none of these load. On saved pages the products do not show then, and neither does the message for a list without products. What you put there yourself stays. A shop section or a product hero that has only the texts of the theme goes whole. When something of your own is in it, its headings and texts stay with it, and only the buttons All products and Go to the shop go. A header you saved in the Site Editor before installing WooCommerce does not get the two buttons by itself: reset the header, or add the Mini-Cart and Customer account blocks.
 
 Tested with WooCommerce 11.4.1. The other scripts on shop pages are WooCommerce's own.
 

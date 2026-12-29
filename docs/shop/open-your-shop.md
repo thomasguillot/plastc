@@ -38,6 +38,6 @@ Do one of these:
 
 <!-- site: Shot name="open-your-shop-1" alt="A store home page with a product hero, a sale band and new arrivals" -->
 
-If you switch WooCommerce off, the shop patterns, templates and buttons go with it. The shop sections on your pages do not show then, apart from words that you typed yourself. Switch it on again, and they are back.
+If you switch WooCommerce off, the shop patterns, templates and buttons go with it. On your pages the products do not show then, and neither does the message for a list without products. What you put there yourself stays. A shop section or a product hero that has only the texts of the theme goes whole. When something of your own is in it, its headings and texts stay with it, and only the buttons **All products** and **Go to the shop** go. Switch WooCommerce on again, and everything is back.
 
 Plastc needs WooCommerce 11.4 or later. It is tested with 11.4.1.
