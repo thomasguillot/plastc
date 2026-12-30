@@ -924,7 +924,7 @@ body .select2-container--default .select2-results__option:is([aria-selected="tru
 	}
 }
 
-@container (max-width: 13.9em) {
+@container (max-width: 16.3em) {
 
 	body table:is(.order_details, .wc-block-order-confirmation-totals__table):is(table),
 	body table:is(.order_details, .wc-block-order-confirmation-totals__table) :is(thead, tbody, tfoot) {

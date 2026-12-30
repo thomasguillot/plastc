@@ -938,7 +938,7 @@ main > :is(.wp-block-woocommerce-order-confirmation-summary, .wp-block-woocommer
 	}
 }
 
-@container (max-width: 13.9em) {
+@container (max-width: 16.3em) {
 
 	body .wc-block-order-confirmation-totals table.wc-block-order-confirmation-totals__table tfoot tr:last-child {
 		align-items: center;

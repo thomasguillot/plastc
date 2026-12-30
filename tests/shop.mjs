@@ -33,14 +33,18 @@ const opacity = ( element ) => {
 	return shown;
 };
 
-// Runs in the page. Counts the prices and the sale badges in a part, and names those that stick out of it or out of the window.
+// Runs in the page. Counts the prices and the sale badges in a part, and names those that stick out of the space inside its padding or out of the window.
 const prices = ( frame ) => {
 	const part = [ ...document.querySelectorAll( frame ) ].find( ( element ) =>
 		element.checkVisibility()
 	);
 	const box = part.getBoundingClientRect();
-	const left = Math.max( box.left, 0 );
-	const right = Math.min( box.right, document.documentElement.clientWidth );
+	const style = window.getComputedStyle( part );
+	const left = Math.max( box.left + parseFloat( style.paddingLeft ), 0 );
+	const right = Math.min(
+		box.right - parseFloat( style.paddingRight ),
+		document.documentElement.clientWidth
+	);
 	const found = [
 		...part.querySelectorAll(
 			'.woocommerce-Price-amount, .wc-block-formatted-money-amount, .wc-block-components-product-badge'
