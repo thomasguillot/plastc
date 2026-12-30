@@ -146,6 +146,10 @@ WordPress counts a drag from those 120 pixels, not from the size on the screen. 
   - The texts are in `plastc_shop_words()`, because the patterns call WooCommerce. When you change a text in a shop pattern, add the new one there and keep the old one: pages have it saved.
 - WooCommerce opens the filters on small screens and swaps the label of the cart button with times of its own. The stylesheets replace them with those of the theme. The label waits for the end of its animation and misses it when that takes no time. So with less motion it keeps the time of WooCommerce, and changes in one step.
 - Related products leave out the upsells, which have their own list. See `plastc_related_products_without_upsells()`.
+- Where a part gets narrow, container queries in the three shop stylesheets give prices more room: in the cart drawer, the cart, the order summary, the order confirmation, My account, the product cards and the product page. Widths in `em` follow the text size. The cart page also has media queries up to 440px, because WooCommerce gives its columns fixed widths.
+  - In a product price an amount never breaks in two. A query cannot see how long a price is, so a layout changes at the same width for every price.
+  - With usual text, amounts up to 15,345.67 with a currency sign before them fit at widths from 320 to 1440px. With the sign after them, such as `kr`, they stick out of their box in two places: in the small product cards of **Related products**, around 320 and 600px wide, and in the order confirmation around 340px.
+  - Amounts in the millions stick out in places on phones, such as on the product page, in the totals of the cart and the checkout, and in the order confirmation.
 
 ## Add a pattern
 
