@@ -148,8 +148,8 @@ WordPress counts a drag from those 120 pixels, not from the size on the screen. 
 - Related products leave out the upsells, which have their own list. See `plastc_related_products_without_upsells()`.
 - Where a part gets narrow, container queries in the three shop stylesheets give prices more room: in the cart drawer, the cart, the order summary, the order confirmation, My account, the product cards and the product page. Widths in `em` follow the text size. The cart page also has media queries up to 440px, because WooCommerce gives its columns fixed widths.
   - In a product price an amount never breaks in two. A query cannot see how long a price is, so a layout changes at the same width for every price.
-  - With usual text, amounts up to 15,345.67 with a currency sign before them fit at widths from 320 to 1440px. With the sign after them, such as `kr`, they stick out of their box in two places: in the small product cards of **Related products**, around 320 and 600px wide, and in the order confirmation around 340px.
-  - Amounts in the millions stick out in places on phones, such as on the product page, in the totals of the cart and the checkout, and in the order confirmation.
+  - With usual text and no scrollbar, amounts up to 15,345.67 stay in their box at widths from 320 to 1440px, with the currency sign before or after them. The exception is the small product cards of **Related products** around 600px wide: there amounts such as 12,345.67 and 15,345.67 with `kr` after them stick out by a few pixels.
+  - Amounts in the millions stick out in places on phones: on the product page, in the cart drawer and in the order confirmation.
 
 ## Add a pattern
 

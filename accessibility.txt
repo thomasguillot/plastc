@@ -81,15 +81,16 @@ The shop on small screens and the shop patterns, tested on WordPress 7.2 with Wo
 * The overlay with the keyboard at 390 wide: Enter opens it, Tab goes through every filter to the Apply and close buttons and stays inside, every stop shows its focus, and Escape closes it and returns the focus to its button.
 * Reduced motion in the catalog, a product, the cart drawer, the cart and the checkout, by reading the times of every element: nothing moves. Loading marks fade in place.
 
-Prices in narrow places, tested on WordPress 7.2 with WooCommerce 11.4.1 and headless Chromium on Linux, driven by Playwright 1.66.1, with prices from 24.00 to 15,345.67, with and without a sale price:
+Prices in narrow places, tested on WordPress 7.2 with WooCommerce 11.4.1 and headless Chromium on Linux without a scrollbar, driven by Playwright 1.66.1, by measuring where each price is. Product prices went from 24.00 to 15,345.67 and order totals up to 26,666.65, with the currency sign before the amount and after it, left to right and right to left:
 
-* The cart drawer, the cart, the checkout and the order confirmation, by measuring where each price is, at widths from 320 to 1440, left to right and right to left, with the currency sign before the amount and after it. No price is cut off, apart from the order confirmation around 340 wide with the sign after the amount.
-* Larger text, as a browser text size of 32 pixels and as text alone at 200%, imitated in Chromium: in the cart drawer, the cart, the checkout and the order confirmation at 320, 360, 390, 414, 768 and 1280 wide, no price is cut off.
+* The cart drawer, the cart and the checkout, with and without a sale price, and the order confirmation, at widths from 320 to 1440: no price sticks out of its part of the page.
+* The shop, its product cards and the product page, with and without a sale price, at widths from 320 to 1440: no price sticks out, apart from the case under Known Limitations.
+* Larger text, as a browser text size of 32 pixels and as text alone at 200%, imitated in Chromium, in the cart drawer, the cart, the checkout with sale prices and in the order confirmation, at 320, 360, 390, 414, 768 and 1280 wide: no price sticks out.
 
 == Known Limitations ==
 
 * The search panel was not tested on a real phone. The room it leaves for an on-screen keyboard was tested with a made-up height.
-* In the shop, a long price can stick out of its box. With the currency sign after the amount, such as kr, this happens in the small cards of related products around 320 and 600 wide, and in the order confirmation around 340 wide. Prices in the millions also stick out in places on phones, such as on the product page and in the totals of the cart, the checkout and the order confirmation.
+* In the shop, a long price can stick out of its box. In the small cards of related products around 600 wide, an amount such as 12,345.67 with the currency sign after it does so by a few pixels. Prices in the millions stick out in places on phones: on the product page, in the cart drawer and in the order confirmation.
 * Up to 781 pixels wide, or 1023 with a shop, the menu button is last in the header but comes earlier in the markup. The stylesheet asks the Tab key to follow the order on the screen with the CSS property reading-flow. Browsers without it reach the menu button before the account, the cart and the search.
 
 * The front page template was added after the first runs above. It was checked with axe-core at both widths in both styles, not with the full set of checks. The page layouts were not checked again with text spacing overrides, and forced colors were checked by looking at four screens only.
