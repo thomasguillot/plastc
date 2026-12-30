@@ -2757,10 +2757,6 @@ body table.wc-block-cart-items .wc-block-cart-items__row > td {
 
 @media (max-width: 400px) {
 
-	body .wc-block-cart-item__wrap {
-		min-width: 0;
-	}
-
 	body .wc-block-cart-items .wc-block-components-quantity-selector {
 		width: 104px;
 	}
