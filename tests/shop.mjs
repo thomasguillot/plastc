@@ -1,7 +1,7 @@
 /**
  * Checks the shop in a browser: on a small screen the overlay shows every filter
- * and each can be used, what moves takes its times from the theme, and nothing
- * moves for people who ask for less motion.
+ * and each can be used, and no price is cut off. What moves takes its times from
+ * the theme, and nothing moves for people who ask for less motion.
  *
  * Run bin/install-wordpress.sh first.
  *
@@ -31,6 +31,30 @@ const opacity = ( element ) => {
 		shown *= Number( window.getComputedStyle( part ).opacity );
 	}
 	return shown;
+};
+
+// Runs in the page. Counts the prices and the sale badges in a part, and names those that stick out of it or out of the window.
+const prices = ( frame ) => {
+	const part = [ ...document.querySelectorAll( frame ) ].find( ( element ) =>
+		element.checkVisibility()
+	);
+	const box = part.getBoundingClientRect();
+	const left = Math.max( box.left, 0 );
+	const right = Math.min( box.right, document.documentElement.clientWidth );
+	const found = [
+		...part.querySelectorAll(
+			'.woocommerce-Price-amount, .wc-block-formatted-money-amount, .wc-block-components-product-badge'
+		),
+	].filter( ( element ) => element.checkVisibility() );
+	return {
+		count: found.length,
+		cut: found
+			.filter( ( element ) => {
+				const price = element.getBoundingClientRect();
+				return price.left < left - 0.5 || price.right > right + 0.5;
+			} )
+			.map( ( element ) => element.textContent.trim() ),
+	};
 };
 
 // Runs in the page. Names what moves in other times than the ones given, in seconds. A load may fade in place, and a label may change in one step.
@@ -225,7 +249,86 @@ const tests = {
 			);
 		}
 	},
+
+	async 'cuts off no price on a phone'( { browser } ) {
+		const { products, order } = JSON.parse(
+			wp( 'eval', DEAR, '--user=admin' ).trim().split( '\n' ).pop()
+		);
+		const context = await browser.newContext( { reducedMotion: 'reduce' } );
+		const page = await context.newPage();
+		for ( const id of products ) {
+			await page.goto( `${ SITE }/shop/?add-to-cart=${ id }` );
+		}
+
+		const found = [];
+		const check = async ( name, width, frame ) => {
+			const { count, cut } = await page.evaluate( prices, frame );
+			assert.ok( count, `prices in ${ name } at ${ width }` );
+			found.push(
+				...cut.map( ( price ) => `${ name } at ${ width }: ${ price }` )
+			);
+		};
+		// A window 320 wide with a scrollbar leaves 304 for the page.
+		for ( const width of [ 304, 320, 360, 390, 401 ] ) {
+			await page.setViewportSize( { width, height: 844 } );
+
+			await page.goto( `${ SITE }/shop/` );
+			await page.locator( '.wc-block-mini-cart__button' ).click();
+			await page
+				.locator(
+					'.wc-block-mini-cart__drawer a.wc-block-components-product-name:not([hidden])'
+				)
+				.first()
+				.waitFor();
+			await check(
+				'the cart drawer',
+				width,
+				'.wc-block-mini-cart__items'
+			);
+
+			await page.goto( `${ SITE }/cart/` );
+			await page
+				.locator( '.wc-block-cart a.wc-block-components-product-name' )
+				.first()
+				.waitFor();
+			await check( 'the cart', width, '.wc-block-cart__main' );
+
+			await page.goto( `${ SITE }/checkout/` );
+			await page
+				.locator( '.wc-block-components-order-summary-item' )
+				.first()
+				.waitFor();
+			// On a phone the summary is below the form, above the button.
+			await check(
+				'the order summary',
+				width,
+				'.checkout-order-summary-block-fill'
+			);
+
+			await page.goto( order );
+			await check(
+				'the order confirmation',
+				width,
+				'.wc-block-order-confirmation-totals'
+			);
+		}
+		assert.deepEqual( found, [] );
+		await context.close();
+	},
 };
+
+// Prices with more figures than those of the other products, on sale, and an order with a large total.
+const DEAR = `
+$products = array();
+foreach ( array( 'Bud vase in green' => array( 1500, 1250 ), 'Hand-thrown oil jug' => array( 15345.67, 12345.67 ) ) as $name => $price ) {
+	$product = new WC_Product_Simple();
+	$product->set_props( array( 'name' => $name, 'regular_price' => $price[0], 'sale_price' => $price[1] ) );
+	$products[] = $product->save();
+}
+$order = wc_create_order();
+$order->add_product( wc_get_product( end( $products ) ), 2 );
+$order->calculate_totals();
+echo wp_json_encode( array( 'products' => $products, 'order' => $order->get_checkout_order_received_url() ) );`;
 
 const stop = await serve();
 const giveBack = borrow();

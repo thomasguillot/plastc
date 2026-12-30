@@ -910,3 +910,62 @@ body .select2-container--default .select2-results__option:is([aria-selected="tru
 		min-height: 40px;
 	}
 }
+
+.wc-block-order-confirmation-totals,
+.woocommerce-MyAccount-navigation,
+.woocommerce-MyAccount-content {
+	container-type: inline-size;
+}
+
+@container (max-width: 16.9em) {
+
+	body.woocommerce-account .woocommerce-MyAccount-navigation ul {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+@container (max-width: 13.9em) {
+
+	body table:is(.order_details, .wc-block-order-confirmation-totals__table):is(table),
+	body table:is(.order_details, .wc-block-order-confirmation-totals__table) :is(thead, tbody, tfoot) {
+		display: block;
+	}
+
+	body table:is(.order_details, .wc-block-order-confirmation-totals__table) tr {
+		display: flex;
+		flex-wrap: wrap;
+	}
+
+	body table:is(.order_details, .wc-block-order-confirmation-totals__table) tr > :is(th, td) {
+		flex: 1 1 min-content;
+	}
+}
+
+@container (min-width: 449px) and (max-width: 28em) {
+
+	body table.woocommerce-orders-table.shop_table,
+	body table.woocommerce-orders-table tbody {
+		display: block;
+	}
+
+	body table.woocommerce-orders-table thead {
+		display: none;
+	}
+
+	body table.woocommerce-orders-table tbody tr {
+		display: block;
+		padding: 10px 16px;
+	}
+
+	body table.woocommerce-orders-table.shop_table tbody tr > :is(th, td) {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 4px 8px;
+		padding: 6px 0;
+		border: 0;
+		box-shadow: none;
+		text-align: end;
+	}
+}

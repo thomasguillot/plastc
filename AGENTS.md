@@ -84,7 +84,7 @@ npm run release:archive && bin/install-wordpress.sh
 | `npm run test:blocks` | Every pattern and template opens in the editor without an invalid block |
 | `npm run test:buttons` | Buttons look like those of the library, and a color chosen for one shows |
 | `npm run test:layout` | Long names, words and prices fit, from 320 to 1280 pixels, and a logo saves the width it is dragged to in the editor. Takes two minutes |
-| `npm run test:shop` | The shop on a small screen: every filter shows and can be used, and what moves takes its times from the theme |
+| `npm run test:shop` | The shop on a small screen: every filter shows and can be used, no price is cut off, and what moves takes its times from the theme |
 | `npm run test:search` | The search dialog: what it finds, its keys, a slow connection, and the page without JavaScript |
 | `npm run test:back-to-top` | The link in the footer goes to the top, for the mouse and the keyboard |
 | `npm run test:axe` | axe-core and sideways scrolling on every pattern that the inserter offers, in light and in dark, at 1280, 390 and 320 pixels, and on the open menu, search panel, filters and cart drawer. `npm run test:axe -- stats cart-drawer /sample-page/` takes patterns, parts and addresses |
